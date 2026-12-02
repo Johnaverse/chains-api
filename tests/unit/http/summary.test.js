@@ -12,6 +12,7 @@ function seed(overrides = {}) {
         {
           chainId: 1,
           family: 'Ethereum',
+          icon: { id: 'ethereum', url: 'https://icons.example/networks/branded/ethereum.svg', variants: { branded: 'https://icons.example/networks/branded/ethereum.svg' }, source: 'web3icons' },
           name: 'Ethereum Mainnet',
           shortName: 'eth',
           tags: ['Beacon'],
@@ -76,6 +77,9 @@ describe('GET /summary', () => {
     // Relations are slimmed to kind+chainId; entries without a chainId drop.
     expect(eth.relations).toEqual([{ kind: 'parentOf', chainId: 10 }]);
     expect(eth.family).toBe('Ethereum');
+    // The icon ships as its SVG URL alone; chains without one carry no field.
+    expect(eth.icon).toBe('https://icons.example/networks/branded/ethereum.svg');
+    expect(body.chains.filter(c => c.chainId !== 1).every(c => !('icon' in c))).toBe(true);
     // Heavy fields are not shipped.
     expect(eth.explorers).toBeUndefined();
     expect(eth.theGraph).toBeUndefined();

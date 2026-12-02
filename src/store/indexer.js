@@ -585,12 +585,6 @@ export function indexDefiLlamaSource(defillama, indexed) {
 const iconWords = (kind, names) => new Set(names.flatMap(name => String(name ?? '').toLowerCase().split(/[^a-z0-9]+/))
   .filter(w => w && !/^\d+$/.test(w) && !kind.has(w)));
 
-const chainIconWords = (chain, kind) => iconWords(kind, [
-  chain.name, chain.shortName, chain.theGraph?.id, chain.theGraph?.fullName, chain.defillama?.name,
-  ...(Array.isArray(chain.theGraph?.aliases) ? chain.theGraph.aliases.filter(a => !/^evm-\d+$/.test(a)) : []),
-  ...(Array.isArray(chain.defillama?.aliases) ? chain.defillama.aliases : [])
-]);
-
 /** Two sets of name words share one, whole or as the start of the other ("okx" / "okxchain"). */
 function shareWord(a, b) {
   for (const x of a) {
@@ -599,6 +593,21 @@ function shareWord(a, b) {
     }
   }
   return false;
+}
+
+/**
+ * A chain's own name words. DefiLlama's names are joined by chain ID with no identity check, so
+ * they count only when they agree with the registry's: on a reused ID (42 is Kovan in the
+ * registry, LUKSO in DefiLlama) they would otherwise vouch for the other network's icon.
+ */
+function chainIconWords(chain, kind) {
+  const own = iconWords(kind, [
+    chain.name, chain.shortName, chain.theGraph?.id, chain.theGraph?.fullName,
+    ...(Array.isArray(chain.theGraph?.aliases) ? chain.theGraph.aliases.filter(a => !/^evm-\d+$/.test(a)) : [])
+  ]);
+  const llama = iconWords(kind, [chain.defillama?.name, ...(Array.isArray(chain.defillama?.aliases) ? chain.defillama.aliases : [])]);
+  if (own.size && llama.size && !shareWord(own, llama)) return own;
+  return new Set([...own, ...llama]);
 }
 
 /**

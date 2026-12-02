@@ -58,6 +58,16 @@ describe('indexer — web3icons integration', () => {
     expect(indexed.byChainId[8217].icon.id).toBe('kaia');
   });
 
+  it('does not let DefiLlama vouch for another network under a reused chain ID', () => {
+    const llama = { source: 'live', fetchedAt: null, chains: [{ chainId: 42, name: 'LUKSO', aliases: [] }, { chainId: 10, name: 'OP Mainnet', aliases: ['Optimism'] }] };
+    const indexed = indexData(null, null, [{ chainId: 42, name: 'Kovan', shortName: 'kov' }, { chainId: 10, name: 'OP Mainnet', shortName: 'oeth' }],
+      null, null, llama, icons([net(42, 'lukso', 'LUKSO'), net(10, 'optimism', 'Optimism')]));
+    expect(indexed.byChainId[42].defillama.name).toBe('LUKSO');
+    expect(indexed.byChainId[42].icon).toBeUndefined();
+    // A DefiLlama alias that agrees with the registry's name still counts.
+    expect(indexed.byChainId[10].icon.id).toBe('optimism');
+  });
+
   it('takes, of two entries for one chain ID, the first whose name agrees', () => {
     const indexed = index(
       [{ chainId: 17777, name: 'EOS EVM Network', shortName: 'eos' }],

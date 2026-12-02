@@ -131,6 +131,21 @@ function el(tag, props = {}, children = []) {
     }
     return node;
 }
+// A network's icon (web3icons, linked not proxied). /summary ships the SVG URL as a string,
+// /chains/:id and /export the full record. `placeholder` keeps a column of names aligned
+// where a network has none. An icon that fails to load is hidden, never shown broken.
+function chainIcon(c, { large = false, placeholder = false } = {}) {
+    const url = typeof c?.icon === 'string' ? c.icon : c?.icon?.url;
+    const cls = `net-icon${large ? ' net-icon--lg' : ''}`;
+    if (typeof url !== 'string' || !url.startsWith('https://')) {
+        return placeholder ? el('span', { class: `${cls} net-icon--none`, 'aria-hidden': 'true' }) : null;
+    }
+    const img = el('img', { class: cls, src: url, alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
+    img.addEventListener('error', () => {
+        if (placeholder) { img.classList.add('net-icon--none'); img.removeAttribute('src'); } else img.remove();
+    }, { once: true });
+    return img;
+}
 function byId(id) { return document.getElementById(id); }
 function clear(node) { if (node) node.textContent = ''; }
 // The CSS honours prefers-reduced-motion globally (style.css), but a smooth scroll asked for
@@ -2239,9 +2254,12 @@ function renderChainsTable() {
     for (const r of rows.slice(0, limit)) {
         // On mobile this becomes the card's heading, so fold the ID in — the
         // separate ID column is dropped from the stacked layout.
-        const nameCell = td('Network', [el('div', { class: 'cell-stack' }, [
-            el('span', { class: 'cell-name', text: r.name }),
-            el('span', { class: 'cell-sub', text: [`ID ${r.chainId}`, ...r.tags].join(' · ') })
+        const nameCell = td('Network', [el('div', { class: 'cell-icon-row' }, [
+            chainIcon(state.byId.get(r.chainId), { placeholder: true }),
+            el('div', { class: 'cell-stack' }, [
+                el('span', { class: 'cell-name', text: r.name }),
+                el('span', { class: 'cell-sub', text: [`ID ${r.chainId}`, ...r.tags].join(' · ') })
+            ])
         ])], { primary: true });
 
         let incidentCell;
@@ -4066,7 +4084,10 @@ function openChainDetail(chainId, opts = {}) {
     ]);
     body.appendChild(el('div', { class: 'd-header' }, [
         el('div', {}, [
-            el('h2', { id: 'drawerTitle', text: c.name || `Chain ${c.chainId}` }),
+            el('h2', { id: 'drawerTitle', class: 'title-with-icon' }, [
+                chainIcon(c.icon ? c : state.byId.get(c.chainId), { large: true }),
+                el('span', { text: c.name || `Chain ${c.chainId}` })
+            ]),
             badges,
             // profile.js may be missing (a cached page from before it): the drawer works without.
             typeof profileLink === 'function' ? profileLink(chainId, 'Full profile →', 'd-profile-link') : null
