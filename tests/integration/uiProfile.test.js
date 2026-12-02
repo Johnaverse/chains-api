@@ -14,6 +14,8 @@ describe('GET /ui/chains/:id', () => {
     expect(response.payload).toMatch(/<head>\s*<base href="\/ui\/">/);
     expect(response.payload).toContain('profile.js');
     expect(response.headers['content-security-policy']).toContain("base-uri 'self'");
+    // The dashboard links network icons from the web3icons SVG host.
+    expect(response.headers['content-security-policy']).toMatch(/img-src 'self' data: https:\/\/cdn\.jsdelivr\.net(;|$)/);
     const slash = await app.inject({ method: 'GET', url: '/ui/chains/1/' });
     expect(slash.statusCode).toBe(200);
     expect(slash.payload).toContain('<base href="/ui/">');

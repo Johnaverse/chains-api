@@ -13,6 +13,7 @@ vi.mock('../../../src/store/rpcHealthStore.js', () => ({ loadAllRpcHealth: vi.fn
 vi.mock('../../../src/transport/fetch.js', () => ({ fetchData: vi.fn(async () => { throw new Error('registry down'); }) }));
 vi.mock('../../../src/sources/l2beat.js', () => ({ fetchL2Beat: vi.fn(async () => null) }));
 vi.mock('../../../src/sources/defillama.js', () => ({ fetchDefiLlama: vi.fn(async () => null) }));
+vi.mock('../../../src/sources/web3icons.js', () => ({ fetchWeb3Icons: vi.fn(async () => null) }));
 
 const { readSnapshotFromDisk } = await import('../../../src/store/snapshot.js');
 const { cachedData } = await import('../../../src/store/cache.js');

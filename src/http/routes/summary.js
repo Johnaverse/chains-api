@@ -46,6 +46,8 @@ function slimChain(chain) {
   if (Array.isArray(chain.tags) && chain.tags.length) slim.tags = chain.tags;
   // Technology family from the research dataset; the drawer shows it without a detail fetch.
   if (chain.family) slim.family = chain.family;
+  // The icon's SVG URL only (web3icons); the variants and where it came from are on /chains/:id.
+  if (typeof chain.icon?.url === 'string') slim.icon = chain.icon.url;
   if (Array.isArray(chain.relations) && chain.relations.length) {
     slim.relations = chain.relations
       .filter(r => r.chainId != null)

@@ -27,7 +27,8 @@ import {
   TERMS_URL,
   PUBLIC_ORIGIN,
   RATE_LIMIT_WINDOW_MS,
-  CORS_ORIGIN
+  CORS_ORIGIN,
+  WEB3ICONS_SVG_BASE_URL
 } from '../../config.js';
 
 // Browser feed origins the /ui dashboard fetches from — kept in lock-step
@@ -41,6 +42,15 @@ const DASHBOARD_FEED_ORIGINS = [
   // fetch simply fails and the view shows its unavailable state.
   'https://chains-news.johnaverse.cc', 'wss://chains-news.johnaverse.cc'
 ];
+// The origin the dashboard loads network icons from (chain.icon.url), for img-src.
+const ICON_ORIGINS = (() => {
+  try {
+    const { protocol, origin } = new URL(WEB3ICONS_SVG_BASE_URL);
+    return protocol === 'https:' ? [origin] : [];
+  } catch {
+    return [];
+  }
+})();
 import { chainsRoutes } from './routes/chains.js';
 import { relationsRoutes } from './routes/relations.js';
 import { endpointsRoutes } from './routes/endpoints.js';
@@ -269,7 +279,8 @@ export async function buildApp(options = {}) {
         // the server-side assistant tools at a feed and never move the static
         // client (so coupling CSP to them would block the client on override).
         connectSrc: ["'self'", ...DASHBOARD_FEED_ORIGINS],
-        imgSrc: ["'self'", 'data:']
+        // Network icons are linked from the web3icons SVG host, never proxied.
+        imgSrc: ["'self'", 'data:', ...ICON_ORIGINS]
       }
     }
   });

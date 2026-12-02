@@ -776,6 +776,13 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .cell-name { font-weight: 600; }
 .cell-stack { display: flex; flex-direction: column; line-height: var(--lh-tight); gap: 2px; min-width: 0; }
 .cell-sub { font-size: var(--fs-100); color: var(--ink-3); }
+/* Network icons (web3icons). The placeholder holds the same box so names stay aligned. */
+.cell-icon-row { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; }
+.net-icon { width: 20px; height: 20px; flex: none; border-radius: 50%; object-fit: contain; }
+.net-icon--lg { width: 28px; height: 28px; }
+.net-icon--none { visibility: hidden; }
+.title-with-icon { display: flex; align-items: center; gap: var(--sp-3); }
+.title-with-icon > span { min-width: 0; overflow-wrap: anywhere; }
 /* Incident titles are arbitrary operator prose — cap the column and ellipsize
    rather than letting one long title widen the whole table. */
 .cell-incident { max-width: 440px; }
