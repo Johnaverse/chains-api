@@ -4,10 +4,10 @@ import { applyDataToCache } from '../../../src/store/cache.js';
 import { getChainById, _resetGetAllChainsCacheForTests } from '../../../src/store/queries.js';
 
 const variants = ['branded', 'mono', 'background'];
-const net = (chainId, icon, name, extra = {}) => ({ chainId, id: icon, icon, name, shortName: name, variants, ...extra });
+const net = (chainId, icon, name, extra = {}) => ({ chainId, id: icon, dir: 'networks', icon, name, shortName: name, variants, ...extra });
 const icons = (networks, source = 'live') => ({ source, fetchedAt: '2026-12-02T00:00:00.000Z', networks });
 const index = (chains, networks) => indexData(null, null, chains, null, null, null, icons(networks));
-const svg = (variant, icon) => expect.stringMatching(new RegExp(`/${variant}/${icon}\\.svg$`));
+const svg = (variant, icon, dir = 'networks') => expect.stringMatching(new RegExp(`/svgs/${dir}/${variant}/${icon}\\.svg$`));
 
 describe('indexer — web3icons integration', () => {
   it('attaches the listed icon by chain ID and records the source', () => {
@@ -45,6 +45,17 @@ describe('indexer — web3icons integration', () => {
   it('accepts a renamed network whose names still share the start of a word', () => {
     const indexed = index([{ chainId: 66, name: 'OKXChain Mainnet', shortName: 'okt' }], [net(66, 'okex', 'OKX Chain')]);
     expect(indexed.byChainId[66].icon.id).toBe('okex');
+  });
+
+  it('links a token-backed icon under the tokens directory', () => {
+    const indexed = index([{ chainId: 109, name: 'Shibarium' }], [net(109, 'SHIB', 'Shibarium', { id: 'shibarium', dir: 'tokens', variants: ['branded'] })]);
+    expect(indexed.byChainId[109].icon).toMatchObject({ id: 'SHIB', url: svg('branded', 'SHIB', 'tokens') });
+  });
+
+  it('accepts a renamed network known by the new name only through a registry alias', () => {
+    const graph = { networks: [{ id: 'klaytn', fullName: 'Klaytn Mainnet', shortName: 'Klaytn', caip2Id: 'eip155:8217', aliases: ['kaia', 'evm-8217'] }] };
+    const indexed = indexData(graph, null, [{ chainId: 8217, name: 'Klaytn Mainnet Cypress', shortName: 'cypress' }], null, null, null, icons([net(8217, 'kaia', 'Kaia')]));
+    expect(indexed.byChainId[8217].icon.id).toBe('kaia');
   });
 
   it('takes, of two entries for one chain ID, the first whose name agrees', () => {

@@ -116,14 +116,14 @@ export const DATA_SOURCE_DEFILLAMA_CONFIG = parseStringEnv(
 export const DEFILLAMA_FETCH_TIMEOUT_MS = parseIntEnv('DEFILLAMA_FETCH_TIMEOUT_MS', 30000);
 
 // web3icons (MIT): network metadata naming, per EVM chain ID, the icon file that draws it, and
-// the directory the SVGs are served from (`<base>/<variant>/<file>.svg`).
+// the directory the SVGs are served from (`<base>/<networks|tokens>/<variant>/<file>.svg`).
 export const DATA_SOURCE_WEB3ICONS_NETWORKS = parseStringEnv(
   'DATA_SOURCE_WEB3ICONS_NETWORKS',
   'https://raw.githubusercontent.com/0xa3k5/web3icons/main/packages/common/src/metadata/networks.json'
 );
 export const WEB3ICONS_SVG_BASE_URL = parseStringEnv(
   'WEB3ICONS_SVG_BASE_URL',
-  'https://cdn.jsdelivr.net/gh/0xa3k5/web3icons@main/packages/core/src/svgs/networks'
+  'https://cdn.jsdelivr.net/gh/0xa3k5/web3icons@main/packages/core/src/svgs'
 );
 export const WEB3ICONS_FETCH_TIMEOUT_MS = parseIntEnv('WEB3ICONS_FETCH_TIMEOUT_MS', 15000);
 

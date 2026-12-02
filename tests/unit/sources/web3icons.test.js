@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 vi.mock('../../../fetchUtil.js', () => ({ proxyFetch: vi.fn() }));
 vi.mock('../../../config.js', () => ({
   DATA_SOURCE_WEB3ICONS_NETWORKS: 'https://web3icons.test/networks.json',
-  WEB3ICONS_SVG_BASE_URL: 'https://icons.test/networks/',
+  WEB3ICONS_SVG_BASE_URL: 'https://icons.test/svgs/',
   WEB3ICONS_FETCH_TIMEOUT_MS: 1000
 }));
 
@@ -22,13 +22,18 @@ describe('normalizeWeb3Icons', () => {
     expect(normalizeWeb3Icons([
       { id: 'zksync', filePath: 'network:zksync', chainId: 324, name: 'zkSync era', shortName: 'zkSync', variants: all }
     ])).toEqual([
-      { chainId: 324, id: 'zksync', icon: 'zksync', name: 'zkSync era', shortName: 'zkSync', variants: ['branded', 'mono', 'background'] }
+      { chainId: 324, id: 'zksync', dir: 'networks', icon: 'zksync', name: 'zkSync era', shortName: 'zkSync', variants: ['branded', 'mono', 'background'] }
     ]);
   });
 
   it('draws a network with the file its filePath names, not its own id', () => {
     const [sepolia] = normalizeWeb3Icons([{ id: 'sepolia', filePath: 'network:ethereum', chainId: '11155111', name: 'Sepolia Testnet', variants: all }]);
-    expect(sepolia).toMatchObject({ chainId: 11155111, id: 'sepolia', icon: 'ethereum' });
+    expect(sepolia).toMatchObject({ chainId: 11155111, id: 'sepolia', dir: 'networks', icon: 'ethereum' });
+  });
+
+  it('draws a network listed with its token\'s icon from the tokens directory', () => {
+    const [shibarium] = normalizeWeb3Icons([{ id: 'shibarium', filePath: 'token:SHIB', chainId: 109, name: 'Shibarium', variants: ['branded', 'background'] }]);
+    expect(shibarium).toMatchObject({ dir: 'tokens', icon: 'SHIB', variants: ['branded', 'background'] });
   });
 
   it('drops networks without an EVM chain ID, a safe file name or a known variant', () => {
@@ -37,6 +42,8 @@ describe('normalizeWeb3Icons', () => {
       { id: 'bitcoin', filePath: 'network:bitcoin', variants: all },
       { id: 'ton', filePath: 'network:ton', chainId: -239, variants: all },
       { id: 'evil', filePath: 'network:../../evil', chainId: 5, variants: all },
+      { id: 'wallet', filePath: 'wallet:metamask', chainId: 8, variants: all },
+      { id: 'nopath', chainId: 9, variants: all },
       { id: 'bare', filePath: 'network:bare', chainId: 6, variants: ['sketch'] },
       { id: 'none', filePath: 'network:none', chainId: 7 }
     ])).toEqual([]);
@@ -54,9 +61,9 @@ describe('normalizeWeb3Icons', () => {
 
 describe('iconUrls', () => {
   it('builds one SVG URL per variant under the configured base', () => {
-    expect(iconUrls('ethereum', ['branded', 'mono'])).toEqual({
-      branded: 'https://icons.test/networks/branded/ethereum.svg',
-      mono: 'https://icons.test/networks/mono/ethereum.svg'
+    expect(iconUrls('networks', 'ethereum', ['branded', 'mono'])).toEqual({
+      branded: 'https://icons.test/svgs/networks/branded/ethereum.svg',
+      mono: 'https://icons.test/svgs/networks/mono/ethereum.svg'
     });
   });
 });

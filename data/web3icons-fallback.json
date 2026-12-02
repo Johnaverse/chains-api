@@ -1,10 +1,11 @@
 {
-  "fetchedAt": "2026-12-02T19:18:18.079Z",
+  "fetchedAt": "2026-12-02T19:41:09.924Z",
   "source": "https://raw.githubusercontent.com/0xa3k5/web3icons/main/packages/common/src/metadata/networks.json",
   "networks": [
     {
       "chainId": 324,
       "id": "zksync",
+      "dir": "networks",
       "icon": "zksync",
       "name": "zkSync era",
       "shortName": "zkSync",
@@ -17,6 +18,7 @@
     {
       "chainId": 108,
       "id": "thundercore",
+      "dir": "networks",
       "icon": "thundercore",
       "name": "ThunderCore",
       "shortName": "thunder",
@@ -29,6 +31,7 @@
     {
       "chainId": 361,
       "id": "theta",
+      "dir": "networks",
       "icon": "theta",
       "name": "Theta",
       "shortName": "theta",
@@ -41,6 +44,7 @@
     {
       "chainId": 82,
       "id": "meter",
+      "dir": "networks",
       "icon": "meter",
       "name": "Meter",
       "shortName": "meter",
@@ -53,6 +57,7 @@
     {
       "chainId": 122,
       "id": "fuse",
+      "dir": "networks",
       "icon": "fuse",
       "name": "Fuse",
       "shortName": "fuse",
@@ -65,6 +70,7 @@
     {
       "chainId": 119,
       "id": "enuls",
+      "dir": "networks",
       "icon": "enuls",
       "name": "enuls",
       "shortName": "enuls",
@@ -77,6 +83,7 @@
     {
       "chainId": 1313161554,
       "id": "aurora",
+      "dir": "networks",
       "icon": "aurora",
       "name": "Aurora",
       "shortName": "aurora",
@@ -89,6 +96,7 @@
     {
       "chainId": 137,
       "id": "polygon",
+      "dir": "networks",
       "icon": "polygon",
       "name": "Polygon",
       "shortName": "MATIC",
@@ -101,6 +109,7 @@
     {
       "chainId": 6969,
       "id": "tombchain",
+      "dir": "networks",
       "icon": "tombchain",
       "name": "Tombchain",
       "shortName": "tomb",
@@ -112,6 +121,7 @@
     {
       "chainId": 12324,
       "id": "l3x",
+      "dir": "networks",
       "icon": "l3x",
       "name": "L3X Protocol",
       "shortName": "l3x",
@@ -124,6 +134,7 @@
     {
       "chainId": 252,
       "id": "fraxtal",
+      "dir": "networks",
       "icon": "fraxtal",
       "name": "Fraxtal",
       "shortName": "fraxtal",
@@ -136,6 +147,7 @@
     {
       "chainId": 1,
       "id": "ethereum",
+      "dir": "networks",
       "icon": "ethereum",
       "name": "Ethereum",
       "shortName": "Ethereum",
@@ -148,6 +160,7 @@
     {
       "chainId": 17000,
       "id": "holesky",
+      "dir": "networks",
       "icon": "ethereum",
       "name": "Holesky Testnet",
       "shortName": "Holesky",
@@ -160,6 +173,7 @@
     {
       "chainId": 5,
       "id": "goerli",
+      "dir": "networks",
       "icon": "ethereum",
       "name": "Goerli Testnet",
       "shortName": "Goerli",
@@ -172,6 +186,7 @@
     {
       "chainId": 245022934,
       "id": "neon-evm",
+      "dir": "networks",
       "icon": "neon-evm",
       "name": "Neon EVM",
       "shortName": "neon-evm",
@@ -184,6 +199,7 @@
     {
       "chainId": 185,
       "id": "mint",
+      "dir": "networks",
       "icon": "mint",
       "name": "Mint",
       "shortName": "mint",
@@ -196,6 +212,7 @@
     {
       "chainId": 55,
       "id": "zyx",
+      "dir": "networks",
       "icon": "zyx",
       "name": "zyx",
       "shortName": "zyx",
@@ -208,6 +225,7 @@
     {
       "chainId": 388,
       "id": "cronos-zkevm",
+      "dir": "networks",
       "icon": "cronos-zkevm",
       "name": "Cronos zkEVM",
       "shortName": "cronos",
@@ -220,6 +238,7 @@
     {
       "chainId": 2662,
       "id": "apex-layer",
+      "dir": "networks",
       "icon": "apex-layer",
       "name": "apex layer",
       "shortName": "apex",
@@ -232,6 +251,7 @@
     {
       "chainId": 15,
       "id": "diode",
+      "dir": "networks",
       "icon": "diode",
       "name": "Diode",
       "shortName": "diode",
@@ -244,6 +264,7 @@
     {
       "chainId": 2001,
       "id": "milkomeda-c1",
+      "dir": "networks",
       "icon": "milkomeda-c1",
       "name": "milkomeda C1",
       "shortName": "milkomeda",
@@ -256,6 +277,7 @@
     {
       "chainId": 2040,
       "id": "vanar",
+      "dir": "networks",
       "icon": "vanar",
       "name": "Vanar",
       "shortName": "vanar",
@@ -268,6 +290,7 @@
     {
       "chainId": 1234,
       "id": "step",
+      "dir": "networks",
       "icon": "step",
       "name": "step",
       "shortName": "step",
@@ -280,6 +303,7 @@
     {
       "chainId": 1101,
       "id": "polygon-zkevm",
+      "dir": "networks",
       "icon": "polygon-zkevm",
       "name": "Polygon zkEVM",
       "shortName": "polygon",
@@ -292,6 +316,7 @@
     {
       "chainId": 743111,
       "id": "hemi",
+      "dir": "networks",
       "icon": "hemi",
       "name": "Hemi",
       "shortName": "hemi",
@@ -304,6 +329,7 @@
     {
       "chainId": 1287,
       "id": "moonbase",
+      "dir": "networks",
       "icon": "moonbase",
       "name": "moonbase",
       "shortName": "moonbase",
@@ -316,6 +342,7 @@
     {
       "chainId": 17777,
       "id": "eos",
+      "dir": "networks",
       "icon": "eos",
       "name": "EOS evm",
       "shortName": "eos",
@@ -328,6 +355,7 @@
     {
       "chainId": 7777777,
       "id": "zora",
+      "dir": "networks",
       "icon": "zora",
       "name": "zora",
       "shortName": "zora",
@@ -339,6 +367,7 @@
     {
       "chainId": 25,
       "id": "cronos",
+      "dir": "networks",
       "icon": "cronos",
       "name": "Cronos",
       "shortName": "CRO",
@@ -351,6 +380,7 @@
     {
       "chainId": 56,
       "id": "binance-smart-chain",
+      "dir": "networks",
       "icon": "binance-smart-chain",
       "name": "BNB Smart Chain",
       "shortName": "BSC",
@@ -363,6 +393,7 @@
     {
       "chainId": 20,
       "id": "elastos",
+      "dir": "networks",
       "icon": "elastos",
       "name": "Elastos Smart Contract Chain",
       "shortName": "Elastos",
@@ -375,6 +406,7 @@
     {
       "chainId": 660279,
       "id": "xai",
+      "dir": "networks",
       "icon": "xai",
       "name": "XAI",
       "shortName": "xai",
@@ -387,6 +419,7 @@
     {
       "chainId": 4689,
       "id": "iotex",
+      "dir": "networks",
       "icon": "iotex",
       "name": "IoTeX",
       "shortName": "iotex",
@@ -399,6 +432,7 @@
     {
       "chainId": 6001,
       "id": "bouncebit",
+      "dir": "networks",
       "icon": "bouncebit",
       "name": "BounceBit",
       "shortName": "bounce",
@@ -411,6 +445,7 @@
     {
       "chainId": 4337,
       "id": "beam",
+      "dir": "networks",
       "icon": "beam",
       "name": "Beam",
       "shortName": "beam",
@@ -423,6 +458,7 @@
     {
       "chainId": 42,
       "id": "lukso",
+      "dir": "networks",
       "icon": "lukso",
       "name": "Lukso",
       "shortName": "lukso",
@@ -435,6 +471,7 @@
     {
       "chainId": 2741,
       "id": "abstract",
+      "dir": "networks",
       "icon": "abstract",
       "name": "Abstract",
       "shortName": "Abstract",
@@ -447,6 +484,7 @@
     {
       "chainId": 11124,
       "id": "abstract-sepolia",
+      "dir": "networks",
       "icon": "abstract",
       "name": "Abstract Sepolia Testnet",
       "shortName": "Abstract Sepolia",
@@ -459,6 +497,7 @@
     {
       "chainId": 592,
       "id": "astar",
+      "dir": "networks",
       "icon": "astar",
       "name": "Astar",
       "shortName": "astar",
@@ -471,6 +510,7 @@
     {
       "chainId": 146,
       "id": "sonic",
+      "dir": "networks",
       "icon": "sonic",
       "name": "Sonic",
       "shortName": "sonic",
@@ -483,6 +523,7 @@
     {
       "chainId": 30,
       "id": "rootstock",
+      "dir": "networks",
       "icon": "rootstock",
       "name": "Rootstock RSK",
       "shortName": "rootstock",
@@ -495,6 +536,7 @@
     {
       "chainId": 21000000,
       "id": "corn",
+      "dir": "networks",
       "icon": "corn",
       "name": "Corn",
       "shortName": "corn",
@@ -507,6 +549,7 @@
     {
       "chainId": 1666600000,
       "id": "harmony",
+      "dir": "networks",
       "icon": "harmony",
       "name": "Harmony One",
       "shortName": "one",
@@ -519,6 +562,7 @@
     {
       "chainId": 250,
       "id": "fantom",
+      "dir": "networks",
       "icon": "fantom",
       "name": "Fantom Opera",
       "shortName": "fantom",
@@ -531,6 +575,7 @@
     {
       "chainId": 1024,
       "id": "clover",
+      "dir": "networks",
       "icon": "clover",
       "name": "Clover",
       "shortName": "clover",
@@ -543,6 +588,7 @@
     {
       "chainId": 50,
       "id": "xdc",
+      "dir": "networks",
       "icon": "xdc",
       "name": "xdc network",
       "shortName": "xdc",
@@ -555,6 +601,7 @@
     {
       "chainId": 106,
       "id": "velas",
+      "dir": "networks",
       "icon": "velas",
       "name": "Velas",
       "shortName": "velas",
@@ -567,6 +614,7 @@
     {
       "chainId": 314,
       "id": "filecoin",
+      "dir": "networks",
       "icon": "filecoin",
       "name": "Filecoin",
       "shortName": "filecoin",
@@ -579,6 +627,7 @@
     {
       "chainId": 88888,
       "id": "chiliz",
+      "dir": "networks",
       "icon": "chiliz",
       "name": "Chiliz",
       "shortName": "chiliz",
@@ -591,6 +640,7 @@
     {
       "chainId": 2000,
       "id": "dogechain",
+      "dir": "networks",
       "icon": "dogechain",
       "name": "Dogechain",
       "shortName": "dogechain",
@@ -602,6 +652,7 @@
     {
       "chainId": 37111,
       "id": "lens",
+      "dir": "networks",
       "icon": "lens",
       "name": "Lens",
       "shortName": "lens",
@@ -614,6 +665,7 @@
     {
       "chainId": 34443,
       "id": "mode",
+      "dir": "networks",
       "icon": "mode",
       "name": "Mode",
       "shortName": "mode",
@@ -626,6 +678,7 @@
     {
       "chainId": 59144,
       "id": "linea",
+      "dir": "networks",
       "icon": "linea",
       "name": "Linea",
       "shortName": "linea",
@@ -638,6 +691,7 @@
     {
       "chainId": 7000,
       "id": "zeta-chain",
+      "dir": "networks",
       "icon": "zeta-chain",
       "name": "Zeta Chain",
       "shortName": "zeta",
@@ -650,6 +704,7 @@
     {
       "chainId": 1625,
       "id": "gravity",
+      "dir": "networks",
       "icon": "gravity",
       "name": "gravity-network",
       "shortName": "gravity",
@@ -662,6 +717,7 @@
     {
       "chainId": 43114,
       "id": "avalanche",
+      "dir": "networks",
       "icon": "avalanche",
       "name": "Avalanche C-Chain",
       "shortName": "Avalanche",
@@ -674,6 +730,7 @@
     {
       "chainId": 570,
       "id": "rollux",
+      "dir": "networks",
       "icon": "rollux",
       "name": "Rollux",
       "shortName": "rollux",
@@ -686,6 +743,7 @@
     {
       "chainId": 994873017,
       "id": "lumia",
+      "dir": "networks",
       "icon": "lumia",
       "name": "Lumia",
       "shortName": "lumia",
@@ -698,6 +756,7 @@
     {
       "chainId": 5000,
       "id": "mantle",
+      "dir": "networks",
       "icon": "mantle",
       "name": "Mantle",
       "shortName": "mantle",
@@ -710,6 +769,7 @@
     {
       "chainId": 1111,
       "id": "wemix",
+      "dir": "networks",
       "icon": "wemix",
       "name": "Wemix",
       "shortName": "wemix",
@@ -722,6 +782,7 @@
     {
       "chainId": 60808,
       "id": "bob",
+      "dir": "networks",
       "icon": "bob",
       "name": "Bob",
       "shortName": "bob",
@@ -734,6 +795,7 @@
     {
       "chainId": 3637,
       "id": "botanix",
+      "dir": "networks",
       "icon": "botanix",
       "name": "Botanix",
       "shortName": "botanix",
@@ -746,6 +808,7 @@
     {
       "chainId": 57,
       "id": "sys",
+      "dir": "networks",
       "icon": "sys",
       "name": "Syscoin",
       "shortName": "sys",
@@ -758,6 +821,7 @@
     {
       "chainId": 61166,
       "id": "treasure",
+      "dir": "networks",
       "icon": "treasure",
       "name": "Treasure",
       "shortName": "treasure",
@@ -770,6 +834,7 @@
     {
       "chainId": 336,
       "id": "shiden",
+      "dir": "networks",
       "icon": "shiden",
       "name": "shiden",
       "shortName": "shiden",
@@ -782,6 +847,7 @@
     {
       "chainId": 24,
       "id": "kardia",
+      "dir": "networks",
       "icon": "kardia",
       "name": "kardia chain",
       "shortName": "kardia",
@@ -794,6 +860,7 @@
     {
       "chainId": 81457,
       "id": "blast",
+      "dir": "networks",
       "icon": "blast",
       "name": "Blast",
       "shortName": "blast",
@@ -806,6 +873,7 @@
     {
       "chainId": 42793,
       "id": "etherlink",
+      "dir": "networks",
       "icon": "etherlink",
       "name": "etherlink",
       "shortName": "etherlink",
@@ -818,6 +886,7 @@
     {
       "chainId": 1380012617,
       "id": "rari",
+      "dir": "networks",
       "icon": "rari",
       "name": "Rari",
       "shortName": "rari",
@@ -830,6 +899,7 @@
     {
       "chainId": 130,
       "id": "unichain",
+      "dir": "networks",
       "icon": "unichain",
       "name": "Unichain",
       "shortName": "uni",
@@ -842,6 +912,7 @@
     {
       "chainId": 47805,
       "id": "rei",
+      "dir": "networks",
       "icon": "rei",
       "name": "Rei",
       "shortName": "rei",
@@ -854,6 +925,7 @@
     {
       "chainId": 686,
       "id": "karura",
+      "dir": "networks",
       "icon": "karura",
       "name": "Karura",
       "shortName": "karura",
@@ -866,6 +938,7 @@
     {
       "chainId": 480,
       "id": "world",
+      "dir": "networks",
       "icon": "world",
       "name": "World Chain",
       "shortName": "world",
@@ -878,6 +951,7 @@
     {
       "chainId": 2020,
       "id": "ronin",
+      "dir": "networks",
       "icon": "ronin",
       "name": "Ronin",
       "shortName": "ron",
@@ -890,6 +964,7 @@
     {
       "chainId": 96,
       "id": "bitkub-chain",
+      "dir": "networks",
       "icon": "bitkub-chain",
       "name": "Bitkub Chain",
       "shortName": "bitkub",
@@ -902,6 +977,7 @@
     {
       "chainId": 1287,
       "id": "moonbase-alpha",
+      "dir": "networks",
       "icon": "moonbase-alpha",
       "name": "Moonbase Alpha",
       "shortName": "Moonbase Alpha",
@@ -914,6 +990,7 @@
     {
       "chainId": 6900,
       "id": "nibiru",
+      "dir": "networks",
       "icon": "nibiru",
       "name": "Nibiru",
       "shortName": null,
@@ -926,6 +1003,7 @@
     {
       "chainId": 100,
       "id": "gnosis",
+      "dir": "networks",
       "icon": "gnosis",
       "name": "Gnosis Chain",
       "shortName": "xdai",
@@ -938,6 +1016,7 @@
     {
       "chainId": 8866,
       "id": "lumio",
+      "dir": "networks",
       "icon": "lumio",
       "name": "Super Lumio",
       "shortName": "lumio",
@@ -949,6 +1028,7 @@
     {
       "chainId": 196,
       "id": "x-layer",
+      "dir": "networks",
       "icon": "x-layer",
       "name": "X Layer",
       "shortName": "xlayer",
@@ -961,6 +1041,7 @@
     {
       "chainId": 246,
       "id": "energy-web",
+      "dir": "networks",
       "icon": "energy-web",
       "name": "energy web",
       "shortName": "energy",
@@ -973,6 +1054,7 @@
     {
       "chainId": 1088,
       "id": "metis-andromeda",
+      "dir": "networks",
       "icon": "metis-andromeda",
       "name": "Metis Andromeda",
       "shortName": "metis",
@@ -985,6 +1067,7 @@
     {
       "chainId": 52,
       "id": "coinex-smart-chain",
+      "dir": "networks",
       "icon": "coinex-smart-chain",
       "name": "CoinEx Smart Chain",
       "shortName": "CSC",
@@ -997,6 +1080,7 @@
     {
       "chainId": 295,
       "id": "hedera-hashgraph",
+      "dir": "networks",
       "icon": "hedera-hashgraph",
       "name": "Hedera Hashgraph",
       "shortName": "hedera",
@@ -1009,6 +1093,7 @@
     {
       "chainId": 1559,
       "id": "tenet",
+      "dir": "networks",
       "icon": "tenet",
       "name": "Tenet",
       "shortName": "tenet",
@@ -1021,6 +1106,7 @@
     {
       "chainId": 42161,
       "id": "arbitrum-one",
+      "dir": "networks",
       "icon": "arbitrum-one",
       "name": "Arbitrum One",
       "shortName": "Arbitrum",
@@ -1033,6 +1119,7 @@
     {
       "chainId": 534352,
       "id": "scroll",
+      "dir": "networks",
       "icon": "scroll",
       "name": "Scroll",
       "shortName": "scroll",
@@ -1045,6 +1132,7 @@
     {
       "chainId": 288,
       "id": "boba",
+      "dir": "networks",
       "icon": "boba",
       "name": "Boba Network",
       "shortName": "boba",
@@ -1057,6 +1145,7 @@
     {
       "chainId": 88,
       "id": "viction",
+      "dir": "networks",
       "icon": "viction",
       "name": "Viction",
       "shortName": "viction",
@@ -1069,6 +1158,7 @@
     {
       "chainId": 143,
       "id": "monad",
+      "dir": "networks",
       "icon": "monad",
       "name": "Monad",
       "shortName": "monad",
@@ -1081,6 +1171,7 @@
     {
       "chainId": 13371,
       "id": "immutable",
+      "dir": "networks",
       "icon": "immutable",
       "name": "Immutable zkEVM",
       "shortName": "immutable",
@@ -1093,6 +1184,7 @@
     {
       "chainId": 14,
       "id": "flare",
+      "dir": "networks",
       "icon": "flare",
       "name": "flare",
       "shortName": "flare",
@@ -1105,6 +1197,7 @@
     {
       "chainId": 167000,
       "id": "taiko",
+      "dir": "networks",
       "icon": "taiko",
       "name": "Taiko",
       "shortName": "taiko",
@@ -1117,6 +1210,7 @@
     {
       "chainId": 957,
       "id": "lyra",
+      "dir": "networks",
       "icon": "lyra",
       "name": "lyra chain",
       "shortName": "lyra",
@@ -1129,6 +1223,7 @@
     {
       "chainId": 1284,
       "id": "moonbeam",
+      "dir": "networks",
       "icon": "moonbeam",
       "name": "Moonbeam",
       "shortName": "moonbeam",
@@ -1141,6 +1236,7 @@
     {
       "chainId": 5330,
       "id": "super-seed",
+      "dir": "networks",
       "icon": "super-seed",
       "name": "Super Seed",
       "shortName": "Super Seed",
@@ -1153,6 +1249,7 @@
     {
       "chainId": 9999999,
       "id": "fluence",
+      "dir": "networks",
       "icon": "fluence",
       "name": "Fluence",
       "shortName": "fluence",
@@ -1165,6 +1262,7 @@
     {
       "chainId": 291,
       "id": "orderly",
+      "dir": "networks",
       "icon": "orderly",
       "name": "Orderly",
       "shortName": "orderly",
@@ -1177,6 +1275,7 @@
     {
       "chainId": 66,
       "id": "okex",
+      "dir": "networks",
       "icon": "okex",
       "name": "OKEx Chain",
       "shortName": "OKEx",
@@ -1189,6 +1288,7 @@
     {
       "chainId": 255,
       "id": "kroma",
+      "dir": "networks",
       "icon": "kroma",
       "name": "kroma",
       "shortName": "kroma",
@@ -1201,6 +1301,7 @@
     {
       "chainId": 2222,
       "id": "kava",
+      "dir": "networks",
       "icon": "kava",
       "name": "Kava",
       "shortName": "kava",
@@ -1213,6 +1314,7 @@
     {
       "chainId": 1285,
       "id": "moonriver",
+      "dir": "networks",
       "icon": "moonriver",
       "name": "Moonriver",
       "shortName": "moonriver",
@@ -1225,6 +1327,7 @@
     {
       "chainId": 8,
       "id": "ubiq",
+      "dir": "networks",
       "icon": "ubiq",
       "name": "ubiq",
       "shortName": "ubiq",
@@ -1237,6 +1340,7 @@
     {
       "chainId": 1868,
       "id": "soneium",
+      "dir": "networks",
       "icon": "soneium",
       "name": "Soneium",
       "shortName": "soneium",
@@ -1249,6 +1353,7 @@
     {
       "chainId": 4061,
       "id": "nahmii",
+      "dir": "networks",
       "icon": "nahmii",
       "name": "Nahmii",
       "shortName": "nahmii",
@@ -1261,6 +1366,7 @@
     {
       "chainId": 1890,
       "id": "lightlink",
+      "dir": "networks",
       "icon": "lightlink",
       "name": "LightLink",
       "shortName": "lightlink",
@@ -1273,6 +1379,7 @@
     {
       "chainId": 1135,
       "id": "lisk",
+      "dir": "networks",
       "icon": "lisk",
       "name": "Lisk",
       "shortName": "lisk",
@@ -1285,6 +1392,7 @@
     {
       "chainId": 248,
       "id": "oasys",
+      "dir": "networks",
       "icon": "oasys",
       "name": "Oasys",
       "shortName": "oasys",
@@ -1297,6 +1405,7 @@
     {
       "chainId": 8453,
       "id": "base",
+      "dir": "networks",
       "icon": "base",
       "name": "Base",
       "shortName": "base",
@@ -1309,6 +1418,7 @@
     {
       "chainId": 10,
       "id": "optimism",
+      "dir": "networks",
       "icon": "optimism",
       "name": "Optimism",
       "shortName": "Optimism",
@@ -1321,6 +1431,7 @@
     {
       "chainId": 1231,
       "id": "ultron",
+      "dir": "networks",
       "icon": "ultron",
       "name": "Ultron",
       "shortName": "ultron",
@@ -1333,6 +1444,7 @@
     {
       "chainId": 19,
       "id": "songbird",
+      "dir": "networks",
       "icon": "songbird",
       "name": "Songbird",
       "shortName": "19",
@@ -1345,6 +1457,7 @@
     {
       "chainId": 1992,
       "id": "hubble-exchange",
+      "dir": "networks",
       "icon": "hubble-exchange",
       "name": "hubble exchange",
       "shortName": "hubble",
@@ -1357,6 +1470,7 @@
     {
       "chainId": 169,
       "id": "manta-pacific",
+      "dir": "networks",
       "icon": "manta-pacific",
       "name": "Manta Pacific",
       "shortName": "manta",
@@ -1369,6 +1483,7 @@
     {
       "chainId": 61,
       "id": "ethereum-classic",
+      "dir": "networks",
       "icon": "ethereum-classic",
       "name": "Ethereum Classic",
       "shortName": "eth-classic",
@@ -1381,6 +1496,7 @@
     {
       "chainId": 787,
       "id": "acala",
+      "dir": "networks",
       "icon": "acala",
       "name": "Acala",
       "shortName": "acala",
@@ -1393,6 +1509,7 @@
     {
       "chainId": 47763,
       "id": "neo-x",
+      "dir": "networks",
       "icon": "neo-x",
       "name": "neo-x",
       "shortName": "neox",
@@ -1405,6 +1522,7 @@
     {
       "chainId": 2355,
       "id": "silicon",
+      "dir": "networks",
       "icon": "silicon",
       "name": "Silicon zkEVM",
       "shortName": "silicon",
@@ -1417,6 +1535,7 @@
     {
       "chainId": 1329,
       "id": "sei-network",
+      "dir": "networks",
       "icon": "sei-network",
       "name": "Sei Network",
       "shortName": "sei",
@@ -1429,6 +1548,7 @@
     {
       "chainId": 2002,
       "id": "milkomeda-a1",
+      "dir": "networks",
       "icon": "milkomeda-a1",
       "name": "milkomeda A1",
       "shortName": "milkomeda",
@@ -1441,6 +1561,7 @@
     {
       "chainId": 148,
       "id": "shimmer-evm",
+      "dir": "networks",
       "icon": "shimmer-evm",
       "name": "shimmer evm",
       "shortName": "shimmer",
@@ -1453,6 +1574,7 @@
     {
       "chainId": 40,
       "id": "telos",
+      "dir": "networks",
       "icon": "telos",
       "name": "Telos",
       "shortName": "telos",
@@ -1465,6 +1587,7 @@
     {
       "chainId": 721,
       "id": "lycan",
+      "dir": "networks",
       "icon": "lycan",
       "name": "Lycan",
       "shortName": "lycan",
@@ -1477,6 +1600,7 @@
     {
       "chainId": 42220,
       "id": "celo",
+      "dir": "networks",
       "icon": "celo",
       "name": "Celo",
       "shortName": "celo",
@@ -1489,6 +1613,7 @@
     {
       "chainId": 32769,
       "id": "zilliqa",
+      "dir": "networks",
       "icon": "zilliqa",
       "name": "Zilliqa",
       "shortName": "zilliqa",
@@ -1501,6 +1626,7 @@
     {
       "chainId": 1729,
       "id": "reya",
+      "dir": "networks",
       "icon": "reya",
       "name": "reya",
       "shortName": "reya",
@@ -1513,6 +1639,7 @@
     {
       "chainId": 2026,
       "id": "edgeless",
+      "dir": "networks",
       "icon": "edgeless",
       "name": "Edgeless Network",
       "shortName": "edgeless",
@@ -1525,6 +1652,7 @@
     {
       "chainId": 8217,
       "id": "kaia",
+      "dir": "networks",
       "icon": "kaia",
       "name": "Kaia",
       "shortName": "kaia",
@@ -1537,6 +1665,7 @@
     {
       "chainId": 1030,
       "id": "conflux",
+      "dir": "networks",
       "icon": "conflux",
       "name": "Conflux",
       "shortName": "conflux",
@@ -1549,6 +1678,7 @@
     {
       "chainId": 62050,
       "id": "optopia",
+      "dir": "networks",
       "icon": "optopia",
       "name": "Optopia AI",
       "shortName": "optopia",
@@ -1561,6 +1691,7 @@
     {
       "chainId": 42170,
       "id": "arbitrum-nova",
+      "dir": "networks",
       "icon": "arbitrum-nova",
       "name": "Arbitrum Nova",
       "shortName": "arbitrum-nova",
@@ -1573,6 +1704,7 @@
     {
       "chainId": 80094,
       "id": "berachain",
+      "dir": "networks",
       "icon": "berachain",
       "name": "Berachain",
       "shortName": "berachain",
@@ -1585,6 +1717,7 @@
     {
       "chainId": 543210,
       "id": "zero-network",
+      "dir": "networks",
       "icon": "zero-network",
       "name": "Zero Network",
       "shortName": "zero-network",
@@ -1597,6 +1730,7 @@
     {
       "chainId": 48900,
       "id": "zircuit",
+      "dir": "networks",
       "icon": "zircuit",
       "name": "Zircuit",
       "shortName": "zircuit",
@@ -1609,6 +1743,7 @@
     {
       "chainId": 18880,
       "id": "expchain",
+      "dir": "networks",
       "icon": "expchain",
       "name": "EXPchain",
       "shortName": "expchain",
@@ -1621,6 +1756,7 @@
     {
       "chainId": 81,
       "id": "japan-open-chain",
+      "dir": "networks",
       "icon": "japan-open-chain",
       "name": "Japan Open Chain",
       "shortName": "JOC",
@@ -1633,6 +1769,7 @@
     {
       "chainId": 1480,
       "id": "vana",
+      "dir": "networks",
       "icon": "vana",
       "name": "Vana",
       "shortName": "vana",
@@ -1645,6 +1782,7 @@
     {
       "chainId": 8822,
       "id": "iota-evm",
+      "dir": "networks",
       "icon": "iota-evm",
       "name": "Iota EVM",
       "shortName": "Iota",
@@ -1657,6 +1795,7 @@
     {
       "chainId": 33139,
       "id": "apechain",
+      "dir": "networks",
       "icon": "apechain",
       "name": "Apechain",
       "shortName": "Ape",
@@ -1669,6 +1808,7 @@
     {
       "chainId": 2370,
       "id": "nexis",
+      "dir": "networks",
       "icon": "nexis",
       "name": "Nexis Network",
       "shortName": "Nexis",
@@ -1681,6 +1821,7 @@
     {
       "chainId": 57073,
       "id": "ink",
+      "dir": "networks",
       "icon": "ink",
       "name": "Ink",
       "shortName": "Ink",
@@ -1693,6 +1834,7 @@
     {
       "chainId": 58,
       "id": "ontology",
+      "dir": "networks",
       "icon": "ontology",
       "name": "Ontology",
       "shortName": "Ontology",
@@ -1705,6 +1847,7 @@
     {
       "chainId": 227,
       "id": "prom",
+      "dir": "networks",
       "icon": "prom",
       "name": "Prom",
       "shortName": "Prom",
@@ -1717,6 +1860,7 @@
     {
       "chainId": 870,
       "id": "autonomys",
+      "dir": "networks",
       "icon": "autonomys",
       "name": "Autonomys EVM",
       "shortName": "Auto EVM",
@@ -1729,6 +1873,7 @@
     {
       "chainId": 1923,
       "id": "swell",
+      "dir": "networks",
       "icon": "swell",
       "name": "Swell Network",
       "shortName": "Swell",
@@ -1741,6 +1886,7 @@
     {
       "chainId": 177,
       "id": "hashkey",
+      "dir": "networks",
       "icon": "hashkey",
       "name": "Hashkey Chain",
       "shortName": "Hashkey",
@@ -1753,6 +1899,7 @@
     {
       "chainId": 3338,
       "id": "peaq",
+      "dir": "networks",
       "icon": "peaq",
       "name": "peaq",
       "shortName": "peaq",
@@ -1765,6 +1912,7 @@
     {
       "chainId": 4326,
       "id": "mega-eth",
+      "dir": "networks",
       "icon": "mega-eth",
       "name": "Mega ETH",
       "shortName": "Mega",
@@ -1777,6 +1925,7 @@
     {
       "chainId": 747474,
       "id": "katana",
+      "dir": "networks",
       "icon": "katana",
       "name": "Katana",
       "shortName": "katana",
@@ -1789,6 +1938,7 @@
     {
       "chainId": 31911,
       "id": "ozean",
+      "dir": "networks",
       "icon": "ozean",
       "name": "Ozean",
       "shortName": "ozean",
@@ -1801,6 +1951,7 @@
     {
       "chainId": 1660990954,
       "id": "status",
+      "dir": "networks",
       "icon": "status",
       "name": "Status",
       "shortName": "status",
@@ -1813,6 +1964,7 @@
     {
       "chainId": 17777,
       "id": "vaulta",
+      "dir": "networks",
       "icon": "vaulta",
       "name": "Vaulta EVM",
       "shortName": "Vaulta",
@@ -1825,6 +1977,7 @@
     {
       "chainId": 11155111,
       "id": "sepolia",
+      "dir": "networks",
       "icon": "ethereum",
       "name": "Sepolia Testnet",
       "shortName": "Sepolia",
@@ -1837,6 +1990,7 @@
     {
       "chainId": 97,
       "id": "binance-smart-chain-testnet",
+      "dir": "networks",
       "icon": "binance-smart-chain",
       "name": "BNB Smart Chain Testnet",
       "shortName": "BSC Testnet",
@@ -1849,6 +2003,7 @@
     {
       "chainId": 80002,
       "id": "polygon-amoy",
+      "dir": "networks",
       "icon": "polygon",
       "name": "Polygon Amoy Testnet",
       "shortName": "Amoy",
@@ -1861,6 +2016,7 @@
     {
       "chainId": 2442,
       "id": "polygon-zkevm-cardona",
+      "dir": "networks",
       "icon": "polygon-zkevm",
       "name": "Polygon zkEVM Cardona Testnet",
       "shortName": "zkEVM Cardona",
@@ -1873,6 +2029,7 @@
     {
       "chainId": 43113,
       "id": "avalanche-fuji",
+      "dir": "networks",
       "icon": "avalanche",
       "name": "Avalanche Fuji Testnet",
       "shortName": "Fuji",
@@ -1885,6 +2042,7 @@
     {
       "chainId": 421614,
       "id": "arbitrum-sepolia",
+      "dir": "networks",
       "icon": "arbitrum-one",
       "name": "Arbitrum Sepolia Testnet",
       "shortName": "Arbitrum Sepolia",
@@ -1897,6 +2055,7 @@
     {
       "chainId": 11155420,
       "id": "optimism-sepolia",
+      "dir": "networks",
       "icon": "optimism",
       "name": "OP Sepolia Testnet",
       "shortName": "OP Sepolia",
@@ -1909,6 +2068,7 @@
     {
       "chainId": 84532,
       "id": "base-sepolia",
+      "dir": "networks",
       "icon": "base",
       "name": "Base Sepolia Testnet",
       "shortName": "Base Sepolia",
@@ -1921,6 +2081,7 @@
     {
       "chainId": 300,
       "id": "zksync-sepolia",
+      "dir": "networks",
       "icon": "zksync",
       "name": "zkSync Sepolia Testnet",
       "shortName": "zkSync Sepolia",
@@ -1933,6 +2094,7 @@
     {
       "chainId": 534351,
       "id": "scroll-sepolia",
+      "dir": "networks",
       "icon": "scroll",
       "name": "Scroll Sepolia Testnet",
       "shortName": "Scroll Sepolia",
@@ -1945,6 +2107,7 @@
     {
       "chainId": 59141,
       "id": "linea-sepolia",
+      "dir": "networks",
       "icon": "linea",
       "name": "Linea Sepolia Testnet",
       "shortName": "Linea Sepolia",
@@ -1957,6 +2120,7 @@
     {
       "chainId": 4002,
       "id": "fantom-testnet",
+      "dir": "networks",
       "icon": "fantom",
       "name": "Fantom Testnet",
       "shortName": "Fantom Testnet",
@@ -1969,6 +2133,7 @@
     {
       "chainId": 44787,
       "id": "celo-alfajores",
+      "dir": "networks",
       "icon": "celo",
       "name": "Celo Alfajores Testnet",
       "shortName": "Alfajores",
@@ -1981,6 +2146,7 @@
     {
       "chainId": 5003,
       "id": "mantle-sepolia",
+      "dir": "networks",
       "icon": "mantle",
       "name": "Mantle Sepolia Testnet",
       "shortName": "Mantle Sepolia",
@@ -1993,6 +2159,7 @@
     {
       "chainId": 168587773,
       "id": "blast-sepolia",
+      "dir": "networks",
       "icon": "blast",
       "name": "Blast Sepolia Testnet",
       "shortName": "Blast Sepolia",
@@ -2005,6 +2172,7 @@
     {
       "chainId": 167009,
       "id": "taiko-hekla",
+      "dir": "networks",
       "icon": "taiko",
       "name": "Taiko Hekla Testnet",
       "shortName": "Hekla",
@@ -2017,6 +2185,7 @@
     {
       "chainId": 919,
       "id": "mode-sepolia",
+      "dir": "networks",
       "icon": "mode",
       "name": "Mode Sepolia Testnet",
       "shortName": "Mode Sepolia",
@@ -2029,6 +2198,7 @@
     {
       "chainId": 7001,
       "id": "zetachain-testnet",
+      "dir": "networks",
       "icon": "zeta-chain",
       "name": "ZetaChain Testnet",
       "shortName": "ZetaChain Testnet",
@@ -2041,6 +2211,7 @@
     {
       "chainId": 1001,
       "id": "kaia-kairos",
+      "dir": "networks",
       "icon": "kaia",
       "name": "Kaia Kairos Testnet",
       "shortName": "Kairos",
@@ -2053,6 +2224,7 @@
     {
       "chainId": 314159,
       "id": "filecoin-calibration",
+      "dir": "networks",
       "icon": "filecoin",
       "name": "Filecoin Calibration Testnet",
       "shortName": "Filecoin Calibration",
@@ -2065,6 +2237,7 @@
     {
       "chainId": 3441006,
       "id": "manta-pacific-sepolia",
+      "dir": "networks",
       "icon": "manta-pacific",
       "name": "Manta Pacific Sepolia Testnet",
       "shortName": "Manta Sepolia",
@@ -2077,6 +2250,7 @@
     {
       "chainId": 59902,
       "id": "metis-sepolia",
+      "dir": "networks",
       "icon": "metis-andromeda",
       "name": "Metis Sepolia Testnet",
       "shortName": "Metis Sepolia",
@@ -2089,6 +2263,7 @@
     {
       "chainId": 28882,
       "id": "boba-sepolia",
+      "dir": "networks",
       "icon": "boba",
       "name": "Boba Sepolia Testnet",
       "shortName": "Boba Sepolia",
@@ -2101,6 +2276,7 @@
     {
       "chainId": 338,
       "id": "cronos-testnet",
+      "dir": "networks",
       "icon": "cronos",
       "name": "Cronos Testnet",
       "shortName": "Cronos Testnet",
@@ -2113,6 +2289,7 @@
     {
       "chainId": 2221,
       "id": "kava-testnet",
+      "dir": "networks",
       "icon": "kava",
       "name": "Kava Testnet",
       "shortName": "Kava Testnet",
@@ -2125,6 +2302,7 @@
     {
       "chainId": 41,
       "id": "telos-testnet",
+      "dir": "networks",
       "icon": "telos",
       "name": "Telos EVM Testnet",
       "shortName": "Telos Testnet",
@@ -2137,6 +2315,7 @@
     {
       "chainId": 63,
       "id": "ethereum-classic-mordor",
+      "dir": "networks",
       "icon": "ethereum-classic",
       "name": "Ethereum Classic Mordor Testnet",
       "shortName": "ETC Mordor",
@@ -2149,6 +2328,7 @@
     {
       "chainId": 5042002,
       "id": "arc",
+      "dir": "networks",
       "icon": "arc",
       "name": "Arc",
       "shortName": "Arc",
@@ -2161,7 +2341,8 @@
     {
       "chainId": 109,
       "id": "shibarium",
-      "icon": "shibarium",
+      "dir": "tokens",
+      "icon": "SHIB",
       "name": "Shibarium",
       "shortName": "Shibarium",
       "variants": [
@@ -2172,6 +2353,7 @@
     {
       "chainId": 180,
       "id": "ame-chain",
+      "dir": "networks",
       "icon": "ame-chain",
       "name": "Ame Chain",
       "shortName": "Ame",
@@ -2184,6 +2366,7 @@
     {
       "chainId": 5165,
       "id": "bahamut",
+      "dir": "networks",
       "icon": "bahamut",
       "name": "Bahamut",
       "shortName": "Bahamut",
@@ -2196,6 +2379,7 @@
     {
       "chainId": 999,
       "id": "hyper-evm",
+      "dir": "networks",
       "icon": "hyper-evm",
       "name": "Hyper EVM",
       "shortName": "Hyper",
@@ -2208,6 +2392,7 @@
     {
       "chainId": 13863860,
       "id": "symbiosis",
+      "dir": "networks",
       "icon": "symbiosis",
       "name": "Symbiosis",
       "shortName": "Symbiosis",
@@ -2220,6 +2405,7 @@
     {
       "chainId": 43419,
       "id": "gunz",
+      "dir": "networks",
       "icon": "gunz",
       "name": "GUNZ",
       "shortName": "GUNZ",
@@ -2232,7 +2418,8 @@
     {
       "chainId": 747,
       "id": "flow",
-      "icon": "flow",
+      "dir": "tokens",
+      "icon": "FLOW",
       "name": "Flow",
       "shortName": "Flow",
       "variants": [
@@ -2244,7 +2431,8 @@
     {
       "chainId": 545,
       "id": "flow-testnet",
-      "icon": "flow-testnet",
+      "dir": "tokens",
+      "icon": "FLOW",
       "name": "Flow Testnet",
       "shortName": "Flow",
       "variants": [
@@ -2256,6 +2444,7 @@
     {
       "chainId": 988,
       "id": "stable",
+      "dir": "networks",
       "icon": "stable",
       "name": "Stablechain",
       "shortName": "Stable",
@@ -2268,7 +2457,8 @@
     {
       "chainId": 51,
       "id": "xdc-network",
-      "icon": "xdc-network",
+      "dir": "tokens",
+      "icon": "XDC",
       "name": "XDC Apothem Testnet",
       "shortName": "XDC",
       "variants": [
@@ -2280,6 +2470,7 @@
     {
       "chainId": 44,
       "id": "crab",
+      "dir": "networks",
       "icon": "crab",
       "name": "Crab",
       "shortName": "Crab",
@@ -2292,6 +2483,7 @@
     {
       "chainId": 46,
       "id": "darwinia",
+      "dir": "networks",
       "icon": "darwinia",
       "name": "Darwinia",
       "shortName": "Darwinia",
@@ -2304,6 +2496,7 @@
     {
       "chainId": 29,
       "id": "genesis-l1",
+      "dir": "networks",
       "icon": "genesis-l1",
       "name": "Genesis L1",
       "shortName": "Genesis L1",
@@ -2316,6 +2509,7 @@
     {
       "chainId": 4217,
       "id": "tempo",
+      "dir": "networks",
       "icon": "tempo",
       "name": "Tempo",
       "shortName": "Tempo",
@@ -2328,6 +2522,7 @@
     {
       "chainId": 42431,
       "id": "tempo-testnet",
+      "dir": "networks",
       "icon": "tempo",
       "name": "Tempo Moderato Testnet",
       "shortName": "Tempo Testnet",
@@ -2340,6 +2535,7 @@
     {
       "chainId": 117,
       "id": "uptick",
+      "dir": "networks",
       "icon": "uptick",
       "name": "Uptick",
       "shortName": "Uptick",
@@ -2352,6 +2548,7 @@
     {
       "chainId": 9745,
       "id": "plasma",
+      "dir": "networks",
       "icon": "plasma",
       "name": "Plasma",
       "shortName": "Plasma",
@@ -2364,6 +2561,7 @@
     {
       "chainId": 98866,
       "id": "plume",
+      "dir": "networks",
       "icon": "plume",
       "name": "Plume",
       "shortName": "Plume",
@@ -2376,6 +2574,7 @@
     {
       "chainId": 81224,
       "id": "codex",
+      "dir": "networks",
       "icon": "codex",
       "name": "Codex",
       "shortName": "Codex",
@@ -2388,6 +2587,7 @@
     {
       "chainId": 369,
       "id": "pulsechain",
+      "dir": "networks",
       "icon": "pulsechain",
       "name": "Pulsechain",
       "shortName": "PLS",
@@ -2400,6 +2600,7 @@
     {
       "chainId": 10143,
       "id": "monad-testnet",
+      "dir": "networks",
       "icon": "monad",
       "name": "Monad Testnet",
       "shortName": "Monad Testnet",
@@ -2412,6 +2613,7 @@
     {
       "chainId": 4114,
       "id": "citrea",
+      "dir": "networks",
       "icon": "citrea",
       "name": "Citrea",
       "shortName": "Citrea",
@@ -2424,6 +2626,7 @@
     {
       "chainId": 25363,
       "id": "fluent",
+      "dir": "networks",
       "icon": "fluent",
       "name": "Fluent",
       "shortName": "Fluent",
@@ -2436,6 +2639,7 @@
     {
       "chainId": 4663,
       "id": "robinhood",
+      "dir": "networks",
       "icon": "robinhood",
       "name": "Robinhood",
       "shortName": "Robinhood",
@@ -2448,6 +2652,7 @@
     {
       "chainId": 46630,
       "id": "robinhood-testnet",
+      "dir": "networks",
       "icon": "robinhood",
       "name": "Robinhood Testnet",
       "shortName": "Robinhood Testnet",
@@ -2460,7 +2665,8 @@
     {
       "chainId": 36900,
       "id": "adi-chain",
-      "icon": "adi-chain",
+      "dir": "tokens",
+      "icon": "ADI",
       "name": "ADI Chain",
       "shortName": "adi",
       "variants": [
@@ -2472,6 +2678,7 @@
     {
       "chainId": 6714,
       "id": "anubis",
+      "dir": "networks",
       "icon": "anubis",
       "name": "Anubis",
       "shortName": "Anubis",
@@ -2484,6 +2691,7 @@
     {
       "chainId": 2526,
       "id": "anubis-testnet",
+      "dir": "networks",
       "icon": "anubis",
       "name": "Anubis Testnet",
       "shortName": "Anubis",
@@ -2496,6 +2704,7 @@
     {
       "chainId": 9280,
       "id": "rabbit",
+      "dir": "networks",
       "icon": "rabbit",
       "name": "Rabbit Chain",
       "shortName": "Rabbit",
@@ -2508,7 +2717,8 @@
     {
       "chainId": 1116,
       "id": "core",
-      "icon": "core",
+      "dir": "tokens",
+      "icon": "CORE",
       "name": "Core",
       "shortName": "core",
       "variants": [
@@ -2519,7 +2729,8 @@
     {
       "chainId": 204,
       "id": "opbnb",
-      "icon": "opbnb",
+      "dir": "tokens",
+      "icon": "BNB",
       "name": "opBNB",
       "shortName": "opBNB",
       "variants": [
@@ -2531,7 +2742,8 @@
     {
       "chainId": 888,
       "id": "wanchain",
-      "icon": "wanchain",
+      "dir": "tokens",
+      "icon": "WAN",
       "name": "Wanchain",
       "shortName": "WAN",
       "variants": [
@@ -2543,7 +2755,8 @@
     {
       "chainId": 432204,
       "id": "dexalot",
-      "icon": "dexalot",
+      "dir": "tokens",
+      "icon": "ALOT",
       "name": "Dexalot Subnet",
       "shortName": "dexalot",
       "variants": [
@@ -2555,7 +2768,8 @@
     {
       "chainId": 10088,
       "id": "gate-layer",
-      "icon": "gate-layer",
+      "dir": "tokens",
+      "icon": "GT",
       "name": "Gate Layer",
       "shortName": "GateLayer",
       "variants": [
@@ -2567,7 +2781,8 @@
     {
       "chainId": 42262,
       "id": "oasis-emerald",
-      "icon": "oasis-emerald",
+      "dir": "tokens",
+      "icon": "ROSE",
       "name": "Oasis Emerald",
       "shortName": "emerald",
       "variants": [
@@ -2579,7 +2794,8 @@
     {
       "chainId": 23294,
       "id": "oasis-sapphire",
-      "icon": "oasis-sapphire",
+      "dir": "tokens",
+      "icon": "ROSE",
       "name": "Oasis Sapphire",
       "shortName": "sapphire",
       "variants": [
@@ -2591,7 +2807,8 @@
     {
       "chainId": 52014,
       "id": "electroneum",
-      "icon": "electroneum",
+      "dir": "tokens",
+      "icon": "ETN",
       "name": "Electroneum",
       "shortName": "ETN",
       "variants": [
@@ -2603,7 +2820,8 @@
     {
       "chainId": 10001,
       "id": "ethereum-pow",
-      "icon": "ethereum-pow",
+      "dir": "tokens",
+      "icon": "ETHW",
       "name": "EthereumPoW",
       "shortName": "ETHW",
       "variants": [
@@ -2614,7 +2832,8 @@
     {
       "chainId": 7700,
       "id": "canto",
-      "icon": "canto",
+      "dir": "tokens",
+      "icon": "CANTO",
       "name": "Canto",
       "shortName": "canto",
       "variants": [
@@ -2626,7 +2845,8 @@
     {
       "chainId": 41923,
       "id": "edu-chain",
-      "icon": "edu-chain",
+      "dir": "tokens",
+      "icon": "EDU",
       "name": "EDU Chain",
       "shortName": "EDU",
       "variants": [
@@ -2638,7 +2858,8 @@
     {
       "chainId": 9001,
       "id": "evmos",
-      "icon": "evmos",
+      "dir": "tokens",
+      "icon": "EVMOS",
       "name": "Evmos",
       "shortName": "evmos",
       "variants": [
@@ -2650,7 +2871,8 @@
     {
       "chainId": 10507,
       "id": "numbers",
-      "icon": "numbers",
+      "dir": "tokens",
+      "icon": "NUM",
       "name": "Numbers Mainnet",
       "shortName": "Jade",
       "variants": [

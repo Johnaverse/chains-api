@@ -587,7 +587,7 @@ const iconWords = (kind, names) => new Set(names.flatMap(name => String(name ?? 
 
 const chainIconWords = (chain, kind) => iconWords(kind, [
   chain.name, chain.shortName, chain.theGraph?.id, chain.theGraph?.fullName, chain.defillama?.name,
-  ...(Array.isArray(chain.aliases) ? chain.aliases.filter(a => !/^evm-\d+$/.test(a)) : []),
+  ...(Array.isArray(chain.theGraph?.aliases) ? chain.theGraph.aliases.filter(a => !/^evm-\d+$/.test(a)) : []),
   ...(Array.isArray(chain.defillama?.aliases) ? chain.defillama.aliases : [])
 ]);
 
@@ -633,11 +633,11 @@ export function indexWeb3IconsSource(web3icons, indexed) {
   const lenderWords = new Map(); // chain -> its own name words plus those of its web3icons entry
   for (const network of Array.isArray(web3icons.networks) ? web3icons.networks : []) {
     const chain = indexed.byChainId[Number(network?.chainId)];
-    if (!chain || chain.icon || !network.icon || !Array.isArray(network.variants) || !network.variants.length) continue;
+    if (!chain || chain.icon || !network.icon || !network.dir || !Array.isArray(network.variants) || !network.variants.length) continue;
     const theirs = iconWords(kind, [network.name, network.shortName, network.id, network.icon]);
     const ours = chainIconWords(chain, kind);
     if (theirs.size && ours.size && !shareWord(theirs, ours)) continue;
-    const variants = iconUrls(network.icon, network.variants);
+    const variants = iconUrls(network.dir, network.icon, network.variants);
     chain.icon = { id: network.icon, url: variants[network.variants[0]], variants, source: 'web3icons' };
     lenderWords.set(chain, new Set([...theirs, ...ours]));
     if (!Array.isArray(chain.sources)) chain.sources = [];
@@ -649,7 +649,7 @@ export function indexWeb3IconsSource(web3icons, indexed) {
     if (!chain.family) continue;
     const known = byFamily.get(chain.family);
     if (known === undefined) byFamily.set(chain.family, chain);
-    else if (known && known.icon.id !== chain.icon.id) byFamily.set(chain.family, null);
+    else if (known && known.icon.url !== chain.icon.url) byFamily.set(chain.family, null);
   }
   for (const chain of chains) {
     if (chain.icon) continue;

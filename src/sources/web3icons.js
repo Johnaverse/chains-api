@@ -9,14 +9,17 @@ const __dir = dirname(fileURLToPath(import.meta.url));
 const FALLBACK_PATH = join(__dir, '..', '..', 'data', 'web3icons-fallback.json');
 
 // The file name of an icon: it becomes a URL path segment, so nothing else is let through.
-const SLUG = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const SLUG = /^[A-Za-z0-9][A-Za-z0-9-]{0,63}$/;
+// A `filePath` namespace -> the directory its SVGs live in. Some networks are drawn with their
+// native token's icon ("token:SHIB"), which sits under tokens/, not networks/.
+const ICON_DIRS = { network: 'networks', token: 'tokens' };
 // The three renderings web3icons draws of a network icon, each its own directory of SVGs.
 export const ICON_VARIANTS = ['branded', 'mono', 'background'];
 
-/** Where one icon file is served from, per variant: `<base>/<variant>/<file>.svg`. */
-export function iconUrls(icon, variants) {
+/** Where one icon file is served from, per variant: `<base>/<dir>/<variant>/<file>.svg`. */
+export function iconUrls(dir, icon, variants) {
   const base = WEB3ICONS_SVG_BASE_URL.replace(/\/+$/, '');
-  return Object.fromEntries(variants.map(v => [v, `${base}/${v}/${icon}.svg`]));
+  return Object.fromEntries(variants.map(v => [v, `${base}/${dir}/${v}/${icon}.svg`]));
 }
 
 /**
@@ -67,8 +70,9 @@ async function loadFallback() {
 
 /**
  * Keep the networks that carry an EVM chain ID and a drawable icon. The icon file is named by
- * `filePath` ("network:ethereum"), not by the network's own id: Sepolia and Holesky are listed
- * as their own networks and drawn with Ethereum's file. Networks without a chain ID (Bitcoin,
+ * `filePath`, not by the network's own id: Sepolia and Holesky are listed as their own networks
+ * and drawn with Ethereum's file ("network:ethereum"), Shibarium with a token's ("token:SHIB").
+ * An entry whose `filePath` names neither kind of file is dropped. Networks without a chain ID (Bitcoin,
  * Solana, the Cosmos chains) are dropped: the index is keyed by chain ID.
  *
  * A chain ID listed twice (a network under its old and new name) keeps every entry, in order:
@@ -80,12 +84,13 @@ export function normalizeWeb3Icons(json) {
   for (const entry of json) {
     if (!entry || typeof entry !== 'object') continue;
     const chainId = coerceChainId(entry.chainId);
-    const icon = iconFile(entry);
+    const { dir, icon } = iconFile(entry);
     const variants = Array.isArray(entry.variants) ? ICON_VARIANTS.filter(v => entry.variants.includes(v)) : [];
     if (chainId === null || !icon || variants.length === 0) continue;
     networks.push({
       chainId,
       id: typeof entry.id === 'string' ? entry.id : icon,
+      dir,
       icon,
       name: typeof entry.name === 'string' ? entry.name : null,
       shortName: typeof entry.shortName === 'string' ? entry.shortName : null,
@@ -97,8 +102,8 @@ export function normalizeWeb3Icons(json) {
 
 function iconFile(entry) {
   const [kind, file] = typeof entry.filePath === 'string' ? entry.filePath.split(':') : [];
-  const slug = (kind === 'network' ? file : entry.id);
-  return typeof slug === 'string' && SLUG.test(slug) ? slug : null;
+  const dir = Object.hasOwn(ICON_DIRS, kind) ? ICON_DIRS[kind] : null;
+  return dir && typeof file === 'string' && SLUG.test(file) ? { dir, icon: file } : { dir: null, icon: null };
 }
 
 function coerceChainId(value) {
