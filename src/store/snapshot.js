@@ -45,6 +45,7 @@ function createSnapshotPayload(data) {
       slip44: data.slip44 === undefined ? {} : data.slip44,
       l2beat: data.l2beat ?? null,
       defillama: data.defillama ?? null,
+      web3icons: data.web3icons ?? null,
       indexed: data.indexed ?? { byChainId: {}, byName: {}, all: [] },
       lastUpdated: data.lastUpdated ?? new Date().toISOString(),
       rpcHealth: data.rpcHealth ?? {},

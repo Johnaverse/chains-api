@@ -8,6 +8,7 @@ import { fetchData } from '../transport/fetch.js';
 import { parseSLIP44 } from '../sources/slip44.js';
 import { fetchL2Beat } from '../sources/l2beat.js';
 import { fetchDefiLlama } from '../sources/defillama.js';
+import { fetchWeb3Icons } from '../sources/web3icons.js';
 import { indexData, applyNetworkType, rawEntriesByChainId } from '../store/indexer.js';
 import { cachedData, applyDataToCache } from '../store/cache.js';
 import { attachNetworkResearch } from '../sources/networkResearch.js';
@@ -38,7 +39,7 @@ let startupInitialized = false;
  * loaded successfully. SLIP-0044 is excluded because it only contributes
  * coin-type metadata, not chain entries — if every chain registry fails but
  * SLIP-0044 succeeds, the API would otherwise come up with an empty index.
- * L2BEAT and DefiLlama are also excluded because they have their own static fallbacks.
+ * L2BEAT, DefiLlama and web3icons are also excluded because they have their own static fallbacks.
  */
 function countLoadedChainSources(data) {
   let loaded = 0;
@@ -57,11 +58,12 @@ async function fetchAndBuildData({ lastGood = null } = {}) {
     fetchData(DATA_SOURCES.chains),
     fetchData(DATA_SOURCES.slip44, 'text'),
     fetchL2Beat(),
-    fetchDefiLlama()
+    fetchDefiLlama(),
+    fetchWeb3Icons()
   ]);
 
   const fresh = (i) => (results[i].status === 'fulfilled' ? results[i].value : null);
-  const sourceNames = ['theGraph', 'chainlist', 'chains', 'slip44', 'l2beat', 'defillama'];
+  const sourceNames = ['theGraph', 'chainlist', 'chains', 'slip44', 'l2beat', 'defillama', 'web3icons'];
   results.forEach((result, i) => {
     if (result.status === 'rejected') {
       logger.error({ source: sourceNames[i], err: result.reason?.message || result.reason }, 'Failed to load source');
@@ -74,7 +76,8 @@ async function fetchAndBuildData({ lastGood = null } = {}) {
   const slip44Text = fresh(3);
   const parsed = {
     theGraph: fresh(0), chainlist: fresh(1), chains: fresh(2),
-    slip44: slip44Text === null ? null : parseSLIP44(slip44Text), l2beat: fresh(4), defillama: fresh(5)
+    slip44: slip44Text === null ? null : parseSLIP44(slip44Text), l2beat: fresh(4), defillama: fresh(5),
+    web3icons: fresh(6)
   };
   // A background reload over loaded data keeps a failed source's last good copy: one source down
   // for a moment must not drop its chains, aliases and statuses from the index.
@@ -85,8 +88,8 @@ async function fetchAndBuildData({ lastGood = null } = {}) {
     }
     if (kept.length) logger.warn({ sources: kept }, 'Source fetch failed; kept the last good copy');
   }
-  const { theGraph, chainlist, chains, slip44, l2beat, defillama } = parsed;
-  const indexed = indexData(theGraph, chainlist, chains, slip44, l2beat, defillama);
+  const { theGraph, chainlist, chains, slip44, l2beat, defillama, web3icons } = parsed;
+  const indexed = indexData(theGraph, chainlist, chains, slip44, l2beat, defillama, web3icons);
 
   return {
     data: {
@@ -96,6 +99,7 @@ async function fetchAndBuildData({ lastGood = null } = {}) {
       slip44,
       l2beat,
       defillama,
+      web3icons,
       indexed,
       lastUpdated: new Date().toISOString(),
       rpcHealth: {},

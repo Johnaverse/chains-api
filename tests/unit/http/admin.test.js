@@ -276,6 +276,19 @@ describe('GET /sources (extended with l2beat + slip44 null awareness)', () => {
     expect(res.json().sources.slip44).toBe('not loaded');
   });
 
+  it('reports web3icons loaded only when it carries networks, with freshness on /health', async () => {
+    const now = new Date().toISOString();
+    const base = { theGraph: {}, chainlist: [], chains: [], slip44: {}, l2beat: null, indexed: { all: [] }, lastUpdated: null };
+    dataService.getCachedData.mockReturnValue({ ...base, web3icons: { source: 'fallback', fetchedAt: now, networks: [{ chainId: 1 }] } });
+    expect((await app.inject({ method: 'GET', url: '/sources' })).json().sources.web3icons).toBe('loaded');
+    const health = (await app.inject({ method: 'GET', url: '/health' })).json();
+    expect(health.sources.web3icons).toMatchObject({ loaded: true, source: 'fallback' });
+    expect(typeof health.sources.web3icons.ageSeconds).toBe('number');
+    dataService.getCachedData.mockReturnValue({ ...base, web3icons: { networks: [] } });
+    expect((await app.inject({ method: 'GET', url: '/sources' })).json().sources.web3icons).toBe('not loaded');
+    expect((await app.inject({ method: 'GET', url: '/health' })).json().sources.web3icons).toEqual({ loaded: false, ageSeconds: null, source: null });
+  });
+
   it('reports defillama loaded only when it carries chains', async () => {
     const base = { theGraph: {}, chainlist: [], chains: [], slip44: {}, l2beat: null, indexed: { all: [] }, lastUpdated: null };
     dataService.getCachedData.mockReturnValue({ ...base, defillama: { chains: [{ chainId: 1 }] } });

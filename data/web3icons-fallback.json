@@ -1,0 +1,2663 @@
+{
+  "fetchedAt": "2026-12-02T19:18:18.079Z",
+  "source": "https://raw.githubusercontent.com/0xa3k5/web3icons/main/packages/common/src/metadata/networks.json",
+  "networks": [
+    {
+      "chainId": 324,
+      "id": "zksync",
+      "icon": "zksync",
+      "name": "zkSync era",
+      "shortName": "zkSync",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 108,
+      "id": "thundercore",
+      "icon": "thundercore",
+      "name": "ThunderCore",
+      "shortName": "thunder",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 361,
+      "id": "theta",
+      "icon": "theta",
+      "name": "Theta",
+      "shortName": "theta",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 82,
+      "id": "meter",
+      "icon": "meter",
+      "name": "Meter",
+      "shortName": "meter",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 122,
+      "id": "fuse",
+      "icon": "fuse",
+      "name": "Fuse",
+      "shortName": "fuse",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 119,
+      "id": "enuls",
+      "icon": "enuls",
+      "name": "enuls",
+      "shortName": "enuls",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1313161554,
+      "id": "aurora",
+      "icon": "aurora",
+      "name": "Aurora",
+      "shortName": "aurora",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 137,
+      "id": "polygon",
+      "icon": "polygon",
+      "name": "Polygon",
+      "shortName": "MATIC",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 6969,
+      "id": "tombchain",
+      "icon": "tombchain",
+      "name": "Tombchain",
+      "shortName": "tomb",
+      "variants": [
+        "branded",
+        "background"
+      ]
+    },
+    {
+      "chainId": 12324,
+      "id": "l3x",
+      "icon": "l3x",
+      "name": "L3X Protocol",
+      "shortName": "l3x",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 252,
+      "id": "fraxtal",
+      "icon": "fraxtal",
+      "name": "Fraxtal",
+      "shortName": "fraxtal",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1,
+      "id": "ethereum",
+      "icon": "ethereum",
+      "name": "Ethereum",
+      "shortName": "Ethereum",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 17000,
+      "id": "holesky",
+      "icon": "ethereum",
+      "name": "Holesky Testnet",
+      "shortName": "Holesky",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 5,
+      "id": "goerli",
+      "icon": "ethereum",
+      "name": "Goerli Testnet",
+      "shortName": "Goerli",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 245022934,
+      "id": "neon-evm",
+      "icon": "neon-evm",
+      "name": "Neon EVM",
+      "shortName": "neon-evm",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 185,
+      "id": "mint",
+      "icon": "mint",
+      "name": "Mint",
+      "shortName": "mint",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 55,
+      "id": "zyx",
+      "icon": "zyx",
+      "name": "zyx",
+      "shortName": "zyx",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 388,
+      "id": "cronos-zkevm",
+      "icon": "cronos-zkevm",
+      "name": "Cronos zkEVM",
+      "shortName": "cronos",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 2662,
+      "id": "apex-layer",
+      "icon": "apex-layer",
+      "name": "apex layer",
+      "shortName": "apex",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 15,
+      "id": "diode",
+      "icon": "diode",
+      "name": "Diode",
+      "shortName": "diode",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 2001,
+      "id": "milkomeda-c1",
+      "icon": "milkomeda-c1",
+      "name": "milkomeda C1",
+      "shortName": "milkomeda",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 2040,
+      "id": "vanar",
+      "icon": "vanar",
+      "name": "Vanar",
+      "shortName": "vanar",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1234,
+      "id": "step",
+      "icon": "step",
+      "name": "step",
+      "shortName": "step",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1101,
+      "id": "polygon-zkevm",
+      "icon": "polygon-zkevm",
+      "name": "Polygon zkEVM",
+      "shortName": "polygon",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 743111,
+      "id": "hemi",
+      "icon": "hemi",
+      "name": "Hemi",
+      "shortName": "hemi",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1287,
+      "id": "moonbase",
+      "icon": "moonbase",
+      "name": "moonbase",
+      "shortName": "moonbase",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 17777,
+      "id": "eos",
+      "icon": "eos",
+      "name": "EOS evm",
+      "shortName": "eos",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 7777777,
+      "id": "zora",
+      "icon": "zora",
+      "name": "zora",
+      "shortName": "zora",
+      "variants": [
+        "branded",
+        "background"
+      ]
+    },
+    {
+      "chainId": 25,
+      "id": "cronos",
+      "icon": "cronos",
+      "name": "Cronos",
+      "shortName": "CRO",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 56,
+      "id": "binance-smart-chain",
+      "icon": "binance-smart-chain",
+      "name": "BNB Smart Chain",
+      "shortName": "BSC",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 20,
+      "id": "elastos",
+      "icon": "elastos",
+      "name": "Elastos Smart Contract Chain",
+      "shortName": "Elastos",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 660279,
+      "id": "xai",
+      "icon": "xai",
+      "name": "XAI",
+      "shortName": "xai",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 4689,
+      "id": "iotex",
+      "icon": "iotex",
+      "name": "IoTeX",
+      "shortName": "iotex",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 6001,
+      "id": "bouncebit",
+      "icon": "bouncebit",
+      "name": "BounceBit",
+      "shortName": "bounce",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 4337,
+      "id": "beam",
+      "icon": "beam",
+      "name": "Beam",
+      "shortName": "beam",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 42,
+      "id": "lukso",
+      "icon": "lukso",
+      "name": "Lukso",
+      "shortName": "lukso",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 2741,
+      "id": "abstract",
+      "icon": "abstract",
+      "name": "Abstract",
+      "shortName": "Abstract",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 11124,
+      "id": "abstract-sepolia",
+      "icon": "abstract",
+      "name": "Abstract Sepolia Testnet",
+      "shortName": "Abstract Sepolia",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 592,
+      "id": "astar",
+      "icon": "astar",
+      "name": "Astar",
+      "shortName": "astar",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 146,
+      "id": "sonic",
+      "icon": "sonic",
+      "name": "Sonic",
+      "shortName": "sonic",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 30,
+      "id": "rootstock",
+      "icon": "rootstock",
+      "name": "Rootstock RSK",
+      "shortName": "rootstock",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 21000000,
+      "id": "corn",
+      "icon": "corn",
+      "name": "Corn",
+      "shortName": "corn",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1666600000,
+      "id": "harmony",
+      "icon": "harmony",
+      "name": "Harmony One",
+      "shortName": "one",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 250,
+      "id": "fantom",
+      "icon": "fantom",
+      "name": "Fantom Opera",
+      "shortName": "fantom",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1024,
+      "id": "clover",
+      "icon": "clover",
+      "name": "Clover",
+      "shortName": "clover",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 50,
+      "id": "xdc",
+      "icon": "xdc",
+      "name": "xdc network",
+      "shortName": "xdc",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 106,
+      "id": "velas",
+      "icon": "velas",
+      "name": "Velas",
+      "shortName": "velas",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 314,
+      "id": "filecoin",
+      "icon": "filecoin",
+      "name": "Filecoin",
+      "shortName": "filecoin",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 88888,
+      "id": "chiliz",
+      "icon": "chiliz",
+      "name": "Chiliz",
+      "shortName": "chiliz",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 2000,
+      "id": "dogechain",
+      "icon": "dogechain",
+      "name": "Dogechain",
+      "shortName": "dogechain",
+      "variants": [
+        "branded",
+        "background"
+      ]
+    },
+    {
+      "chainId": 37111,
+      "id": "lens",
+      "icon": "lens",
+      "name": "Lens",
+      "shortName": "lens",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 34443,
+      "id": "mode",
+      "icon": "mode",
+      "name": "Mode",
+      "shortName": "mode",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 59144,
+      "id": "linea",
+      "icon": "linea",
+      "name": "Linea",
+      "shortName": "linea",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 7000,
+      "id": "zeta-chain",
+      "icon": "zeta-chain",
+      "name": "Zeta Chain",
+      "shortName": "zeta",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1625,
+      "id": "gravity",
+      "icon": "gravity",
+      "name": "gravity-network",
+      "shortName": "gravity",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 43114,
+      "id": "avalanche",
+      "icon": "avalanche",
+      "name": "Avalanche C-Chain",
+      "shortName": "Avalanche",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 570,
+      "id": "rollux",
+      "icon": "rollux",
+      "name": "Rollux",
+      "shortName": "rollux",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 994873017,
+      "id": "lumia",
+      "icon": "lumia",
+      "name": "Lumia",
+      "shortName": "lumia",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 5000,
+      "id": "mantle",
+      "icon": "mantle",
+      "name": "Mantle",
+      "shortName": "mantle",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1111,
+      "id": "wemix",
+      "icon": "wemix",
+      "name": "Wemix",
+      "shortName": "wemix",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 60808,
+      "id": "bob",
+      "icon": "bob",
+      "name": "Bob",
+      "shortName": "bob",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 3637,
+      "id": "botanix",
+      "icon": "botanix",
+      "name": "Botanix",
+      "shortName": "botanix",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 57,
+      "id": "sys",
+      "icon": "sys",
+      "name": "Syscoin",
+      "shortName": "sys",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 61166,
+      "id": "treasure",
+      "icon": "treasure",
+      "name": "Treasure",
+      "shortName": "treasure",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 336,
+      "id": "shiden",
+      "icon": "shiden",
+      "name": "shiden",
+      "shortName": "shiden",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 24,
+      "id": "kardia",
+      "icon": "kardia",
+      "name": "kardia chain",
+      "shortName": "kardia",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 81457,
+      "id": "blast",
+      "icon": "blast",
+      "name": "Blast",
+      "shortName": "blast",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 42793,
+      "id": "etherlink",
+      "icon": "etherlink",
+      "name": "etherlink",
+      "shortName": "etherlink",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1380012617,
+      "id": "rari",
+      "icon": "rari",
+      "name": "Rari",
+      "shortName": "rari",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 130,
+      "id": "unichain",
+      "icon": "unichain",
+      "name": "Unichain",
+      "shortName": "uni",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 47805,
+      "id": "rei",
+      "icon": "rei",
+      "name": "Rei",
+      "shortName": "rei",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 686,
+      "id": "karura",
+      "icon": "karura",
+      "name": "Karura",
+      "shortName": "karura",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 480,
+      "id": "world",
+      "icon": "world",
+      "name": "World Chain",
+      "shortName": "world",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 2020,
+      "id": "ronin",
+      "icon": "ronin",
+      "name": "Ronin",
+      "shortName": "ron",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 96,
+      "id": "bitkub-chain",
+      "icon": "bitkub-chain",
+      "name": "Bitkub Chain",
+      "shortName": "bitkub",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1287,
+      "id": "moonbase-alpha",
+      "icon": "moonbase-alpha",
+      "name": "Moonbase Alpha",
+      "shortName": "Moonbase Alpha",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 6900,
+      "id": "nibiru",
+      "icon": "nibiru",
+      "name": "Nibiru",
+      "shortName": null,
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 100,
+      "id": "gnosis",
+      "icon": "gnosis",
+      "name": "Gnosis Chain",
+      "shortName": "xdai",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 8866,
+      "id": "lumio",
+      "icon": "lumio",
+      "name": "Super Lumio",
+      "shortName": "lumio",
+      "variants": [
+        "branded",
+        "background"
+      ]
+    },
+    {
+      "chainId": 196,
+      "id": "x-layer",
+      "icon": "x-layer",
+      "name": "X Layer",
+      "shortName": "xlayer",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 246,
+      "id": "energy-web",
+      "icon": "energy-web",
+      "name": "energy web",
+      "shortName": "energy",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1088,
+      "id": "metis-andromeda",
+      "icon": "metis-andromeda",
+      "name": "Metis Andromeda",
+      "shortName": "metis",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 52,
+      "id": "coinex-smart-chain",
+      "icon": "coinex-smart-chain",
+      "name": "CoinEx Smart Chain",
+      "shortName": "CSC",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 295,
+      "id": "hedera-hashgraph",
+      "icon": "hedera-hashgraph",
+      "name": "Hedera Hashgraph",
+      "shortName": "hedera",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1559,
+      "id": "tenet",
+      "icon": "tenet",
+      "name": "Tenet",
+      "shortName": "tenet",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 42161,
+      "id": "arbitrum-one",
+      "icon": "arbitrum-one",
+      "name": "Arbitrum One",
+      "shortName": "Arbitrum",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 534352,
+      "id": "scroll",
+      "icon": "scroll",
+      "name": "Scroll",
+      "shortName": "scroll",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 288,
+      "id": "boba",
+      "icon": "boba",
+      "name": "Boba Network",
+      "shortName": "boba",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 88,
+      "id": "viction",
+      "icon": "viction",
+      "name": "Viction",
+      "shortName": "viction",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 143,
+      "id": "monad",
+      "icon": "monad",
+      "name": "Monad",
+      "shortName": "monad",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 13371,
+      "id": "immutable",
+      "icon": "immutable",
+      "name": "Immutable zkEVM",
+      "shortName": "immutable",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 14,
+      "id": "flare",
+      "icon": "flare",
+      "name": "flare",
+      "shortName": "flare",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 167000,
+      "id": "taiko",
+      "icon": "taiko",
+      "name": "Taiko",
+      "shortName": "taiko",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 957,
+      "id": "lyra",
+      "icon": "lyra",
+      "name": "lyra chain",
+      "shortName": "lyra",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1284,
+      "id": "moonbeam",
+      "icon": "moonbeam",
+      "name": "Moonbeam",
+      "shortName": "moonbeam",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 5330,
+      "id": "super-seed",
+      "icon": "super-seed",
+      "name": "Super Seed",
+      "shortName": "Super Seed",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 9999999,
+      "id": "fluence",
+      "icon": "fluence",
+      "name": "Fluence",
+      "shortName": "fluence",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 291,
+      "id": "orderly",
+      "icon": "orderly",
+      "name": "Orderly",
+      "shortName": "orderly",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 66,
+      "id": "okex",
+      "icon": "okex",
+      "name": "OKEx Chain",
+      "shortName": "OKEx",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 255,
+      "id": "kroma",
+      "icon": "kroma",
+      "name": "kroma",
+      "shortName": "kroma",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 2222,
+      "id": "kava",
+      "icon": "kava",
+      "name": "Kava",
+      "shortName": "kava",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1285,
+      "id": "moonriver",
+      "icon": "moonriver",
+      "name": "Moonriver",
+      "shortName": "moonriver",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 8,
+      "id": "ubiq",
+      "icon": "ubiq",
+      "name": "ubiq",
+      "shortName": "ubiq",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1868,
+      "id": "soneium",
+      "icon": "soneium",
+      "name": "Soneium",
+      "shortName": "soneium",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 4061,
+      "id": "nahmii",
+      "icon": "nahmii",
+      "name": "Nahmii",
+      "shortName": "nahmii",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1890,
+      "id": "lightlink",
+      "icon": "lightlink",
+      "name": "LightLink",
+      "shortName": "lightlink",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1135,
+      "id": "lisk",
+      "icon": "lisk",
+      "name": "Lisk",
+      "shortName": "lisk",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 248,
+      "id": "oasys",
+      "icon": "oasys",
+      "name": "Oasys",
+      "shortName": "oasys",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 8453,
+      "id": "base",
+      "icon": "base",
+      "name": "Base",
+      "shortName": "base",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 10,
+      "id": "optimism",
+      "icon": "optimism",
+      "name": "Optimism",
+      "shortName": "Optimism",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1231,
+      "id": "ultron",
+      "icon": "ultron",
+      "name": "Ultron",
+      "shortName": "ultron",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 19,
+      "id": "songbird",
+      "icon": "songbird",
+      "name": "Songbird",
+      "shortName": "19",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1992,
+      "id": "hubble-exchange",
+      "icon": "hubble-exchange",
+      "name": "hubble exchange",
+      "shortName": "hubble",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 169,
+      "id": "manta-pacific",
+      "icon": "manta-pacific",
+      "name": "Manta Pacific",
+      "shortName": "manta",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 61,
+      "id": "ethereum-classic",
+      "icon": "ethereum-classic",
+      "name": "Ethereum Classic",
+      "shortName": "eth-classic",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 787,
+      "id": "acala",
+      "icon": "acala",
+      "name": "Acala",
+      "shortName": "acala",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 47763,
+      "id": "neo-x",
+      "icon": "neo-x",
+      "name": "neo-x",
+      "shortName": "neox",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 2355,
+      "id": "silicon",
+      "icon": "silicon",
+      "name": "Silicon zkEVM",
+      "shortName": "silicon",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1329,
+      "id": "sei-network",
+      "icon": "sei-network",
+      "name": "Sei Network",
+      "shortName": "sei",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 2002,
+      "id": "milkomeda-a1",
+      "icon": "milkomeda-a1",
+      "name": "milkomeda A1",
+      "shortName": "milkomeda",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 148,
+      "id": "shimmer-evm",
+      "icon": "shimmer-evm",
+      "name": "shimmer evm",
+      "shortName": "shimmer",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 40,
+      "id": "telos",
+      "icon": "telos",
+      "name": "Telos",
+      "shortName": "telos",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 721,
+      "id": "lycan",
+      "icon": "lycan",
+      "name": "Lycan",
+      "shortName": "lycan",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 42220,
+      "id": "celo",
+      "icon": "celo",
+      "name": "Celo",
+      "shortName": "celo",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 32769,
+      "id": "zilliqa",
+      "icon": "zilliqa",
+      "name": "Zilliqa",
+      "shortName": "zilliqa",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1729,
+      "id": "reya",
+      "icon": "reya",
+      "name": "reya",
+      "shortName": "reya",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 2026,
+      "id": "edgeless",
+      "icon": "edgeless",
+      "name": "Edgeless Network",
+      "shortName": "edgeless",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 8217,
+      "id": "kaia",
+      "icon": "kaia",
+      "name": "Kaia",
+      "shortName": "kaia",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1030,
+      "id": "conflux",
+      "icon": "conflux",
+      "name": "Conflux",
+      "shortName": "conflux",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 62050,
+      "id": "optopia",
+      "icon": "optopia",
+      "name": "Optopia AI",
+      "shortName": "optopia",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 42170,
+      "id": "arbitrum-nova",
+      "icon": "arbitrum-nova",
+      "name": "Arbitrum Nova",
+      "shortName": "arbitrum-nova",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 80094,
+      "id": "berachain",
+      "icon": "berachain",
+      "name": "Berachain",
+      "shortName": "berachain",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 543210,
+      "id": "zero-network",
+      "icon": "zero-network",
+      "name": "Zero Network",
+      "shortName": "zero-network",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 48900,
+      "id": "zircuit",
+      "icon": "zircuit",
+      "name": "Zircuit",
+      "shortName": "zircuit",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 18880,
+      "id": "expchain",
+      "icon": "expchain",
+      "name": "EXPchain",
+      "shortName": "expchain",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 81,
+      "id": "japan-open-chain",
+      "icon": "japan-open-chain",
+      "name": "Japan Open Chain",
+      "shortName": "JOC",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1480,
+      "id": "vana",
+      "icon": "vana",
+      "name": "Vana",
+      "shortName": "vana",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 8822,
+      "id": "iota-evm",
+      "icon": "iota-evm",
+      "name": "Iota EVM",
+      "shortName": "Iota",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 33139,
+      "id": "apechain",
+      "icon": "apechain",
+      "name": "Apechain",
+      "shortName": "Ape",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 2370,
+      "id": "nexis",
+      "icon": "nexis",
+      "name": "Nexis Network",
+      "shortName": "Nexis",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 57073,
+      "id": "ink",
+      "icon": "ink",
+      "name": "Ink",
+      "shortName": "Ink",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 58,
+      "id": "ontology",
+      "icon": "ontology",
+      "name": "Ontology",
+      "shortName": "Ontology",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 227,
+      "id": "prom",
+      "icon": "prom",
+      "name": "Prom",
+      "shortName": "Prom",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 870,
+      "id": "autonomys",
+      "icon": "autonomys",
+      "name": "Autonomys EVM",
+      "shortName": "Auto EVM",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1923,
+      "id": "swell",
+      "icon": "swell",
+      "name": "Swell Network",
+      "shortName": "Swell",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 177,
+      "id": "hashkey",
+      "icon": "hashkey",
+      "name": "Hashkey Chain",
+      "shortName": "Hashkey",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 3338,
+      "id": "peaq",
+      "icon": "peaq",
+      "name": "peaq",
+      "shortName": "peaq",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 4326,
+      "id": "mega-eth",
+      "icon": "mega-eth",
+      "name": "Mega ETH",
+      "shortName": "Mega",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 747474,
+      "id": "katana",
+      "icon": "katana",
+      "name": "Katana",
+      "shortName": "katana",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 31911,
+      "id": "ozean",
+      "icon": "ozean",
+      "name": "Ozean",
+      "shortName": "ozean",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1660990954,
+      "id": "status",
+      "icon": "status",
+      "name": "Status",
+      "shortName": "status",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 17777,
+      "id": "vaulta",
+      "icon": "vaulta",
+      "name": "Vaulta EVM",
+      "shortName": "Vaulta",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 11155111,
+      "id": "sepolia",
+      "icon": "ethereum",
+      "name": "Sepolia Testnet",
+      "shortName": "Sepolia",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 97,
+      "id": "binance-smart-chain-testnet",
+      "icon": "binance-smart-chain",
+      "name": "BNB Smart Chain Testnet",
+      "shortName": "BSC Testnet",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 80002,
+      "id": "polygon-amoy",
+      "icon": "polygon",
+      "name": "Polygon Amoy Testnet",
+      "shortName": "Amoy",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 2442,
+      "id": "polygon-zkevm-cardona",
+      "icon": "polygon-zkevm",
+      "name": "Polygon zkEVM Cardona Testnet",
+      "shortName": "zkEVM Cardona",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 43113,
+      "id": "avalanche-fuji",
+      "icon": "avalanche",
+      "name": "Avalanche Fuji Testnet",
+      "shortName": "Fuji",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 421614,
+      "id": "arbitrum-sepolia",
+      "icon": "arbitrum-one",
+      "name": "Arbitrum Sepolia Testnet",
+      "shortName": "Arbitrum Sepolia",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 11155420,
+      "id": "optimism-sepolia",
+      "icon": "optimism",
+      "name": "OP Sepolia Testnet",
+      "shortName": "OP Sepolia",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 84532,
+      "id": "base-sepolia",
+      "icon": "base",
+      "name": "Base Sepolia Testnet",
+      "shortName": "Base Sepolia",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 300,
+      "id": "zksync-sepolia",
+      "icon": "zksync",
+      "name": "zkSync Sepolia Testnet",
+      "shortName": "zkSync Sepolia",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 534351,
+      "id": "scroll-sepolia",
+      "icon": "scroll",
+      "name": "Scroll Sepolia Testnet",
+      "shortName": "Scroll Sepolia",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 59141,
+      "id": "linea-sepolia",
+      "icon": "linea",
+      "name": "Linea Sepolia Testnet",
+      "shortName": "Linea Sepolia",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 4002,
+      "id": "fantom-testnet",
+      "icon": "fantom",
+      "name": "Fantom Testnet",
+      "shortName": "Fantom Testnet",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 44787,
+      "id": "celo-alfajores",
+      "icon": "celo",
+      "name": "Celo Alfajores Testnet",
+      "shortName": "Alfajores",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 5003,
+      "id": "mantle-sepolia",
+      "icon": "mantle",
+      "name": "Mantle Sepolia Testnet",
+      "shortName": "Mantle Sepolia",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 168587773,
+      "id": "blast-sepolia",
+      "icon": "blast",
+      "name": "Blast Sepolia Testnet",
+      "shortName": "Blast Sepolia",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 167009,
+      "id": "taiko-hekla",
+      "icon": "taiko",
+      "name": "Taiko Hekla Testnet",
+      "shortName": "Hekla",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 919,
+      "id": "mode-sepolia",
+      "icon": "mode",
+      "name": "Mode Sepolia Testnet",
+      "shortName": "Mode Sepolia",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 7001,
+      "id": "zetachain-testnet",
+      "icon": "zeta-chain",
+      "name": "ZetaChain Testnet",
+      "shortName": "ZetaChain Testnet",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1001,
+      "id": "kaia-kairos",
+      "icon": "kaia",
+      "name": "Kaia Kairos Testnet",
+      "shortName": "Kairos",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 314159,
+      "id": "filecoin-calibration",
+      "icon": "filecoin",
+      "name": "Filecoin Calibration Testnet",
+      "shortName": "Filecoin Calibration",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 3441006,
+      "id": "manta-pacific-sepolia",
+      "icon": "manta-pacific",
+      "name": "Manta Pacific Sepolia Testnet",
+      "shortName": "Manta Sepolia",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 59902,
+      "id": "metis-sepolia",
+      "icon": "metis-andromeda",
+      "name": "Metis Sepolia Testnet",
+      "shortName": "Metis Sepolia",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 28882,
+      "id": "boba-sepolia",
+      "icon": "boba",
+      "name": "Boba Sepolia Testnet",
+      "shortName": "Boba Sepolia",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 338,
+      "id": "cronos-testnet",
+      "icon": "cronos",
+      "name": "Cronos Testnet",
+      "shortName": "Cronos Testnet",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 2221,
+      "id": "kava-testnet",
+      "icon": "kava",
+      "name": "Kava Testnet",
+      "shortName": "Kava Testnet",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 41,
+      "id": "telos-testnet",
+      "icon": "telos",
+      "name": "Telos EVM Testnet",
+      "shortName": "Telos Testnet",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 63,
+      "id": "ethereum-classic-mordor",
+      "icon": "ethereum-classic",
+      "name": "Ethereum Classic Mordor Testnet",
+      "shortName": "ETC Mordor",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 5042002,
+      "id": "arc",
+      "icon": "arc",
+      "name": "Arc",
+      "shortName": "Arc",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 109,
+      "id": "shibarium",
+      "icon": "shibarium",
+      "name": "Shibarium",
+      "shortName": "Shibarium",
+      "variants": [
+        "branded",
+        "background"
+      ]
+    },
+    {
+      "chainId": 180,
+      "id": "ame-chain",
+      "icon": "ame-chain",
+      "name": "Ame Chain",
+      "shortName": "Ame",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 5165,
+      "id": "bahamut",
+      "icon": "bahamut",
+      "name": "Bahamut",
+      "shortName": "Bahamut",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 999,
+      "id": "hyper-evm",
+      "icon": "hyper-evm",
+      "name": "Hyper EVM",
+      "shortName": "Hyper",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 13863860,
+      "id": "symbiosis",
+      "icon": "symbiosis",
+      "name": "Symbiosis",
+      "shortName": "Symbiosis",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 43419,
+      "id": "gunz",
+      "icon": "gunz",
+      "name": "GUNZ",
+      "shortName": "GUNZ",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 747,
+      "id": "flow",
+      "icon": "flow",
+      "name": "Flow",
+      "shortName": "Flow",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 545,
+      "id": "flow-testnet",
+      "icon": "flow-testnet",
+      "name": "Flow Testnet",
+      "shortName": "Flow",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 988,
+      "id": "stable",
+      "icon": "stable",
+      "name": "Stablechain",
+      "shortName": "Stable",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 51,
+      "id": "xdc-network",
+      "icon": "xdc-network",
+      "name": "XDC Apothem Testnet",
+      "shortName": "XDC",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 44,
+      "id": "crab",
+      "icon": "crab",
+      "name": "Crab",
+      "shortName": "Crab",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 46,
+      "id": "darwinia",
+      "icon": "darwinia",
+      "name": "Darwinia",
+      "shortName": "Darwinia",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 29,
+      "id": "genesis-l1",
+      "icon": "genesis-l1",
+      "name": "Genesis L1",
+      "shortName": "Genesis L1",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 4217,
+      "id": "tempo",
+      "icon": "tempo",
+      "name": "Tempo",
+      "shortName": "Tempo",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 42431,
+      "id": "tempo-testnet",
+      "icon": "tempo",
+      "name": "Tempo Moderato Testnet",
+      "shortName": "Tempo Testnet",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 117,
+      "id": "uptick",
+      "icon": "uptick",
+      "name": "Uptick",
+      "shortName": "Uptick",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 9745,
+      "id": "plasma",
+      "icon": "plasma",
+      "name": "Plasma",
+      "shortName": "Plasma",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 98866,
+      "id": "plume",
+      "icon": "plume",
+      "name": "Plume",
+      "shortName": "Plume",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 81224,
+      "id": "codex",
+      "icon": "codex",
+      "name": "Codex",
+      "shortName": "Codex",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 369,
+      "id": "pulsechain",
+      "icon": "pulsechain",
+      "name": "Pulsechain",
+      "shortName": "PLS",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 10143,
+      "id": "monad-testnet",
+      "icon": "monad",
+      "name": "Monad Testnet",
+      "shortName": "Monad Testnet",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 4114,
+      "id": "citrea",
+      "icon": "citrea",
+      "name": "Citrea",
+      "shortName": "Citrea",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 25363,
+      "id": "fluent",
+      "icon": "fluent",
+      "name": "Fluent",
+      "shortName": "Fluent",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 4663,
+      "id": "robinhood",
+      "icon": "robinhood",
+      "name": "Robinhood",
+      "shortName": "Robinhood",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 46630,
+      "id": "robinhood-testnet",
+      "icon": "robinhood",
+      "name": "Robinhood Testnet",
+      "shortName": "Robinhood Testnet",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 36900,
+      "id": "adi-chain",
+      "icon": "adi-chain",
+      "name": "ADI Chain",
+      "shortName": "adi",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 6714,
+      "id": "anubis",
+      "icon": "anubis",
+      "name": "Anubis",
+      "shortName": "Anubis",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 2526,
+      "id": "anubis-testnet",
+      "icon": "anubis",
+      "name": "Anubis Testnet",
+      "shortName": "Anubis",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 9280,
+      "id": "rabbit",
+      "icon": "rabbit",
+      "name": "Rabbit Chain",
+      "shortName": "Rabbit",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 1116,
+      "id": "core",
+      "icon": "core",
+      "name": "Core",
+      "shortName": "core",
+      "variants": [
+        "branded",
+        "background"
+      ]
+    },
+    {
+      "chainId": 204,
+      "id": "opbnb",
+      "icon": "opbnb",
+      "name": "opBNB",
+      "shortName": "opBNB",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 888,
+      "id": "wanchain",
+      "icon": "wanchain",
+      "name": "Wanchain",
+      "shortName": "WAN",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 432204,
+      "id": "dexalot",
+      "icon": "dexalot",
+      "name": "Dexalot Subnet",
+      "shortName": "dexalot",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 10088,
+      "id": "gate-layer",
+      "icon": "gate-layer",
+      "name": "Gate Layer",
+      "shortName": "GateLayer",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 42262,
+      "id": "oasis-emerald",
+      "icon": "oasis-emerald",
+      "name": "Oasis Emerald",
+      "shortName": "emerald",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 23294,
+      "id": "oasis-sapphire",
+      "icon": "oasis-sapphire",
+      "name": "Oasis Sapphire",
+      "shortName": "sapphire",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 52014,
+      "id": "electroneum",
+      "icon": "electroneum",
+      "name": "Electroneum",
+      "shortName": "ETN",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 10001,
+      "id": "ethereum-pow",
+      "icon": "ethereum-pow",
+      "name": "EthereumPoW",
+      "shortName": "ETHW",
+      "variants": [
+        "branded",
+        "background"
+      ]
+    },
+    {
+      "chainId": 7700,
+      "id": "canto",
+      "icon": "canto",
+      "name": "Canto",
+      "shortName": "canto",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 41923,
+      "id": "edu-chain",
+      "icon": "edu-chain",
+      "name": "EDU Chain",
+      "shortName": "EDU",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 9001,
+      "id": "evmos",
+      "icon": "evmos",
+      "name": "Evmos",
+      "shortName": "evmos",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    },
+    {
+      "chainId": 10507,
+      "id": "numbers",
+      "icon": "numbers",
+      "name": "Numbers Mainnet",
+      "shortName": "Jade",
+      "variants": [
+        "branded",
+        "mono",
+        "background"
+      ]
+    }
+  ]
+}

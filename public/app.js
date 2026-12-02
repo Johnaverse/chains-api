@@ -39,7 +39,7 @@ const NEWS_BASE = 'https://chains-news.johnaverse.cc';
 const ALL_SOURCES = ['chains', 'chainlist', 'theGraph', 'slip44', 'l2beat'];
 const SOURCE_LABELS = {
     chains: 'Chain ID Network', chainlist: 'Chainlist', theGraph: 'The Graph',
-    slip44: 'SLIP-0044', l2beat: 'L2BEAT', defillama: 'DefiLlama', research: 'Network research'
+    slip44: 'SLIP-0044', l2beat: 'L2BEAT', defillama: 'DefiLlama', web3icons: 'web3icons', research: 'Network research'
 };
 
 // ── One network taxonomy, used everywhere ──

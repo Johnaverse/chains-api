@@ -4,7 +4,8 @@ import { attachNetworkResearch } from '../sources/networkResearch.js';
 import { isKnownEolChain } from '../domain/eolChains.js';
 import { findIdentityConflicts, graphChainId } from '../domain/sourceIdentity.js';
 import { networkTypeClaims, resolveNetworkType, learnHintReliability, setNetworkTypeContext } from '../domain/networkType.js';
-import { learnNetworkWords, testNetworkWords } from '../domain/networkWords.js';
+import { learnNetworkWords, testNetworkWords, kindWordsOf } from '../domain/networkWords.js';
+import { iconUrls } from '../sources/web3icons.js';
 
 /**
  * Build a mapping of network IDs to chain IDs from The Graph data
@@ -581,6 +582,88 @@ export function indexDefiLlamaSource(defillama, indexed) {
   }
 }
 
+const iconWords = (kind, names) => new Set(names.flatMap(name => String(name ?? '').toLowerCase().split(/[^a-z0-9]+/))
+  .filter(w => w && !/^\d+$/.test(w) && !kind.has(w)));
+
+const chainIconWords = (chain, kind) => iconWords(kind, [
+  chain.name, chain.shortName, chain.theGraph?.id, chain.theGraph?.fullName, chain.defillama?.name,
+  ...(Array.isArray(chain.aliases) ? chain.aliases.filter(a => !/^evm-\d+$/.test(a)) : []),
+  ...(Array.isArray(chain.defillama?.aliases) ? chain.defillama.aliases : [])
+]);
+
+/** Two sets of name words share one, whole or as the start of the other ("okx" / "okxchain"). */
+function shareWord(a, b) {
+  for (const x of a) {
+    for (const y of b) {
+      if (x === y || (Math.min(x.length, y.length) >= 3 && (x.startsWith(y) || y.startsWith(x)))) return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Attach a network icon (`chain.icon`) from web3icons, joined by chain ID.
+ *
+ * Chain IDs get reused (web3icons lists 10001 as EthereumPoW, the registry as Smart Bitcoin Cash
+ * Testnet), so a listed icon is refused on positive evidence: both names have distinctive words
+ * (the registry's kind words set aside) and share none. A chain that takes its listed icon gets
+ * 'web3icons' in `sources`.
+ *
+ * A chain web3icons does not list borrows an icon, marked `inheritedFrom` (the chain ID it came
+ * from) and `via`:
+ *   - `testnetOf`: the icon of the main network the registry says it is a test network of;
+ *   - `family`: the icon of its research family, when every listed chain of that family is
+ *     drawn with the same file (a family whose chains carry different icons lends none). A test
+ *     network borrows on the family alone; any other chain is a brand of its own unless its
+ *     name says otherwise, so it must also share a name word with the chain it borrows from
+ *     (a family can be a shared stack: "OP Stack" lends Optimism's icon to no other mainnet).
+ * Idempotent, and clears icons the source no longer lists.
+ */
+export function indexWeb3IconsSource(web3icons, indexed) {
+  if (!web3icons || !indexed?.byChainId) return;
+
+  const chains = Object.values(indexed.byChainId);
+  for (const chain of chains) {
+    if (!chain.icon) continue;
+    delete chain.icon;
+    if (Array.isArray(chain.sources)) chain.sources = chain.sources.filter(s => s !== 'web3icons');
+  }
+
+  const kind = kindWordsOf(chains);
+  const lenderWords = new Map(); // chain -> its own name words plus those of its web3icons entry
+  for (const network of Array.isArray(web3icons.networks) ? web3icons.networks : []) {
+    const chain = indexed.byChainId[Number(network?.chainId)];
+    if (!chain || chain.icon || !network.icon || !Array.isArray(network.variants) || !network.variants.length) continue;
+    const theirs = iconWords(kind, [network.name, network.shortName, network.id, network.icon]);
+    const ours = chainIconWords(chain, kind);
+    if (theirs.size && ours.size && !shareWord(theirs, ours)) continue;
+    const variants = iconUrls(network.icon, network.variants);
+    chain.icon = { id: network.icon, url: variants[network.variants[0]], variants, source: 'web3icons' };
+    lenderWords.set(chain, new Set([...theirs, ...ours]));
+    if (!Array.isArray(chain.sources)) chain.sources = [];
+    if (!chain.sources.includes('web3icons')) chain.sources.push('web3icons');
+  }
+
+  const byFamily = new Map(); // family -> the one listed chain whose icon its listed chains share, or null
+  for (const chain of lenderWords.keys()) {
+    if (!chain.family) continue;
+    const known = byFamily.get(chain.family);
+    if (known === undefined) byFamily.set(chain.family, chain);
+    else if (known && known.icon.id !== chain.icon.id) byFamily.set(chain.family, null);
+  }
+  for (const chain of chains) {
+    if (chain.icon) continue;
+    const main = (Array.isArray(chain.relations) ? chain.relations : [])
+      .filter(r => r.kind === 'testnetOf').map(r => indexed.byChainId[r.chainId]).find(c => lenderWords.has(c));
+    if (main) { chain.icon = { ...main.icon, inheritedFrom: main.chainId, via: 'testnetOf' }; continue; }
+    const relative = chain.family ? byFamily.get(chain.family) : null;
+    if (!relative) continue;
+    const isTestnet = Array.isArray(chain.tags) && chain.tags.includes('Testnet');
+    if (!isTestnet && !shareWord(chainIconWords(chain, kind), lenderWords.get(relative))) continue;
+    chain.icon = { ...relative.icon, inheritedFrom: relative.chainId, via: 'family' };
+  }
+}
+
 /**
  * The Testnet tag, from every source's claim (src/domain/networkType.js). Runs once all three
  * registries are in, so no single source's hint tags a chain the others call a mainnet.
@@ -708,7 +791,7 @@ function byChainIdMap(list, idOf) {
 /**
  * Index all data into a searchable structure.
  */
-export function indexData(theGraph, chainlist, chains, slip44, l2beat, defillama = null) {
+export function indexData(theGraph, chainlist, chains, slip44, l2beat, defillama = null, web3icons = null) {
   const indexed = {
     byChainId: {},
     byName: {},
@@ -746,6 +829,7 @@ export function indexData(theGraph, chainlist, chains, slip44, l2beat, defillama
   addReverseRelations(indexed);
   indexL2BeatSource(l2beat, indexed);
   indexDefiLlamaSource(defillama, indexed);
+  indexWeb3IconsSource(web3icons, indexed);
 
   indexed.all = Object.values(indexed.byChainId);
 

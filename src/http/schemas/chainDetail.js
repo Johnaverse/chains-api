@@ -216,6 +216,17 @@ export const chainDetailSchema = {
       dataFreshness: string,
       fetchedAt: nullableString
     }),
+    icon: {
+      ...object({
+        id: { ...string, description: 'web3icons file name of the icon.' },
+        url: { ...string, description: 'The icon as an SVG (its first listed variant).' },
+        variants: { ...object({ branded: string, mono: string, background: string }), description: 'SVG URL per rendering web3icons draws of this icon.' },
+        source: string,
+        inheritedFrom: { type: 'integer', description: 'Set when web3icons does not list this chain: the chain ID whose icon is shown instead.' },
+        via: { ...string, description: "How an inherited icon was reached: 'testnetOf' (its main network) or 'family' (its research family)." }
+      }),
+      description: 'Network icon from web3icons (MIT), joined by chain ID. Absent when web3icons draws neither this chain nor a relative of it.'
+    },
     research,
     price: {
       ...object({

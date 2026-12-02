@@ -64,6 +64,11 @@ function sourceFreshness(cache) {
       ageSeconds: ageSeconds(cache.defillama?.fetchedAt),
       source: cache.defillama?.source ?? null
     },
+    web3icons: {
+      loaded: Array.isArray(cache.web3icons?.networks) && cache.web3icons.networks.length > 0,
+      ageSeconds: ageSeconds(cache.web3icons?.fetchedAt),
+      source: cache.web3icons?.source ?? null
+    },
     // Checked-in static dataset: dated by its research run, not by a fetch.
     research: { ...getNetworkResearchInfo(), source: 'static' }
   };
@@ -151,6 +156,7 @@ export async function adminRoutes(fastify) {
         slip44: slip44Loaded(cachedData) ? 'loaded' : 'not loaded',
         l2beat: cachedData.l2beat?.projects?.length > 0 ? 'loaded' : 'not loaded',
         defillama: cachedData.defillama?.chains?.length > 0 ? 'loaded' : 'not loaded',
+        web3icons: cachedData.web3icons?.networks?.length > 0 ? 'loaded' : 'not loaded',
         research: getNetworkResearchInfo().loaded ? 'loaded' : 'not loaded'
       }
     };
