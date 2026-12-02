@@ -3,7 +3,7 @@
   "info": {
     "title": "Chains API",
     "description": "Aggregated blockchain chain data from five external sources (TheGraph, Chainlist, Chain ID Network, SLIP-0044, L2BEAT): chain metadata, relations, RPC endpoints and health, L2 scaling, and operator status.",
-    "version": "1.7.109"
+    "version": "1.7.110"
   },
   "components": {
     "schemas": {}
@@ -539,6 +539,48 @@
                         }
                       },
                       "additionalProperties": true
+                    },
+                    "icon": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "web3icons file name of the icon."
+                        },
+                        "url": {
+                          "type": "string",
+                          "description": "The icon as an SVG (its first listed variant)."
+                        },
+                        "variants": {
+                          "type": "object",
+                          "properties": {
+                            "branded": {
+                              "type": "string"
+                            },
+                            "mono": {
+                              "type": "string"
+                            },
+                            "background": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": true,
+                          "description": "SVG URL per rendering web3icons draws of this icon."
+                        },
+                        "source": {
+                          "type": "string"
+                        },
+                        "inheritedFrom": {
+                          "type": "integer",
+                          "description": "Set when web3icons does not list this chain: the chain ID whose icon is shown instead."
+                        },
+                        "via": {
+                          "type": "string",
+                          "description": "How an inherited icon was reached: 'testnetOf' (its main network) or 'family' (its research family)."
+                        }
+                      },
+                      "additionalProperties": true,
+                      "description": "Network icon from web3icons (MIT), joined by chain ID. Absent when web3icons draws neither this chain nor a relative of it."
                     },
                     "research": {
                       "type": "object",

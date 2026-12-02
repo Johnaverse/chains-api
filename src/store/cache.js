@@ -7,6 +7,7 @@ export const cachedData = {
   slip44: null,
   l2beat: null,
   defillama: null,
+  web3icons: null,
   indexed: null,
   lastUpdated: null,
   rpcHealth: {},
@@ -23,6 +24,7 @@ export function applyDataToCache(data) {
   cachedData.slip44 = data.slip44 === undefined ? {} : data.slip44;
   cachedData.l2beat = data.l2beat ?? null;
   cachedData.defillama = data.defillama ?? null;
+  cachedData.web3icons = data.web3icons ?? null;
   cachedData.indexed = data.indexed ?? null;
   cachedData.lastUpdated = data.lastUpdated ?? null;
   cachedData.rpcHealth = data.rpcHealth ?? {};

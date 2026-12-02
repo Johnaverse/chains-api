@@ -368,7 +368,10 @@ function renderProfileHero(hero, c) {
     if (c.forumUrl) links.push(extLink(c.forumUrl, 'Forum'));
     // Native append() writes a null as the text "null", unlike el(): leave the absent ones out.
     hero.append(...[
-        el('h2', { class: 'pf-title', text: name }),
+        el('h2', { class: 'pf-title title-with-icon' }, [
+            typeof chainIcon === 'function' ? chainIcon(c.icon ? c : state.byId.get(c.chainId), { large: true }) : null,
+            el('span', { text: name })
+        ]),
         badges,
         facts.length ? el('p', { class: 'pf-facts mono', text: facts.join(' · ') }) : null,
         links.length ? el('div', { class: 'pf-links' }, links) : null

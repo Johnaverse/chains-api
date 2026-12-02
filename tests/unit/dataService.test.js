@@ -28,6 +28,9 @@ vi.mock('../../config.js', () => ({
 vi.mock('../../src/sources/defillama.js', () => ({
   fetchDefiLlama: vi.fn(async () => null)
 }));
+vi.mock('../../src/sources/web3icons.js', () => ({
+  fetchWeb3Icons: vi.fn(async () => null)
+}));
 
 // The checked-in research dataset would stamp real chain ids (1, 137, …) with 'research';
 // these tests pin the source lists the five fetched sources produce.

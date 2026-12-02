@@ -40,6 +40,7 @@ function transformChain(chain) {
   if (chain.bridges) transformedChain.bridges = chain.bridges;
   if (chain.l2Beat) transformedChain.l2Beat = chain.l2Beat;
   if (chain.defillama) transformedChain.defillama = chain.defillama;
+  if (chain.icon) transformedChain.icon = chain.icon;
   if (chain.forumUrl) transformedChain.forumUrl = chain.forumUrl;
 
   return transformedChain;
