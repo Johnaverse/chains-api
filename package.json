@@ -1,6 +1,6 @@
 {
   "name": "chains-api",
-  "version": "1.7.110",
+  "version": "1.7.111",
   "description": "API query service for blockchain chain data from multiple sources",
   "main": "index.js",
   "type": "module",
@@ -69,6 +69,9 @@
     "vitest": "^5.1.1"
   },
   "overrides": {
-    "viem": "2.58.6"
+    "viem": {
+      ".": "2.58.6",
+      "ws": "$ws"
+    }
   }
 }
