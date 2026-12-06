@@ -57,7 +57,7 @@
     "fastify": "^5.12.8",
     "https-proxy-agent": "^9.1.0",
     "mariadb": "^3.5.4",
-    "pino": "^10.3.1",
+    "pino": "^10.4.0",
     "ws": "^8.23.0"
   },
   "devDependencies": {
