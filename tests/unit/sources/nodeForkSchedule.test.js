@@ -4,7 +4,7 @@ vi.mock('../../../rpcUtil.js', () => ({ jsonRpcCall: vi.fn() }));
 
 import { jsonRpcCall } from '../../../rpcUtil.js';
 import {
-  parseEthConfig, refreshNodeForkSchedule, nodeForkMentions, nodeForkScheduleVersion, nodeForkPairs, isScheduleTime, _resetNodeForkSchedulesForTests
+  parseEthConfig, parseArbos, arbosPrecompiles, refreshNodeForkSchedule, nodeForkMentions, nodeForkScheduleVersion, nodeForkPairs, isScheduleTime, _resetNodeForkSchedulesForTests
 } from '../../../src/sources/nodeForkSchedule.js';
 
 // BSC Chapel's answer on 2026-10-27: Pasteur active, Jenner (0xe660a57e) scheduled.
@@ -107,5 +107,120 @@ describe('node fork schedule (eth_config)', () => {
     expect(isScheduleTime(1438269973, NOW)).toBe(true);
     expect(isScheduleTime(1793241000, NOW)).toBe(true);
     expect(isScheduleTime(2524608000, NOW)).toBe(false);
+  });
+});
+
+describe('ArbOS scheduled upgrade (Arbitrum chains)', () => {
+  const word = (n) => BigInt(n).toString(16).padStart(64, '0');
+  const scheduled = (version, time) => `0x${word(version)}${word(time)}`;
+  const running = (version) => `0x${word(version + 55)}`;
+  // Arbitrum One's eth_config: every fork at genesis, the ArbOS precompiles listed.
+  const nitro = { current: { activationTime: 0, chainId: '0xa4b1', forkId: '0x92f58d00', precompiles: {
+    ArbOwnerPublic: '0x000000000000000000000000000000000000006b', ArbSys: '0x0000000000000000000000000000000000000064'
+  } }, next: null, last: null };
+  const AT = 1796040000; // 2026-11-30T12:00:00Z
+  const rpc = (answers) => jsonRpcCall.mockImplementation(async (url, method, { params } = {}) => {
+    const key = method === 'eth_call' ? `${method}:${params[0].to}:${params[0].data}` : method;
+    if (!(key in answers)) throw new Error(`unexpected ${key}`);
+    const a = answers[key];
+    if (a instanceof Error) throw a;
+    return a;
+  });
+  const OWNER = 'eth_call:0x000000000000000000000000000000000000006b:0x81ef944c';
+  const SYS = 'eth_call:0x0000000000000000000000000000000000000064:0x051038f2';
+
+  it('reads the version scheduled and the version running', () => {
+    expect(parseArbos(scheduled(61, AT), running(51))).toEqual({ version: 51, upgrade: { version: 61, activationTime: AT } });
+    expect(parseArbos(scheduled(0, 0), running(61))).toEqual({ version: 61, upgrade: null });
+    // A chain that is not Arbitrum has no code at the precompile.
+    expect(parseArbos('0x', null)).toBeNull();
+    expect(arbosPrecompiles(nitro)).toEqual({ owner: '0x000000000000000000000000000000000000006b', sys: '0x0000000000000000000000000000000000000064' });
+    expect(arbosPrecompiles({ current: { activationTime: 0, precompiles: { ECREC: '0x01' } } })).toBeNull();
+  });
+
+  it('asks the precompile eth_config lists, and serves the upgrade as a named fork', async () => {
+    rpc({ eth_config: nitro, [OWNER]: scheduled(61, AT), [SYS]: running(51) });
+    await refreshNodeForkSchedule(42161, ['https://a'], { now: NOW });
+    const [m] = nodeForkMentions({ now: NOW, nameOf: () => 'Arbitrum One' });
+    expect(m).toMatchObject({
+      id: `node:42161:arbos-61:${AT}`, feed: 'node', chains: [{ chainId: 42161 }], publishedAt: new Date(NOW).toISOString(),
+      enrichment: { class: 'planned_hard_fork', fork: { name: 'ArbOS 61', activationAt: '2026-11-30T12:00:00.000Z', state: 'scheduled' } }
+    });
+    expect(m.title).toContain('Arbitrum One: ArbOS 61 scheduled for');
+  });
+
+  it('keeps an upgrade once the chain runs it, when the node stops returning it', async () => {
+    rpc({ eth_config: nitro, [OWNER]: scheduled(61, AT), [SYS]: running(51) });
+    await refreshNodeForkSchedule(42161, ['https://a'], { now: NOW });
+    const later = Date.parse('2026-12-01T12:00:00Z');
+    rpc({ eth_config: nitro, [OWNER]: scheduled(0, 0), [SYS]: running(61) });
+    await refreshNodeForkSchedule(42161, ['https://a'], { now: later });
+    const [m] = nodeForkMentions({ now: later });
+    expect(m.enrichment.fork).toMatchObject({ name: 'ArbOS 61', state: 'completed' });
+    // Announced when first read, not at the later read.
+    expect(m.publishedAt).toBe(new Date(NOW).toISOString());
+    // Claimed completed when a read first showed the version running, so it outranks a
+    // feed's scheduled claim made in between.
+    expect(m.enrichment.observedAt).toBe(new Date(later).toISOString());
+    rpc({ eth_config: nitro, [OWNER]: scheduled(0, 0), [SYS]: running(61) });
+    await refreshNodeForkSchedule(42161, ['https://a'], { now: later + 7 * 3600_000 });
+    expect(nodeForkMentions({ now: later + 7 * 3600_000 })[0].enrichment.observedAt).toBe(new Date(later).toISOString());
+  });
+
+  it('drops an upgrade the owner unscheduled before it ran', async () => {
+    rpc({ eth_config: nitro, [OWNER]: scheduled(61, AT), [SYS]: running(51) });
+    await refreshNodeForkSchedule(42161, ['https://a'], { now: NOW });
+    rpc({ eth_config: nitro, [OWNER]: scheduled(0, 0), [SYS]: running(51) });
+    await refreshNodeForkSchedule(42161, ['https://a'], { now: NOW + 7 * 3600_000 });
+    expect(nodeForkMentions({ now: NOW + 7 * 3600_000 })).toEqual([]);
+  });
+
+  it('keeps a known upgrade when the running version cannot be read', async () => {
+    rpc({ eth_config: nitro, [OWNER]: scheduled(61, AT), [SYS]: running(51) });
+    await refreshNodeForkSchedule(42161, ['https://a'], { now: NOW });
+    rpc({ eth_config: nitro, [OWNER]: scheduled(0, 0), [SYS]: new Error('rate limited') });
+    await refreshNodeForkSchedule(42161, ['https://a'], { now: NOW + 7 * 3600_000 });
+    expect(nodeForkMentions({ now: NOW + 7 * 3600_000 }).map((m) => m.enrichment.fork.name)).toEqual(['ArbOS 61']);
+  });
+
+  it('keeps a completed upgrade in the history when the next one is scheduled', async () => {
+    const t1 = Date.parse('2026-12-01T12:00:00Z');
+    const t2 = Date.parse('2026-12-02T12:00:00Z');
+    const NEXT = AT + 30 * 86400;
+    rpc({ eth_config: nitro, [OWNER]: scheduled(61, AT), [SYS]: running(51) });
+    await refreshNodeForkSchedule(42161, ['https://a'], { now: NOW });
+    rpc({ eth_config: nitro, [OWNER]: scheduled(0, 0), [SYS]: running(61) });
+    await refreshNodeForkSchedule(42161, ['https://a'], { now: t1 });
+    rpc({ eth_config: nitro, [OWNER]: scheduled(62, NEXT), [SYS]: running(61) });
+    await refreshNodeForkSchedule(42161, ['https://a'], { now: t2 });
+    expect(nodeForkMentions({ now: t2 }).map((m) => [m.enrichment.fork.name, m.enrichment.fork.state])).toEqual([
+      ['ArbOS 61', 'completed'], ['ArbOS 62', 'scheduled']
+    ]);
+  });
+
+  it('ignores an endpoint behind the tip that still runs an older version', async () => {
+    rpc({ eth_config: nitro, [OWNER]: scheduled(61, AT), [SYS]: running(51) });
+    await refreshNodeForkSchedule(42161, ['https://a'], { now: NOW });
+    const later = Date.parse('2026-12-01T12:00:00Z');
+    rpc({ eth_config: nitro, [OWNER]: scheduled(0, 0), [SYS]: running(61) });
+    await refreshNodeForkSchedule(42161, ['https://a'], { now: later });
+    rpc({ eth_config: nitro, [OWNER]: scheduled(0, 0), [SYS]: running(51) });
+    const lagging = await refreshNodeForkSchedule(42161, ['https://b'], { now: later + 7 * 3600_000 });
+    expect(lagging.arbos).toMatchObject({ version: 61, upgrades: [{ version: 61, completedAt: later }] });
+    expect(nodeForkMentions({ now: later + 7 * 3600_000 })[0].enrichment.fork.state).toBe('completed');
+  });
+
+  it('asks a node without eth_config at the fixed precompiles, for its own chain only', async () => {
+    rpc({ eth_config: new Error('method not found'), [OWNER]: scheduled(51, AT), [SYS]: running(40), eth_chainId: '0xa4b1' });
+    expect(await refreshNodeForkSchedule(42161, ['https://a'], { now: NOW })).toMatchObject({ arbos: { version: 40, upgrades: [{ version: 51, activationTime: AT }] } });
+    expect(nodeForkMentions({ now: NOW }).map((m) => m.enrichment.fork.name)).toEqual(['ArbOS 51']);
+    // The same answer from an endpoint serving another chain is not this chain's.
+    expect(await refreshNodeForkSchedule(42170, ['https://a'], { now: NOW })).toMatchObject({ unsupported: true });
+  });
+
+  it('does not ask a chain that is not Arbitrum for ArbOS', async () => {
+    jsonRpcCall.mockResolvedValueOnce(chapel);
+    await refreshNodeForkSchedule(97, ['https://b'], { now: NOW });
+    expect(jsonRpcCall).toHaveBeenCalledTimes(1);
   });
 });

@@ -15,6 +15,13 @@ import { NODE_FORK_SCHEDULE_REFRESH_MS, NODE_FORK_SCHEDULE_RETRY_MS, NODE_FORK_S
  * NODE_FORK_SCHEDULE_MAX_URLS working endpoints are tried, and a chain where none answers waits
  * NODE_FORK_SCHEDULE_RETRY_MS. An answer for another chain id is a misconfigured or
  * misattributed endpoint, never this chain's schedule.
+ *
+ * Arbitrum chains (Nitro) answer `eth_config` with every fork at genesis: an ArbOS upgrade is
+ * not in the chain config but scheduled on chain, by the chain owner, in ArbOS state. Their
+ * answer lists the ArbOS precompiles, and ArbOwnerPublic.getScheduledUpgrade() returns the
+ * version and the time it activates; ArbSys.arbOSVersion() the version running. Nitro releases
+ * without `eth_config` are asked at the protocol's fixed precompile addresses, an answer taken
+ * only from an endpoint whose eth_chainId is this chain's.
  */
 
 
@@ -52,6 +59,80 @@ export function parseEthConfig(result, chainId) {
   return { current, next: forkOf(result.next, chainId), last: forkOf(result.last, chainId) };
 }
 
+// Fixed by the Nitro protocol, for nodes that predate eth_config: ArbOwnerPublic and ArbSys.
+const ARB_OWNER_PUBLIC = '0x000000000000000000000000000000000000006b';
+const ARB_SYS = '0x0000000000000000000000000000000000000064';
+// getScheduledUpgrade() returns (uint64 arbosVersion, uint64 scheduledForTimestamp).
+const GET_SCHEDULED_UPGRADE = '0x81ef944c';
+// arbOSVersion() returns 55 + the ArbOS version (Nitro started at 56 = ArbOS 1).
+const ARBOS_VERSION = '0x051038f2';
+const ARBOS_VERSION_OFFSET = 55;
+
+const ADDRESS = /^0x[0-9a-f]{40}$/i;
+
+/** The ArbOS precompiles an `eth_config` answer lists, or null for a chain that is not Arbitrum. */
+export function arbosPrecompiles(result) {
+  const listed = result?.current?.precompiles;
+  if (!listed || typeof listed !== 'object' || !ADDRESS.test(listed.ArbOwnerPublic ?? '')) return null;
+  return { owner: listed.ArbOwnerPublic.toLowerCase(), sys: ADDRESS.test(listed.ArbSys ?? '') ? listed.ArbSys.toLowerCase() : ARB_SYS };
+}
+
+/** Decodes the uint256 words of an eth_call result, or null when it is not `count` of them. */
+function words(hex, count) {
+  if (typeof hex !== 'string' || !/^0x[0-9a-f]*$/i.test(hex) || hex.length < 2 + 64 * count) return null;
+  return Array.from({ length: count }, (_, i) => Number(BigInt(`0x${hex.slice(2 + 64 * i, 66 + 64 * i)}`)));
+}
+
+/** The ArbOS state an endpoint reports: the version running and the upgrade scheduled, if any. */
+export function parseArbos(scheduled, running) {
+  const upgrade = words(scheduled, 2);
+  if (!upgrade) return null;
+  const [version, time] = upgrade;
+  const current = words(running, 1)?.[0];
+  return {
+    version: Number.isSafeInteger(current) && current > ARBOS_VERSION_OFFSET ? current - ARBOS_VERSION_OFFSET : null,
+    // (0, 0) when nothing is scheduled; a time a Date cannot hold is not one.
+    upgrade: version > 0 && Number.isSafeInteger(time) && time > 0 && time * 1000 <= 8.64e15 ? { version, activationTime: time } : null
+  };
+}
+
+async function readArbos(url, { owner, sys }) {
+  const call = (to, data) => jsonRpcCall(url, 'eth_call', { params: [{ to, data }, 'latest'], timeoutMs: RPC_CHECK_TIMEOUT_MS });
+  const scheduled = await call(owner, GET_SCHEDULED_UPGRADE);
+  if (!words(scheduled, 2)) return null;
+  return parseArbos(scheduled, await call(sys, ARBOS_VERSION).catch(() => null));
+}
+
+// Upgrades kept per chain: its ArbOS history as the node schedule saw it.
+const ARBOS_HISTORY = 10;
+
+/**
+ * The ArbOS upgrades to keep, each `{ version, activationTime, since }`. Nitro stops returning
+ * an upgrade once the chain runs its version, so every upgrade read is kept as the chain's
+ * history; one still ahead of the running version is dropped only when a read with the running
+ * version known no longer returns it (unscheduled, or replaced by a new time).
+ */
+function mergeArbos(known, read, now) {
+  if (!read) return known ?? null;
+  // The running version never goes back: a lower one is an endpoint behind the chain's tip,
+  // whose view says nothing about what was scheduled or run since.
+  if (read.version != null && known?.version != null && read.version < known.version) return known;
+  const running = read.version ?? known?.version ?? null;
+  const upgrades = (known?.upgrades ?? []).filter((u) => {
+    if (read.upgrade && u.version === read.upgrade.version && u.activationTime === read.upgrade.activationTime) return true;
+    // Not yet run and not what the node now schedules: gone, when the read says what runs. One
+    // a read has seen run stays.
+    return read.version == null || u.completedAt != null || u.version <= read.version;
+  });
+  if (read.upgrade && !upgrades.some((u) => u.version === read.upgrade.version && u.activationTime === read.upgrade.activationTime)) {
+    upgrades.push({ ...read.upgrade, since: now });
+  }
+  // When a read first showed the chain running the version: the time of the completed claim.
+  const done = upgrades.map((u) => (u.completedAt == null && read.version != null && read.version >= u.version ? { ...u, completedAt: now } : u));
+  done.sort((x, y) => x.activationTime - y.activationTime);
+  return { version: running, upgrades: done.slice(-ARBOS_HISTORY) };
+}
+
 /**
  * Re-read one chain's schedule when it is due. `urls`: endpoints the refresher just found
  * serving blocks. Fire-and-forget from the refresher; never throws.
@@ -62,21 +143,28 @@ export async function refreshNodeForkSchedule(chainId, urls, { now = Date.now() 
   if ((known && now - known.checkedAt < wait) || inFlight.has(chainId) || !urls?.length) return known ?? null;
   inFlight.add(chainId);
   try {
-    for (const url of urls.slice(0, NODE_FORK_SCHEDULE_MAX_URLS)) {
+    const tried = urls.slice(0, NODE_FORK_SCHEDULE_MAX_URLS);
+    for (const url of tried) {
+      let result;
       let schedule = null;
       try {
-        schedule = parseEthConfig(await jsonRpcCall(url, 'eth_config', { timeoutMs: RPC_CHECK_TIMEOUT_MS }), chainId);
+        result = await jsonRpcCall(url, 'eth_config', { timeoutMs: RPC_CHECK_TIMEOUT_MS });
+        schedule = parseEthConfig(result, chainId);
       } catch {
         continue;
       }
       if (!schedule) continue;
-      const changed = JSON.stringify([known?.current, known?.next, known?.last]) !== JSON.stringify([schedule.current, schedule.next, schedule.last]);
-      // Since when this exact next fork has been seen: when the schedule became known.
-      const nextSince = known?.next?.forkId && known.next.forkId === schedule.next?.forkId ? known.nextSince : now;
-      const entry = { checkedAt: now, url, ...schedule, nextSince };
-      schedules.set(chainId, entry);
-      if (changed) version += 1;
-      return entry;
+      const precompiles = arbosPrecompiles(result);
+      const arbos = precompiles ? mergeArbos(known?.arbos, await readArbos(url, precompiles).catch(() => null), now) : null;
+      return store(chainId, known, { url, ...schedule, arbos }, now);
+    }
+    // No eth_config: a Nitro release older than it still answers at the fixed precompiles.
+    for (const url of tried) {
+      const read = await readArbos(url, { owner: ARB_OWNER_PUBLIC, sys: ARB_SYS }).catch(() => null);
+      if (!read) continue;
+      const id = await jsonRpcCall(url, 'eth_chainId', { timeoutMs: RPC_CHECK_TIMEOUT_MS }).catch(() => null);
+      if (typeof id !== 'string' || Number.parseInt(id, 16) !== chainId) continue;
+      return store(chainId, known, { url, current: null, next: null, last: null, arbos: mergeArbos(known?.arbos, read, now) }, now);
     }
     // None answered: keep a schedule read before (an endpoint may have gone), retry later.
     schedules.set(chainId, known && !known.unsupported ? { ...known, checkedAt: now } : { checkedAt: now, unsupported: true });
@@ -84,6 +172,18 @@ export async function refreshNodeForkSchedule(chainId, urls, { now = Date.now() 
   } finally {
     inFlight.delete(chainId);
   }
+}
+
+function store(chainId, known, read, now) {
+  const { url, current, next, last, arbos } = read;
+  const changed = JSON.stringify([known?.current, known?.next, known?.last, known?.arbos?.version, known?.arbos?.upgrades])
+    !== JSON.stringify([current, next, last, arbos?.version, arbos?.upgrades]);
+  // Since when this exact next fork has been seen: when the schedule became known.
+  const nextSince = known?.next?.forkId && known.next.forkId === next?.forkId ? known.nextSince : now;
+  const entry = { checkedAt: now, url, current, next, last, nextSince, ...(arbos ? { arbos } : {}) };
+  schedules.set(chainId, entry);
+  if (changed) version += 1;
+  return entry;
 }
 
 /** Changes whenever a schedule changes: part of the fork memo key. */
@@ -155,8 +255,48 @@ export function nodeForkMentions({ now = Date.now(), nameOf = () => null, source
       });
     }
     mentions.push(...sourceMentions(chainId, sources, { now, chain: nameOf(chainId) ?? `chain ${chainId}` }));
+    for (const upgrade of s.arbos?.upgrades ?? []) {
+      const arbos = arbosMention(chainId, s, upgrade, { now, chain: nameOf(chainId) ?? `chain ${chainId}` });
+      if (arbos) mentions.push(arbos);
+    }
   }
   return mentions;
+}
+
+/**
+ * The ArbOS upgrade the chain scheduled on chain, named by its version: activated once the
+ * chain runs that version, scheduled until then (a passed time with the old version still
+ * running is a chain that has not yet made the block).
+ */
+function arbosMention(chainId, s, upgrade, { now, chain }) {
+  if (!isScheduleTime(upgrade.activationTime, now)) return null;
+  const at = new Date(upgrade.activationTime * 1000).toISOString();
+  const done = s.arbos.version != null && s.arbos.version >= upgrade.version;
+  const name = `ArbOS ${upgrade.version}`;
+  const announcedAt = new Date(upgrade.since ?? s.checkedAt).toISOString();
+  // The claim's time for "newest wins" (observedAtOf): when the node last changed what it says
+  // about this upgrade — first scheduled, then first seen run.
+  const observedAt = new Date(done && upgrade.completedAt != null ? upgrade.completedAt : upgrade.since ?? s.checkedAt).toISOString();
+  return {
+    id: `node:${chainId}:arbos-${upgrade.version}:${upgrade.activationTime}`,
+    feed: 'node',
+    title: `${chain}: ${name} ${done ? 'active since' : 'scheduled for'} ${at} (ArbOwnerPublic.getScheduledUpgrade)`,
+    url: null,
+    publishedAt: announcedAt,
+    updatedAt: new Date(s.checkedAt).toISOString(),
+    status: null,
+    chains: [{ chainId }],
+    statusPage: { id: 'node:arbos', name: 'ArbOS scheduled upgrade (ArbOwnerPublic)', kind: 'node' },
+    weight: null,
+    enrichment: {
+      class: 'planned_hard_fork',
+      createdAt: announcedAt,
+      observedAt,
+      affectedChains: [],
+      chains: [chainId],
+      fork: { name, network: null, activationAt: at, activationBlock: null, state: done ? 'completed' : 'scheduled' }
+    }
+  };
 }
 
 /**
