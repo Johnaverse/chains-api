@@ -27520,11 +27520,11 @@
           "url": "https://github.com/Jouleverse/jouleverse",
           "repo": "Jouleverse/jouleverse",
           "kind": "node",
-          "kindLabel": "node client source (chain config)",
+          "kindLabel": "node client source (geth fork; chain 3666 configured by the jouleverse-node genesis)",
           "status": "checked",
           "audit": "confirmed",
           "evidence": [
-            "https://github.com/Jouleverse/jouleverse/blob/master/params/config.go"
+            "https://github.com/Jouleverse/jouleverse-node/blob/main/init/genesis-mainnet.json"
           ]
         },
         {
