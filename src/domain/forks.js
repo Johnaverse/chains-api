@@ -677,7 +677,9 @@ function mergeSameChainNames(groups, chainIdsFor) {
 function sameSchedule(a, b) {
   const onlyThere = e => e.group.members.every(m => m.placedByRepository || !m.chainIds.length || (m.chainIds.length === 1 && m.chainIds[0] === e.chainId));
   if (onlyThere(a) && onlyThere(b)) return true;
-  const effective = members => {
+  // Provider windows are left out, as buildForks leaves them out of the entry's date.
+  const effective = all => {
+    const members = all.filter(m => !isProviderWindow(m.event));
     const best = bestActivation(members.map(m => ({ ...resolveForkActivation(m.fork, null), rank: sourceRank(m.event), observedAt: m.observedAt })));
     return best ? `${best.at}|${best.block ?? ''}` : null;
   };

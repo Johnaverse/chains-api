@@ -487,9 +487,22 @@ describe('forks across status, forum and news feeds', () => {
       mention('b1', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: '2026-12-15T16:00:01Z', chainIds: [11155420, 1301] }, { ...opts, publishedAt: '2026-11-02T00:00:00Z' }),
       mention('b2', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: '2026-12-10T16:00:01Z', chainIds: [11155420, 1301] }, { ...opts, publishedAt: '2026-11-10T00:00:00Z' })
     ];
-    const out = await buildForks(events, { chainIdsFor, now: NOW });
+    const out = await buildForks(events, { chainIdsFor, now: Date.parse('2026-12-01T00:00:00Z') });
     expect(out).toHaveLength(2);
     expect(new Set(out.map(f => f.activationAt)).size).toBe(2);
+  });
+
+  it('compares the schedules the entries show, without provider windows', async () => {
+    // A provider's window for 15 December must not make OP Sepolia's 10 December look like the
+    // multi-chain spelling's 15 December.
+    const chainIdsFor = (scope) => ({ 'op sepolia': [11155420], 'op sepolia testnet': [11155420] }[scope] ?? []);
+    const events = [
+      mention('a1', 'release', { name: 'Lagoon', network: 'OP Sepolia', activationAt: '2026-12-10T16:00:01Z', chainIds: [11155420] }, { page: 'github:ethereum-optimism/optimism', publishedAt: '2026-11-01T00:00:00Z' }),
+      mention('a2', 'status', { name: 'Lagoon', network: 'OP Sepolia', activationAt: '2026-12-15T16:00:01Z' }, { kind: 'rpc-provider', publishedAt: '2026-11-20T00:00:00Z' }),
+      mention('b1', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: '2026-12-15T16:00:01Z', chainIds: [11155420, 1301] }, { page: 'github:op-rs/kona', publishedAt: '2026-11-02T00:00:00Z' })
+    ];
+    const out = await buildForks(events, { chainIdsFor, now: Date.parse('2026-12-01T00:00:00Z') });
+    expect(out).toHaveLength(2);
   });
 
   it('leaves unnamed notices under their own spelling to find the named fork', async () => {
