@@ -366,6 +366,33 @@ describe('forks across status, forum and news feeds', () => {
     enrichment: { affectedChains, fork: fork(f) }
   });
 
+  it('lists one fork once when two spellings of its network resolve to the same chain', async () => {
+    // Lagoon was listed under "op sepolia" and again under "op sepolia testnet".
+    const at = '2026-12-10T16:00:01Z';
+    const chainIdsFor = (scope) => ({ 'op sepolia': [11155420], 'op sepolia testnet': [11155420], 'base sepolia': [84532], op: [10, 54] }[scope] ?? []);
+    const events = [
+      mention('a', 'status', { name: 'Lagoon', network: 'OP Sepolia', activationAt: at, state: 'scheduled' }),
+      mention('b', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: at, state: 'scheduled' }),
+      mention('c', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: at, state: 'scheduled' }),
+      mention('d', 'release', { name: 'Lagoon', network: 'Base Sepolia', activationAt: at, state: 'scheduled' })
+    ];
+    const out = await buildForks(events, { chainIdsFor, now: NOW });
+    expect(out.map(f => f.network).sort()).toEqual(['base sepolia', 'op sepolia testnet']);
+    expect(out.find(f => f.network === 'op sepolia testnet').events).toHaveLength(3);
+  });
+
+  it('keeps spellings apart when a name resolves to several chains or none', async () => {
+    const chainIdsFor = (scope) => ({ op: [10, 54], 'op mainnet': [10, 54] }[scope] ?? []);
+    const events = [
+      mention('a', 'release', { name: 'Lagoon', network: 'OP' }),
+      mention('b', 'release', { name: 'Lagoon', network: 'OP Mainnet' }),
+      mention('c', 'forum', { name: 'Lagoon', network: 'Optimism Superchain' }),
+      mention('d', 'forum', { name: 'Lagoon', network: 'Superchain' })
+    ];
+    const out = await buildForks(events, { chainIdsFor, now: NOW });
+    expect(out.length).toBeGreaterThanOrEqual(3);
+  });
+
   it('treats "Glamsterdam", "the Glamsterdam upgrade" and "Glamsterdam hard fork" as one name', () => {
     expect(forkIdentity('the Glamsterdam upgrade')).toBe('glamsterdam');
     expect(forkIdentity('Glamsterdam hard fork')).toBe('glamsterdam');

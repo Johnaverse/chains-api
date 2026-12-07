@@ -620,6 +620,31 @@ function mergeChainScopes(groups, chainIdsFor) {
 }
 
 /**
+ * Two spellings of one network are one fork: Lagoon was listed under "op sepolia" and again
+ * under "op sepolia testnet", and under "soneium minato" and "soneium testnet minato", each pair
+ * the same chain and the same activation second. Name-scoped groups of one fork identity whose
+ * networks resolve to the same single chain merge into the one with the most mentions. A name
+ * resolving to several chains, or to none, says nothing about which spelling it is.
+ */
+function mergeSameChainNames(groups, chainIdsFor) {
+  if (!chainIdsFor) return;
+  const byChain = new Map();
+  for (const group of [...groups.values()]) {
+    if (group.scope === 'unscoped' || group.scope.startsWith('chain:')) continue;
+    const ids = chainIdsFor(group.scope) ?? [];
+    if (ids.length !== 1) continue;
+    const id = `${group.kind}:${group.ident}:${ids[0]}`;
+    if (!byChain.has(id)) byChain.set(id, []);
+    byChain.get(id).push(group);
+  }
+  for (const same of byChain.values()) {
+    if (same.length < 2) continue;
+    const [target, ...rest] = [...same].sort((a, b) => (b.members.length - a.members.length) || a.key.localeCompare(b.key));
+    for (const group of rest) mergeInto(groups, target, group);
+  }
+}
+
+/**
  * A named mention with no network identity at all (`unscoped`) is the same fork as the one
  * group carrying that name under a network — "Glamsterdam" from an outlet that named no chain
  * otherwise stood as its own entry beside Ethereum's. Two or more candidates stay apart: the
@@ -1045,6 +1070,7 @@ export async function buildForks(events = [], { tipFor = null, chainIdsFor = nul
   }
 
   mergeChainScopes(groups, chainIdsFor);
+  mergeSameChainNames(groups, chainIdsFor);
   mergeUnscoped(groups);
   clusterUnnamed(groups);
   collapseIdentical(groups);
