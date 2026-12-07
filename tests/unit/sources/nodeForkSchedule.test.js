@@ -159,6 +159,12 @@ describe('ArbOS scheduled upgrade (Arbitrum chains)', () => {
     expect(m.enrichment.fork).toMatchObject({ name: 'ArbOS 61', state: 'completed' });
     // Announced when first read, not at the later read.
     expect(m.publishedAt).toBe(new Date(NOW).toISOString());
+    // Claimed completed when a read first showed the version running, so it outranks a
+    // feed's scheduled claim made in between.
+    expect(m.enrichment.observedAt).toBe(new Date(later).toISOString());
+    rpc({ eth_config: nitro, [OWNER]: scheduled(0, 0), [SYS]: running(61) });
+    await refreshNodeForkSchedule(42161, ['https://a'], { now: later + 7 * 3600_000 });
+    expect(nodeForkMentions({ now: later + 7 * 3600_000 })[0].enrichment.observedAt).toBe(new Date(later).toISOString());
   });
 
   it('drops an upgrade the owner unscheduled before it ran', async () => {

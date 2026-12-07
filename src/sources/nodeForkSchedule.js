@@ -123,8 +123,10 @@ function mergeArbos(known, read, now) {
   if (read.upgrade && !upgrades.some((u) => u.version === read.upgrade.version && u.activationTime === read.upgrade.activationTime)) {
     upgrades.push({ ...read.upgrade, since: now });
   }
-  upgrades.sort((x, y) => x.activationTime - y.activationTime);
-  return { version: running, upgrades: upgrades.slice(-ARBOS_HISTORY) };
+  // When a read first showed the chain running the version: the time of the completed claim.
+  const done = upgrades.map((u) => (u.completedAt == null && read.version != null && read.version >= u.version ? { ...u, completedAt: now } : u));
+  done.sort((x, y) => x.activationTime - y.activationTime);
+  return { version: running, upgrades: done.slice(-ARBOS_HISTORY) };
 }
 
 /**
@@ -268,6 +270,9 @@ function arbosMention(chainId, s, upgrade, { now, chain }) {
   const done = s.arbos.version != null && s.arbos.version >= upgrade.version;
   const name = `ArbOS ${upgrade.version}`;
   const announcedAt = new Date(upgrade.since ?? s.checkedAt).toISOString();
+  // The claim's time for "newest wins" (observedAtOf): when the node last changed what it says
+  // about this upgrade — first scheduled, then first seen run.
+  const observedAt = new Date(done && upgrade.completedAt != null ? upgrade.completedAt : upgrade.since ?? s.checkedAt).toISOString();
   return {
     id: `node:${chainId}:arbos-${upgrade.version}:${upgrade.activationTime}`,
     feed: 'node',
@@ -282,6 +287,7 @@ function arbosMention(chainId, s, upgrade, { now, chain }) {
     enrichment: {
       class: 'planned_hard_fork',
       createdAt: announcedAt,
+      observedAt,
       affectedChains: [],
       chains: [chainId],
       fork: { name, network: null, activationAt: at, activationBlock: null, state: done ? 'completed' : 'scheduled' }
