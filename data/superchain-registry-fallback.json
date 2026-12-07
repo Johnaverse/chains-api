@@ -1,0 +1,276 @@
+{
+  "fetchedAt": "2026-12-07T20:07:55.044Z",
+  "source": "https://raw.githubusercontent.com/ethereum-optimism/superchain-registry/main/chainList.json",
+  "chains": [
+    {
+      "chainId": 10,
+      "identifier": "mainnet/op",
+      "name": "OP Mainnet"
+    },
+    {
+      "chainId": 130,
+      "identifier": "mainnet/unichain",
+      "name": "Unichain"
+    },
+    {
+      "chainId": 177,
+      "identifier": "mainnet/hashkeychain",
+      "name": "HashKey Chain"
+    },
+    {
+      "chainId": 183,
+      "identifier": "mainnet/ethernity",
+      "name": "Ethernity"
+    },
+    {
+      "chainId": 252,
+      "identifier": "mainnet/fraxtal",
+      "name": "Fraxtal"
+    },
+    {
+      "chainId": 254,
+      "identifier": "mainnet/swan",
+      "name": "Swan Chain Mainnet"
+    },
+    {
+      "chainId": 288,
+      "identifier": "mainnet/boba",
+      "name": "Boba Mainnet"
+    },
+    {
+      "chainId": 291,
+      "identifier": "mainnet/orderly",
+      "name": "Orderly Mainnet"
+    },
+    {
+      "chainId": 360,
+      "identifier": "mainnet/shape",
+      "name": "Shape"
+    },
+    {
+      "chainId": 480,
+      "identifier": "mainnet/worldchain",
+      "name": "World Chain"
+    },
+    {
+      "chainId": 624,
+      "identifier": "mainnet/tbn",
+      "name": "Binary Mainnet"
+    },
+    {
+      "chainId": 625,
+      "identifier": "sepolia/tbn",
+      "name": "Binary Sepolia"
+    },
+    {
+      "chainId": 863,
+      "identifier": "sepolia/radius_testnet",
+      "name": "Radius testnet"
+    },
+    {
+      "chainId": 919,
+      "identifier": "sepolia/mode",
+      "name": "Mode Testnet"
+    },
+    {
+      "chainId": 957,
+      "identifier": "mainnet/lyra",
+      "name": "Lyra Chain"
+    },
+    {
+      "chainId": 1301,
+      "identifier": "sepolia/unichain",
+      "name": "Unichain Sepolia Testnet"
+    },
+    {
+      "chainId": 1740,
+      "identifier": "sepolia/metal",
+      "name": "Metal L2 Testnet"
+    },
+    {
+      "chainId": 1750,
+      "identifier": "mainnet/metal",
+      "name": "Metal L2"
+    },
+    {
+      "chainId": 1868,
+      "identifier": "mainnet/soneium",
+      "name": "Soneium"
+    },
+    {
+      "chainId": 1874,
+      "identifier": "sepolia/whitechain",
+      "name": "Whitechain Sepolia"
+    },
+    {
+      "chainId": 1875,
+      "identifier": "mainnet/whitechain",
+      "name": "Whitechain"
+    },
+    {
+      "chainId": 1946,
+      "identifier": "sepolia/soneium-minato",
+      "name": "Soneium Testnet Minato"
+    },
+    {
+      "chainId": 4801,
+      "identifier": "sepolia/worldchain",
+      "name": "World Chain Sepolia Testnet"
+    },
+    {
+      "chainId": 5371,
+      "identifier": "mainnet/settlus-mainnet",
+      "name": "Settlus Mainnet"
+    },
+    {
+      "chainId": 5373,
+      "identifier": "sepolia/settlus-sepolia",
+      "name": "Settlus Sepolia"
+    },
+    {
+      "chainId": 6805,
+      "identifier": "mainnet/race",
+      "name": "RACE Mainnet"
+    },
+    {
+      "chainId": 6806,
+      "identifier": "sepolia/race",
+      "name": "RACE Testnet"
+    },
+    {
+      "chainId": 7560,
+      "identifier": "mainnet/cyber",
+      "name": "Cyber Mainnet"
+    },
+    {
+      "chainId": 11011,
+      "identifier": "sepolia/shape",
+      "name": "Shape Sepolia Testnet"
+    },
+    {
+      "chainId": 16481,
+      "identifier": "sepolia/pivotal",
+      "name": "Pivotal Sepolia"
+    },
+    {
+      "chainId": 28882,
+      "identifier": "sepolia/boba",
+      "name": "Boba Sepolia Testnet"
+    },
+    {
+      "chainId": 33979,
+      "identifier": "mainnet/funki",
+      "name": "Funki"
+    },
+    {
+      "chainId": 34443,
+      "identifier": "mainnet/mode",
+      "name": "Mode"
+    },
+    {
+      "chainId": 42220,
+      "identifier": "mainnet/celo",
+      "name": "Celo"
+    },
+    {
+      "chainId": 57073,
+      "identifier": "mainnet/ink",
+      "name": "Ink"
+    },
+    {
+      "chainId": 60808,
+      "identifier": "mainnet/bob",
+      "name": "BOB"
+    },
+    {
+      "chainId": 91342,
+      "identifier": "sepolia/giwa",
+      "name": "GIWA Sepolia Testnet"
+    },
+    {
+      "chainId": 325000,
+      "identifier": "sepolia/camp",
+      "name": "Camp Network Testnet V2"
+    },
+    {
+      "chainId": 380929,
+      "identifier": "mainnet/silent-data-mainnet",
+      "name": "Silent Data Mainnet"
+    },
+    {
+      "chainId": 763373,
+      "identifier": "sepolia/ink",
+      "name": "Ink Sepolia"
+    },
+    {
+      "chainId": 3397901,
+      "identifier": "sepolia/funki",
+      "name": "Funki Sepolia Testnet"
+    },
+    {
+      "chainId": 7777777,
+      "identifier": "mainnet/zora",
+      "name": "Zora"
+    },
+    {
+      "chainId": 7849306,
+      "identifier": "sepolia/ozean",
+      "name": "Ozean Poseidon Testnet"
+    },
+    {
+      "chainId": 11142220,
+      "identifier": "sepolia/celo-sep",
+      "name": "Celo Sepolia Testnet"
+    },
+    {
+      "chainId": 11155420,
+      "identifier": "sepolia/op",
+      "name": "OP Sepolia Testnet"
+    },
+    {
+      "chainId": 111557560,
+      "identifier": "sepolia/cyber",
+      "name": "Cyber Testnet"
+    },
+    {
+      "chainId": 420130015,
+      "identifier": "sepolia-devnet-2/sepolia-devnet-2",
+      "name": "sepolia-devnet-2"
+    },
+    {
+      "chainId": 420130018,
+      "identifier": "sepolia-devnet-3/sepolia-devnet-3",
+      "name": "sepolia-devnet-3"
+    },
+    {
+      "chainId": 420130019,
+      "identifier": "sepolia-devnet-4-5/sepolia-devnet-4",
+      "name": "sepolia-devnet-4"
+    },
+    {
+      "chainId": 420130020,
+      "identifier": "sepolia-devnet-4-5/sepolia-devnet-5",
+      "name": "sepolia-devnet-5"
+    },
+    {
+      "chainId": 420130021,
+      "identifier": "sepolia-devnet-6/sepolia-devnet-6",
+      "name": "sepolia-devnet-6"
+    },
+    {
+      "chainId": 420130023,
+      "identifier": "sepolia-devnets/op-int-0",
+      "name": "op-int-0"
+    },
+    {
+      "chainId": 420130024,
+      "identifier": "sepolia-devnets/uni-int-0",
+      "name": "uni-int-0"
+    },
+    {
+      "chainId": 999999999,
+      "identifier": "sepolia/zora",
+      "name": "Zora Sepolia Testnet"
+    }
+  ]
+}

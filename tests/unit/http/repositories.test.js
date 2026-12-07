@@ -2,6 +2,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { buildApp } from '../../../index.js';
 import { aliasesOf, _resetRepositoriesForTests } from '../../../src/http/routes/repositories.js';
 import { cachedData } from '../../../src/store/cache.js';
+import { _setSuperchainChainsForTests, SUPERCHAIN_REGISTRY_REPO } from '../../../src/sources/superchainRegistry.js';
 
 // Static research data only, so the app is built without loading chain data.
 let app;
@@ -46,6 +47,24 @@ describe('GET /repositories', () => {
       expect(second.networks.find(n => n.chainId === 1).testnet).toBe(true);
     } finally {
       Object.assign(cachedData, saved);
+      _resetRepositoriesForTests();
+    }
+  });
+
+  it('links the OP superchain-registry to the chains it lists, and rebuilds when its list changes', async () => {
+    try {
+      _resetRepositoriesForTests();
+      _setSuperchainChainsForTests([{ name: 'OP Mainnet', identifier: 'mainnet/op', chainId: 10 }]);
+      const first = (await app.inject({ method: 'GET', url: '/repositories' })).json();
+      const op = first.networks.find(n => n.chainId === 10);
+      expect(op.repositories.filter(r => r.repo === SUPERCHAIN_REGISTRY_REPO)).toHaveLength(1);
+      expect(first.networks.find(n => n.chainId === 1).repositories.some(r => r.repo === SUPERCHAIN_REGISTRY_REPO)).toBe(false);
+      expect(first.count).toBe(first.networks.length);
+      _setSuperchainChainsForTests([{ name: 'OP Mainnet', identifier: 'mainnet/op', chainId: 10 }, { name: 'Base', identifier: 'mainnet/base', chainId: 8453 }]);
+      const second = (await app.inject({ method: 'GET', url: '/repositories' })).json();
+      expect(second.networks.find(n => n.chainId === 8453).repositories.some(r => r.repo === SUPERCHAIN_REGISTRY_REPO)).toBe(true);
+    } finally {
+      _setSuperchainChainsForTests([]);
       _resetRepositoriesForTests();
     }
   });

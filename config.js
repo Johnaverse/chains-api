@@ -127,6 +127,17 @@ export const WEB3ICONS_SVG_BASE_URL = parseStringEnv(
 );
 export const WEB3ICONS_FETCH_TIMEOUT_MS = parseIntEnv('WEB3ICONS_FETCH_TIMEOUT_MS', 15000);
 
+// OP superchain-registry: the chains it lists (chainList.json) each have a config file there
+// (`superchain/configs/<network>/<chain>.toml`) with their [hardforks] times, so the repository is
+// linked to them for chains-client-feed's fork-source search (src/sources/superchainRegistry.js).
+export const DATA_SOURCE_SUPERCHAIN_REGISTRY_CHAINLIST = parseStringEnv(
+  'DATA_SOURCE_SUPERCHAIN_REGISTRY_CHAINLIST',
+  'https://raw.githubusercontent.com/ethereum-optimism/superchain-registry/main/chainList.json'
+);
+export const SUPERCHAIN_REGISTRY_FETCH_TIMEOUT_MS = parseIntEnv('SUPERCHAIN_REGISTRY_FETCH_TIMEOUT_MS', 15000);
+// How often the chain list is read again (0 disables the timer; the snapshot is then served).
+export const SUPERCHAIN_REGISTRY_REFRESH_MS = parseIntEnv('SUPERCHAIN_REGISTRY_REFRESH_MS', 6 * 60 * 60 * 1000);
+
 // How long L2BEAT data may go without a successful refresh before /health
 // flags it stale. L2BEAT refreshes once per full rolling sweep
 // (CHAIN_REFRESHER_TICK_MS × chain count ≈ tens of minutes for ~3k chains),
