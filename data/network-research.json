@@ -2770,7 +2770,7 @@
       "family": "Japan Open Chain",
       "websiteCorrection": null,
       "coverage": "partial",
-      "auditStatus": "qualified",
+      "auditStatus": "corrected",
       "checkedAt": "2026-10-10T07:24:12.009Z",
       "repositories": [
         {
@@ -2798,11 +2798,12 @@
       ],
       "features": [
         {
-          "text": "Ethereum-compatible consortium public blockchain; official mainnet guide runs Geth with network ID 81.",
-          "status": "partial",
-          "audit": "qualified",
+          "text": "Japan Open Chain Mainnet chain 81 switched from Clique PoA to PoSA on November 27, 2026. A standalone Geth node cannot follow the post-fork chain; official guidance adds a consensus client, with Lighthouse tested and recommended.",
+          "status": "checked",
+          "audit": "confirmed",
           "evidence": [
-            "https://www.japanopenchain.org/en/docs/developer/connect-joc/mainnet/?type=mainnet"
+            "https://www.japanopenchain.org/en/docs/tokyo-hardfork/tokyo-hardfork-overview/",
+            "https://www.jbfd.org/en/news/joc-tokyo-hardfork-merge-complete"
           ]
         }
       ]
@@ -8414,7 +8415,7 @@
       "family": "ZKsync Era",
       "websiteCorrection": null,
       "coverage": "partial",
-      "auditStatus": "confirmed",
+      "auditStatus": "corrected",
       "checkedAt": "2026-10-10T07:42:51.249Z",
       "repositories": [
         {
@@ -8432,11 +8433,12 @@
       "papers": [],
       "features": [
         {
-          "text": "Official Era network configuration identifies Sepolia testnet chain ID 300 and ETH gas currency.",
+          "text": "Legacy ZKsync Era Sepolia Testnet chain 300 is deprecated. Project documentation schedules shutdown for December 11, 2026 and lists the separate 312 testnet as its replacement; this does not assert shutdown has already occurred.",
           "status": "checked",
           "audit": "confirmed",
           "evidence": [
-            "https://docs.zksync.io/zksync-network/zksync-era/network-details"
+            "https://docs.zksync.io/zksync-network/zksync-era/network-details",
+            "https://www.zksync.io/blog/zksync-era-testnet-chain-312"
           ]
         }
       ]
@@ -8627,6 +8629,40 @@
           "audit": "qualified",
           "evidence": [
             "https://omaxcoin.com/Omaxwhitepaper.pdf"
+          ]
+        }
+      ]
+    },
+    {
+      "chainId": 312,
+      "family": "ZKsync Era",
+      "websiteCorrection": null,
+      "coverage": "partial",
+      "auditStatus": "qualified",
+      "checkedAt": "2026-12-07T14:37:36Z",
+      "repositories": [
+        {
+          "url": "https://github.com/matter-labs/zksync-era",
+          "repo": "matter-labs/zksync-era",
+          "kind": "node",
+          "kindLabel": "External Node source and documentation",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://www.zksync.io/blog/zksync-era-testnet-chain-312",
+            "https://matter-labs.github.io/zksync-era/core/latest/guides/external-node/00_quick_start.html"
+          ]
+        }
+      ],
+      "papers": [],
+      "features": [
+        {
+          "text": "ZKsync Era Testnet chain 312 is a distinct replacement deployment on Ethereum Sepolia. Its chain ID and RPC differ from legacy chain 300; the mainnet (324) is unaffected.",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://docs.zksync.io/zksync-network/zksync-era/network-details",
+            "https://www.zksync.io/blog/zksync-era-testnet-chain-312"
           ]
         }
       ]
@@ -19909,17 +19945,17 @@
       "family": "Gravity Alpha",
       "websiteCorrection": null,
       "coverage": "partial",
-      "auditStatus": "qualified",
+      "auditStatus": "corrected",
       "checkedAt": "2026-10-10T07:41:06.950Z",
       "repositories": [],
       "papers": [],
       "features": [
         {
-          "text": "Legacy Alpha network is an Ethereum L2; project distinguishes its transition to the separate Gravity L1.",
-          "status": "partial",
-          "audit": "qualified",
+          "text": "Gravity Alpha Mainnet was a separate L2 and closed on November 1, 2026. It is not the successor Gravity L1 Mainnet.",
+          "status": "checked",
+          "audit": "confirmed",
           "evidence": [
-            "https://www.galxe.com/blog/gravity-alpha-mainnet-completing-the-transition-to-gravity-l1"
+            "https://help.galxe.com/en/articles/18568711-gravity-alpha-mainnet-has-closed-what-to-do-with-your-g-tokens"
           ]
         }
       ]
@@ -24680,6 +24716,26 @@
           "text": "Aeva design makes asset ownership, income and voting rights separate native protocol components.",
           "status": "partial",
           "audit": "qualified",
+          "evidence": [
+            "https://aevachain.org/blog/mainnet-live"
+          ]
+        }
+      ]
+    },
+    {
+      "chainId": 2383,
+      "family": "Aeva",
+      "websiteCorrection": null,
+      "coverage": "partial",
+      "auditStatus": "qualified",
+      "checkedAt": "2026-12-07T14:37:36Z",
+      "repositories": [],
+      "papers": [],
+      "features": [
+        {
+          "text": "Aeva mainnet uses protocol identifier aeva-1 and EVM chain ID 2383.",
+          "status": "checked",
+          "audit": "confirmed",
           "evidence": [
             "https://aevachain.org/blog/mainnet-live"
           ]
@@ -42191,6 +42247,26 @@
       "features": []
     },
     {
+      "chainId": 26800,
+      "family": "ANT CHAIN",
+      "websiteCorrection": null,
+      "coverage": "partial",
+      "auditStatus": "qualified",
+      "checkedAt": "2026-12-07T14:37:36Z",
+      "repositories": [],
+      "papers": [],
+      "features": [
+        {
+          "text": "Chain 26800 is ANT CHAIN Mainnet, an Arbitrum Orbit Layer 3. The project documents a single operator for the mainnet sequencer, batch poster and validator.",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://antchain.tech/docs/"
+          ]
+        }
+      ]
+    },
+    {
       "chainId": 26863,
       "family": "OasisChain",
       "websiteCorrection": null,
@@ -50161,6 +50237,26 @@
       ]
     },
     {
+      "chainId": 81630,
+      "family": "SteemVM",
+      "websiteCorrection": null,
+      "coverage": "partial",
+      "auditStatus": "qualified",
+      "checkedAt": "2026-12-07T14:37:36Z",
+      "repositories": [],
+      "papers": [],
+      "features": [
+        {
+          "text": "The project dashboard identifies SteemVM Manaslu as chain 81630 and documents its Steem bridge, validators and staking views.",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://svmapp.com/"
+          ]
+        }
+      ]
+    },
+    {
       "chainId": 81720,
       "family": "Quantum Chain",
       "websiteCorrection": null,
@@ -56970,6 +57066,27 @@
       ]
     },
     {
+      "chainId": 250611,
+      "family": "StreamChain",
+      "websiteCorrection": null,
+      "coverage": "partial",
+      "auditStatus": "qualified",
+      "checkedAt": "2026-12-07T14:38:11Z",
+      "repositories": [],
+      "papers": [],
+      "features": [
+        {
+          "text": "The project-domain RPC returned chain ID 250611 (0x3d2f3) to eth_chainId on December 7, 2026. This verifies endpoint identity at the time of the check, not sync health, architecture, or node hardware.",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://rpc.strmchain.com",
+            "https://chainid.network/chain/250611/"
+          ]
+        }
+      ]
+    },
+    {
       "chainId": 256256,
       "family": "Caduceus",
       "websiteCorrection": null,
@@ -57159,6 +57276,72 @@
       ],
       "papers": [],
       "features": []
+    },
+    {
+      "chainId": 274630,
+      "family": "BrainChain",
+      "websiteCorrection": null,
+      "coverage": "partial",
+      "auditStatus": "qualified",
+      "checkedAt": "2026-12-07T14:37:36Z",
+      "repositories": [
+        {
+          "url": "https://github.com/usebrainchain/brainchain",
+          "repo": "usebrainchain/brainchain",
+          "kind": "contracts",
+          "kindLabel": "Project contracts, not a node client",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/usebrainchain/brainchain"
+          ]
+        }
+      ],
+      "papers": [],
+      "features": [
+        {
+          "text": "BrainChain Testnet (chain 274630) is an Arbitrum Orbit rollup with ETH gas, settling to the corresponding Robinhood Chain environment.",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://docs.usebrainchain.com/network",
+            "https://github.com/usebrainchain/brainchain"
+          ]
+        }
+      ]
+    },
+    {
+      "chainId": 274663,
+      "family": "BrainChain",
+      "websiteCorrection": null,
+      "coverage": "partial",
+      "auditStatus": "qualified",
+      "checkedAt": "2026-12-07T14:37:36Z",
+      "repositories": [
+        {
+          "url": "https://github.com/usebrainchain/brainchain",
+          "repo": "usebrainchain/brainchain",
+          "kind": "contracts",
+          "kindLabel": "Project contracts, not a node client",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/usebrainchain/brainchain"
+          ]
+        }
+      ],
+      "papers": [],
+      "features": [
+        {
+          "text": "BrainChain Mainnet (chain 274663) is an Arbitrum Orbit rollup with ETH gas, settling to the corresponding Robinhood Chain environment.",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://docs.usebrainchain.com/network",
+            "https://github.com/usebrainchain/brainchain"
+          ]
+        }
+      ]
     },
     {
       "chainId": 278701,
@@ -58573,6 +58756,39 @@
       "features": []
     },
     {
+      "chainId": 482120,
+      "family": "Bitcoin Swap",
+      "websiteCorrection": null,
+      "coverage": "partial",
+      "auditStatus": "qualified",
+      "checkedAt": "2026-12-07T14:37:36Z",
+      "repositories": [
+        {
+          "url": "https://github.com/besu-eth/besu",
+          "repo": "besu-eth/besu",
+          "kind": "execution",
+          "kindLabel": "Upstream Besu client named by the deployment guide",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://docs.btcw.tech/run-a-node/"
+          ]
+        }
+      ],
+      "papers": [],
+      "features": [
+        {
+          "text": "Bitcoin Swap chain 482120 is an EVM network whose official full-node guide documents Hyperledger Besu and QBFT consensus.",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://docs.btcw.tech/",
+            "https://docs.btcw.tech/run-a-node/"
+          ]
+        }
+      ]
+    },
+    {
       "chainId": 484752,
       "family": "World Chain",
       "websiteCorrection": null,
@@ -58978,6 +59194,27 @@
       "repositories": [],
       "papers": [],
       "features": []
+    },
+    {
+      "chainId": 535600,
+      "family": "Supra",
+      "websiteCorrection": null,
+      "coverage": "partial",
+      "auditStatus": "qualified",
+      "checkedAt": "2026-12-07T14:37:36Z",
+      "repositories": [],
+      "papers": [],
+      "features": [
+        {
+          "text": "SupraEVM Devnet uses EVM chain ID 535600. Supra documents that its EVM and Move execution environments run on the same node and are separately addressed.",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://docs.supra.com/network/network-information",
+            "https://docs.supra.com/network/evm"
+          ]
+        }
+      ]
     },
     {
       "chainId": 541764,
@@ -63426,6 +63663,26 @@
       ]
     },
     {
+      "chainId": 5261646,
+      "family": "Pinch",
+      "websiteCorrection": null,
+      "coverage": "partial",
+      "auditStatus": "qualified",
+      "checkedAt": "2026-12-07T14:37:36Z",
+      "repositories": [],
+      "papers": [],
+      "features": [
+        {
+          "text": "Pinch Mainnet is chain 5261646. The project describes an independent Ethash proof-of-work network and publishes its modified node distribution.",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://pinch.network/"
+          ]
+        }
+      ]
+    },
+    {
       "chainId": 5318007,
       "family": "Reactive",
       "websiteCorrection": null,
@@ -66001,6 +66258,27 @@
       ]
     },
     {
+      "chainId": 20261118,
+      "family": "Incentium",
+      "websiteCorrection": null,
+      "coverage": "partial",
+      "auditStatus": "qualified",
+      "checkedAt": "2026-12-07T14:38:11Z",
+      "repositories": [],
+      "papers": [],
+      "features": [
+        {
+          "text": "The project-domain RPC returned chain ID 20261118 (0x13528fe) to eth_chainId on December 7, 2026. This verifies endpoint identity at the time of the check, not sync health, architecture, or node hardware.",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://evm-testnet.incentium.org",
+            "https://chainid.network/chain/20261118/"
+          ]
+        }
+      ]
+    },
+    {
       "chainId": 20482050,
       "family": "Hokum",
       "websiteCorrection": null,
@@ -66489,6 +66767,27 @@
       "repositories": [],
       "papers": [],
       "features": []
+    },
+    {
+      "chainId": 42424242,
+      "family": "GenLayer",
+      "websiteCorrection": null,
+      "coverage": "partial",
+      "auditStatus": "qualified",
+      "checkedAt": "2026-12-07T14:38:11Z",
+      "repositories": [],
+      "papers": [],
+      "features": [
+        {
+          "text": "The project-domain RPC returned chain ID 42424242 (0x28757b2) to eth_chainId on December 7, 2026. This verifies endpoint identity at the time of the check, not sync health, architecture, or node hardware.",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://rpc.chain.genlayer.com",
+            "https://chainid.network/chain/42424242/"
+          ]
+        }
+      ]
     },
     {
       "chainId": 43214913,
@@ -67225,6 +67524,40 @@
       ],
       "papers": [],
       "features": []
+    },
+    {
+      "chainId": 76857769,
+      "family": "Lumera",
+      "websiteCorrection": null,
+      "coverage": "partial",
+      "auditStatus": "qualified",
+      "checkedAt": "2026-12-07T14:37:36Z",
+      "repositories": [
+        {
+          "url": "https://github.com/LumeraProtocol/lumera",
+          "repo": "LumeraProtocol/lumera",
+          "kind": "node",
+          "kindLabel": "Lumera node implementation",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://www.lumera.io/lumera-is-now-evm-compatible",
+            "https://github.com/LumeraProtocol/lumera-networks"
+          ]
+        }
+      ],
+      "papers": [],
+      "features": [
+        {
+          "text": "Lumera activated native EVM capability on its existing Cosmos mainnet on November 19, 2026. The EVM interface has chain ID 76857769; the Cosmos network identifier is lumera-mainnet-1.",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://www.lumera.io/how-to-migrate-lumera-account-evm-mainnet",
+            "https://www.lumera.io/lumera-is-now-evm-compatible"
+          ]
+        }
+      ]
     },
     {
       "chainId": 77777777,
@@ -71278,6 +71611,27 @@
           "audit": "qualified",
           "evidence": [
             "https://github.com/deriwfi/deriw-chain/blob/deriw-master/docs/run-node.md"
+          ]
+        }
+      ]
+    },
+    {
+      "chainId": 60531373273,
+      "family": "Latheon",
+      "websiteCorrection": null,
+      "coverage": "partial",
+      "auditStatus": "qualified",
+      "checkedAt": "2026-12-07T14:38:11Z",
+      "repositories": [],
+      "papers": [],
+      "features": [
+        {
+          "text": "The project-domain RPC returned chain ID 60531373273 (0xe17f374d9) to eth_chainId on December 7, 2026. This verifies endpoint identity at the time of the check, not sync health, architecture, or node hardware.",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://rpc.testnet.latheon.xyz",
+            "https://chainid.network/chain/60531373273/"
           ]
         }
       ]

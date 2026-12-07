@@ -8111,7 +8111,7 @@
    "status": "not_found",
    "identityStatus": "qualified",
    "checkedAt": "2026-10-10T09:26:03.560547+00:00",
-   "notes": "No exact hardware quantities found; no Ethereum generic sizing imported. Mainnet and testnet upgrade phases differ.",
+   "notes": "Official post-fork guide now requires execution plus consensus clients (Geth and recommended Lighthouse). It does not establish exact numeric hardware requirements.",
    "sources": [
     {
      "url": "https://www.japanopenchain.org/en/docs/developer/connect-joc/mainnet/",
@@ -8130,6 +8130,11 @@
      "title": "Primary repository follow-through",
      "access": "read",
      "notes": "Upstream README rechecked; current mainnet hardware/support does not establish retired Rinkeby 4 or JOC 81. Chain-specific guidance takes precedence."
+    },
+    {
+     "url": "https://www.japanopenchain.org/en/docs/tokyo-hardfork/tokyo-hardfork-overview/",
+     "title": "Japan Open Chain post-Tokyo node configuration",
+     "access": "read"
     }
    ],
    "profiles": []
@@ -21045,6 +21050,11 @@
      "title": "Era network details",
      "access": "read",
      "notes": "Sepolia 300 confirmed."
+    },
+    {
+     "url": "https://docs.zksync.io/zksync-network/zksync-era/network-details",
+     "title": "ZKsync Era network status and replacement testnet",
+     "access": "read"
     }
    ],
    "profiles": [
@@ -21054,7 +21064,7 @@
      "level": "unspecified",
      "scope": "exact_network",
      "client": "ZKsync Era external node",
-     "deployment": "unknown",
+     "deployment": "deprecated",
      "verification": "confirmed",
      "notes": "Snapshot recovery and default history pruning. No storage medium specified. DB dump/full-history needs different sizing.",
      "verificationNotes": "ZKsync quick-start explicitly separates testnet 50 GB from mainnet 500 GB pruned storage and unpruned mainnet growth; 32 GB RAM and connection tiers match.",
@@ -21102,7 +21112,7 @@
      "role": "full_node",
      "level": "recommended",
      "scope": "exact_network",
-     "deployment": "unknown",
+     "deployment": "deprecated",
      "verification": "confirmed",
      "verificationNotes": "ZKsync quick-start explicitly separates testnet 50 GB from mainnet 500 GB pruned storage and unpruned mainnet growth; 32 GB RAM and connection tiers match. Client named next to the figures (2026-10-15 review).",
      "evidence": [
@@ -21122,7 +21132,8 @@
      "client": "ZKsync Era external node",
      "clientVersion": null
     }
-   ]
+   ],
+   "notes": "Deprecated legacy chain 300; ZKsync documents shutdown for December 11, 2026. Existing profiles are not guidance for the separate chain 312."
   },
   {
    "chainId": 301,
@@ -21268,6 +21279,27 @@
      "title": "Primary project/client lead",
      "access": "read",
      "notes": "Repository links PDF but PDF unavailable via normal/raw retrieval. OMAX blockchain repository read without hardware."
+    }
+   ],
+   "profiles": []
+  },
+  {
+   "chainId": 312,
+   "name": "ZKsync Era Testnet",
+   "status": "not_found",
+   "identityStatus": "confirmed",
+   "checkedAt": "2026-12-07T14:37:36Z",
+   "notes": "Project links the External Node guide. Did not establish a separately sourced sizing profile for chain 312; legacy chain 300 measurements were not transferred.",
+   "sources": [
+    {
+     "url": "https://docs.zksync.io/zksync-network/zksync-era/network-details",
+     "title": "Exact Era testnet and migration status",
+     "access": "read"
+    },
+    {
+     "url": "https://matter-labs.github.io/zksync-era/core/latest/guides/external-node/00_quick_start.html",
+     "title": "External Node guide",
+     "access": "read"
     }
    ],
    "profiles": []
@@ -47923,7 +47955,7 @@
    "status": "inaccessible",
    "identityStatus": "qualified",
    "checkedAt": "2026-10-10T09:52:36.739197+00:00",
-   "notes": "No readable Alpha hardware guide. Scheduled future shutdown is not treated as already completed. Replacement Gravity L1 and generic Nitro sizing not transferred.",
+   "notes": "Official operator confirms Gravity Alpha Mainnet closed November 1, 2026. No current node sizing profile; do not transfer Gravity L1 or generic Nitro requirements.",
    "sources": [
     {
      "url": "https://docs.gravity.xyz/network/run-a-gravity-alpha-mainnet-l2-node",
@@ -47960,6 +47992,11 @@
      "title": "Alpha transition notice",
      "access": "read",
      "notes": "July 22 2026 schedules conclusion November 1 2026; replacement L1 127001 distinct."
+    },
+    {
+     "url": "https://help.galxe.com/en/articles/18568711-gravity-alpha-mainnet-has-closed-what-to-do-with-your-g-tokens",
+     "title": "Official Gravity Alpha Mainnet closure",
+     "access": "read"
     }
    ],
    "profiles": []
@@ -159542,6 +159579,83 @@
    "profiles": []
   },
   {
+   "chainId": 274630,
+   "name": "BrainChain Testnet",
+   "status": "not_found",
+   "identityStatus": "confirmed",
+   "checkedAt": "2026-12-07T14:37:36Z",
+   "notes": "Mainnet watchtower guide is not a separate hardware measurement or requirement for chain 274630.",
+   "sources": [
+    {
+     "url": "https://docs.usebrainchain.com/network",
+     "title": "BrainChain Testnet exact network details",
+     "access": "read"
+    },
+    {
+     "url": "https://docs.usebrainchain.com/run-a-watchtower",
+     "title": "Mainnet watchtower guide; not applied to testnet",
+     "access": "read"
+    }
+   ],
+   "profiles": []
+  },
+  {
+   "chainId": 274663,
+   "name": "BrainChain Mainnet",
+   "status": "documented",
+   "identityStatus": "confirmed",
+   "checkedAt": "2026-12-07T14:37:36Z",
+   "notes": "Published sizing applies to a mainnet watchtower, not a sequencer, validator or archive RPC.",
+   "sources": [
+    {
+     "url": "https://docs.usebrainchain.com/network",
+     "title": "BrainChain exact mainnet network details",
+     "access": "read"
+    },
+    {
+     "url": "https://docs.usebrainchain.com/run-a-watchtower",
+     "title": "BrainChain Mainnet watchtower setup",
+     "access": "read"
+    }
+   ],
+   "profiles": [
+    {
+     "id": "brainchain-mainnet-watchtower",
+     "role": "other",
+     "level": "unspecified",
+     "scope": "exact_network",
+     "client": "BrainChain watchtower image",
+     "clientVersion": null,
+     "deployment": "current",
+     "verification": "confirmed",
+     "notes": "Watchtower verifies assertions using a Robinhood Chain RPC. Docker image is linux/amd64. This is not validator sizing.",
+     "verificationNotes": "Exact deployment and operator guide checked on December 7, 2026; these are published figures, not independently benchmarked.",
+     "evidence": [
+      "https://docs.usebrainchain.com/network",
+      "https://docs.usebrainchain.com/run-a-watchtower"
+     ],
+     "requirements": [
+      {
+       "component": "memory",
+       "metric": "capacity",
+       "value": 6,
+       "unit": "GB",
+       "qualifier": "as_stated",
+       "source": "https://docs.usebrainchain.com/run-a-watchtower"
+      },
+      {
+       "component": "storage",
+       "metric": "capacity",
+       "value": 20,
+       "unit": "GB",
+       "qualifier": "as_stated",
+       "source": "https://docs.usebrainchain.com/run-a-watchtower"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "chainId": 278701,
    "name": "Creator Chain Testnet",
    "status": "not_found",
@@ -164216,6 +164330,64 @@
     }
    ],
    "profiles": []
+  },
+  {
+   "chainId": 482120,
+   "name": "Bitcoin Swap",
+   "status": "documented",
+   "identityStatus": "confirmed",
+   "checkedAt": "2026-12-07T14:37:36Z",
+   "notes": "Project’s current full-node example only, not an archive forecast or validator minimum.",
+   "sources": [
+    {
+     "url": "https://docs.btcw.tech/run-a-node/",
+     "title": "Bitcoin Swap mainnet full-node setup",
+     "access": "read"
+    }
+   ],
+   "profiles": [
+    {
+     "id": "bitcoinswap-full-node-published-example",
+     "role": "full_node",
+     "level": "example",
+     "scope": "exact_network",
+     "client": "Hyperledger Besu",
+     "clientVersion": null,
+     "deployment": "current",
+     "verification": "confirmed",
+     "notes": "Operator guide example of sufficient capacity for the current dataset. Size will grow; no archive/validator sizing implied.",
+     "verificationNotes": "Exact deployment and operator guide checked on December 7, 2026; these are published figures, not independently benchmarked.",
+     "evidence": [
+      "https://docs.btcw.tech/run-a-node/"
+     ],
+     "requirements": [
+      {
+       "component": "cpu",
+       "metric": "vcpus",
+       "value": 2,
+       "unit": "vCPU",
+       "qualifier": "as_stated",
+       "source": "https://docs.btcw.tech/run-a-node/"
+      },
+      {
+       "component": "memory",
+       "metric": "capacity",
+       "value": 4,
+       "unit": "GB",
+       "qualifier": "as_stated",
+       "source": "https://docs.btcw.tech/run-a-node/"
+      },
+      {
+       "component": "storage",
+       "metric": "capacity",
+       "value": 20,
+       "unit": "GB",
+       "qualifier": "as_stated",
+       "source": "https://docs.btcw.tech/run-a-node/"
+      }
+     ]
+    }
+   ]
   },
   {
    "chainId": 484752,
