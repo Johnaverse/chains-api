@@ -198,6 +198,18 @@ describe('ArbOS scheduled upgrade (Arbitrum chains)', () => {
     ]);
   });
 
+  it('ignores an endpoint behind the tip that still runs an older version', async () => {
+    rpc({ eth_config: nitro, [OWNER]: scheduled(61, AT), [SYS]: running(51) });
+    await refreshNodeForkSchedule(42161, ['https://a'], { now: NOW });
+    const later = Date.parse('2026-12-01T12:00:00Z');
+    rpc({ eth_config: nitro, [OWNER]: scheduled(0, 0), [SYS]: running(61) });
+    await refreshNodeForkSchedule(42161, ['https://a'], { now: later });
+    rpc({ eth_config: nitro, [OWNER]: scheduled(0, 0), [SYS]: running(51) });
+    const lagging = await refreshNodeForkSchedule(42161, ['https://b'], { now: later + 7 * 3600_000 });
+    expect(lagging.arbos).toMatchObject({ version: 61, upgrades: [{ version: 61, completedAt: later }] });
+    expect(nodeForkMentions({ now: later + 7 * 3600_000 })[0].enrichment.fork.state).toBe('completed');
+  });
+
   it('asks a node without eth_config at the fixed precompiles, for its own chain only', async () => {
     rpc({ eth_config: new Error('method not found'), [OWNER]: scheduled(51, AT), [SYS]: running(40), eth_chainId: '0xa4b1' });
     expect(await refreshNodeForkSchedule(42161, ['https://a'], { now: NOW })).toMatchObject({ arbos: { version: 40, upgrades: [{ version: 51, activationTime: AT }] } });

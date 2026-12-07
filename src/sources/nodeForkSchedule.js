@@ -114,11 +114,15 @@ const ARBOS_HISTORY = 10;
  */
 function mergeArbos(known, read, now) {
   if (!read) return known ?? null;
+  // The running version never goes back: a lower one is an endpoint behind the chain's tip,
+  // whose view says nothing about what was scheduled or run since.
+  if (read.version != null && known?.version != null && read.version < known.version) return known;
   const running = read.version ?? known?.version ?? null;
   const upgrades = (known?.upgrades ?? []).filter((u) => {
     if (read.upgrade && u.version === read.upgrade.version && u.activationTime === read.upgrade.activationTime) return true;
-    // Not yet run and not what the node now schedules: gone, when the read says what runs.
-    return read.version == null || u.version <= read.version;
+    // Not yet run and not what the node now schedules: gone, when the read says what runs. One
+    // a read has seen run stays.
+    return read.version == null || u.completedAt != null || u.version <= read.version;
   });
   if (read.upgrade && !upgrades.some((u) => u.version === read.upgrade.version && u.activationTime === read.upgrade.activationTime)) {
     upgrades.push({ ...read.upgrade, since: now });
