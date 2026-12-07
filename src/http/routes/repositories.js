@@ -2,6 +2,7 @@ import { getRepositoryInputs } from '../../sources/networkResearch.js';
 import { getChainById, getAllChains } from '../../store/queries.js';
 import { learnNetworkWords, testNetworkWords } from '../../domain/networkWords.js';
 import { cachedData } from '../../store/cache.js';
+import { linkSuperchainRegistry, superchainRegistryVersion } from '../../sources/superchainRegistry.js';
 
 /**
  * Raw node/client repository research per chain, for chains-client-feed's registry. Built once
@@ -10,8 +11,10 @@ import { cachedData } from '../../store/cache.js';
  */
 let cached = null;
 // The registry version the response was built from: a reload (sourceRefresher.js) rebuilds it, so
-// the feed gets the words, aliases and testnet flags learned from the new registry.
+// the feed gets the words, aliases and testnet flags learned from the new registry. The
+// superchain-registry's chain list is part of it: a chain it adds is linked on the next response.
 let cachedVersion = null;
+const versionOf = () => `${cachedData.lastUpdated}|${superchainRegistryVersion()}`;
 
 // `evm-56`-style ids carry no name, so they can never identify a network in release text.
 const NAMELESS = /^evm-\d+$/i;
@@ -31,8 +34,12 @@ export async function repositoriesRoutes(fastify) {
       querystring: { type: 'object', additionalProperties: false, properties: {} }
     }
   }, async () => {
-    if (cached && cachedVersion === cachedData.lastUpdated) return cached;
-    const inputs = getRepositoryInputs(chainId => getChainById(chainId)?.name ?? null);
+    if (cached && cachedVersion === versionOf()) return cached;
+    const nameFor = chainId => getChainById(chainId)?.name ?? null;
+    const inputs = getRepositoryInputs(nameFor);
+    // Each chain the OP superchain-registry lists has its fork times in a config file there.
+    linkSuperchainRegistry(inputs.networks, nameFor);
+    inputs.count = inputs.networks.length;
     // Other names the registry knows a network by (The Graph's id, its aliases): the feed matches
     // a release's fork network ("BSC Chapel testnet") against them, not only the display name.
     for (const network of inputs.networks) {
@@ -49,7 +56,7 @@ export async function repositoriesRoutes(fastify) {
     // list is empty; pinning that would cost the feed its alias matches until a restart.
     if (inputs.networks.some(n => getChainById(n.chainId))) {
       cached = inputs;
-      cachedVersion = cachedData.lastUpdated;
+      cachedVersion = versionOf();
     }
     return inputs;
   });

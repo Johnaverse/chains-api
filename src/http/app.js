@@ -18,6 +18,7 @@ import { registerAccessLog, directFromCluster } from './accessLog.js';
 import { traceRequests, withLogIds } from '../util/telemetry.js';
 import { startL2BeatRefresh } from '../services/l2beatRefresher.js';
 import { startGrowthepieRefresh } from '../sources/growthepie.js';
+import { startSuperchainRegistryRefresh } from '../sources/superchainRegistry.js';
 import { startSourceRefresher } from '../services/sourceRefresher.js';
 import {
   BODY_LIMIT,
@@ -363,6 +364,8 @@ export async function buildApp(options = {}) {
     startPriceRefresh();
     // growthepie L2 data: each file on its own cadence, snapshot until the first live read.
     startGrowthepieRefresh();
+    // The OP superchain-registry's chain list, which GET /repositories links the registry to.
+    startSuperchainRegistryRefresh();
   }
 
   await fastify.register(adminRoutes);
