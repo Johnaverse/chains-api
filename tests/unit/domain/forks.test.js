@@ -1043,6 +1043,24 @@ describe('inferPastForks', () => {
     expect(byKey.glam.pastInferred).toBeUndefined();
   });
 
+  it('matches a network under a spelling the fork absorbed', () => {
+    // The live fork kept "op sepolia testnet" and absorbed "op sepolia".
+    const op = { kind: 'fork', chains: [11155420], state: 'scheduled' };
+    const isthmus = { ...op, key: 'isthmus', name: 'Isthmus', network: 'op sepolia testnet', networkAliases: ['op sepolia'], phase: 'past', activationAt: '2025-04-17T16:00:00.000Z', activationEvidence: 'stated', events: [ev('2025-03-01T00:00:00Z')] };
+    const holocene = { ...op, key: 'holocene', name: 'Holocene', network: 'op sepolia', phase: 'unscheduled', activationAt: null, events: [ev('2024-11-01T00:00:00Z')] };
+    expect(inferPastForks([isthmus, holocene], now)[1].phase).toBe('past');
+    expect(inferPastForks([{ ...isthmus, networkAliases: undefined }, holocene], now)[1].phase).toBe('unscheduled');
+  });
+
+  it('carries the network spellings a merged fork absorbed', async () => {
+    const at = '2026-12-10T16:00:01Z';
+    const chainIdsFor = (scope) => ({ 'op sepolia': [11155420], 'op sepolia testnet': [11155420] }[scope] ?? []);
+    const m = (id, network) => ({ id, feed: 'release', title: id, publishedAt: '2026-11-01T00:00:00Z', updatedAt: '2026-11-01T00:00:00Z', statusPage: { id, kind: 'release' }, chains: [], enrichment: { fork: { name: 'Lagoon', network, activationAt: at, activationBlock: null, state: null } } });
+    const out = await buildForks([m('a', 'OP Sepolia'), m('b', 'OP Sepolia Testnet'), m('c', 'OP Sepolia Testnet')], { chainIdsFor, now });
+    expect(out).toHaveLength(1);
+    expect(out[0]).toMatchObject({ network: 'op sepolia testnet', networkAliases: ['op sepolia'] });
+  });
+
   it('never reads the next fork as past because the current one went live first', () => {
     // BSC: Lorentz was announced first and goes live; Maxwell, announced after it, is next.
     const bsc = { kind: 'fork', network: 'bnb smart chain', chains: [56], state: 'scheduled' };

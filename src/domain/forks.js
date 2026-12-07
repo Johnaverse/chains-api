@@ -411,7 +411,7 @@ export function inferPastForks(forks, now = Date.now()) {
   const mentions = f => (f.events ?? []).map(e => Date.parse(e.publishedAt ?? '')).filter(Number.isFinite);
   const first = f => Math.min(Infinity, ...mentions(f));
   const last = f => Math.max(-Infinity, ...mentions(f));
-  const networksOf = f => new Set([f.network, ...(f.networks ?? [])].filter(Boolean));
+  const networksOf = f => new Set([f.network, ...(f.networks ?? []), ...(f.networkAliases ?? [])].filter(Boolean));
   const live = forks
     .filter(f => f.phase === FORK_PHASE.PAST && f.kind !== FORK_KIND.UPGRADE
       && PROVEN_EVIDENCE.has(f.activationEvidence) && Date.parse(f.activationAt ?? '') <= now)
@@ -1168,6 +1168,14 @@ export async function buildForks(events = [], { tipFor = null, chainIdsFor = nul
       // Every network this entry covers: more than one only when the same events named them all
       // (collapseIdentical), so no network has evidence of its own.
       networks: [...new Set(scopes ?? [members[0].scope])],
+      // Other spellings of those networks the entry absorbed (mergeSameChainNames,
+      // mergeSameActivation): "op sepolia" beside "op sepolia testnet". inferPastForks matches
+      // on them too, or a fork that went live under one spelling could not retire the other's.
+      ...(() => {
+        const listed = new Set(scopes ?? [members[0].scope]);
+        const spellings = [...new Set(all.map(m => m.scope).filter(s => s && s !== 'unscoped' && !s.startsWith('chain:') && !listed.has(s)))];
+        return spellings.length ? { networkAliases: spellings } : {};
+      })(),
       chains: chainIds,
       activationAt: activation?.at ?? null,
       // How the time was arrived at. A consumer that will not show a guess as a schedule needs
