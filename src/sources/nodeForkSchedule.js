@@ -103,17 +103,28 @@ async function readArbos(url, { owner, sys }) {
   return parseArbos(scheduled, await call(sys, ARBOS_VERSION).catch(() => null));
 }
 
+// Upgrades kept per chain: its ArbOS history as the node schedule saw it.
+const ARBOS_HISTORY = 10;
+
 /**
- * The ArbOS state to keep: an upgrade the chain has since run is no longer returned as
- * scheduled (Nitro answers (0, 0) once the version is reached), so the one read before is kept
- * as the chain's history while the running version shows it activated.
+ * The ArbOS upgrades to keep, each `{ version, activationTime, since }`. Nitro stops returning
+ * an upgrade once the chain runs its version, so every upgrade read is kept as the chain's
+ * history; one still ahead of the running version is dropped only when a read with the running
+ * version known no longer returns it (unscheduled, or replaced by a new time).
  */
 function mergeArbos(known, read, now) {
   if (!read) return known ?? null;
-  const prior = known?.upgrade;
-  const upgrade = read.upgrade ?? (prior && read.version != null && read.version >= prior.version ? prior : null);
-  const same = prior && upgrade && prior.version === upgrade.version && prior.activationTime === upgrade.activationTime;
-  return { version: read.version ?? known?.version ?? null, upgrade, upgradeSince: upgrade ? (same ? known.upgradeSince : now) : null };
+  const running = read.version ?? known?.version ?? null;
+  const upgrades = (known?.upgrades ?? []).filter((u) => {
+    if (read.upgrade && u.version === read.upgrade.version && u.activationTime === read.upgrade.activationTime) return true;
+    // Not yet run and not what the node now schedules: gone, when the read says what runs.
+    return read.version == null || u.version <= read.version;
+  });
+  if (read.upgrade && !upgrades.some((u) => u.version === read.upgrade.version && u.activationTime === read.upgrade.activationTime)) {
+    upgrades.push({ ...read.upgrade, since: now });
+  }
+  upgrades.sort((x, y) => x.activationTime - y.activationTime);
+  return { version: running, upgrades: upgrades.slice(-ARBOS_HISTORY) };
 }
 
 /**
@@ -159,8 +170,8 @@ export async function refreshNodeForkSchedule(chainId, urls, { now = Date.now() 
 
 function store(chainId, known, read, now) {
   const { url, current, next, last, arbos } = read;
-  const changed = JSON.stringify([known?.current, known?.next, known?.last, known?.arbos?.version, known?.arbos?.upgrade])
-    !== JSON.stringify([current, next, last, arbos?.version, arbos?.upgrade]);
+  const changed = JSON.stringify([known?.current, known?.next, known?.last, known?.arbos?.version, known?.arbos?.upgrades])
+    !== JSON.stringify([current, next, last, arbos?.version, arbos?.upgrades]);
   // Since when this exact next fork has been seen: when the schedule became known.
   const nextSince = known?.next?.forkId && known.next.forkId === next?.forkId ? known.nextSince : now;
   const entry = { checkedAt: now, url, current, next, last, nextSince, ...(arbos ? { arbos } : {}) };
@@ -238,8 +249,10 @@ export function nodeForkMentions({ now = Date.now(), nameOf = () => null, source
       });
     }
     mentions.push(...sourceMentions(chainId, sources, { now, chain: nameOf(chainId) ?? `chain ${chainId}` }));
-    const arbos = arbosMention(chainId, s, { now, chain: nameOf(chainId) ?? `chain ${chainId}` });
-    if (arbos) mentions.push(arbos);
+    for (const upgrade of s.arbos?.upgrades ?? []) {
+      const arbos = arbosMention(chainId, s, upgrade, { now, chain: nameOf(chainId) ?? `chain ${chainId}` });
+      if (arbos) mentions.push(arbos);
+    }
   }
   return mentions;
 }
@@ -249,13 +262,12 @@ export function nodeForkMentions({ now = Date.now(), nameOf = () => null, source
  * chain runs that version, scheduled until then (a passed time with the old version still
  * running is a chain that has not yet made the block).
  */
-function arbosMention(chainId, s, { now, chain }) {
-  const upgrade = s.arbos?.upgrade;
-  if (!upgrade || !isScheduleTime(upgrade.activationTime, now)) return null;
+function arbosMention(chainId, s, upgrade, { now, chain }) {
+  if (!isScheduleTime(upgrade.activationTime, now)) return null;
   const at = new Date(upgrade.activationTime * 1000).toISOString();
   const done = s.arbos.version != null && s.arbos.version >= upgrade.version;
   const name = `ArbOS ${upgrade.version}`;
-  const announcedAt = new Date(s.arbos.upgradeSince ?? s.checkedAt).toISOString();
+  const announcedAt = new Date(upgrade.since ?? s.checkedAt).toISOString();
   return {
     id: `node:${chainId}:arbos-${upgrade.version}:${upgrade.activationTime}`,
     feed: 'node',

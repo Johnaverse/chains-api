@@ -169,9 +169,32 @@ describe('ArbOS scheduled upgrade (Arbitrum chains)', () => {
     expect(nodeForkMentions({ now: NOW + 7 * 3600_000 })).toEqual([]);
   });
 
+  it('keeps a known upgrade when the running version cannot be read', async () => {
+    rpc({ eth_config: nitro, [OWNER]: scheduled(61, AT), [SYS]: running(51) });
+    await refreshNodeForkSchedule(42161, ['https://a'], { now: NOW });
+    rpc({ eth_config: nitro, [OWNER]: scheduled(0, 0), [SYS]: new Error('rate limited') });
+    await refreshNodeForkSchedule(42161, ['https://a'], { now: NOW + 7 * 3600_000 });
+    expect(nodeForkMentions({ now: NOW + 7 * 3600_000 }).map((m) => m.enrichment.fork.name)).toEqual(['ArbOS 61']);
+  });
+
+  it('keeps a completed upgrade in the history when the next one is scheduled', async () => {
+    const t1 = Date.parse('2026-12-01T12:00:00Z');
+    const t2 = Date.parse('2026-12-02T12:00:00Z');
+    const NEXT = AT + 30 * 86400;
+    rpc({ eth_config: nitro, [OWNER]: scheduled(61, AT), [SYS]: running(51) });
+    await refreshNodeForkSchedule(42161, ['https://a'], { now: NOW });
+    rpc({ eth_config: nitro, [OWNER]: scheduled(0, 0), [SYS]: running(61) });
+    await refreshNodeForkSchedule(42161, ['https://a'], { now: t1 });
+    rpc({ eth_config: nitro, [OWNER]: scheduled(62, NEXT), [SYS]: running(61) });
+    await refreshNodeForkSchedule(42161, ['https://a'], { now: t2 });
+    expect(nodeForkMentions({ now: t2 }).map((m) => [m.enrichment.fork.name, m.enrichment.fork.state])).toEqual([
+      ['ArbOS 61', 'completed'], ['ArbOS 62', 'scheduled']
+    ]);
+  });
+
   it('asks a node without eth_config at the fixed precompiles, for its own chain only', async () => {
     rpc({ eth_config: new Error('method not found'), [OWNER]: scheduled(51, AT), [SYS]: running(40), eth_chainId: '0xa4b1' });
-    expect(await refreshNodeForkSchedule(42161, ['https://a'], { now: NOW })).toMatchObject({ arbos: { version: 40, upgrade: { version: 51 } } });
+    expect(await refreshNodeForkSchedule(42161, ['https://a'], { now: NOW })).toMatchObject({ arbos: { version: 40, upgrades: [{ version: 51, activationTime: AT }] } });
     expect(nodeForkMentions({ now: NOW }).map((m) => m.enrichment.fork.name)).toEqual(['ArbOS 51']);
     // The same answer from an endpoint serving another chain is not this chain's.
     expect(await refreshNodeForkSchedule(42170, ['https://a'], { now: NOW })).toMatchObject({ unsupported: true });
