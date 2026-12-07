@@ -656,13 +656,30 @@ function mergeSameChainNames(groups, chainIdsFor) {
     if (group.members.some(m => !m.placedByRepository && m.chainIds.length && !m.chainIds.includes(ids[0]))) continue;
     const id = `${group.kind}:${group.ident}:${ids[0]}`;
     if (!byChain.has(id)) byChain.set(id, []);
-    byChain.get(id).push(group);
+    byChain.get(id).push({ group, chainId: ids[0] });
   }
   for (const same of byChain.values()) {
     if (same.length < 2) continue;
-    const [target, ...rest] = [...same].sort((a, b) => (b.members.length - a.members.length) || a.key.localeCompare(b.key));
-    for (const group of rest) mergeInto(groups, target, group);
+    const [target, ...rest] = [...same].sort((a, b) => (b.group.members.length - a.group.members.length) || a.group.key.localeCompare(b.group.key));
+    for (const entry of rest) if (sameSchedule(target, entry)) mergeInto(groups, target.group, entry.group);
   }
+}
+
+/**
+ * Whether two spellings of one chain may merge without moving any chain's date. Either both
+ * state the same activations (Lagoon on OP Sepolia: the same second under both spellings, though
+ * OP's releases place it on three testnets), or every placement either names is that chain
+ * alone. A "Hoodi" release placed on Ethereum Hoodi and Morph Hoodi for 1 December must not
+ * take Ethereum Hoodi's 15 December onto Morph Hoodi.
+ */
+function sameSchedule(a, b) {
+  const stated = g => new Set(g.members.map(m => Date.parse(m.fork.activationAt ?? '')).filter(Number.isFinite)
+    .concat(g.members.map(m => m.fork.activationBlock).filter(Number.isSafeInteger).map(n => `block:${n}`)));
+  const sa = stated(a.group);
+  const sb = stated(b.group);
+  if (sa.size && sa.size === sb.size && [...sa].every(x => sb.has(x))) return true;
+  const onlyThere = e => e.group.members.every(m => m.placedByRepository || !m.chainIds.length || (m.chainIds.length === 1 && m.chainIds[0] === e.chainId));
+  return onlyThere(a) && onlyThere(b);
 }
 
 /**
