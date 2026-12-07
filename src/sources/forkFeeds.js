@@ -288,6 +288,9 @@ function mentionOf(kind, it, fork) {
       // When the enrichment was made: the claim's time for "newest wins", since updatedAt is
       // not (QuickNode sets it to the future window start).
       createdAt: typeof enrichment.createdAt === 'string' ? enrichment.createdAt : null,
+      // When the claim was first read, kept across re-reads of unchanged text (chains-client-feed
+      // sends it; a re-read moves createdAt). Absent elsewhere, where createdAt is that time.
+      ...(typeof enrichment.observedAt === 'string' ? { observedAt: enrichment.observedAt } : {}),
       // chains-news names them chainNames; the other two affectedChains.
       affectedChains: strings(enrichment.affectedChains ?? enrichment.chainNames),
       chains: (enrichment.chains ?? []).filter((id) => Number.isFinite(id)),

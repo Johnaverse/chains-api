@@ -177,3 +177,22 @@ describe('client release history', () => {
     expect(proxyFetch.mock.calls.some(([u]) => u.includes('until='))).toBe(false);
   });
 });
+
+describe('a re-read of old release notes', () => {
+  it('keeps its first reading, so a reschedule announced since still wins', async () => {
+    // Glamsterdam on Hoodi: cancelled in October; rescheduled in December. A checks replay in
+    // December re-read the October notes, moving createdAt, but kept observedAt.
+    const glam = { name: 'Glamsterdam', network: 'Ethereum Hoodi', activationBlock: null };
+    const hoodi = [{ chainId: 560048, name: 'Ethereum Hoodi' }];
+    const cancelled = release({ id: 'c', url: 'https://x/c', publishedAt: '2026-10-22T17:07:52Z', chains: hoodi,
+      enrichment: { class: 'planned_hard_fork', createdAt: '2026-12-07T16:58:48Z', observedAt: '2026-10-22T17:10:00Z',
+        fork: { ...glam, activationAt: '2026-10-26T17:42:48Z', state: 'cancelled' } } });
+    const rescheduled = release({ id: 'r', url: 'https://x/r', publishedAt: '2026-12-02T11:35:04Z', chains: hoodi,
+      enrichment: { class: 'planned_hard_fork', createdAt: '2026-12-02T11:40:00Z',
+        fork: { ...glam, activationAt: '2026-12-15T19:12:24Z', state: 'scheduled' } } });
+    const mentions = [cancelled, rescheduled].flatMap(r => toMentions('release', r));
+    expect(mentions[0].enrichment.observedAt).toBe('2026-10-22T17:10:00Z');
+    const [out] = await buildForks(mentions, { now: Date.parse('2026-12-07T18:00:00Z'), chainIdsFor: () => [560048] });
+    expect(out).toMatchObject({ state: 'scheduled', activationAt: '2026-12-15T19:12:24.000Z' });
+  });
+});
