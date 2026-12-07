@@ -12,6 +12,9 @@ const FALLBACK_PATH = join(__dir, '..', '..', 'data', 'superchain-registry-fallb
 
 export const SUPERCHAIN_REGISTRY_REPO = 'ethereum-optimism/superchain-registry';
 const REPO_URL = `https://github.com/${SUPERCHAIN_REGISTRY_REPO}`;
+// A link to the repository, by URL: the repository itself or any path in it (research names it
+// for Ethernity by its config file, with no `repo`).
+const REPO_LINK = /^https?:\/\/(?:www\.)?github\.com\/ethereum-optimism\/superchain-registry(?:\.git)?(?:[/?#]|$)/i;
 // `mainnet/bob`: a config file's network directory and name, which becomes a URL path.
 const IDENTIFIER = /^[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9_-]*$/;
 
@@ -106,6 +109,12 @@ export function getSuperchainRegistryStatus() {
   return { source: state.source, fetchedAt: state.fetchedAt, chains: state.chains.length };
 }
 
+/** Whether a research row already names the repository, by `repo` or by URL. */
+function linksRegistry(row) {
+  return (typeof row?.repo === 'string' && row.repo.toLowerCase() === SUPERCHAIN_REGISTRY_REPO)
+    || (typeof row?.url === 'string' && REPO_LINK.test(row.url.trim()));
+}
+
 /** One chain's link: the repository, with its own config file as the evidence. */
 function linkFor(chain) {
   return {
@@ -136,7 +145,7 @@ export function linkSuperchainRegistry(networks, nameFor = () => null) {
       byId.set(chain.chainId, network);
       networks.push(network);
     }
-    if (network.repositories.some(r => (r.repo ?? '').toLowerCase() === SUPERCHAIN_REGISTRY_REPO)) continue;
+    if (network.repositories.some(linksRegistry)) continue;
     network.repositories.push(linkFor(chain));
   }
   networks.sort((a, b) => a.chainId - b.chainId);
