@@ -463,17 +463,18 @@ describe('forks across status, forum and news feeds', () => {
     expect(out.map(f => f.activationAt).sort()).toEqual(['2026-12-01T00:00:00.000Z', '2026-12-15T19:12:24.000Z']);
   });
 
-  it('merges spellings placed on several chains when they state the same activation', async () => {
-    // OP's releases place Lagoon on three testnets; the status page names OP Sepolia alone.
+  it('keeps a spelling placed on several chains apart, even on the same activation', async () => {
+    // OP's releases place Lagoon on three testnets. Merged with the "OP Sepolia" spelling, that
+    // spelling's later cancellation would cancel Unichain Sepolia (1301) too.
     const at = '2026-12-10T16:00:01Z';
     const chainIdsFor = (scope) => ({ 'op sepolia': [11155420], 'op sepolia testnet': [11155420] }[scope] ?? []);
     const events = [
-      mention('a', 'status', { name: 'Lagoon', network: 'OP Sepolia', activationAt: at }),
-      mention('b', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: at, chainIds: [11155420, 1301, 763373] }, { page: 'github:ethereum-optimism/optimism' }),
-      mention('c', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: at, chainIds: [11155420, 1301, 763373] }, { page: 'github:op-rs/kona' })
+      mention('a', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: at, state: 'scheduled', chainIds: [11155420, 1301] }, { page: 'github:op-rs/kona', publishedAt: '2026-11-01T00:00:00Z' }),
+      mention('b', 'release', { name: 'Lagoon', network: 'OP Sepolia', activationAt: at, state: 'cancelled', chainIds: [11155420] }, { page: 'github:ethereum-optimism/optimism', publishedAt: '2026-11-20T00:00:00Z' })
     ];
-    const out = await buildForks(events, { chainIdsFor, now: NOW });
-    expect(out).toHaveLength(1);
+    const out = await buildForks(events, { chainIdsFor, now: Date.parse('2026-12-01T00:00:00Z') });
+    expect(out).toHaveLength(2);
+    expect(out.find(f => f.chains.includes(1301)).state).toBe('scheduled');
   });
 
   it('keeps spellings apart when the same dates resolve to different activations', async () => {

@@ -666,25 +666,17 @@ function mergeSameChainNames(groups, chainIdsFor) {
 }
 
 /**
- * Whether two spellings of one chain may merge without moving any chain's date. Either every
- * placement either names is that chain alone, or the activation each resolves to on its own —
- * by the same rules the entry's date is chosen with — is the one the merge resolves to (Lagoon
- * on OP Sepolia: the same second under both spellings, though OP's releases place it on three
- * testnets). Equal date histories are not enough: one spelling moving 10 → 15 December and the
- * other 15 → 10 would put the newest on chains that never announced it, and a "Hoodi" release
- * placed on Morph Hoodi too must not take Ethereum Hoodi's date.
+ * Whether two spellings of one chain may merge without changing any other chain: only when
+ * every placement either names is that chain alone. A group placed on several chains stays
+ * apart, whatever it states: merged, the other spelling's dates, states and the chain-only
+ * reports that then join it (mergeChainScopes) would all reach chains nothing announced them
+ * for — a "Hoodi" release placed on Morph Hoodi too would take Ethereum Hoodi's date, a
+ * cancellation on OP Sepolia would cancel Unichain Sepolia. A fork listed twice is the smaller
+ * error.
  */
 function sameSchedule(a, b) {
   const onlyThere = e => e.group.members.every(m => m.placedByRepository || !m.chainIds.length || (m.chainIds.length === 1 && m.chainIds[0] === e.chainId));
-  if (onlyThere(a) && onlyThere(b)) return true;
-  // Provider windows are left out, as buildForks leaves them out of the entry's date.
-  const effective = all => {
-    const members = all.filter(m => !isProviderWindow(m.event));
-    const best = bestActivation(members.map(m => ({ ...resolveForkActivation(m.fork, null), rank: sourceRank(m.event), observedAt: m.observedAt })));
-    return best ? `${best.at}|${best.block ?? ''}` : null;
-  };
-  const merged = effective([...a.group.members, ...b.group.members]);
-  return merged !== null && effective(a.group.members) === merged && effective(b.group.members) === merged;
+  return onlyThere(a) && onlyThere(b);
 }
 
 /**
