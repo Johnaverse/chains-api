@@ -829,11 +829,14 @@ describe('fork review fixes', () => {
   });
 
   describe('when a claim was made', () => {
-    it('ignores updatedAt, prefers enrichment.createdAt, and never lies in the future', () => {
+    it('ignores updatedAt, prefers the first reading of a claim, and never lies in the future', () => {
       const now = Date.parse('2026-08-14T12:00:00Z');
       // QuickNode sets updatedAt to the window start, in the future.
       expect(observedAtOf({ publishedAt: '2026-08-01T00:00:00Z', updatedAt: '2026-09-01T00:00:00Z' }, now)).toBe(Date.parse('2026-08-01T00:00:00Z'));
       expect(observedAtOf({ publishedAt: '2026-08-01T00:00:00Z', enrichment: { createdAt: '2026-08-02T00:00:00Z' } }, now)).toBe(Date.parse('2026-08-02T00:00:00Z'));
+      // a re-read moves createdAt; the claim is as old as its first reading
+      expect(observedAtOf({ publishedAt: '2026-08-01T00:00:00Z', enrichment: { createdAt: '2026-08-13T00:00:00Z', observedAt: '2026-08-02T00:00:00Z' } }, now)).toBe(Date.parse('2026-08-02T00:00:00Z'));
+      expect(observedAtOf({ enrichment: { observedAt: '2026-08-02T00:00:00Z' } }, now)).toBe(Date.parse('2026-08-02T00:00:00Z'));
       expect(observedAtOf({ publishedAt: '2026-09-01T00:00:00Z' }, now)).toBe(now);
       expect(observedAtOf({}, now)).toBe(0);
     });

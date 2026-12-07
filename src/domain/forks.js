@@ -1034,15 +1034,20 @@ function namesCarry(names, scope) {
 }
 
 /**
- * When a mention was made, for "newest claim wins". The enrichment's own `createdAt` when the
- * feed sends it, else `publishedAt` — never `updatedAt`: QuickNode sets that to the window's
- * START, in the future, which made a weeks-old notice the "newest" claim and fired spurious
- * reschedules. Clamped to `now` so no source can claim to have spoken in the future.
+ * When a mention was made, for "newest claim wins": the enrichment's `observedAt` (when the
+ * claim was first read, kept across re-reads — chains-client-feed) or its `createdAt` when the
+ * feed sends it, else `publishedAt`. Not `publishedAt` first: a status incident's update carries
+ * the incident's original publication, and edited release notes their release's, while the claim
+ * is the update's. Not `createdAt` over `observedAt`: a checks replay re-stamps `createdAt` on
+ * weeks-old releases, which made October cancellations outrank a December reschedule. Never
+ * `updatedAt`: QuickNode sets that to the window's START, in the future, which made a weeks-old
+ * notice the "newest" claim and fired spurious reschedules. Clamped to `now` so no source can
+ * claim to have spoken in the future.
  */
 export function observedAtOf(event, now = Date.now()) {
-  const created = Date.parse(event?.enrichment?.createdAt ?? '');
-  const t = Number.isFinite(created) ? created : Date.parse(event?.publishedAt ?? '');
-  return Number.isFinite(t) ? Math.min(t, now) : 0;
+  const read = [event?.enrichment?.observedAt, event?.enrichment?.createdAt, event?.publishedAt]
+    .map(v => Date.parse(v ?? '')).find(Number.isFinite);
+  return read === undefined ? 0 : Math.min(read, now);
 }
 
 /** When the source announced it: publication first, enrichment time as the fallback. */
