@@ -743,9 +743,21 @@
       "family": "ThaiFi",
       "websiteCorrection": null,
       "coverage": "partial",
-      "auditStatus": "no_populated_claims_to_audit",
-      "checkedAt": "2026-10-10T05:46:18.253Z",
-      "repositories": [],
+      "auditStatus": "confirmed",
+      "checkedAt": "2026-12-07T23:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/thaifi/node",
+          "repo": "thaifi/node",
+          "kind": "packaging",
+          "kindLabel": "network configuration (genesis with T12 and T13 activation times)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/thaifi/node/blob/main/genesis.json"
+          ]
+        }
+      ],
       "papers": [],
       "features": []
     },
@@ -6053,8 +6065,20 @@
       "websiteCorrection": null,
       "coverage": "partial",
       "auditStatus": "qualified",
-      "checkedAt": "2026-10-10T07:32:47.513Z",
-      "repositories": [],
+      "checkedAt": "2026-12-07T23:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/okx/xlayer-reth",
+          "repo": "okx/xlayer-reth",
+          "kind": "node",
+          "kindLabel": "node client source (X Layer mainnet chain spec)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/okx/xlayer-reth/blob/main/crates/chainspec/src/xlayer_mainnet.rs"
+          ]
+        }
+      ],
       "papers": [
         {
           "url": "https://web3.okx.com/whitepaper/okx-exchange-os.pdf",
@@ -24503,8 +24527,20 @@
       "websiteCorrection": null,
       "coverage": "partial",
       "auditStatus": "qualified",
-      "checkedAt": "2026-10-10T07:41:06.950Z",
-      "repositories": [],
+      "checkedAt": "2026-12-07T23:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/GOATNetwork/goat-geth",
+          "repo": "GOATNetwork/goat-geth",
+          "kind": "node",
+          "kindLabel": "node client source (chain config with Prague and Osaka times)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/GOATNetwork/goat-geth/blob/dev/params/goat.go"
+          ]
+        }
+      ],
       "papers": [
         {
           "url": "https://assets.goat.network/bitvm2-for-btc-l2.pdf",
@@ -27478,8 +27514,31 @@
       "websiteCorrection": null,
       "coverage": "partial",
       "auditStatus": "confirmed",
-      "checkedAt": "2026-10-10T07:41:06.950Z",
-      "repositories": [],
+      "checkedAt": "2026-12-07T23:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/Jouleverse/jouleverse",
+          "repo": "Jouleverse/jouleverse",
+          "kind": "node",
+          "kindLabel": "node client source (geth fork; chain 3666 configured by the jouleverse-node genesis)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/Jouleverse/jouleverse-node/blob/main/init/genesis-mainnet.json"
+          ]
+        },
+        {
+          "url": "https://github.com/Jouleverse/jouleverse-node",
+          "repo": "Jouleverse/jouleverse-node",
+          "kind": "packaging",
+          "kindLabel": "network configuration (mainnet genesis)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/Jouleverse/jouleverse-node/blob/main/init/genesis-mainnet.json"
+          ]
+        }
+      ],
       "papers": [],
       "features": [
         {
@@ -28508,8 +28567,20 @@
       "websiteCorrection": null,
       "coverage": "partial",
       "auditStatus": "qualified",
-      "checkedAt": "2026-10-10T07:41:06.950Z",
-      "repositories": [],
+      "checkedAt": "2026-12-07T23:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/lukso-network/network-configs",
+          "repo": "lukso-network/network-configs",
+          "kind": "packaging",
+          "kindLabel": "network configuration (testnet genesis and fork epochs)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/lukso-network/network-configs/blob/main/testnet/shared/genesis.json"
+          ]
+        }
+      ],
       "papers": [],
       "features": [
         {
@@ -29950,8 +30021,20 @@
       "websiteCorrection": null,
       "coverage": "partial",
       "auditStatus": "qualified",
-      "checkedAt": "2026-10-10T07:41:06.950Z",
-      "repositories": [],
+      "checkedAt": "2026-12-07T23:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/circlefin/arc-node",
+          "repo": "circlefin/arc-node",
+          "kind": "packaging",
+          "kindLabel": "network configuration (mainnet genesis)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/circlefin/arc-node/blob/main/assets/mainnet/genesis.json"
+          ]
+        }
+      ],
       "papers": [],
       "features": [
         {
@@ -33762,9 +33845,21 @@
       "family": "TTL Coin",
       "websiteCorrection": null,
       "coverage": "partial",
-      "auditStatus": "unresolved",
-      "checkedAt": "2026-10-10T07:47:04.343Z",
-      "repositories": [],
+      "auditStatus": "confirmed",
+      "checkedAt": "2026-12-07T23:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/okneo31/TTL-coin",
+          "repo": "okneo31/TTL-coin",
+          "kind": "node",
+          "kindLabel": "node client source (TTL chain config)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/okneo31/TTL-coin/blob/main/src/params/config.go"
+          ]
+        }
+      ],
       "papers": [],
       "features": []
     },
@@ -36511,8 +36606,20 @@
       "websiteCorrection": null,
       "coverage": "partial",
       "auditStatus": "qualified",
-      "checkedAt": "2026-10-10T07:47:04.344Z",
-      "repositories": [],
+      "checkedAt": "2026-12-07T23:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/lightchain-protocol/lightchain-rails",
+          "repo": "lightchain-protocol/lightchain-rails",
+          "kind": "packaging",
+          "kindLabel": "network configuration (mainnet genesis with fork times)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/lightchain-protocol/lightchain-rails/blob/main/networks/mainnet/genesis-generated.json"
+          ]
+        }
+      ],
       "papers": [
         {
           "url": "https://lightchain.ai/lightchain-whitepaper.pdf",
@@ -41058,8 +41165,20 @@
       "websiteCorrection": null,
       "coverage": "partial",
       "auditStatus": "confirmed",
-      "checkedAt": "2026-10-10T07:47:04.347Z",
-      "repositories": [],
+      "checkedAt": "2026-12-07T23:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/fluentlabs-xyz/fluentbase",
+          "repo": "fluentlabs-xyz/fluentbase",
+          "kind": "node",
+          "kindLabel": "node client source (devnet chain spec)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/fluentlabs-xyz/fluentbase/blob/devel/crates/node/src/chainspec.rs"
+          ]
+        }
+      ],
       "papers": [],
       "features": [
         {
@@ -46118,10 +46237,22 @@
       "chainId": 50002,
       "family": "Mantle",
       "websiteCorrection": null,
-      "coverage": "not_found",
-      "auditStatus": "no_populated_claims_to_audit",
-      "checkedAt": "2026-10-10T06:03:19.403Z",
-      "repositories": [],
+      "coverage": "partial",
+      "auditStatus": "confirmed",
+      "checkedAt": "2026-12-07T23:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/mantle-xyz/op-geth",
+          "repo": "mantle-xyz/op-geth",
+          "kind": "node",
+          "kindLabel": "node client source (Mantle Hoodi upgrade times)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/mantle-xyz/op-geth/blob/main/params/mantle.go"
+          ]
+        }
+      ],
       "papers": [],
       "features": []
     },
@@ -62561,8 +62692,20 @@
       "websiteCorrection": null,
       "coverage": "partial",
       "auditStatus": "qualified",
-      "checkedAt": "2026-10-10T07:51:53.004Z",
-      "repositories": [],
+      "checkedAt": "2026-12-07T23:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/waterfall-network/wf-go-ethereum",
+          "repo": "waterfall-network/wf-go-ethereum",
+          "kind": "node",
+          "kindLabel": "node client source (Testnet 9 config)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/waterfall-network/wf-go-ethereum/blob/main/params/config.go"
+          ]
+        }
+      ],
       "papers": [
         {
           "url": "https://docs.waterfall.network/assets/articles/Whitepaper.pdf",
@@ -72308,6 +72451,52 @@
       "auditStatus": "no_populated_claims_to_audit",
       "checkedAt": "2026-10-10T07:16:04.793Z",
       "repositories": [],
+      "papers": [],
+      "features": []
+    },
+    {
+      "chainId": 2325,
+      "family": "MCN",
+      "websiteCorrection": null,
+      "coverage": "partial",
+      "auditStatus": "confirmed",
+      "checkedAt": "2026-12-07T23:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/mcnblockchain/start-mcn",
+          "repo": "mcnblockchain/start-mcn",
+          "kind": "packaging",
+          "kindLabel": "network configuration (fork epochs and genesis)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/mcnblockchain/start-mcn/blob/main/network/config.yaml"
+          ]
+        }
+      ],
+      "papers": [],
+      "features": []
+    },
+    {
+      "chainId": 52402,
+      "family": "Quinvium",
+      "websiteCorrection": null,
+      "coverage": "partial",
+      "auditStatus": "confirmed",
+      "checkedAt": "2026-12-07T23:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/Lakylife/quinvium",
+          "repo": "Lakylife/quinvium",
+          "kind": "packaging",
+          "kindLabel": "network configuration (testnet chain and fork heights)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/Lakylife/quinvium/blob/main/networks/testnet.json"
+          ]
+        }
+      ],
       "papers": [],
       "features": []
     }
