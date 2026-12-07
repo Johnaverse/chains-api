@@ -150,6 +150,34 @@ describe('following a moving schedule', () => {
     ])).toBe('cancelled');
   });
 
+  it('keeps a cancellation when a later statement only repeats the called-off day', () => {
+    expect(bestState([
+      { state: 'scheduled', activationAt: '2026-10-26T17:42:48Z', observedAt: 100 },
+      { state: 'cancelled', activationAt: '2026-10-26T17:42:48Z', observedAt: 200 },
+      { state: 'scheduled', activationAt: '2026-10-26T17:42:48Z', observedAt: 300 },
+      { state: 'scheduled', observedAt: 400 }
+    ])).toBe('cancelled');
+  });
+
+  it('takes a later statement naming a new day as a reschedule', () => {
+    // Glamsterdam on Hoodi: called off for 26 October, then set for 15 December.
+    expect(bestState([
+      { state: 'scheduled', activationAt: '2026-10-26T17:42:48Z', observedAt: 100 },
+      { state: 'cancelled', observedAt: 200 },
+      { state: 'scheduled', activationAt: '2026-12-15T19:12:24Z', observedAt: 300 },
+      { state: 'scheduled', observedAt: 400 }
+    ])).toBe('scheduled');
+  });
+
+  it('lets a cancellation after the reschedule stand again', () => {
+    expect(bestState([
+      { state: 'scheduled', activationAt: '2026-10-26T17:42:48Z', observedAt: 100 },
+      { state: 'cancelled', observedAt: 200 },
+      { state: 'scheduled', activationAt: '2026-12-15T19:12:24Z', observedAt: 300 },
+      { state: 'cancelled', observedAt: 400 }
+    ])).toBe('cancelled');
+  });
+
   it('otherwise takes the most recent statement', () => {
     expect(bestState([
       { state: 'scheduled', observedAt: 100 },

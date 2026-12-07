@@ -487,13 +487,24 @@ function sharpen(best, pool) {
 /**
  * The strongest lifecycle statement made about a fork.
  *
- * `cancelled` outranks everything: once a source says a fork is off, a stale "scheduled" from an
- * older announcement must not resurrect it. Otherwise the most recent statement wins.
+ * `cancelled` outranks every statement made before it, and every later one that names no day or
+ * only a day already known by then: a late echo of the called-off schedule must not resurrect
+ * it. A later statement naming a new day is a reschedule — Glamsterdam on Hoodi was called off
+ * for 26 October, then set for 15 December by the EF blog, the network's status page and every
+ * client team, and stayed "cancelled" while it was eight days out. Otherwise the most recent
+ * statement wins.
  */
 export function bestState(statements = []) {
   const withState = statements.filter(s => s?.state);
-  if (withState.some(s => s.state === 'cancelled')) return 'cancelled';
-  return withState.sort((a, b) => (b.observedAt ?? 0) - (a.observedAt ?? 0))[0]?.state ?? null;
+  const newest = list => [...list].sort((a, b) => (b.observedAt ?? 0) - (a.observedAt ?? 0))[0]?.state ?? null;
+  const cancels = withState.filter(s => s.state === 'cancelled');
+  if (!cancels.length) return newest(withState);
+  const cancelledAt = Math.max(...cancels.map(s => s.observedAt ?? 0));
+  const day = s => (typeof s.activationAt === 'string' ? s.activationAt.slice(0, 10) : null);
+  const known = new Set(withState.filter(s => (s.observedAt ?? 0) <= cancelledAt).map(day).filter(Boolean));
+  const later = withState.filter(s => (s.observedAt ?? 0) > cancelledAt);
+  const rescheduled = later.some(s => s.state !== 'cancelled' && day(s) && !known.has(day(s)));
+  return rescheduled ? newest(later) : 'cancelled';
 }
 
 /**
@@ -1078,7 +1089,7 @@ export async function buildForks(events = [], { tipFor = null, chainIdsFor = nul
       observedAt: m.observedAt
     }));
     const activation = bestActivation(candidates);
-    const state = bestState(members.map(m => ({ state: m.fork.state, observedAt: m.observedAt })));
+    const state = bestState(members.map(m => ({ state: m.fork.state, activationAt: m.fork.activationAt, observedAt: m.observedAt })));
     const activationPrecision = activation?.precision ?? null;
 
     const named = members.map(m => m.fork.name).find(Boolean) ?? null;
