@@ -178,6 +178,41 @@ describe('following a moving schedule', () => {
     ])).toBe('cancelled');
   });
 
+  it('compares UTC days, whatever offset a date is written with', () => {
+    expect(bestState([
+      { state: 'scheduled', activationAt: '2026-10-26T23:30:00Z', observedAt: 100 },
+      { state: 'cancelled', observedAt: 200 },
+      { state: 'scheduled', activationAt: '2026-10-27T01:30:00+02:00', observedAt: 300 }
+    ])).toBe('cancelled');
+  });
+
+  it('counts dated statements without a state toward the known days and the reschedule', () => {
+    // A stateless echo of the called-off day lifts nothing.
+    expect(bestState([
+      { activationAt: '2026-10-26T17:42:48Z', observedAt: 100 },
+      { state: 'cancelled', observedAt: 200 },
+      { state: 'scheduled', activationAt: '2026-10-26T17:42:48Z', observedAt: 300 }
+    ])).toBe('cancelled');
+    // A stateless new day, then an undated "scheduled": rescheduled.
+    expect(bestState([
+      { state: 'scheduled', activationAt: '2026-10-26T17:42:48Z', observedAt: 100 },
+      { state: 'cancelled', observedAt: 200 },
+      { activationAt: '2026-12-15T19:12:24Z', observedAt: 300 },
+      { state: 'scheduled', observedAt: 400 }
+    ])).toBe('scheduled');
+  });
+
+  it('keeps the cancellation when the listed activation is not the new day', () => {
+    const statements = [
+      { state: 'scheduled', activationAt: '2026-10-26T17:42:48Z', observedAt: 100 },
+      { state: 'cancelled', observedAt: 200 },
+      { state: 'scheduled', activationAt: '2026-12-15T19:12:24Z', observedAt: 300 }
+    ];
+    expect(bestState(statements, { activationAt: '2026-10-26T17:42:48Z' })).toBe('cancelled');
+    expect(bestState(statements, { activationAt: null })).toBe('cancelled');
+    expect(bestState(statements, { activationAt: '2026-12-15T19:12:24Z' })).toBe('scheduled');
+  });
+
   it('otherwise takes the most recent statement', () => {
     expect(bestState([
       { state: 'scheduled', observedAt: 100 },
@@ -379,6 +414,32 @@ describe('forks across status, forum and news feeds', () => {
     const out = await buildForks(events, { chainIdsFor, now: NOW });
     expect(out.map(f => f.network).sort()).toEqual(['base sepolia', 'op sepolia testnet']);
     expect(out.find(f => f.network === 'op sepolia testnet').events).toHaveLength(3);
+  });
+
+  it('joins an unnamed notice under an absorbed spelling to the named fork', async () => {
+    const at = '2026-12-10T16:00:01Z';
+    const chainIdsFor = (scope) => ({ 'op sepolia': [11155420], 'op sepolia testnet': [11155420] }[scope] ?? []);
+    const events = [
+      mention('a', 'status', { name: 'Lagoon', network: 'OP Sepolia', activationAt: at }),
+      mention('b', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: at }),
+      mention('c', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: at }),
+      mention('d', 'release', { name: null, network: 'OP Sepolia', activationAt: at })
+    ];
+    const out = await buildForks(events, { chainIdsFor, now: NOW });
+    expect(out).toHaveLength(1);
+    expect(out[0].events).toHaveLength(4);
+  });
+
+  it('joins a chain-only cancellation once two spellings of its chain are one fork', async () => {
+    const chainIdsFor = (scope) => ({ 'op sepolia': [11155420], 'op sepolia testnet': [11155420] }[scope] ?? []);
+    const events = [
+      mention('a', 'status', { name: 'Lagoon', network: 'OP Sepolia', activationAt: '2026-12-10T16:00:01Z', state: 'scheduled' }, { publishedAt: '2026-11-01T00:00:00Z' }),
+      mention('b', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: '2026-12-10T16:00:01Z', state: 'scheduled' }, { publishedAt: '2026-11-02T00:00:00Z' }),
+      mention('c', 'release', { name: 'Lagoon', state: 'cancelled' }, { publishedAt: '2026-11-20T00:00:00Z', chains: [{ chainId: 11155420 }] })
+    ];
+    const out = await buildForks(events, { chainIdsFor, now: NOW });
+    expect(out).toHaveLength(1);
+    expect(out[0].state).toBe('cancelled');
   });
 
   it('keeps spellings apart when a name resolves to several chains or none', async () => {

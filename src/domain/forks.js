@@ -493,18 +493,34 @@ function sharpen(best, pool) {
  * for 26 October, then set for 15 December by the EF blog, the network's status page and every
  * client team, and stayed "cancelled" while it was eight days out. Otherwise the most recent
  * statement wins.
+ *
+ * Days are UTC days of the instant, and every dated statement counts toward which days were
+ * known, with a state or without one. From the first statement naming a new day, the newest
+ * explicit state wins (`scheduled` when none states one). `activationAt`, the activation the
+ * fork is listed with, must itself be one of those new days: a reschedule whose date was not
+ * taken (bestActivation keeps a primary source's date over secondary news) does not lift the
+ * cancellation, or a fork would read "scheduled" on the date that was called off.
  */
-export function bestState(statements = []) {
-  const withState = statements.filter(s => s?.state);
-  const newest = list => [...list].sort((a, b) => (b.observedAt ?? 0) - (a.observedAt ?? 0))[0]?.state ?? null;
-  const cancels = withState.filter(s => s.state === 'cancelled');
-  if (!cancels.length) return newest(withState);
-  const cancelledAt = Math.max(...cancels.map(s => s.observedAt ?? 0));
-  const day = s => (typeof s.activationAt === 'string' ? s.activationAt.slice(0, 10) : null);
-  const known = new Set(withState.filter(s => (s.observedAt ?? 0) <= cancelledAt).map(day).filter(Boolean));
-  const later = withState.filter(s => (s.observedAt ?? 0) > cancelledAt);
-  const rescheduled = later.some(s => s.state !== 'cancelled' && day(s) && !known.has(day(s)));
-  return rescheduled ? newest(later) : 'cancelled';
+export function bestState(statements = [], { activationAt } = {}) {
+  const all = statements.filter(Boolean);
+  const at = s => s.observedAt ?? 0;
+  const newest = list => [...list].filter(s => s.state).sort((a, b) => at(b) - at(a))[0]?.state ?? null;
+  const cancels = all.filter(s => s.state === 'cancelled');
+  if (!cancels.length) return newest(all);
+  const cancelledAt = Math.max(...cancels.map(at));
+  const known = new Set(all.filter(s => at(s) <= cancelledAt).map(s => utcDay(s.activationAt)).filter(Boolean));
+  const fresh = all.filter(s => at(s) > cancelledAt && s.state !== 'cancelled' && utcDay(s.activationAt) && !known.has(utcDay(s.activationAt)));
+  if (!fresh.length) return 'cancelled';
+  if (activationAt !== undefined && !fresh.some(s => utcDay(s.activationAt) === utcDay(activationAt))) return 'cancelled';
+  const from = Math.min(...fresh.map(at));
+  return newest(all.filter(s => at(s) >= from)) ?? 'scheduled';
+}
+
+/** The UTC day of an instant, whatever offset it was written with. */
+function utcDay(value) {
+  if (typeof value !== 'string') return null;
+  const ms = Date.parse(value);
+  return Number.isFinite(ms) ? new Date(ms).toISOString().slice(0, 10) : null;
 }
 
 /**
@@ -697,10 +713,17 @@ function clusterUnnamed(groups) {
   // Named anchors are taken once, before any fold: a fold must not depend on which unnamed
   // cluster happened to fold first.
   const namedByScope = new Map();
+  // A group is found under every network spelling it absorbed (mergeSameChainNames), not only
+  // the one it kept: an unnamed notice under "op sepolia" belongs to the Lagoon listed under
+  // "op sepolia testnet".
   for (const g of groups.values()) {
     if (g.kind !== 'name') continue;
-    if (!namedByScope.has(g.scope)) namedByScope.set(g.scope, []);
-    namedByScope.get(g.scope).push({ g, a: anchorsOf(g.members) });
+    const anchors = anchorsOf(g.members);
+    const spellings = new Set([g.scope, ...g.members.map(m => m.scope).filter(s => s && s !== 'unscoped' && !s.startsWith('chain:'))]);
+    for (const scope of spellings) {
+      if (!namedByScope.has(scope)) namedByScope.set(scope, []);
+      namedByScope.get(scope).push({ g, a: anchors });
+    }
   }
   for (const [scope, clusters] of clustersByScope) {
     const named = namedByScope.get(scope) ?? [];
@@ -1069,8 +1092,10 @@ export async function buildForks(events = [], { tipFor = null, chainIdsFor = nul
     }
   }
 
-  mergeChainScopes(groups, chainIdsFor);
+  // Spellings first: with two spellings of one chain still apart, a chain-only mention (an
+  // undated cancellation) had two candidates and stayed a separate entry.
   mergeSameChainNames(groups, chainIdsFor);
+  mergeChainScopes(groups, chainIdsFor);
   mergeUnscoped(groups);
   clusterUnnamed(groups);
   collapseIdentical(groups);
@@ -1115,7 +1140,7 @@ export async function buildForks(events = [], { tipFor = null, chainIdsFor = nul
       observedAt: m.observedAt
     }));
     const activation = bestActivation(candidates);
-    const state = bestState(members.map(m => ({ state: m.fork.state, activationAt: m.fork.activationAt, observedAt: m.observedAt })));
+    const state = bestState(members.map(m => ({ state: m.fork.state, activationAt: m.fork.activationAt, observedAt: m.observedAt })), { activationAt: activation?.at ?? null });
     const activationPrecision = activation?.precision ?? null;
 
     const named = members.map(m => m.fork.name).find(Boolean) ?? null;
