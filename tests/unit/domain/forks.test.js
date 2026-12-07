@@ -476,6 +476,22 @@ describe('forks across status, forum and news feeds', () => {
     expect(out).toHaveLength(1);
   });
 
+  it('keeps spellings apart when the same dates resolve to different activations', async () => {
+    // OP Sepolia moves 10 -> 15 December; the spelling placed on Unichain Sepolia too moves
+    // 15 -> 10. Merged, chain 1301 would take a date nothing announced for it.
+    const chainIdsFor = (scope) => ({ 'op sepolia': [11155420], 'op sepolia testnet': [11155420] }[scope] ?? []);
+    const opts = { page: 'github:ethereum-optimism/optimism' };
+    const events = [
+      mention('a1', 'release', { name: 'Lagoon', network: 'OP Sepolia', activationAt: '2026-12-10T16:00:01Z', chainIds: [11155420] }, { ...opts, publishedAt: '2026-11-01T00:00:00Z' }),
+      mention('a2', 'release', { name: 'Lagoon', network: 'OP Sepolia', activationAt: '2026-12-15T16:00:01Z', chainIds: [11155420] }, { ...opts, publishedAt: '2026-11-20T00:00:00Z' }),
+      mention('b1', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: '2026-12-15T16:00:01Z', chainIds: [11155420, 1301] }, { ...opts, publishedAt: '2026-11-02T00:00:00Z' }),
+      mention('b2', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: '2026-12-10T16:00:01Z', chainIds: [11155420, 1301] }, { ...opts, publishedAt: '2026-11-10T00:00:00Z' })
+    ];
+    const out = await buildForks(events, { chainIdsFor, now: NOW });
+    expect(out).toHaveLength(2);
+    expect(new Set(out.map(f => f.activationAt)).size).toBe(2);
+  });
+
   it('leaves unnamed notices under their own spelling to find the named fork', async () => {
     const at = '2026-12-10T16:00:01Z';
     const chainIdsFor = (scope) => ({ 'op sepolia': [11155420], 'op sepolia testnet': [11155420] }[scope] ?? []);

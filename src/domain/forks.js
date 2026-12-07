@@ -666,20 +666,23 @@ function mergeSameChainNames(groups, chainIdsFor) {
 }
 
 /**
- * Whether two spellings of one chain may merge without moving any chain's date. Either both
- * state the same activations (Lagoon on OP Sepolia: the same second under both spellings, though
- * OP's releases place it on three testnets), or every placement either names is that chain
- * alone. A "Hoodi" release placed on Ethereum Hoodi and Morph Hoodi for 1 December must not
- * take Ethereum Hoodi's 15 December onto Morph Hoodi.
+ * Whether two spellings of one chain may merge without moving any chain's date. Either every
+ * placement either names is that chain alone, or the activation each resolves to on its own —
+ * by the same rules the entry's date is chosen with — is the one the merge resolves to (Lagoon
+ * on OP Sepolia: the same second under both spellings, though OP's releases place it on three
+ * testnets). Equal date histories are not enough: one spelling moving 10 → 15 December and the
+ * other 15 → 10 would put the newest on chains that never announced it, and a "Hoodi" release
+ * placed on Morph Hoodi too must not take Ethereum Hoodi's date.
  */
 function sameSchedule(a, b) {
-  const stated = g => new Set(g.members.map(m => Date.parse(m.fork.activationAt ?? '')).filter(Number.isFinite)
-    .concat(g.members.map(m => m.fork.activationBlock).filter(Number.isSafeInteger).map(n => `block:${n}`)));
-  const sa = stated(a.group);
-  const sb = stated(b.group);
-  if (sa.size && sa.size === sb.size && [...sa].every(x => sb.has(x))) return true;
   const onlyThere = e => e.group.members.every(m => m.placedByRepository || !m.chainIds.length || (m.chainIds.length === 1 && m.chainIds[0] === e.chainId));
-  return onlyThere(a) && onlyThere(b);
+  if (onlyThere(a) && onlyThere(b)) return true;
+  const effective = members => {
+    const best = bestActivation(members.map(m => ({ ...resolveForkActivation(m.fork, null), rank: sourceRank(m.event), observedAt: m.observedAt })));
+    return best ? `${best.at}|${best.block ?? ''}` : null;
+  };
+  const merged = effective([...a.group.members, ...b.group.members]);
+  return merged !== null && effective(a.group.members) === merged && effective(b.group.members) === merged;
 }
 
 /**
