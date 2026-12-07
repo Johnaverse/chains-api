@@ -37,7 +37,9 @@ describe('superchain-registry chain list', () => {
   });
 
   it('links the registry to each listed chain, with its own config file as evidence', () => {
-    const ethernityRow = { url: `https://github.com/${SUPERCHAIN_REGISTRY_REPO}`, repo: SUPERCHAIN_REGISTRY_REPO, kind: 'packaging' };
+    // As research has it: the config file's URL, no `repo`.
+    const config = 'https://github.com/ethereum-optimism/superchain-registry/blob/main/superchain/configs/mainnet/ethernity.toml';
+    const ethernityRow = { url: config, repo: null, kind: 'packaging', kindLabel: 'network configuration', evidence: [config] };
     const networks = [network(183, [ethernityRow]), network(60808, [{ repo: 'bob-collective/bob' }])];
     // 420130015 is a devnet the chain registry does not know: skipped.
     linkSuperchainRegistry(networks, () => null);
@@ -50,6 +52,24 @@ describe('superchain-registry chain list', () => {
     // Research already links it to Ethernity: that row stays, not doubled.
     expect(networks.find(n => n.chainId === 183).repositories).toEqual([ethernityRow]);
     expect(networks.map(n => n.chainId)).toEqual([183, 60808]);
+  });
+
+  it('recognises an existing row by its repo or any URL into the repository, and nothing else', () => {
+    const rows = [
+      { repo: 'Ethereum-Optimism/Superchain-Registry', url: null },
+      { url: 'https://github.com/ethereum-optimism/superchain-registry' },
+      { url: 'https://www.github.com/ethereum-optimism/superchain-registry.git' },
+      { url: 'HTTPS://GITHUB.COM/ethereum-optimism/superchain-registry/tree/main/superchain' }
+    ];
+    for (const row of rows) {
+      const networks = [network(60808, [row])];
+      linkSuperchainRegistry(networks);
+      expect(networks[0].repositories).toEqual([row]);
+    }
+    const other = { url: 'https://github.com/ethereum-optimism/superchain-registry-tools' };
+    const networks = [network(60808, [other])];
+    linkSuperchainRegistry(networks);
+    expect(networks[0].repositories.map(r => r.repo ?? r.url)).toEqual([other.url, SUPERCHAIN_REGISTRY_REPO]);
   });
 
   it('adds a listed chain research has no row for when the chain registry names it, in chain ID order', () => {
