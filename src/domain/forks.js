@@ -646,9 +646,14 @@ function mergeSameChainNames(groups, chainIdsFor) {
   if (!chainIdsFor) return;
   const byChain = new Map();
   for (const group of [...groups.values()]) {
-    if (group.scope === 'unscoped' || group.scope.startsWith('chain:')) continue;
+    // Named forks only: an unnamed notice keeps its own spelling, the one clusterUnnamed finds
+    // its named fork under.
+    if (group.kind !== 'name' || group.scope === 'unscoped' || group.scope.startsWith('chain:')) continue;
     const ids = chainIdsFor(group.scope) ?? [];
     if (ids.length !== 1) continue;
+    // A mention placed on other chains says the spelling meant another network: "Hoodi" from a
+    // release placed on Morph Hoodi (2910) is not Ethereum Hoodi, whatever the name resolves to.
+    if (group.members.some(m => !m.placedByRepository && m.chainIds.length && !m.chainIds.includes(ids[0]))) continue;
     const id = `${group.kind}:${group.ident}:${ids[0]}`;
     if (!byChain.has(id)) byChain.set(id, []);
     byChain.get(id).push(group);

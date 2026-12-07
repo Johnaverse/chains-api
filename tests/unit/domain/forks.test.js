@@ -442,6 +442,32 @@ describe('forks across status, forum and news feeds', () => {
     expect(out[0].state).toBe('cancelled');
   });
 
+  it('keeps a spelling apart when its mentions are placed on another chain', async () => {
+    const chainIdsFor = (scope) => ({ hoodi: [560048], 'ethereum hoodi': [560048] }[scope] ?? []);
+    const events = [
+      // The client feed placed this release's fork on Morph Hoodi.
+      mention('a', 'release', { name: 'Glamsterdam', network: 'Hoodi', activationAt: '2026-12-01T00:00:00Z', chainIds: [2910] }, { page: 'github:morph-l2/morph' }),
+      mention('b', 'release', { name: 'Glamsterdam', network: 'Ethereum Hoodi', activationAt: '2026-12-15T19:12:24Z' }, { page: 'github:ethereum/go-ethereum' })
+    ];
+    const out = await buildForks(events, { chainIdsFor, now: NOW });
+    expect(out.map(f => f.activationAt).sort()).toEqual(['2026-12-01T00:00:00.000Z', '2026-12-15T19:12:24.000Z']);
+  });
+
+  it('leaves unnamed notices under their own spelling to find the named fork', async () => {
+    const at = '2026-12-10T16:00:01Z';
+    const chainIdsFor = (scope) => ({ 'op sepolia': [11155420], 'op sepolia testnet': [11155420] }[scope] ?? []);
+    const events = [
+      mention('a', 'release', { name: 'Lagoon', network: 'OP Sepolia', activationAt: at }),
+      mention('b', 'status', { name: null, network: 'OP Sepolia', activationAt: at }),
+      mention('c', 'status', { name: null, network: 'OP Sepolia Testnet', activationAt: at }),
+      mention('d', 'status', { name: null, network: 'OP Sepolia Testnet', activationAt: at })
+    ];
+    const out = await buildForks(events, { chainIdsFor, now: NOW });
+    // The unnamed notice under "OP Sepolia" joins Lagoon: it was not folded into the unnamed
+    // group kept under "OP Sepolia Testnet" first.
+    expect(out.find(f => f.name === 'Lagoon').events.map(e => e.title).sort()).toEqual(expect.arrayContaining(['t-a', 't-b']));
+  });
+
   it('keeps spellings apart when a name resolves to several chains or none', async () => {
     const chainIdsFor = (scope) => ({ op: [10, 54], 'op mainnet': [10, 54] }[scope] ?? []);
     const events = [
