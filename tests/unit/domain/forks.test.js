@@ -829,11 +829,14 @@ describe('fork review fixes', () => {
   });
 
   describe('when a claim was made', () => {
-    it('ignores updatedAt, prefers enrichment.createdAt, and never lies in the future', () => {
+    it('ignores updatedAt, never dates a claim later than its publication, and never lies in the future', () => {
       const now = Date.parse('2026-08-14T12:00:00Z');
       // QuickNode sets updatedAt to the window start, in the future.
       expect(observedAtOf({ publishedAt: '2026-08-01T00:00:00Z', updatedAt: '2026-09-01T00:00:00Z' }, now)).toBe(Date.parse('2026-08-01T00:00:00Z'));
-      expect(observedAtOf({ publishedAt: '2026-08-01T00:00:00Z', enrichment: { createdAt: '2026-08-02T00:00:00Z' } }, now)).toBe(Date.parse('2026-08-02T00:00:00Z'));
+      expect(observedAtOf({ publishedAt: '2026-08-01T00:00:00Z', enrichment: { createdAt: '2026-08-02T00:00:00Z' } }, now)).toBe(Date.parse('2026-08-01T00:00:00Z'));
+      // a replay stamps today on an old item: it stays as old as it was published
+      expect(observedAtOf({ publishedAt: '2026-08-01T00:00:00Z', enrichment: { createdAt: '2026-12-07T00:00:00Z' } }, Date.parse('2026-12-08T00:00:00Z'))).toBe(Date.parse('2026-08-01T00:00:00Z'));
+      expect(observedAtOf({ enrichment: { createdAt: '2026-08-02T00:00:00Z' } }, now)).toBe(Date.parse('2026-08-02T00:00:00Z'));
       expect(observedAtOf({ publishedAt: '2026-09-01T00:00:00Z' }, now)).toBe(now);
       expect(observedAtOf({}, now)).toBe(0);
     });

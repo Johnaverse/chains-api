@@ -1034,15 +1034,17 @@ function namesCarry(names, scope) {
 }
 
 /**
- * When a mention was made, for "newest claim wins". The enrichment's own `createdAt` when the
- * feed sends it, else `publishedAt` — never `updatedAt`: QuickNode sets that to the window's
- * START, in the future, which made a weeks-old notice the "newest" claim and fired spurious
- * reschedules. Clamped to `now` so no source can claim to have spoken in the future.
+ * When a mention was made, for "newest claim wins": the earlier of its publication and the
+ * enrichment's own `createdAt`. A re-reading of old items (a checks-version replay) stamps a new
+ * `createdAt` on a weeks-old release, which then outranked a reschedule announced since — so the
+ * enrichment time may bring a mention forward, never push it later than it was published. An item
+ * with no publication time falls back to `createdAt`. Never `updatedAt`: QuickNode sets that to
+ * the window's START, in the future, which made a weeks-old notice the "newest" claim and fired
+ * spurious reschedules. Clamped to `now` so no source can claim to have spoken in the future.
  */
 export function observedAtOf(event, now = Date.now()) {
-  const created = Date.parse(event?.enrichment?.createdAt ?? '');
-  const t = Number.isFinite(created) ? created : Date.parse(event?.publishedAt ?? '');
-  return Number.isFinite(t) ? Math.min(t, now) : 0;
+  const times = [event?.publishedAt, event?.enrichment?.createdAt].map(v => Date.parse(v ?? '')).filter(Number.isFinite);
+  return times.length ? Math.min(...times, now) : 0;
 }
 
 /** When the source announced it: publication first, enrichment time as the fallback. */
