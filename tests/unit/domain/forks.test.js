@@ -150,6 +150,69 @@ describe('following a moving schedule', () => {
     ])).toBe('cancelled');
   });
 
+  it('keeps a cancellation when a later statement only repeats the called-off day', () => {
+    expect(bestState([
+      { state: 'scheduled', activationAt: '2026-10-26T17:42:48Z', observedAt: 100 },
+      { state: 'cancelled', activationAt: '2026-10-26T17:42:48Z', observedAt: 200 },
+      { state: 'scheduled', activationAt: '2026-10-26T17:42:48Z', observedAt: 300 },
+      { state: 'scheduled', observedAt: 400 }
+    ])).toBe('cancelled');
+  });
+
+  it('takes a later statement naming a new day as a reschedule', () => {
+    // Glamsterdam on Hoodi: called off for 26 October, then set for 15 December.
+    expect(bestState([
+      { state: 'scheduled', activationAt: '2026-10-26T17:42:48Z', observedAt: 100 },
+      { state: 'cancelled', observedAt: 200 },
+      { state: 'scheduled', activationAt: '2026-12-15T19:12:24Z', observedAt: 300 },
+      { state: 'scheduled', observedAt: 400 }
+    ])).toBe('scheduled');
+  });
+
+  it('lets a cancellation after the reschedule stand again', () => {
+    expect(bestState([
+      { state: 'scheduled', activationAt: '2026-10-26T17:42:48Z', observedAt: 100 },
+      { state: 'cancelled', observedAt: 200 },
+      { state: 'scheduled', activationAt: '2026-12-15T19:12:24Z', observedAt: 300 },
+      { state: 'cancelled', observedAt: 400 }
+    ])).toBe('cancelled');
+  });
+
+  it('compares UTC days, whatever offset a date is written with', () => {
+    expect(bestState([
+      { state: 'scheduled', activationAt: '2026-10-26T23:30:00Z', observedAt: 100 },
+      { state: 'cancelled', observedAt: 200 },
+      { state: 'scheduled', activationAt: '2026-10-27T01:30:00+02:00', observedAt: 300 }
+    ])).toBe('cancelled');
+  });
+
+  it('counts dated statements without a state toward the known days and the reschedule', () => {
+    // A stateless echo of the called-off day lifts nothing.
+    expect(bestState([
+      { activationAt: '2026-10-26T17:42:48Z', observedAt: 100 },
+      { state: 'cancelled', observedAt: 200 },
+      { state: 'scheduled', activationAt: '2026-10-26T17:42:48Z', observedAt: 300 }
+    ])).toBe('cancelled');
+    // A stateless new day, then an undated "scheduled": rescheduled.
+    expect(bestState([
+      { state: 'scheduled', activationAt: '2026-10-26T17:42:48Z', observedAt: 100 },
+      { state: 'cancelled', observedAt: 200 },
+      { activationAt: '2026-12-15T19:12:24Z', observedAt: 300 },
+      { state: 'scheduled', observedAt: 400 }
+    ])).toBe('scheduled');
+  });
+
+  it('keeps the cancellation when the listed activation is not the new day', () => {
+    const statements = [
+      { state: 'scheduled', activationAt: '2026-10-26T17:42:48Z', observedAt: 100 },
+      { state: 'cancelled', observedAt: 200 },
+      { state: 'scheduled', activationAt: '2026-12-15T19:12:24Z', observedAt: 300 }
+    ];
+    expect(bestState(statements, { activationAt: '2026-10-26T17:42:48Z' })).toBe('cancelled');
+    expect(bestState(statements, { activationAt: null })).toBe('cancelled');
+    expect(bestState(statements, { activationAt: '2026-12-15T19:12:24Z' })).toBe('scheduled');
+  });
+
   it('otherwise takes the most recent statement', () => {
     expect(bestState([
       { state: 'scheduled', observedAt: 100 },
@@ -336,6 +399,137 @@ describe('forks across status, forum and news feeds', () => {
     id, feed, title: `t-${id}`, publishedAt, updatedAt: publishedAt, weight,
     statusPage: { id: page, kind: kind ?? feed }, chains,
     enrichment: { affectedChains, fork: fork(f) }
+  });
+
+  it('lists one fork once when two spellings of its network resolve to the same chain', async () => {
+    // Lagoon was listed under "op sepolia" and again under "op sepolia testnet".
+    const at = '2026-12-10T16:00:01Z';
+    const chainIdsFor = (scope) => ({ 'op sepolia': [11155420], 'op sepolia testnet': [11155420], 'base sepolia': [84532], op: [10, 54] }[scope] ?? []);
+    const events = [
+      mention('a', 'status', { name: 'Lagoon', network: 'OP Sepolia', activationAt: at, state: 'scheduled' }),
+      mention('b', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: at, state: 'scheduled' }),
+      mention('c', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: at, state: 'scheduled' }),
+      mention('d', 'release', { name: 'Lagoon', network: 'Base Sepolia', activationAt: at, state: 'scheduled' })
+    ];
+    const out = await buildForks(events, { chainIdsFor, now: NOW });
+    expect(out.map(f => f.network).sort()).toEqual(['base sepolia', 'op sepolia testnet']);
+    expect(out.find(f => f.network === 'op sepolia testnet').events).toHaveLength(3);
+  });
+
+  it('joins an unnamed notice under an absorbed spelling to the named fork', async () => {
+    const at = '2026-12-10T16:00:01Z';
+    const chainIdsFor = (scope) => ({ 'op sepolia': [11155420], 'op sepolia testnet': [11155420] }[scope] ?? []);
+    const events = [
+      mention('a', 'status', { name: 'Lagoon', network: 'OP Sepolia', activationAt: at }),
+      mention('b', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: at }),
+      mention('c', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: at }),
+      mention('d', 'release', { name: null, network: 'OP Sepolia', activationAt: at })
+    ];
+    const out = await buildForks(events, { chainIdsFor, now: NOW });
+    expect(out).toHaveLength(1);
+    expect(out[0].events).toHaveLength(4);
+  });
+
+  it('joins a chain-only cancellation once two spellings of its chain are one fork', async () => {
+    const chainIdsFor = (scope) => ({ 'op sepolia': [11155420], 'op sepolia testnet': [11155420] }[scope] ?? []);
+    const events = [
+      mention('a', 'status', { name: 'Lagoon', network: 'OP Sepolia', activationAt: '2026-12-10T16:00:01Z', state: 'scheduled' }, { publishedAt: '2026-11-01T00:00:00Z' }),
+      mention('b', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: '2026-12-10T16:00:01Z', state: 'scheduled' }, { publishedAt: '2026-11-02T00:00:00Z' }),
+      mention('c', 'release', { name: 'Lagoon', state: 'cancelled' }, { publishedAt: '2026-11-20T00:00:00Z', chains: [{ chainId: 11155420 }] })
+    ];
+    const out = await buildForks(events, { chainIdsFor, now: NOW });
+    expect(out).toHaveLength(1);
+    expect(out[0].state).toBe('cancelled');
+  });
+
+  it('keeps a spelling apart when its mentions are placed on another chain', async () => {
+    const chainIdsFor = (scope) => ({ hoodi: [560048], 'ethereum hoodi': [560048] }[scope] ?? []);
+    const events = [
+      // The client feed placed this release's fork on Morph Hoodi.
+      mention('a', 'release', { name: 'Glamsterdam', network: 'Hoodi', activationAt: '2026-12-01T00:00:00Z', chainIds: [2910] }, { page: 'github:morph-l2/morph' }),
+      mention('b', 'release', { name: 'Glamsterdam', network: 'Ethereum Hoodi', activationAt: '2026-12-15T19:12:24Z' }, { page: 'github:ethereum/go-ethereum' })
+    ];
+    const out = await buildForks(events, { chainIdsFor, now: NOW });
+    expect(out.map(f => f.activationAt).sort()).toEqual(['2026-12-01T00:00:00.000Z', '2026-12-15T19:12:24.000Z']);
+  });
+
+  it('keeps a spelling placed on several chains apart when its date differs', async () => {
+    const chainIdsFor = (scope) => ({ hoodi: [560048], 'ethereum hoodi': [560048] }[scope] ?? []);
+    const events = [
+      mention('a', 'release', { name: 'Glamsterdam', network: 'Hoodi', activationAt: '2026-12-01T00:00:00Z', chainIds: [560048, 2910] }, { page: 'github:morph-l2/morph' }),
+      mention('b', 'release', { name: 'Glamsterdam', network: 'Ethereum Hoodi', activationAt: '2026-12-15T19:12:24Z', chainIds: [560048] }, { page: 'github:ethereum/go-ethereum' })
+    ];
+    const out = await buildForks(events, { chainIdsFor, now: NOW });
+    expect(out.map(f => f.activationAt).sort()).toEqual(['2026-12-01T00:00:00.000Z', '2026-12-15T19:12:24.000Z']);
+  });
+
+  it('merges spellings placed on several chains when they state the same activation', async () => {
+    // OP's releases place Lagoon on three testnets; the status page names OP Sepolia alone.
+    const at = '2026-12-10T16:00:01Z';
+    const chainIdsFor = (scope) => ({ 'op sepolia': [11155420], 'op sepolia testnet': [11155420] }[scope] ?? []);
+    const events = [
+      mention('a', 'status', { name: 'Lagoon', network: 'OP Sepolia', activationAt: at }),
+      mention('b', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: at, chainIds: [11155420, 1301, 763373] }, { page: 'github:ethereum-optimism/optimism' }),
+      mention('c', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: at, chainIds: [11155420, 1301, 763373] }, { page: 'github:op-rs/kona' })
+    ];
+    const out = await buildForks(events, { chainIdsFor, now: NOW });
+    expect(out).toHaveLength(1);
+  });
+
+  it('keeps spellings apart when the same dates resolve to different activations', async () => {
+    // OP Sepolia moves 10 -> 15 December; the spelling placed on Unichain Sepolia too moves
+    // 15 -> 10. Merged, chain 1301 would take a date nothing announced for it.
+    const chainIdsFor = (scope) => ({ 'op sepolia': [11155420], 'op sepolia testnet': [11155420] }[scope] ?? []);
+    const opts = { page: 'github:ethereum-optimism/optimism' };
+    const events = [
+      mention('a1', 'release', { name: 'Lagoon', network: 'OP Sepolia', activationAt: '2026-12-10T16:00:01Z', chainIds: [11155420] }, { ...opts, publishedAt: '2026-11-01T00:00:00Z' }),
+      mention('a2', 'release', { name: 'Lagoon', network: 'OP Sepolia', activationAt: '2026-12-15T16:00:01Z', chainIds: [11155420] }, { ...opts, publishedAt: '2026-11-20T00:00:00Z' }),
+      mention('b1', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: '2026-12-15T16:00:01Z', chainIds: [11155420, 1301] }, { ...opts, publishedAt: '2026-11-02T00:00:00Z' }),
+      mention('b2', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: '2026-12-10T16:00:01Z', chainIds: [11155420, 1301] }, { ...opts, publishedAt: '2026-11-10T00:00:00Z' })
+    ];
+    const out = await buildForks(events, { chainIdsFor, now: Date.parse('2026-12-01T00:00:00Z') });
+    expect(out).toHaveLength(2);
+    expect(new Set(out.map(f => f.activationAt)).size).toBe(2);
+  });
+
+  it('compares the schedules the entries show, without provider windows', async () => {
+    // A provider's window for 15 December must not make OP Sepolia's 10 December look like the
+    // multi-chain spelling's 15 December.
+    const chainIdsFor = (scope) => ({ 'op sepolia': [11155420], 'op sepolia testnet': [11155420] }[scope] ?? []);
+    const events = [
+      mention('a1', 'release', { name: 'Lagoon', network: 'OP Sepolia', activationAt: '2026-12-10T16:00:01Z', chainIds: [11155420] }, { page: 'github:ethereum-optimism/optimism', publishedAt: '2026-11-01T00:00:00Z' }),
+      mention('a2', 'status', { name: 'Lagoon', network: 'OP Sepolia', activationAt: '2026-12-15T16:00:01Z' }, { kind: 'rpc-provider', publishedAt: '2026-11-20T00:00:00Z' }),
+      mention('b1', 'release', { name: 'Lagoon', network: 'OP Sepolia Testnet', activationAt: '2026-12-15T16:00:01Z', chainIds: [11155420, 1301] }, { page: 'github:op-rs/kona', publishedAt: '2026-11-02T00:00:00Z' })
+    ];
+    const out = await buildForks(events, { chainIdsFor, now: Date.parse('2026-12-01T00:00:00Z') });
+    expect(out).toHaveLength(2);
+  });
+
+  it('leaves unnamed notices under their own spelling to find the named fork', async () => {
+    const at = '2026-12-10T16:00:01Z';
+    const chainIdsFor = (scope) => ({ 'op sepolia': [11155420], 'op sepolia testnet': [11155420] }[scope] ?? []);
+    const events = [
+      mention('a', 'release', { name: 'Lagoon', network: 'OP Sepolia', activationAt: at }),
+      mention('b', 'status', { name: null, network: 'OP Sepolia', activationAt: at }),
+      mention('c', 'status', { name: null, network: 'OP Sepolia Testnet', activationAt: at }),
+      mention('d', 'status', { name: null, network: 'OP Sepolia Testnet', activationAt: at })
+    ];
+    const out = await buildForks(events, { chainIdsFor, now: NOW });
+    // The unnamed notice under "OP Sepolia" joins Lagoon: it was not folded into the unnamed
+    // group kept under "OP Sepolia Testnet" first.
+    expect(out.find(f => f.name === 'Lagoon').events.map(e => e.title).sort()).toEqual(expect.arrayContaining(['t-a', 't-b']));
+  });
+
+  it('keeps spellings apart when a name resolves to several chains or none', async () => {
+    const chainIdsFor = (scope) => ({ op: [10, 54], 'op mainnet': [10, 54] }[scope] ?? []);
+    const events = [
+      mention('a', 'release', { name: 'Lagoon', network: 'OP' }),
+      mention('b', 'release', { name: 'Lagoon', network: 'OP Mainnet' }),
+      mention('c', 'forum', { name: 'Lagoon', network: 'Optimism Superchain' }),
+      mention('d', 'forum', { name: 'Lagoon', network: 'Superchain' })
+    ];
+    const out = await buildForks(events, { chainIdsFor, now: NOW });
+    expect(out.length).toBeGreaterThanOrEqual(3);
   });
 
   it('treats "Glamsterdam", "the Glamsterdam upgrade" and "Glamsterdam hard fork" as one name', () => {
@@ -899,6 +1093,24 @@ describe('inferPastForks', () => {
     // Still mentioned after Fulu went live: not done.
     expect(byKey.glam).toMatchObject({ phase: 'unscheduled' });
     expect(byKey.glam.pastInferred).toBeUndefined();
+  });
+
+  it('matches a network under a spelling the fork absorbed', () => {
+    // The live fork kept "op sepolia testnet" and absorbed "op sepolia".
+    const op = { kind: 'fork', chains: [11155420], state: 'scheduled' };
+    const isthmus = { ...op, key: 'isthmus', name: 'Isthmus', network: 'op sepolia testnet', networkAliases: ['op sepolia'], phase: 'past', activationAt: '2025-04-17T16:00:00.000Z', activationEvidence: 'stated', events: [ev('2025-03-01T00:00:00Z')] };
+    const holocene = { ...op, key: 'holocene', name: 'Holocene', network: 'op sepolia', phase: 'unscheduled', activationAt: null, events: [ev('2024-11-01T00:00:00Z')] };
+    expect(inferPastForks([isthmus, holocene], now)[1].phase).toBe('past');
+    expect(inferPastForks([{ ...isthmus, networkAliases: undefined }, holocene], now)[1].phase).toBe('unscheduled');
+  });
+
+  it('carries the network spellings a merged fork absorbed', async () => {
+    const at = '2026-12-10T16:00:01Z';
+    const chainIdsFor = (scope) => ({ 'op sepolia': [11155420], 'op sepolia testnet': [11155420] }[scope] ?? []);
+    const m = (id, network) => ({ id, feed: 'release', title: id, publishedAt: '2026-11-01T00:00:00Z', updatedAt: '2026-11-01T00:00:00Z', statusPage: { id, kind: 'release' }, chains: [], enrichment: { fork: { name: 'Lagoon', network, activationAt: at, activationBlock: null, state: null } } });
+    const out = await buildForks([m('a', 'OP Sepolia'), m('b', 'OP Sepolia Testnet'), m('c', 'OP Sepolia Testnet')], { chainIdsFor, now });
+    expect(out).toHaveLength(1);
+    expect(out[0]).toMatchObject({ network: 'op sepolia testnet', networkAliases: ['op sepolia'] });
   });
 
   it('never reads the next fork as past because the current one went live first', () => {

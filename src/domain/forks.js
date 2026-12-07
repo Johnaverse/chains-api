@@ -411,7 +411,7 @@ export function inferPastForks(forks, now = Date.now()) {
   const mentions = f => (f.events ?? []).map(e => Date.parse(e.publishedAt ?? '')).filter(Number.isFinite);
   const first = f => Math.min(Infinity, ...mentions(f));
   const last = f => Math.max(-Infinity, ...mentions(f));
-  const networksOf = f => new Set([f.network, ...(f.networks ?? [])].filter(Boolean));
+  const networksOf = f => new Set([f.network, ...(f.networks ?? []), ...(f.networkAliases ?? [])].filter(Boolean));
   const live = forks
     .filter(f => f.phase === FORK_PHASE.PAST && f.kind !== FORK_KIND.UPGRADE
       && PROVEN_EVIDENCE.has(f.activationEvidence) && Date.parse(f.activationAt ?? '') <= now)
@@ -487,13 +487,40 @@ function sharpen(best, pool) {
 /**
  * The strongest lifecycle statement made about a fork.
  *
- * `cancelled` outranks everything: once a source says a fork is off, a stale "scheduled" from an
- * older announcement must not resurrect it. Otherwise the most recent statement wins.
+ * `cancelled` outranks every statement made before it, and every later one that names no day or
+ * only a day already known by then: a late echo of the called-off schedule must not resurrect
+ * it. A later statement naming a new day is a reschedule — Glamsterdam on Hoodi was called off
+ * for 26 October, then set for 15 December by the EF blog, the network's status page and every
+ * client team, and stayed "cancelled" while it was eight days out. Otherwise the most recent
+ * statement wins.
+ *
+ * Days are UTC days of the instant, and every dated statement counts toward which days were
+ * known, with a state or without one. From the first statement naming a new day, the newest
+ * explicit state wins (`scheduled` when none states one). `activationAt`, the activation the
+ * fork is listed with, must itself be one of those new days: a reschedule whose date was not
+ * taken (bestActivation keeps a primary source's date over secondary news) does not lift the
+ * cancellation, or a fork would read "scheduled" on the date that was called off.
  */
-export function bestState(statements = []) {
-  const withState = statements.filter(s => s?.state);
-  if (withState.some(s => s.state === 'cancelled')) return 'cancelled';
-  return withState.sort((a, b) => (b.observedAt ?? 0) - (a.observedAt ?? 0))[0]?.state ?? null;
+export function bestState(statements = [], { activationAt } = {}) {
+  const all = statements.filter(Boolean);
+  const at = s => s.observedAt ?? 0;
+  const newest = list => [...list].filter(s => s.state).sort((a, b) => at(b) - at(a))[0]?.state ?? null;
+  const cancels = all.filter(s => s.state === 'cancelled');
+  if (!cancels.length) return newest(all);
+  const cancelledAt = Math.max(...cancels.map(at));
+  const known = new Set(all.filter(s => at(s) <= cancelledAt).map(s => utcDay(s.activationAt)).filter(Boolean));
+  const fresh = all.filter(s => at(s) > cancelledAt && s.state !== 'cancelled' && utcDay(s.activationAt) && !known.has(utcDay(s.activationAt)));
+  if (!fresh.length) return 'cancelled';
+  if (activationAt !== undefined && !fresh.some(s => utcDay(s.activationAt) === utcDay(activationAt))) return 'cancelled';
+  const from = Math.min(...fresh.map(at));
+  return newest(all.filter(s => at(s) >= from)) ?? 'scheduled';
+}
+
+/** The UTC day of an instant, whatever offset it was written with. */
+function utcDay(value) {
+  if (typeof value !== 'string') return null;
+  const ms = Date.parse(value);
+  return Number.isFinite(ms) ? new Date(ms).toISOString().slice(0, 10) : null;
 }
 
 /**
@@ -609,6 +636,58 @@ function mergeChainScopes(groups, chainIdsFor) {
 }
 
 /**
+ * Two spellings of one network are one fork: Lagoon was listed under "op sepolia" and again
+ * under "op sepolia testnet", and under "soneium minato" and "soneium testnet minato", each pair
+ * the same chain and the same activation second. Name-scoped groups of one fork identity whose
+ * networks resolve to the same single chain merge into the one with the most mentions. A name
+ * resolving to several chains, or to none, says nothing about which spelling it is.
+ */
+function mergeSameChainNames(groups, chainIdsFor) {
+  if (!chainIdsFor) return;
+  const byChain = new Map();
+  for (const group of [...groups.values()]) {
+    // Named forks only: an unnamed notice keeps its own spelling, the one clusterUnnamed finds
+    // its named fork under.
+    if (group.kind !== 'name' || group.scope === 'unscoped' || group.scope.startsWith('chain:')) continue;
+    const ids = chainIdsFor(group.scope) ?? [];
+    if (ids.length !== 1) continue;
+    // A mention placed on other chains says the spelling meant another network: "Hoodi" from a
+    // release placed on Morph Hoodi (2910) is not Ethereum Hoodi, whatever the name resolves to.
+    if (group.members.some(m => !m.placedByRepository && m.chainIds.length && !m.chainIds.includes(ids[0]))) continue;
+    const id = `${group.kind}:${group.ident}:${ids[0]}`;
+    if (!byChain.has(id)) byChain.set(id, []);
+    byChain.get(id).push({ group, chainId: ids[0] });
+  }
+  for (const same of byChain.values()) {
+    if (same.length < 2) continue;
+    const [target, ...rest] = [...same].sort((a, b) => (b.group.members.length - a.group.members.length) || a.group.key.localeCompare(b.group.key));
+    for (const entry of rest) if (sameSchedule(target, entry)) mergeInto(groups, target.group, entry.group);
+  }
+}
+
+/**
+ * Whether two spellings of one chain may merge without moving any chain's date. Either every
+ * placement either names is that chain alone, or the activation each resolves to on its own —
+ * by the same rules the entry's date is chosen with — is the one the merge resolves to (Lagoon
+ * on OP Sepolia: the same second under both spellings, though OP's releases place it on three
+ * testnets). Equal date histories are not enough: one spelling moving 10 → 15 December and the
+ * other 15 → 10 would put the newest on chains that never announced it, and a "Hoodi" release
+ * placed on Morph Hoodi too must not take Ethereum Hoodi's date.
+ */
+function sameSchedule(a, b) {
+  const onlyThere = e => e.group.members.every(m => m.placedByRepository || !m.chainIds.length || (m.chainIds.length === 1 && m.chainIds[0] === e.chainId));
+  if (onlyThere(a) && onlyThere(b)) return true;
+  // Provider windows are left out, as buildForks leaves them out of the entry's date.
+  const effective = all => {
+    const members = all.filter(m => !isProviderWindow(m.event));
+    const best = bestActivation(members.map(m => ({ ...resolveForkActivation(m.fork, null), rank: sourceRank(m.event), observedAt: m.observedAt })));
+    return best ? `${best.at}|${best.block ?? ''}` : null;
+  };
+  const merged = effective([...a.group.members, ...b.group.members]);
+  return merged !== null && effective(a.group.members) === merged && effective(b.group.members) === merged;
+}
+
+/**
  * A named mention with no network identity at all (`unscoped`) is the same fork as the one
  * group carrying that name under a network — "Glamsterdam" from an outlet that named no chain
  * otherwise stood as its own entry beside Ethereum's. Two or more candidates stay apart: the
@@ -661,10 +740,17 @@ function clusterUnnamed(groups) {
   // Named anchors are taken once, before any fold: a fold must not depend on which unnamed
   // cluster happened to fold first.
   const namedByScope = new Map();
+  // A group is found under every network spelling it absorbed (mergeSameChainNames), not only
+  // the one it kept: an unnamed notice under "op sepolia" belongs to the Lagoon listed under
+  // "op sepolia testnet".
   for (const g of groups.values()) {
     if (g.kind !== 'name') continue;
-    if (!namedByScope.has(g.scope)) namedByScope.set(g.scope, []);
-    namedByScope.get(g.scope).push({ g, a: anchorsOf(g.members) });
+    const anchors = anchorsOf(g.members);
+    const spellings = new Set([g.scope, ...g.members.map(m => m.scope).filter(s => s && s !== 'unscoped' && !s.startsWith('chain:'))]);
+    for (const scope of spellings) {
+      if (!namedByScope.has(scope)) namedByScope.set(scope, []);
+      namedByScope.get(scope).push({ g, a: anchors });
+    }
   }
   for (const [scope, clusters] of clustersByScope) {
     const named = namedByScope.get(scope) ?? [];
@@ -1033,6 +1119,9 @@ export async function buildForks(events = [], { tipFor = null, chainIdsFor = nul
     }
   }
 
+  // Spellings first: with two spellings of one chain still apart, a chain-only mention (an
+  // undated cancellation) had two candidates and stayed a separate entry.
+  mergeSameChainNames(groups, chainIdsFor);
   mergeChainScopes(groups, chainIdsFor);
   mergeUnscoped(groups);
   clusterUnnamed(groups);
@@ -1078,7 +1167,7 @@ export async function buildForks(events = [], { tipFor = null, chainIdsFor = nul
       observedAt: m.observedAt
     }));
     const activation = bestActivation(candidates);
-    const state = bestState(members.map(m => ({ state: m.fork.state, observedAt: m.observedAt })));
+    const state = bestState(members.map(m => ({ state: m.fork.state, activationAt: m.fork.activationAt, observedAt: m.observedAt })), { activationAt: activation?.at ?? null });
     const activationPrecision = activation?.precision ?? null;
 
     const named = members.map(m => m.fork.name).find(Boolean) ?? null;
@@ -1101,6 +1190,14 @@ export async function buildForks(events = [], { tipFor = null, chainIdsFor = nul
       // Every network this entry covers: more than one only when the same events named them all
       // (collapseIdentical), so no network has evidence of its own.
       networks: [...new Set(scopes ?? [members[0].scope])],
+      // Other spellings of those networks the entry absorbed (mergeSameChainNames,
+      // mergeSameActivation): "op sepolia" beside "op sepolia testnet". inferPastForks matches
+      // on them too, or a fork that went live under one spelling could not retire the other's.
+      ...(() => {
+        const listed = new Set(scopes ?? [members[0].scope]);
+        const spellings = [...new Set(all.map(m => m.scope).filter(s => s && s !== 'unscoped' && !s.startsWith('chain:') && !listed.has(s)))];
+        return spellings.length ? { networkAliases: spellings } : {};
+      })(),
       chains: chainIds,
       activationAt: activation?.at ?? null,
       // How the time was arrived at. A consumer that will not show a guess as a schedule needs
