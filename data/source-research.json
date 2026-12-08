@@ -1,0 +1,3522 @@
+{
+  "source": "Source availability review of live networks with no client repository linked",
+  "updatedAt": "2026-12-08T03:00:00Z",
+  "about": "Per network: whether its node software is open source. open_source: a public repository holds its own node source or configuration; open_stack: it runs public open-source node software but publishes nothing of its own; closed_source: its node is proprietary, private or binaries only; unknown: the review could not tell. Read from each network's sites, docs, GitHub/GitLab organisations, node-setup guides and RPC client strings. A repository linked in network-research.json outranks this file (src/sources/networkResearch.js getSourceStatus).",
+  "networks": [
+    {
+      "chainId": 8,
+      "status": "closed_source",
+      "software": "ctmd (Cosmos EVM)",
+      "basis": "Docs state the node source is not yet published; org has docs/contracts only."
+    },
+    {
+      "chainId": 17,
+      "status": "open_source",
+      "software": "Tempo (reth) fork",
+      "basis": "thaifi/node genesis.json carries chain 17 fork times.",
+      "repositories": [
+        "https://github.com/thaifi/node"
+      ]
+    },
+    {
+      "chainId": 20,
+      "status": "closed_source",
+      "software": "Elastos ESC geth fork",
+      "basis": "ESC geth fork GitHub repo 404s; elastos org lists no node source."
+    },
+    {
+      "chainId": 34,
+      "status": "open_stack",
+      "software": "Geth/v1.3.0-unstable-123ccb14-20220815/linux-amd64/go1.17.3 thirdweb/1.0",
+      "basis": "Client Geth/v1.3.0-unstable-123ccb14-20220815/l is a standard open-source client; notes show no chain repo."
+    },
+    {
+      "chainId": 78,
+      "status": "open_stack",
+      "software": "RouteMesh-hosted",
+      "basis": "Client string RouteMesh/v1 (hosted provider); no chain repo."
+    },
+    {
+      "chainId": 94,
+      "status": "open_stack",
+      "software": "Geth/v1.11.5-stable-a38f4108/linux-amd64/go1.20.2",
+      "basis": "Client Geth/v1.11.5-stable-a38f4108/linux-amd64 is a standard open-source client; notes show no chain repo."
+    },
+    {
+      "chainId": 95,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/v25.5.0/linux-x86_64/openjdk-java-2 is a standard open-source client; notes show no chain repo."
+    },
+    {
+      "chainId": 110,
+      "status": "open_stack",
+      "software": "Geth/node-110-node-3Achain-Noku-M-simple-03-clique/v1.10.2-s",
+      "basis": "Client Geth/node-110-node-3Achain-Noku-M-simple is a standard open-source client; notes show no chain repo."
+    },
+    {
+      "chainId": 112,
+      "status": "open_stack",
+      "software": "polygon-edge",
+      "basis": "Client string \"Coinbit Mainnet [chain-id: 112] [version: v0.6.3]\" matches polygon-edge format; no chain repo."
+    },
+    {
+      "chainId": 138,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/v25.12.0; sites down but software is stock Besu."
+    },
+    {
+      "chainId": 140,
+      "status": "open_stack",
+      "software": "Geth/v1.11.7-unstable-a865e28f-20230428/linux-amd64/go1.20.1",
+      "basis": "Client Geth/v1.11.7-unstable-a865e28f-20230428/ is a standard open-source client; notes show no chain repo."
+    },
+    {
+      "chainId": 151,
+      "status": "closed_source",
+      "software": "custom Go node",
+      "basis": "Unnamed custom Go client string; no public client or config repo found."
+    },
+    {
+      "chainId": 153,
+      "status": "closed_source",
+      "software": "custom Go node",
+      "basis": "Unnamed custom Go client string; no public client or config repo found."
+    },
+    {
+      "chainId": 158,
+      "status": "open_stack",
+      "software": "Geth/v1.13.15-stable-c5ba367e/linux-amd64/go1.21.6 thirdweb/1.0",
+      "basis": "Client Geth/v1.13.15-stable-c5ba367e/linux-amd6 is a standard open-source client; notes show no chain repo."
+    },
+    {
+      "chainId": 159,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/v26.9.0/linux-x86_64/openjdk-java-2 is a standard open-source client; notes show no chain repo."
+    },
+    {
+      "chainId": 165,
+      "status": "open_stack",
+      "software": "polygon-edge",
+      "basis": "Client string \"Farm Chain [chain-id: 165] [version: ]\" matches polygon-edge format; only a 2018 dapp repo exists."
+    },
+    {
+      "chainId": 196,
+      "status": "open_source",
+      "software": "xlayer-reth / op-geth",
+      "basis": "okx/op-geth and okx/xlayer-reth hardcode X Layer chain config.",
+      "repositories": [
+        "https://github.com/okx/op-geth",
+        "https://github.com/okx/xlayer-reth"
+      ]
+    },
+    {
+      "chainId": 209,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/v26.7.1/linux-x86_64/openjdk-java-2 is a standard open-source client; notes show no chain repo."
+    },
+    {
+      "chainId": 213,
+      "status": "open_stack",
+      "software": "op-geth (B2)",
+      "basis": "Geth version string is op-geth style; b2network repos are generic with no chain config."
+    },
+    {
+      "chainId": 215,
+      "status": "unknown",
+      "software": "unknown (RPC returns empty clientVersion)",
+      "basis": "Empty clientVersion; IDN org repos hold no chain 215 config and software is not stated."
+    },
+    {
+      "chainId": 219,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/v26.7.1/linux-x86_64/openjdk-java-2 is a standard open-source client; notes show no chain repo."
+    },
+    {
+      "chainId": 223,
+      "status": "open_stack",
+      "software": "op-geth (B2)",
+      "basis": "Geth version string is op-geth style; b2network repos are generic with no chain config."
+    },
+    {
+      "chainId": 227,
+      "status": "open_stack",
+      "software": "cdk-erigon",
+      "basis": "Client cdk-erigon/v2.0.12-rc1; not in superchain-registry, no chain repo."
+    },
+    {
+      "chainId": 247,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/v25.3.0/windows-x86_64/openjdk-java is a standard open-source client; notes show no chain repo."
+    },
+    {
+      "chainId": 254,
+      "status": "open_source",
+      "software": "reth (OP Stack)",
+      "basis": "Own chain file in ethereum-optimism/superchain-registry.",
+      "repositories": [
+        "https://github.com/ethereum-optimism/superchain-registry"
+      ]
+    },
+    {
+      "chainId": 263,
+      "status": "open_stack",
+      "software": "go-eni (Geth-based)",
+      "basis": "eni-chain/go-eni is public but mapping to chain 263 is unverified and no chain config found."
+    },
+    {
+      "chainId": 287,
+      "status": "open_stack",
+      "software": "Geth (BSC-style) build",
+      "basis": "Geth/v1.7.3 with go1.25.9 BSC-style build string; no chain repo found."
+    },
+    {
+      "chainId": 291,
+      "status": "open_source",
+      "software": "conduit-op-reth (OP Stack)",
+      "basis": "Own chain file in ethereum-optimism/superchain-registry.",
+      "repositories": [
+        "https://github.com/ethereum-optimism/superchain-registry"
+      ]
+    },
+    {
+      "chainId": 312,
+      "status": "open_stack",
+      "software": "ZKsync Era",
+      "basis": "Client zkSync/v2.0; ZK Stack, no chain repo."
+    },
+    {
+      "chainId": 315,
+      "status": "open_source",
+      "software": "smartnet",
+      "basis": "worldecomoney/smartnet holds node client and chain 315 genesis.",
+      "repositories": [
+        "https://github.com/worldecomoney/smartnet"
+      ]
+    },
+    {
+      "chainId": 325,
+      "status": "open_stack",
+      "software": "ZK Stack (zksync-era)",
+      "basis": "GRVT is a ZK Stack validium; no chain-specific repo."
+    },
+    {
+      "chainId": 327,
+      "status": "open_stack",
+      "software": "Hiero/Hedera JSON-RPC relay fork",
+      "basis": "Client goliath-relay is a Hedera-style relay; no chain config repo."
+    },
+    {
+      "chainId": 362,
+      "status": "closed_source",
+      "software": "Dancore custom client",
+      "basis": "Client string \"Dancore\"; org has only README and chainlist forks."
+    },
+    {
+      "chainId": 369,
+      "status": "open_source",
+      "software": "go-pulse (geth fork)",
+      "basis": "gitlab.com/pulsechaincom/go-pulse holds PulseChain fork schedule.",
+      "repositories": [
+        "https://gitlab.com/pulsechaincom/go-pulse"
+      ]
+    },
+    {
+      "chainId": 430,
+      "status": "open_stack",
+      "software": "Cosmos EVM-style node",
+      "basis": "Client string \"Version dev () Compiled at ... using Go\" matches Cosmos EVM/ethermint binaries; no chain repo found."
+    },
+    {
+      "chainId": 432,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/v26.6-develop-4993d22/linux-x86_64/ is a standard open-source client; notes show no chain repo."
+    },
+    {
+      "chainId": 434,
+      "status": "closed_source",
+      "software": "bnode",
+      "basis": "Custom client bnode/v0.1.0 with no public source."
+    },
+    {
+      "chainId": 445,
+      "status": "open_stack",
+      "software": "avalanchego-style node",
+      "basis": "Client string v1.15.x matches avalanchego; no chain repo."
+    },
+    {
+      "chainId": 454,
+      "status": "open_stack",
+      "software": "Avalanche L1 (subnet-evm)",
+      "basis": "Avalanche L1 per findings / v1.15.x client; no chain-specific repo."
+    },
+    {
+      "chainId": 455,
+      "status": "open_stack",
+      "software": "Avalanche L1 (subnet-evm)",
+      "basis": "Avalanche L1 per findings / v1.15.x client; no chain-specific repo."
+    },
+    {
+      "chainId": 456,
+      "status": "open_stack",
+      "software": "Quorum/geth fork",
+      "basis": "arzio-chain/arzio is a Quorum fork with no config for this chain id."
+    },
+    {
+      "chainId": 463,
+      "status": "closed_source",
+      "software": "own geth fork",
+      "basis": "areum-network/areum holds only an empty README."
+    },
+    {
+      "chainId": 466,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro (Orbit)",
+      "basis": "Client nitro/...; Orbit chain with no chain-specific repo."
+    },
+    {
+      "chainId": 481,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/v25.10-develop-48184b7/linux-x86_64 is a standard open-source client; notes show no chain repo."
+    },
+    {
+      "chainId": 484,
+      "status": "open_stack",
+      "software": "Gelato-hosted rollup",
+      "basis": "Gelato-hosted rollup; no node client or genesis repo found."
+    },
+    {
+      "chainId": 488,
+      "status": "open_source",
+      "software": "Besu (QBFT)",
+      "basis": "BlackFortGroup/bxn-ansible holds Besu genesis for chain 488.",
+      "repositories": [
+        "https://github.com/BlackFortGroup/bxn-ansible"
+      ]
+    },
+    {
+      "chainId": 516,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/v26.11.2/linux-x86_64/openjdk-java- is a standard open-source client; notes show no chain repo."
+    },
+    {
+      "chainId": 576,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro (Orbit)",
+      "basis": "Client nitro/...; Orbit chain with no chain-specific repo."
+    },
+    {
+      "chainId": 587,
+      "status": "open_stack",
+      "software": "Geth (BSC-style) build",
+      "basis": "Geth/v1.7.3 with go1.25.9 BSC-style build string; no chain repo found."
+    },
+    {
+      "chainId": 589,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/v25.11.0/linux-aarch_64/openjdk-jav is a standard open-source client; notes show no chain repo."
+    },
+    {
+      "chainId": 612,
+      "status": "open_stack",
+      "software": "Parity-Ethereum",
+      "basis": "Client Parity-Ethereum v2.7.2; project unidentified, no repo."
+    },
+    {
+      "chainId": 634,
+      "status": "open_stack",
+      "software": "thirdweb-hosted",
+      "basis": "Hosted/RPC-provider chain (thirdweb); no own repo."
+    },
+    {
+      "chainId": 677,
+      "status": "open_stack",
+      "software": "BSC (geth fork)",
+      "basis": "BOTCHAIN repo is a stock BSC fork with no section for chain 677."
+    },
+    {
+      "chainId": 680,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro (Orbit)",
+      "basis": "Client nitro/...; Orbit chain with no chain-specific repo."
+    },
+    {
+      "chainId": 681,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro (Orbit)",
+      "basis": "Client nitro/...; Orbit chain with no chain-specific repo."
+    },
+    {
+      "chainId": 684,
+      "status": "open_stack",
+      "software": "Cosmos EVM-style node",
+      "basis": "Client string \"Version dev () Compiled at ... using Go\" matches Cosmos EVM/ethermint binaries; no chain repo found."
+    },
+    {
+      "chainId": 717,
+      "status": "closed_source",
+      "software": "Layer7 standalone ledger",
+      "basis": "Proprietary ledger layer7-standalone-v6; no GitHub or node setup."
+    },
+    {
+      "chainId": 723,
+      "status": "open_source",
+      "software": "BSC fork (bac-chain/bac)",
+      "basis": "bac-chain/bac holds BACChainConfig for chain 723.",
+      "repositories": [
+        "https://github.com/bac-chain/bac",
+        "https://github.com/bac-chain/bac-genesis-contract"
+      ]
+    },
+    {
+      "chainId": 724,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/v26.10.0/linux-aarch_64/openjdk-jav is a standard open-source client; notes show no chain repo."
+    },
+    {
+      "chainId": 739,
+      "status": "unknown",
+      "software": "erpc/0.5.0/linux-amd64/go1.26.5",
+      "basis": "Client string is the eRPC proxy, so the node software is not identified."
+    },
+    {
+      "chainId": 743,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro (Orbit)",
+      "basis": "Client nitro/...; Orbit chain with no chain-specific repo."
+    },
+    {
+      "chainId": 766,
+      "status": "open_stack",
+      "software": "Cosmos EVM-style node",
+      "basis": "Client string \"Version dev () Compiled at ... using Go\" matches Cosmos EVM/ethermint binaries; no chain repo found."
+    },
+    {
+      "chainId": 824,
+      "status": "closed_source",
+      "software": "daily-node",
+      "basis": "Custom client daily-node; org has only chainlist metadata forks."
+    },
+    {
+      "chainId": 825,
+      "status": "closed_source",
+      "software": "daily-node",
+      "basis": "Custom client daily-node; org has only chainlist metadata forks."
+    },
+    {
+      "chainId": 836,
+      "status": "open_stack",
+      "software": "Avalanche L1",
+      "basis": "Docs say built on Avalanche, client v1.15.3; org has only Cosmos-era forks."
+    },
+    {
+      "chainId": 892,
+      "status": "open_stack",
+      "software": "BSC-style geth",
+      "basis": "Geth version string in BSC format with no public chain repo or fork evidence."
+    },
+    {
+      "chainId": 917,
+      "status": "open_source",
+      "software": "geth/reth genesis",
+      "basis": "0xfirechain/genesis-files rinia/genesis.json has chainId 917.",
+      "repositories": [
+        "https://github.com/0xfirechain/genesis-files"
+      ]
+    },
+    {
+      "chainId": 943,
+      "status": "open_source",
+      "software": "go-pulse / erigon-pulse",
+      "basis": "PulseChain source on GitLab (pulsechaincom) covers testnet v4.",
+      "repositories": []
+    },
+    {
+      "chainId": 963,
+      "status": "open_stack",
+      "software": "BSC-style geth",
+      "basis": "Geth version string in BSC format with no public chain repo or fork evidence."
+    },
+    {
+      "chainId": 984,
+      "status": "open_stack",
+      "software": "Cosmos EVM (Cronos-derived)",
+      "basis": "Docs describe an optimized Cronos; Cosmos SDK EVM, no repo link."
+    },
+    {
+      "chainId": 985,
+      "status": "open_stack",
+      "software": "Geth v1.13.4",
+      "basis": "Client Geth/Memolabs Mainnet/v1.13.4-stable; hosted via thirdweb, no repo."
+    },
+    {
+      "chainId": 988,
+      "status": "open_stack",
+      "software": "Cosmos EVM-style node / RouteMesh",
+      "basis": "Client string \"Version dev\" matches Cosmos EVM; no chain repo."
+    },
+    {
+      "chainId": 1007,
+      "status": "closed_source",
+      "software": "NewChain geth fork",
+      "basis": "Notes identify a NewChain geth fork; newtonproject org has no node source."
+    },
+    {
+      "chainId": 1012,
+      "status": "closed_source",
+      "software": "NewChain geth fork",
+      "basis": "Notes identify a NewChain geth fork; newtonproject org has no node source."
+    },
+    {
+      "chainId": 1015,
+      "status": "open_stack",
+      "software": "reth",
+      "basis": "Client string reth; no public repo found."
+    },
+    {
+      "chainId": 1019,
+      "status": "unknown",
+      "software": "custom geth build",
+      "basis": "Project unidentifiable; Geth/v1.7.2 custom build with no site."
+    },
+    {
+      "chainId": 1062,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Stock-looking Geth client string; no public chain repo."
+    },
+    {
+      "chainId": 1082,
+      "status": "unknown",
+      "software": "Go client (dev build), DPoS EVM L1",
+      "basis": "Go dev-build client of an unidentified DPoS EVM L1; no repo."
+    },
+    {
+      "chainId": 1098,
+      "status": "open_stack",
+      "software": "BSC-style geth",
+      "basis": "Geth version string in BSC format with no public chain repo or fork evidence."
+    },
+    {
+      "chainId": 1143,
+      "status": "closed_source",
+      "software": "LaravelEVM",
+      "basis": "Client LaravelEVM educational node with no source found."
+    },
+    {
+      "chainId": 1191,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Stock-looking Geth client string; no public chain repo."
+    },
+    {
+      "chainId": 1230,
+      "status": "closed_source",
+      "software": "go-ultron",
+      "basis": "Custom go-ultron client; org holds no node source or mainnet genesis."
+    },
+    {
+      "chainId": 1231,
+      "status": "closed_source",
+      "software": "go-ultron",
+      "basis": "Custom go-ultron client; org holds no node source or mainnet genesis."
+    },
+    {
+      "chainId": 1246,
+      "status": "open_source",
+      "software": "Besu fork (omchain-client)",
+      "basis": "omplatform/omchain-client is a public Besu fork for chain 1246.",
+      "repositories": []
+    },
+    {
+      "chainId": 1247,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro (Orbit)",
+      "basis": "Client nitro/...; Orbit chain with no chain-specific repo."
+    },
+    {
+      "chainId": 1330,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Client Geth/v1.12.0; project unidentified."
+    },
+    {
+      "chainId": 1342,
+      "status": "closed_source",
+      "software": "bie-api-server",
+      "basis": "Closed zero-gas L1; BIE-AI org has 0 repos."
+    },
+    {
+      "chainId": 1370,
+      "status": "open_stack",
+      "software": "Bor (Polygon) fork",
+      "basis": "ramestta/bor carries Polygon 137 params, no chain 1370 config."
+    },
+    {
+      "chainId": 1394,
+      "status": "closed_source",
+      "software": "midx.io",
+      "basis": "Client midx.io/v1.3.0; no GitHub/GitLab links."
+    },
+    {
+      "chainId": 1410,
+      "status": "unknown",
+      "software": "LRX Chain (geth-based)",
+      "basis": "Project cannot be identified; no repo."
+    },
+    {
+      "chainId": 1425,
+      "status": "open_stack",
+      "software": "go-opera fork",
+      "basis": "Client go-opera/v0.0.1-rc.7; ONINO-IO has no public config."
+    },
+    {
+      "chainId": 1475,
+      "status": "closed_source",
+      "software": "CrymadX",
+      "basis": "Custom client string CrymadX; accounts empty."
+    },
+    {
+      "chainId": 1492,
+      "status": "open_stack",
+      "software": "Cosmos EVM-style node",
+      "basis": "Client string \"Version dev () Compiled at ... using Go\" matches Cosmos EVM/ethermint binaries; no chain repo found."
+    },
+    {
+      "chainId": 1555,
+      "status": "unknown",
+      "software": "unknown; RPC rejects web3_clientVersion (method not enabled)",
+      "basis": "RPC rejects web3_clientVersion; datacovetech/bsc is an unrelated-looking 2021 fork."
+    },
+    {
+      "chainId": 1576,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro (Orbit)",
+      "basis": "Client nitro/...; Orbit chain with no chain-specific repo."
+    },
+    {
+      "chainId": 1612,
+      "status": "open_stack",
+      "software": "op-reth",
+      "basis": "Client op-reth; not in superchain-registry, no chain repo."
+    },
+    {
+      "chainId": 1625,
+      "status": "open_stack",
+      "software": "Arbitrum Orbit",
+      "basis": "Inferred Arbitrum Orbit chain; no chain repo."
+    },
+    {
+      "chainId": 1628,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro (Orbit)",
+      "basis": "Client nitro/...; Orbit chain with no chain-specific repo."
+    },
+    {
+      "chainId": 1662,
+      "status": "closed_source",
+      "software": "Liquichain",
+      "basis": "Custom client Liquichain/1.0.0, none found."
+    },
+    {
+      "chainId": 1718,
+      "status": "open_stack",
+      "software": "Quorum (geth)",
+      "basis": "Client Geth ... (quorum-v2.7.0); no chain repo."
+    },
+    {
+      "chainId": 1729,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro (Orbit)",
+      "basis": "Client nitro/...; Orbit chain with no chain-specific repo."
+    },
+    {
+      "chainId": 1829,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro (Orbit)",
+      "basis": "Client nitro/...; Orbit chain with no chain-specific repo."
+    },
+    {
+      "chainId": 1905,
+      "status": "unknown",
+      "software": "GinEthereumGateway",
+      "basis": "Client string is a Gin gateway, not a node; software not identified."
+    },
+    {
+      "chainId": 1906,
+      "status": "unknown",
+      "software": "GinEthereumGateway",
+      "basis": "Client string is a Gin gateway, not a node; software not identified."
+    },
+    {
+      "chainId": 1907,
+      "status": "open_stack",
+      "software": "Geth v1.10.13",
+      "basis": "Client Geth/v1.10.13; site down, no repo."
+    },
+    {
+      "chainId": 1910,
+      "status": "unknown",
+      "software": "Custom gateway (GinEthereumGateway), not a node",
+      "basis": "Client string is a Gin gateway, not a node; software not identified."
+    },
+    {
+      "chainId": 1919,
+      "status": "open_stack",
+      "software": "Cosmos EVM-style node",
+      "basis": "Client string matches Cosmos EVM chains; no public repo."
+    },
+    {
+      "chainId": 1932,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/v26.x; private Besu, no repo."
+    },
+    {
+      "chainId": 1962,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro (Orbit)",
+      "basis": "Client nitro/...; Orbit chain with no chain-specific repo."
+    },
+    {
+      "chainId": 1982,
+      "status": "open_source",
+      "software": "polygon-edge fork (INNBC)",
+      "basis": "InnovativeBioresearch/INNBC-chain genesis.json has chainID 1982.",
+      "repositories": [
+        "https://github.com/InnovativeBioresearch/INNBC-chain"
+      ]
+    },
+    {
+      "chainId": 1983,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Stock-looking Geth client string; no public chain repo."
+    },
+    {
+      "chainId": 1991,
+      "status": "open_stack",
+      "software": "BSC-style geth",
+      "basis": "Geth version string in BSC format with no public chain repo or fork evidence."
+    },
+    {
+      "chainId": 2027,
+      "status": "open_source",
+      "software": "Substrate (citizenchain)",
+      "basis": "crcfrcn/citizenchain holds this chain chainspec.",
+      "repositories": [
+        "https://github.com/crcfrcn/citizenchain"
+      ]
+    },
+    {
+      "chainId": 2028,
+      "status": "closed_source",
+      "software": "ArmaChain (ArmaBFT)",
+      "basis": "GitHub listed as Coming Soon; no repo."
+    },
+    {
+      "chainId": 2034,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/v26.x; private Besu, no repo."
+    },
+    {
+      "chainId": 2035,
+      "status": "open_stack",
+      "software": "conduit-op-reth",
+      "basis": "Client conduit-op-reth; not in superchain-registry."
+    },
+    {
+      "chainId": 2099,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Stock-looking Geth client string; no public chain repo."
+    },
+    {
+      "chainId": 2184,
+      "status": "closed_source",
+      "software": "Morph Tachyon",
+      "basis": "Closed standalone HotStuff L1; no public repo."
+    },
+    {
+      "chainId": 2201,
+      "status": "open_stack",
+      "software": "Cosmos EVM-style node / RouteMesh",
+      "basis": "Client string \"Version dev\" matches Cosmos EVM; no chain repo."
+    },
+    {
+      "chainId": 2237,
+      "status": "closed_source",
+      "software": "AEREDIUM custom Go L1",
+      "basis": "github.com/aeredium has no node or genesis repo."
+    },
+    {
+      "chainId": 2255,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/...; no public chain config repo."
+    },
+    {
+      "chainId": 2306,
+      "status": "open_stack",
+      "software": "geth fork (ebrochain)",
+      "basis": "ebrochain/ebrochain geth fork carries only upstream configs."
+    },
+    {
+      "chainId": 2325,
+      "status": "open_source",
+      "software": "Geth + Prysm",
+      "basis": "mcnblockchain/start-mcn has EL genesis chainId 2325 and CL config.",
+      "repositories": [
+        "https://github.com/mcnblockchain/start-mcn"
+      ]
+    },
+    {
+      "chainId": 2345,
+      "status": "open_source",
+      "software": "goat-geth",
+      "basis": "GOATNetwork/goat-geth params/goat.go has chain 2345 config.",
+      "repositories": [
+        "https://github.com/GOATNetwork/goat-geth"
+      ]
+    },
+    {
+      "chainId": 2366,
+      "status": "open_stack",
+      "software": "Avalanche L1 (subnet-evm)",
+      "basis": "gokite-ai/gokite-chain has only empty placeholder genesis/upgrade.json."
+    },
+    {
+      "chainId": 2368,
+      "status": "open_stack",
+      "software": "Avalanche L1 (subnet-evm)",
+      "basis": "gokite-ai/gokite-chain has only empty placeholder genesis/upgrade.json."
+    },
+    {
+      "chainId": 2372,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/...; no public chain config repo."
+    },
+    {
+      "chainId": 2410,
+      "status": "open_stack",
+      "software": "RouteMesh-hosted",
+      "basis": "Client RouteMesh/v1 (hosted provider); no chain repo."
+    },
+    {
+      "chainId": 2477,
+      "status": "closed_source",
+      "software": "amana (geth-based)",
+      "basis": "Custom client amana/v1.14.8; no source found."
+    },
+    {
+      "chainId": 2559,
+      "status": "closed_source",
+      "software": "korthochain (Go PoW)",
+      "basis": "Own Go chain; Mist/v0.9.3 string is spoofed and repo has no genesis. "
+    },
+    {
+      "chainId": 2583,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/...; no public chain config repo."
+    },
+    {
+      "chainId": 2605,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Stock-looking Geth client string; no public chain repo."
+    },
+    {
+      "chainId": 2606,
+      "status": "open_stack",
+      "software": "geth fork (cliquepocr)",
+      "basis": "ethereum-pocr/go-ethereum is public but lacks chain 2606 config."
+    },
+    {
+      "chainId": 2643,
+      "status": "unknown",
+      "software": "Mist",
+      "basis": "Client string is Mist wallet; project cannot be identified."
+    },
+    {
+      "chainId": 2679,
+      "status": "closed_source",
+      "software": "geth fork (epr-dev)",
+      "basis": "Custom Geth/v1.17.8-epr-dev build; no public repo."
+    },
+    {
+      "chainId": 2786,
+      "status": "open_stack",
+      "software": "Avalanche L1",
+      "basis": "Avalanche L1 (RPC /ext/bc/), no custom node."
+    },
+    {
+      "chainId": 2828,
+      "status": "closed_source",
+      "software": "CandyChain (Python)",
+      "basis": "Custom Python client; no repo."
+    },
+    {
+      "chainId": 2967,
+      "status": "open_stack",
+      "software": "reth",
+      "basis": "Client reth/v2.5.2 stock build; org has no chain config."
+    },
+    {
+      "chainId": 3011,
+      "status": "open_stack",
+      "software": "RouteMesh-hosted",
+      "basis": "Client RouteMesh/v1 (hosted provider); no chain repo."
+    },
+    {
+      "chainId": 3030,
+      "status": "closed_source",
+      "software": "bchyper (BSC-derived)",
+      "basis": "Custom client bchyper/v1.1.0; no official repo."
+    },
+    {
+      "chainId": 3111,
+      "status": "open_stack",
+      "software": "reth (OP Stack/sovereign)",
+      "basis": "Client reth; docs say OP Stack rollup; no chain repo."
+    },
+    {
+      "chainId": 3210,
+      "status": "open_stack",
+      "software": "ZK Stack",
+      "basis": "Client zkSync/v2.0; ZK rollup, no repo."
+    },
+    {
+      "chainId": 3223,
+      "status": "open_stack",
+      "software": "reth (OP Stack/sovereign)",
+      "basis": "Client reth; docs say OP Stack rollup; no chain repo."
+    },
+    {
+      "chainId": 3303,
+      "status": "closed_source",
+      "software": "QbcQVM",
+      "basis": "Custom client QbcQVM/exec-params-record; no repo."
+    },
+    {
+      "chainId": 3318,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/...; no public chain config repo."
+    },
+    {
+      "chainId": 3343,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro (Orbit)",
+      "basis": "Client nitro/...; Orbit chain with no chain-specific repo."
+    },
+    {
+      "chainId": 3344,
+      "status": "open_stack",
+      "software": "cdk-erigon",
+      "basis": "Client cdk-erigon; no public chain config repo."
+    },
+    {
+      "chainId": 3355,
+      "status": "open_source",
+      "software": "Substrate (aetron-node)",
+      "basis": "aetronai/aetron-node is public with raw chainspec.",
+      "repositories": []
+    },
+    {
+      "chainId": 3366,
+      "status": "open_source",
+      "software": "Evmos-based Cosmos EVM (meroneum)",
+      "basis": "Meroneum/meroneum is the chain own node repo.",
+      "repositories": [
+        "https://github.com/Meroneum/meroneum"
+      ]
+    },
+    {
+      "chainId": 3377,
+      "status": "open_source",
+      "software": "OP Stack (AggLayer)",
+      "basis": "Tajir-Chain/tajir-chain-registry has genesis.json and rollup.json for 3377.",
+      "repositories": [
+        "https://github.com/Tajir-Chain/tajir-chain-registry"
+      ]
+    },
+    {
+      "chainId": 3399,
+      "status": "open_stack",
+      "software": "Cosmos EVM-style node",
+      "basis": "Client string \"Version dev () Compiled at ... using Go\" matches Cosmos EVM/ethermint binaries; no chain repo found."
+    },
+    {
+      "chainId": 3424,
+      "status": "open_stack",
+      "software": "Geth (BSC-style)",
+      "basis": "Geth/v1.4.1-unstable BSC-style string; no public repo."
+    },
+    {
+      "chainId": 3456,
+      "status": "open_source",
+      "software": "Cosmos EVM (Layer-Edge/cosmos-evm)",
+      "basis": "Layer-Edge/cosmos-evm is the project public node fork.",
+      "repositories": []
+    },
+    {
+      "chainId": 3501,
+      "status": "open_source",
+      "software": "reth-bsc fork (jfin-reth)",
+      "basis": "jfinchain/jfin-reth has genesis for chain 3501.",
+      "repositories": [
+        "https://github.com/jfinchain/jfin-reth"
+      ]
+    },
+    {
+      "chainId": 3502,
+      "status": "open_source",
+      "software": "reth + beacon",
+      "basis": "jfinchain/jfinpos has EL genesis and CL config.",
+      "repositories": [
+        "https://github.com/jfinchain/jfinpos"
+      ]
+    },
+    {
+      "chainId": 3535,
+      "status": "unknown",
+      "software": "custom Go client (go1.22.3)",
+      "basis": "Project unidentified or no client info in the findings."
+    },
+    {
+      "chainId": 3567,
+      "status": "open_stack",
+      "software": "Nethermind",
+      "basis": "Client Nethermind; project has no public chain repo."
+    },
+    {
+      "chainId": 3600,
+      "status": "open_stack",
+      "software": "BSC-style geth",
+      "basis": "Geth version string in BSC format with no public chain repo or fork evidence."
+    },
+    {
+      "chainId": 3601,
+      "status": "open_stack",
+      "software": "RouteMesh-hosted",
+      "basis": "Client RouteMesh/v1; no repo."
+    },
+    {
+      "chainId": 3659,
+      "status": "open_source",
+      "software": "Cosmos EVM (zetaphy-chain)",
+      "basis": "pospos191-alt/zetaphy-chain publishes genesis.json and chain.json.",
+      "repositories": []
+    },
+    {
+      "chainId": 3666,
+      "status": "open_source",
+      "software": "geth fork (Jouleverse)",
+      "basis": "Jouleverse/jouleverse-node has chain genesis and config.",
+      "repositories": [
+        "https://github.com/Jouleverse/jouleverse",
+        "https://github.com/Jouleverse/jouleverse-node"
+      ]
+    },
+    {
+      "chainId": 3864,
+      "status": "open_stack",
+      "software": "cdk-erigon",
+      "basis": "Client cdk-erigon; no public chain config repo."
+    },
+    {
+      "chainId": 3939,
+      "status": "open_stack",
+      "software": "Avalanche L1 (subnet-evm)",
+      "basis": "Avalanche L1 per findings / v1.15.x client; no chain-specific repo."
+    },
+    {
+      "chainId": 3989,
+      "status": "unknown",
+      "software": "erpc/0.5.0/linux-amd64/go1.26.5",
+      "basis": "Client string is the eRPC proxy, so the node software is not identified."
+    },
+    {
+      "chainId": 3999,
+      "status": "unknown",
+      "software": "unknown (enterprise blockchain SaaS)",
+      "basis": "Enterprise SaaS, software not identified, no repo."
+    },
+    {
+      "chainId": 4048,
+      "status": "open_source",
+      "software": "Substrate/Frontier (ganchain-v2)",
+      "basis": "brahmGAN/ganchain-v2 is the public node source.",
+      "repositories": [
+        "https://github.com/brahmGAN/ganchain-v2"
+      ]
+    },
+    {
+      "chainId": 4111,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Stock-looking Geth client string; no public chain repo."
+    },
+    {
+      "chainId": 4112,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Stock-looking Geth client string; no public chain repo."
+    },
+    {
+      "chainId": 4162,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro (Orbit)",
+      "basis": "Client nitro/...; Orbit chain with no chain-specific repo."
+    },
+    {
+      "chainId": 4201,
+      "status": "open_source",
+      "software": "Nethermind + consensus",
+      "basis": "lukso-network/network-configs holds testnet chainspec.",
+      "repositories": [
+        "https://github.com/lukso-network/network-configs"
+      ]
+    },
+    {
+      "chainId": 4207,
+      "status": "open_source",
+      "software": "Cosmos EVM (Layer-Edge)",
+      "basis": "Layer-Edge/validator-setup and cosmos-evm with chain_id 4207.",
+      "repositories": [
+        "https://github.com/Layer-Edge/cosmos-evm",
+        "https://github.com/Layer-Edge/validator-setup"
+      ]
+    },
+    {
+      "chainId": 4221,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro (Orbit)",
+      "basis": "Client nitro/...; Orbit chain with no chain-specific repo."
+    },
+    {
+      "chainId": 4270,
+      "status": "unknown",
+      "software": "IKChain/1acfc570/linux-amd64/go1.26.0",
+      "basis": "Project unidentified or no client info in the findings."
+    },
+    {
+      "chainId": 4370,
+      "status": "open_stack",
+      "software": "Nethermind",
+      "basis": "Client Nethermind; project has no public chain repo."
+    },
+    {
+      "chainId": 4441,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro (Orbit)",
+      "basis": "Client nitro/...; Orbit chain with no chain-specific repo."
+    },
+    {
+      "chainId": 4460,
+      "status": "open_stack",
+      "software": "conduit-op-reth",
+      "basis": "Conduit-hosted OP Stack testnet; not in registry."
+    },
+    {
+      "chainId": 4509,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro (Orbit)",
+      "basis": "Client nitro/...; Orbit chain with no chain-specific repo."
+    },
+    {
+      "chainId": 4599,
+      "status": "open_stack",
+      "software": "OpenEthereum",
+      "basis": "Client OpenEthereum v3.3.5; project unidentified."
+    },
+    {
+      "chainId": 4613,
+      "status": "open_stack",
+      "software": "Geth v1.13.8",
+      "basis": "Client Geth/v1.13.8; no chain repo."
+    },
+    {
+      "chainId": 4646,
+      "status": "open_stack",
+      "software": "BSC-style geth",
+      "basis": "Geth version string in BSC format with no public chain repo or fork evidence."
+    },
+    {
+      "chainId": 4683,
+      "status": "closed_source",
+      "software": "Intertrain (Rust)",
+      "basis": "Custom Rust client, no repo."
+    },
+    {
+      "chainId": 4848,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Stock-looking Geth client string; no public chain repo."
+    },
+    {
+      "chainId": 4936,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Stock-looking Geth client string; no public chain repo."
+    },
+    {
+      "chainId": 5031,
+      "status": "closed_source",
+      "software": "somnia (custom node)",
+      "basis": "Custom somnia-<hash>-release client; no public repo."
+    },
+    {
+      "chainId": 5042,
+      "status": "open_source",
+      "software": "reth (arc-node)",
+      "basis": "circlefin/arc-node has genesis for chain 5042.",
+      "repositories": [
+        "https://github.com/circlefin/arc-node"
+      ]
+    },
+    {
+      "chainId": 5069,
+      "status": "closed_source",
+      "software": "Danny",
+      "basis": "Custom client Danny; repo is README only."
+    },
+    {
+      "chainId": 5080,
+      "status": "unknown",
+      "software": "erpc/0.5.0/linux-amd64/go1.26.5",
+      "basis": "Client string is the eRPC proxy, so the node software is not identified."
+    },
+    {
+      "chainId": 5108,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Stock-looking Geth client string; no public chain repo."
+    },
+    {
+      "chainId": 5232,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Stock-looking Geth client string; no public chain repo."
+    },
+    {
+      "chainId": 5291,
+      "status": "open_stack",
+      "software": "XDC fork",
+      "basis": "Client XDC/v2.0.0; srcecosystem repos hold metadata only."
+    },
+    {
+      "chainId": 5333,
+      "status": "closed_source",
+      "software": "go-aria (geth fork)",
+      "basis": "Own geth fork; no public repo (netsbo has 0 repos)."
+    },
+    {
+      "chainId": 5371,
+      "status": "open_source",
+      "software": "OP Stack",
+      "basis": "Own chain file in ethereum-optimism/superchain-registry.",
+      "repositories": [
+        "https://github.com/ethereum-optimism/superchain-registry"
+      ]
+    },
+    {
+      "chainId": 5373,
+      "status": "open_source",
+      "software": "OP Stack",
+      "basis": "Own chain file in ethereum-optimism/superchain-registry.",
+      "repositories": [
+        "https://github.com/ethereum-optimism/superchain-registry"
+      ]
+    },
+    {
+      "chainId": 5424,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/...; no public chain config repo."
+    },
+    {
+      "chainId": 5452,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Stock-looking Geth client string; no public chain repo."
+    },
+    {
+      "chainId": 5464,
+      "status": "open_source",
+      "software": "ethermint Cosmos EVM (ssc)",
+      "basis": "sagaxyz/ssc and sagaxyz/mainnet genesis are public.",
+      "repositories": []
+    },
+    {
+      "chainId": 5511,
+      "status": "open_stack",
+      "software": "BSC-style geth",
+      "basis": "Geth version string in BSC format with no public chain repo or fork evidence."
+    },
+    {
+      "chainId": 5550,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/...; no public chain config repo."
+    },
+    {
+      "chainId": 5566,
+      "status": "closed_source",
+      "software": "geth fork (taaqofork)",
+      "basis": "Custom taaqofork build; no source found."
+    },
+    {
+      "chainId": 5589,
+      "status": "open_stack",
+      "software": "Substrate/Frontier",
+      "basis": "Substrate runtime; jamton-network has only generic forks."
+    },
+    {
+      "chainId": 5800,
+      "status": "closed_source",
+      "software": "TBurnMainnet",
+      "basis": "Proprietary client TBurnMainnet/v9.0.0; no repo published."
+    },
+    {
+      "chainId": 5858,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Stock-looking Geth client string; no public chain repo."
+    },
+    {
+      "chainId": 6060,
+      "status": "closed_source",
+      "software": "bchyper",
+      "basis": "Custom client bchyper; only third-party unofficial config exists."
+    },
+    {
+      "chainId": 6119,
+      "status": "open_stack",
+      "software": "Avalanche L1 (subnet-evm)",
+      "basis": "Avalanche L1 per findings / v1.15.x client; no chain-specific repo."
+    },
+    {
+      "chainId": 6122,
+      "status": "open_source",
+      "software": "tea-geth",
+      "basis": "teaxyz/tea-geth defines TeaChainID=6122.",
+      "repositories": []
+    },
+    {
+      "chainId": 6162,
+      "status": "open_stack",
+      "software": "Cosmos EVM (blockmazed)",
+      "basis": "Client Version dev; official orgs have 0 public repos."
+    },
+    {
+      "chainId": 6163,
+      "status": "open_stack",
+      "software": "Cosmos EVM (blockmazed)",
+      "basis": "Client Version dev; official orgs have 0 public repos."
+    },
+    {
+      "chainId": 6165,
+      "status": "open_source",
+      "software": "blockmazed (Cosmos EVM)",
+      "basis": "BlockmazeRWA/blockmaze-chain is the own node repo.",
+      "repositories": [
+        "https://github.com/BlockmazeRWA/blockmaze-chain"
+      ]
+    },
+    {
+      "chainId": 6278,
+      "status": "closed_source",
+      "software": "Grails/rpcjson",
+      "basis": "Custom client Grails/rpcjson; no repo."
+    },
+    {
+      "chainId": 6292,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro (Orbit)",
+      "basis": "Client nitro/...; Orbit chain with no chain-specific repo."
+    },
+    {
+      "chainId": 6301,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro (Orbit)",
+      "basis": "Client nitro/...; Orbit chain with no chain-specific repo."
+    },
+    {
+      "chainId": 6359,
+      "status": "open_source",
+      "software": "geth fork (lora)",
+      "basis": "LORA-Chain/lora has genesis in tvconfig/genesis.json.",
+      "repositories": [
+        "https://github.com/LORA-Chain/lora"
+      ]
+    },
+    {
+      "chainId": 6423,
+      "status": "unknown",
+      "software": null,
+      "basis": "Project unidentified or no client info in the findings."
+    },
+    {
+      "chainId": 6497,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Unmodified-looking Geth v1.17.4; no repo."
+    },
+    {
+      "chainId": 6498,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Unmodified-looking Geth v1.17.4; no repo."
+    },
+    {
+      "chainId": 6789,
+      "status": "open_stack",
+      "software": "BSC-style geth",
+      "basis": "Geth version string in BSC format with no public chain repo or fork evidence."
+    },
+    {
+      "chainId": 6805,
+      "status": "open_source",
+      "software": "OP Stack",
+      "basis": "Own chain file in ethereum-optimism/superchain-registry.",
+      "repositories": [
+        "https://github.com/ethereum-optimism/superchain-registry"
+      ]
+    },
+    {
+      "chainId": 6880,
+      "status": "closed_source",
+      "software": "mttd (Cosmos EVM)",
+      "basis": "Docs list binary/snapshot only; no GitHub repo."
+    },
+    {
+      "chainId": 6913,
+      "status": "open_stack",
+      "software": "cdk-erigon",
+      "basis": "Client cdk-erigon; no public chain config repo."
+    },
+    {
+      "chainId": 6999,
+      "status": "open_stack",
+      "software": "BSC-style geth",
+      "basis": "Geth version string in BSC format with no public chain repo or fork evidence."
+    },
+    {
+      "chainId": 7011,
+      "status": "open_stack",
+      "software": "CoreGeth",
+      "basis": "Client CoreGeth; no chain repo."
+    },
+    {
+      "chainId": 7233,
+      "status": "closed_source",
+      "software": "geth fork (InitVerse)",
+      "basis": "Org chain repo contents return 404 (hidden/removed)."
+    },
+    {
+      "chainId": 7336,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/...; no public chain config repo."
+    },
+    {
+      "chainId": 7337,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/...; no public chain config repo."
+    },
+    {
+      "chainId": 7357,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro (Orbit)",
+      "basis": "Client nitro/...; Orbit chain with no chain-specific repo."
+    },
+    {
+      "chainId": 7373,
+      "status": "closed_source",
+      "software": "CrymadX",
+      "basis": "Proprietary CrymadX client; no repo."
+    },
+    {
+      "chainId": 7560,
+      "status": "open_source",
+      "software": "OP Stack",
+      "basis": "Own chain file in ethereum-optimism/superchain-registry.",
+      "repositories": [
+        "https://github.com/ethereum-optimism/superchain-registry"
+      ]
+    },
+    {
+      "chainId": 7575,
+      "status": "open_stack",
+      "software": "BSC-style geth",
+      "basis": "Geth version string in BSC format with no public chain repo or fork evidence."
+    },
+    {
+      "chainId": 7576,
+      "status": "open_stack",
+      "software": "BSC-style geth",
+      "basis": "Geth version string in BSC format with no public chain repo or fork evidence."
+    },
+    {
+      "chainId": 7599,
+      "status": "open_source",
+      "software": "Cosmos EVM (skyx-network)",
+      "basis": "skytradepro/skyx-network is the chain node repo.",
+      "repositories": [
+        "https://github.com/skytradepro/skyx-network"
+      ]
+    },
+    {
+      "chainId": 7667,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro (Orbit)",
+      "basis": "Client nitro/...; Orbit chain with no chain-specific repo."
+    },
+    {
+      "chainId": 7676,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/...; no public chain config repo."
+    },
+    {
+      "chainId": 7733,
+      "status": "unknown",
+      "software": null,
+      "basis": "Project unidentified or no client info in the findings."
+    },
+    {
+      "chainId": 7741,
+      "status": "open_stack",
+      "software": "op-geth-style Geth",
+      "basis": "Geth/v1.101702.2 op-geth-style version; no chain repo."
+    },
+    {
+      "chainId": 7776,
+      "status": "open_stack",
+      "software": "avalanchego-style node",
+      "basis": "Client string v1.15.x matches avalanchego; no chain repo."
+    },
+    {
+      "chainId": 7777,
+      "status": "open_source",
+      "software": "geth fork (ttlcoin)",
+      "basis": "okneo31/TTL-coin has chain 7777 config.",
+      "repositories": [
+        "https://github.com/okneo31/TTL-coin"
+      ]
+    },
+    {
+      "chainId": 7789,
+      "status": "closed_source",
+      "software": "wcaht-evm (Rust)",
+      "basis": "Node signed and distributed on request via validator portal."
+    },
+    {
+      "chainId": 7847,
+      "status": "open_stack",
+      "software": "Cosmos EVM-style node",
+      "basis": "Client string \"Version dev () Compiled at ... using Go\" matches Cosmos EVM/ethermint binaries; no chain repo found."
+    },
+    {
+      "chainId": 7872,
+      "status": "open_source",
+      "software": "Tempo fork",
+      "basis": "NVNM-Chain/nvnmchain-tempo has genesis for chain 7872.",
+      "repositories": [
+        "https://github.com/NVNM-Chain/nvnmchain-tempo"
+      ]
+    },
+    {
+      "chainId": 7932,
+      "status": "open_stack",
+      "software": "Geth v1.10.26",
+      "basis": "Client Geth/v1.10.26; no public chain repo."
+    },
+    {
+      "chainId": 7979,
+      "status": "open_stack",
+      "software": "Avalanche L1 (subnet-evm)",
+      "basis": "Avalanche L1 per findings / v1.15.x client; no chain-specific repo."
+    },
+    {
+      "chainId": 8472,
+      "status": "unknown",
+      "software": null,
+      "basis": "Project unidentified or no client info in the findings."
+    },
+    {
+      "chainId": 8668,
+      "status": "open_stack",
+      "software": "Oasis Core runtime",
+      "basis": "Oasis ParaTime runtime; docs name no HeLa repo."
+    },
+    {
+      "chainId": 8721,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Stock-looking Geth client string; no public chain repo."
+    },
+    {
+      "chainId": 8726,
+      "status": "open_stack",
+      "software": "thirdweb-hosted",
+      "basis": "Hosted via thirdweb; no repo."
+    },
+    {
+      "chainId": 8732,
+      "status": "open_stack",
+      "software": "Geth v1.10.26",
+      "basis": "Client Geth/v1.10.26; no public chain repo."
+    },
+    {
+      "chainId": 8800,
+      "status": "open_stack",
+      "software": "Hyperledger Besu",
+      "basis": "Client besu/...; no public chain config repo."
+    },
+    {
+      "chainId": 8822,
+      "status": "open_stack",
+      "software": "IOTA wasp/ISC",
+      "basis": "iotaledger/wasp is generic IOTA software, not chain-specific."
+    },
+    {
+      "chainId": 8825,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Stock-looking Geth client string; no public chain repo."
+    },
+    {
+      "chainId": 8889,
+      "status": "open_stack",
+      "software": "polygon-edge",
+      "basis": "Client string \"vyvo [chain-id: 8889] [version: v0.6.3]\" matches polygon-edge format; no repo."
+    },
+    {
+      "chainId": 8911,
+      "status": "open_stack",
+      "software": "Geth + Algen forks",
+      "basis": "ALGEN-Network forks are unmodified-looking; no chain config."
+    },
+    {
+      "chainId": 8921,
+      "status": "open_stack",
+      "software": "Geth + Algen forks",
+      "basis": "ALGEN-Network forks are unmodified-looking; no chain config."
+    },
+    {
+      "chainId": 9002,
+      "status": "open_source",
+      "software": "kortanad (C++)",
+      "basis": "Docs point to the public GitLab repo of the kortanad node.",
+      "repositories": []
+    },
+    {
+      "chainId": 9009,
+      "status": "open_stack",
+      "software": "Cosmos EVM-style node",
+      "basis": "Client string matches Cosmos EVM chains; no public repo."
+    },
+    {
+      "chainId": 9200,
+      "status": "open_source",
+      "software": "geth + Prysm",
+      "basis": "lightchain-protocol repos publish mainnet genesis and consensus config.",
+      "repositories": [
+        "https://github.com/lightchain-protocol/chain-node",
+        "https://github.com/lightchain-protocol/lightchain-cl",
+        "https://github.com/lightchain-protocol/lightchain-rails"
+      ]
+    },
+    {
+      "chainId": 9601,
+      "status": "open_stack",
+      "software": "geth 1.9.10-style",
+      "basis": "kub-chain GitHub covers L1 only; no L2 repo."
+    },
+    {
+      "chainId": 9800,
+      "status": "open_source",
+      "software": "qorechaind (Cosmos SDK EVM)",
+      "basis": "qorechain/qorechain-core is the public chain repo.",
+      "repositories": []
+    },
+    {
+      "chainId": 9801,
+      "status": "open_source",
+      "software": "qorechaind (Cosmos SDK EVM)",
+      "basis": "qorechain/qorechain-core is the public chain repo.",
+      "repositories": [
+        "https://github.com/qorechain/qorechain-core"
+      ]
+    },
+    {
+      "chainId": 9898,
+      "status": "open_source",
+      "software": "geth fork (Larissa Core)",
+      "basis": "LarissaBlockchain/Core params/config.go has chain 9898.",
+      "repositories": [
+        "https://github.com/LarissaBlockchain/Core"
+      ]
+    },
+    {
+      "chainId": 9922,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Stock-looking Geth client string; no public chain repo."
+    },
+    {
+      "chainId": 9933,
+      "status": "open_stack",
+      "software": "Cosmos EVM-style node",
+      "basis": "Client string \"Version dev () Compiled at ... using Go\" matches Cosmos EVM/ethermint binaries; no chain repo found."
+    },
+    {
+      "chainId": 10002,
+      "status": "unknown",
+      "software": "Go client, 'Version dev' (geth-like)",
+      "basis": "Project unidentified or no client info in the findings."
+    },
+    {
+      "chainId": 10120,
+      "status": "open_stack",
+      "software": "Cosmos EVM-style node",
+      "basis": "Client string \"Version dev () Compiled at ... using Go\" matches Cosmos EVM/ethermint binaries; no chain repo found."
+    },
+    {
+      "chainId": 10121,
+      "status": "open_stack",
+      "software": "Cosmos EVM-style node",
+      "basis": "Client string \"Version dev () Compiled at ... using Go\" matches Cosmos EVM/ethermint binaries; no chain repo found."
+    },
+    {
+      "chainId": 10507,
+      "status": "open_stack",
+      "software": "Avalanche L1 (subnet-evm)",
+      "basis": "Avalanche L1 per findings / v1.15.x client; no chain-specific repo."
+    },
+    {
+      "chainId": 10791,
+      "status": "closed_source",
+      "software": "geth fork (tbc)",
+      "basis": "Repos stated as to be shared; none public."
+    },
+    {
+      "chainId": 10904,
+      "status": "closed_source",
+      "software": "aultd (Cosmos EVM)",
+      "basis": "Node repo Ault-Blockchain/ault returns 404 (private)."
+    },
+    {
+      "chainId": 11169,
+      "status": "open_stack",
+      "software": "Cosmos EVM-style node",
+      "basis": "Client string \"Version dev () Compiled at ... using Go\" matches Cosmos EVM/ethermint binaries; no chain repo found."
+    },
+    {
+      "chainId": 11504,
+      "status": "open_source",
+      "software": "BEVM Substrate",
+      "basis": "GEBcore/GEB is the public node source.",
+      "repositories": [
+        "https://github.com/GEBcore/GEB"
+      ]
+    },
+    {
+      "chainId": 11891,
+      "status": "open_stack",
+      "software": "polygon-edge",
+      "basis": "Client string \"[chain-id: 11891] [version\" matches polygon-edge format; no repo."
+    },
+    {
+      "chainId": 11941,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Stock-looking Geth client string; no public chain repo."
+    },
+    {
+      "chainId": 12216,
+      "status": "open_source",
+      "software": "l2p (BSC-style fork)",
+      "basis": "L2Protocol/l2p holds chain config and fork schedule.",
+      "repositories": [
+        "https://github.com/L2Protocol/l2p"
+      ]
+    },
+    {
+      "chainId": 12248,
+      "status": "open_stack",
+      "software": "erigon",
+      "basis": "Client erigon/3.0.17; no chain repo."
+    },
+    {
+      "chainId": 13337,
+      "status": "open_stack",
+      "software": "Avalanche L1 (subnet-evm)",
+      "basis": "Avalanche L1 per findings / v1.15.x client; no chain-specific repo."
+    },
+    {
+      "chainId": 13373,
+      "status": "unknown",
+      "software": "reth/v1.11.0-564ffa5/x86_64-unknown-linux-gnu",
+      "basis": "Project unidentified or no client info in the findings."
+    },
+    {
+      "chainId": 13579,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.12.4; Orbit chain with no own repo"
+    },
+    {
+      "chainId": 14204,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.11.2; no public chain-specific repo"
+    },
+    {
+      "chainId": 14853,
+      "status": "open_source",
+      "software": "Substrate/Frontier (humanode)",
+      "basis": "Runs the public humanode-network/humanode node (client humanode/v134.1)",
+      "repositories": []
+    },
+    {
+      "chainId": 15259,
+      "status": "open_stack",
+      "software": "Geth fork via thirdweb/RouteMesh",
+      "basis": "Geth client string plus RouteMesh/thirdweb hosted RPC; no chain repo found"
+    },
+    {
+      "chainId": 15324,
+      "status": "closed_source",
+      "software": "ReAED-Chain-PoS",
+      "basis": "Custom client name ReAED-Chain-PoS with no repository found"
+    },
+    {
+      "chainId": 15551,
+      "status": "closed_source",
+      "software": "Geth 1.10.12 fork (PoSA/Clique)",
+      "basis": "Docs-referenced loopnetwork repos return 404, so fork source is gone or private"
+    },
+    {
+      "chainId": 15675,
+      "status": "unknown",
+      "software": null,
+      "basis": "No infoURL and empty client version; project not identifiable"
+    },
+    {
+      "chainId": 15676,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Client string Geth/v1.1.2; no repo and no evidence of private fork"
+    },
+    {
+      "chainId": 16869,
+      "status": "open_stack",
+      "software": "Substrate/Frontier",
+      "basis": "Client nagara-evm/fc-rpc is a Substrate Frontier node; no public chain repo found"
+    },
+    {
+      "chainId": 16888,
+      "status": "open_source",
+      "software": "Quorum/Raft geth fork (ivar)",
+      "basis": "ivarex/chain public repo holds the geth 1.10.4 fork the client string reports",
+      "repositories": []
+    },
+    {
+      "chainId": 16963,
+      "status": "open_stack",
+      "software": "op-reth (Conduit OP Stack)",
+      "basis": "clientVersions op-reth/v2.8.0; Conduit hosted rollup with no own repo"
+    },
+    {
+      "chainId": 17217,
+      "status": "open_stack",
+      "software": "OpenEthereum (thirdweb hosted)",
+      "basis": "Client OpenEthereum v3.3.5 with thirdweb hosted RPC; no own repo"
+    },
+    {
+      "chainId": 18881,
+      "status": "unknown",
+      "software": null,
+      "basis": "Empty client version and no repo found; software not identified"
+    },
+    {
+      "chainId": 19478,
+      "status": "closed_source",
+      "software": "tf-test",
+      "basis": "Custom client tf-test/dev with no public source"
+    },
+    {
+      "chainId": 19480,
+      "status": "unknown",
+      "software": null,
+      "basis": "Endpoint is a dRPC proxy and qms.finance has no repo; software not identified"
+    },
+    {
+      "chainId": 19517,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Client string Geth/v1.17.3 with no evidence of private fork"
+    },
+    {
+      "chainId": 19518,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Client string Geth/v1.17.3 with no evidence of private fork"
+    },
+    {
+      "chainId": 19890,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Client string Geth/v1.17.11 with no evidence of private fork"
+    },
+    {
+      "chainId": 19991,
+      "status": "unknown",
+      "software": null,
+      "basis": "Empty client version and no repo found"
+    },
+    {
+      "chainId": 19998,
+      "status": "open_source",
+      "software": "Antelope EOS-EVM",
+      "basis": "ultraio publishes eos-evm-contract-pub, the public EOS EVM contract that runs the network",
+      "repositories": []
+    },
+    {
+      "chainId": 20010,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.12.4; Orbit chain"
+    },
+    {
+      "chainId": 20011,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.12.4; Orbit chain"
+    },
+    {
+      "chainId": 20047,
+      "status": "closed_source",
+      "software": "noion",
+      "basis": "Custom client noion/0.1.0 with no public source"
+    },
+    {
+      "chainId": 20232,
+      "status": "open_stack",
+      "software": "Geth 1.13.15",
+      "basis": "Client string Geth/v1.13.15 with no repo and no evidence of private fork"
+    },
+    {
+      "chainId": 20250,
+      "status": "closed_source",
+      "software": "CheeseBlockchain (Node.js)",
+      "basis": "Custom client installed via curl|bash from project site; no GitHub found"
+    },
+    {
+      "chainId": 20260,
+      "status": "open_stack",
+      "software": "Geth (SGA Client)",
+      "basis": "Client string Geth/SGA Client v1.7.3; no public repo found"
+    },
+    {
+      "chainId": 20261,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/v26.9.0; no chain repo"
+    },
+    {
+      "chainId": 20678,
+      "status": "unknown",
+      "software": null,
+      "basis": "Client string just \"Final Chain\"; no software identified"
+    },
+    {
+      "chainId": 20771,
+      "status": "open_source",
+      "software": "clutch-node (Rust)",
+      "basis": "clutchprotocol/clutch-node is the public node for this network",
+      "repositories": []
+    },
+    {
+      "chainId": 20993,
+      "status": "open_source",
+      "software": "Fluent (reth-rwasm)",
+      "basis": "fluentlabs-xyz/fluentbase chainspec.rs defines FLUENT_DEVNET chain id 20993",
+      "repositories": [
+        "https://github.com/fluentlabs-xyz/fluentbase"
+      ]
+    },
+    {
+      "chainId": 21000,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "RPC reports besu/v26.11.2; project repo has no public code"
+    },
+    {
+      "chainId": 21210,
+      "status": "closed_source",
+      "software": "1Money Protocol (malachite-based)",
+      "basis": "Custom client 1Money Protocol; org publishes only SDKs and generic forks, no chain node source"
+    },
+    {
+      "chainId": 21211,
+      "status": "open_stack",
+      "software": "reth",
+      "basis": "Client reth/v1.9.4 with a generic 1Money-Co/reth fork and no chainspec"
+    },
+    {
+      "chainId": 21223,
+      "status": "closed_source",
+      "software": "Geth fork",
+      "basis": "Geth fork with no published source; GitHub orgs hold only website/empty repos"
+    },
+    {
+      "chainId": 21912,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/v23.10.2; private network with no published config"
+    },
+    {
+      "chainId": 21970,
+      "status": "closed_source",
+      "software": "Go client (dev build)",
+      "basis": "Unnamed Go dev-build client with no repo, genesis or setup docs"
+    },
+    {
+      "chainId": 22888,
+      "status": "closed_source",
+      "software": "NetworkNode",
+      "basis": "Custom client NetworkNode/1.0.0; GitHub org has 0 public repos"
+    },
+    {
+      "chainId": 25888,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Client string Geth/v1.2.0 with thirdweb hosting; no repo found"
+    },
+    {
+      "chainId": 26483,
+      "status": "open_source",
+      "software": "Parity chainspec / Geth",
+      "basis": "DucatusX/ducatusx holds chain.json with networkID 0x6773 = 26483",
+      "repositories": [
+        "https://github.com/DucatusX/ducatusx"
+      ]
+    },
+    {
+      "chainId": 26800,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.12.4; Orbit chain"
+    },
+    {
+      "chainId": 28482,
+      "status": "open_stack",
+      "software": "op-reth (Conduit)",
+      "basis": "clientVersions conduit-op-reth/v2.6.0"
+    },
+    {
+      "chainId": 29032,
+      "status": "unknown",
+      "software": null,
+      "basis": "Client is an erpc proxy; alpenlabs/alpen has no chain 29032 config, so software behind it is not identified"
+    },
+    {
+      "chainId": 30303,
+      "status": "open_stack",
+      "software": "op-geth",
+      "basis": "Geth/v1.101603.5 is an op-geth style version string; no repo"
+    },
+    {
+      "chainId": 31338,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/v26.10.0; bitvault node repo is the L1, not this chain"
+    },
+    {
+      "chainId": 32520,
+      "status": "open_source",
+      "software": "go-brise (geth fork)",
+      "basis": "Bitgert/brise-chain holds genesis with chainId 32520 and go-brise client",
+      "repositories": [
+        "https://github.com/Bitgert/brise-chain"
+      ]
+    },
+    {
+      "chainId": 33002,
+      "status": "closed_source",
+      "software": "LayerZero Zero full-node",
+      "basis": "Proprietary Zero client; LayerZero-Labs publishes no node or chainspec repo"
+    },
+    {
+      "chainId": 33003,
+      "status": "closed_source",
+      "software": "atlas-zone-rpc",
+      "basis": "Custom client atlas-zone-rpc/0.1.0 with no public source"
+    },
+    {
+      "chainId": 33111,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "Orbit chain on nitro; no own repo"
+    },
+    {
+      "chainId": 33303,
+      "status": "open_source",
+      "software": "cosmos/evm (evmd)",
+      "basis": "qom-chain/qom holds evmd upgrades.go and qom_33303-1 genesis",
+      "repositories": [
+        "https://github.com/qom-chain/qom"
+      ]
+    },
+    {
+      "chainId": 33431,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.13.0; Orbit chain"
+    },
+    {
+      "chainId": 33979,
+      "status": "open_source",
+      "software": "op-reth (OP Stack)",
+      "basis": "superchain-registry has superchain/configs/mainnet/funki.toml for this chain",
+      "repositories": [
+        "https://github.com/ethereum-optimism/superchain-registry"
+      ]
+    },
+    {
+      "chainId": 34504,
+      "status": "open_stack",
+      "software": "Geth 1.13.8",
+      "basis": "Client string Geth/v1.13.8; zeuschain org has only docs repos"
+    },
+    {
+      "chainId": 34952,
+      "status": "closed_source",
+      "software": "Morph Tachyon",
+      "basis": "Closed Tachyon node; chain 34952 not in morph-l2/go-ethereum"
+    },
+    {
+      "chainId": 35147,
+      "status": "open_source",
+      "software": "coinad (Evmos fork)",
+      "basis": "CoinAfricaa/CoinAfrica_Chain is the public coinad node source",
+      "repositories": [
+        "https://github.com/CoinAfricaa/CoinAfrica_Chain"
+      ]
+    },
+    {
+      "chainId": 35441,
+      "status": "open_source",
+      "software": "q-client (geth fork)",
+      "basis": "Public GitLab q-dev/q-client params/config.go contains chain 35441",
+      "repositories": []
+    },
+    {
+      "chainId": 35443,
+      "status": "open_source",
+      "software": "q-client (geth fork)",
+      "basis": "GitLab q-dev/testnet-public-tools genesis has chainId 35443",
+      "repositories": [
+        "https://gitlab.com/q-dev/q-client",
+        "https://gitlab.com/q-dev/testnet-public-tools"
+      ]
+    },
+    {
+      "chainId": 35935,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/testnet-0/v26.10.2; no chain repo"
+    },
+    {
+      "chainId": 36000,
+      "status": "closed_source",
+      "software": "Edge Trust Machine (guard_tmac)",
+      "basis": "Proprietary non-EVM client; org has only API docs and contracts"
+    },
+    {
+      "chainId": 37332,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/v24.12.2; no chain config in repos"
+    },
+    {
+      "chainId": 38833,
+      "status": "closed_source",
+      "software": "reth fork (Igra)",
+      "basis": "Only a shared genesis template (chain id templated) is public; the reth fork that runs it is not."
+    },
+    {
+      "chainId": 38836,
+      "status": "closed_source",
+      "software": "reth fork (Igra)",
+      "basis": "Only a shared genesis template (chain id templated) is public; the reth fork that runs it is not."
+    },
+    {
+      "chainId": 39500,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/v26.11.3; project itself not identifiable"
+    },
+    {
+      "chainId": 41234,
+      "status": "closed_source",
+      "software": "cardianal evm-adapter",
+      "basis": "Custom EVM adapter over a non-geth chain; no public repo found"
+    },
+    {
+      "chainId": 41444,
+      "status": "unknown",
+      "software": null,
+      "basis": "Dev-build Go client; Nesa publishes SDKs only, software not identified"
+    },
+    {
+      "chainId": 41923,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/vlocal; Orbit chain"
+    },
+    {
+      "chainId": 42793,
+      "status": "open_source",
+      "software": "octez-evm-node (Etherlink kernel)",
+      "basis": "Source is on gitlab.com/tezos/tezos",
+      "repositories": []
+    },
+    {
+      "chainId": 43419,
+      "status": "closed_source",
+      "software": "avalanchego subnet-evm",
+      "basis": "Avalanche L1 whose docs say its code is not public on GitHub."
+    },
+    {
+      "chainId": 44001,
+      "status": "open_source",
+      "software": "cdk-erigon fork (qday)",
+      "basis": "qday-io/qday-cdk-erigon is the public node fork this chain runs",
+      "repositories": []
+    },
+    {
+      "chainId": 44005,
+      "status": "open_source",
+      "software": "cdk-erigon fork (qday)",
+      "basis": "qday-io/qday-cdk-erigon is the public node fork this chain runs",
+      "repositories": []
+    },
+    {
+      "chainId": 45578,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/v25.4.1; no repo found"
+    },
+    {
+      "chainId": 48359,
+      "status": "unknown",
+      "software": null,
+      "basis": "Client string is just \"Final Testnet\"; no software identified"
+    },
+    {
+      "chainId": 49321,
+      "status": "closed_source",
+      "software": "avalanchego subnet-evm",
+      "basis": "Avalanche L1 whose docs say its code is not public."
+    },
+    {
+      "chainId": 50000,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.9.5; Orbit chain"
+    },
+    {
+      "chainId": 50002,
+      "status": "open_source",
+      "software": "mantle-reth / op-geth (Mantle)",
+      "basis": "mantle-xyz/op-geth params/mantle.go defines MantleHoodiUpgradeConfig for chain 50002",
+      "repositories": [
+        "https://github.com/mantle-xyz/op-geth"
+      ]
+    },
+    {
+      "chainId": 50312,
+      "status": "closed_source",
+      "software": "Somnia node",
+      "basis": "Custom client somnia-<hash>-release with no public client or config repo"
+    },
+    {
+      "chainId": 52401,
+      "status": "open_source",
+      "software": "quintium-node (JS)",
+      "basis": "Lakylife/quinvium params.js holds the per-network hard-fork list",
+      "repositories": [
+        "https://github.com/Lakylife/quinvium"
+      ]
+    },
+    {
+      "chainId": 52402,
+      "status": "open_source",
+      "software": "quintium-node (JS)",
+      "basis": "Lakylife/quinvium network JSON lists forks for this testnet",
+      "repositories": [
+        "https://github.com/Lakylife/quinvium"
+      ]
+    },
+    {
+      "chainId": 54170,
+      "status": "open_stack",
+      "software": "Geth 1.1.1",
+      "basis": "Client string Geth/v1.1.1; graphite-org repos are unrelated, no evidence of private fork"
+    },
+    {
+      "chainId": 54635,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Client string Geth/v1.7.8 with no repo and no evidence of private fork"
+    },
+    {
+      "chainId": 55377,
+      "status": "open_stack",
+      "software": "op-reth (Conduit)",
+      "basis": "clientVersions conduit-op-reth/v2.6.0; hosted OP Stack rollup"
+    },
+    {
+      "chainId": 55378,
+      "status": "open_stack",
+      "software": "op-reth (Conduit)",
+      "basis": "clientVersions conduit-op-reth/v2.5.2; hosted OP Stack rollup"
+    },
+    {
+      "chainId": 56789,
+      "status": "open_stack",
+      "software": "Geth 1.10.4 (rei fork)",
+      "basis": "Geth client with RouteMesh hosting; moonrhythm/rei and REI-Network/rei are not tied to this chain"
+    },
+    {
+      "chainId": 57057,
+      "status": "open_stack",
+      "software": "zksync-os",
+      "basis": "clientVersions zksync-os/v0.24.4; public ZKsync OS stack, no chain-specific repo"
+    },
+    {
+      "chainId": 60600,
+      "status": "open_stack",
+      "software": "FISCO BCOS 3.x",
+      "basis": "FISCO-BCOS-Web3RPC client; public FISCO BCOS software, no POTOS repo"
+    },
+    {
+      "chainId": 60603,
+      "status": "open_stack",
+      "software": "FISCO BCOS 3.x",
+      "basis": "FISCO-BCOS-Web3RPC client; public FISCO BCOS software, no POTOS repo"
+    },
+    {
+      "chainId": 61564,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/v25.12.0; private network with no config repo"
+    },
+    {
+      "chainId": 62124,
+      "status": "closed_source",
+      "software": "FractalAI",
+      "basis": "Custom client FractalAI/v0.1.0 with no public repo"
+    },
+    {
+      "chainId": 64137,
+      "status": "unknown",
+      "software": null,
+      "basis": "Custom client Galdrion/v0.1.0 and project not identifiable (no infoURL)"
+    },
+    {
+      "chainId": 64327,
+      "status": "open_stack",
+      "software": "op-geth (OP Stack style)",
+      "basis": "Geth/v1.101702.2 op-geth style string; not in superchain-registry, no own repo"
+    },
+    {
+      "chainId": 64460,
+      "status": "closed_source",
+      "software": "migod",
+      "basis": "Custom client migod; MigoChain-Core repo returns 404"
+    },
+    {
+      "chainId": 66666,
+      "status": "open_source",
+      "software": "BAC client (BSC/geth fork)",
+      "basis": "bac-chain/bac has genesis with chainId 66666 and BACChainConfig",
+      "repositories": [
+        "https://github.com/bac-chain/bac"
+      ]
+    },
+    {
+      "chainId": 68414,
+      "status": "open_stack",
+      "software": "avalanchego subnet-evm",
+      "basis": "Avalanche L1; NEXPACE-Limited org has only contracts repos"
+    },
+    {
+      "chainId": 69000,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/vlocal; Orbit chain"
+    },
+    {
+      "chainId": 69420,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "Stock Besu v26.6.1; no repo tied to chain 69420"
+    },
+    {
+      "chainId": 69923,
+      "status": "open_stack",
+      "software": "Nethermind",
+      "basis": "Stock Nethermind 1.35.8; custom chainspec unpublished"
+    },
+    {
+      "chainId": 71111,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/v25.10.0; private network with no config repo"
+    },
+    {
+      "chainId": 72344,
+      "status": "closed_source",
+      "software": "Radius",
+      "basis": "Radius is a closed network; docs list only SDK/CLI repos"
+    },
+    {
+      "chainId": 73571,
+      "status": "open_stack",
+      "software": "Geth 1.13.15",
+      "basis": "Client string Geth/v1.13.15 with no repo and no evidence of private fork"
+    },
+    {
+      "chainId": 73790,
+      "status": "closed_source",
+      "software": "NV-CHAIN",
+      "basis": "Custom client NV-CHAIN v2.0; neurovatic GitHub has only chainlist metadata"
+    },
+    {
+      "chainId": 75512,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Client string Geth/vuntagged with thirdweb hosting; no repo"
+    },
+    {
+      "chainId": 75513,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Client string Geth/vuntagged; no repo and no evidence of private fork"
+    },
+    {
+      "chainId": 76672,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.12.1; Orbit chain"
+    },
+    {
+      "chainId": 77410,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Client string Geth/v1.101702.2; no repo found"
+    },
+    {
+      "chainId": 77778,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Client string Geth/v1.7.1 with thirdweb hosting; no repo found"
+    },
+    {
+      "chainId": 78110,
+      "status": "open_stack",
+      "software": "Geth 1.9.8",
+      "basis": "Client string Geth/v1.9.8; no repo found"
+    },
+    {
+      "chainId": 78753,
+      "status": "open_stack",
+      "software": "Nethermind",
+      "basis": "clientVersions Nethermind v2.2.2; Stapleport org has only app repos, no chainspec"
+    },
+    {
+      "chainId": 78756,
+      "status": "open_stack",
+      "software": "Nethermind",
+      "basis": "clientVersions Nethermind v2.2.2; no network-config repo"
+    },
+    {
+      "chainId": 78901,
+      "status": "closed_source",
+      "software": "Pexli (Rust)",
+      "basis": "Custom client Pexli/v0.1.0 with no public repo"
+    },
+    {
+      "chainId": 80096,
+      "status": "open_stack",
+      "software": "Geth 1.10.19 (ZOCO build)",
+      "basis": "Geth client string with thirdweb hosting; no public repo found"
+    },
+    {
+      "chainId": 80451,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/vlocal; Orbit chain"
+    },
+    {
+      "chainId": 81224,
+      "status": "open_stack",
+      "software": "op-reth (Conduit)",
+      "basis": "clientVersions conduit-op-reth/v2.5.2; hosted rollup"
+    },
+    {
+      "chainId": 81630,
+      "status": "open_stack",
+      "software": "Cosmos EVM-style node",
+      "basis": "Client string matches public Cosmos EVM chains; no repo or org found"
+    },
+    {
+      "chainId": 83592,
+      "status": "open_stack",
+      "software": "Geth 1.11.6 (PoA)",
+      "basis": "Client string Geth/v1.11.6; no repo or docs found"
+    },
+    {
+      "chainId": 87870,
+      "status": "open_source",
+      "software": "psyrob node (JS)",
+      "basis": "psyrob-blockchain/psyrob is the public node repo for this network",
+      "repositories": []
+    },
+    {
+      "chainId": 88001,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/v26.11.2; no repo found"
+    },
+    {
+      "chainId": 88008,
+      "status": "open_stack",
+      "software": "avalanchego subnet-evm",
+      "basis": "Avalanche L1 (Subnet-EVM); upgrade.json not published"
+    },
+    {
+      "chainId": 88088,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/v24.12.2; no repo found"
+    },
+    {
+      "chainId": 88788,
+      "status": "open_stack",
+      "software": "Geth 1.10.8",
+      "basis": "Client string Geth/v1.10.8; no repo found"
+    },
+    {
+      "chainId": 88868,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/v26.2.0; no repo found"
+    },
+    {
+      "chainId": 88991,
+      "status": "open_stack",
+      "software": "Ganache",
+      "basis": "Client string Ganache/v7.9.2 (public EthereumJS tool); no chain repo"
+    },
+    {
+      "chainId": 90000,
+      "status": "open_stack",
+      "software": "avalanchego subnet-evm",
+      "basis": "Avalanche-based client v1.15.0; per-chain upgrade config unpublished"
+    },
+    {
+      "chainId": 90025,
+      "status": "unknown",
+      "software": null,
+      "basis": "Custom AiPaw client but project cannot be identified; no website or repo"
+    },
+    {
+      "chainId": 97453,
+      "status": "open_stack",
+      "software": "Geth 1.13.15",
+      "basis": "Client string Geth/v1.13.15; no repo and no evidence of private fork"
+    },
+    {
+      "chainId": 97476,
+      "status": "open_stack",
+      "software": "op-reth (Conduit)",
+      "basis": "clientVersions conduit-op-reth/v2.6.0; hosted rollup"
+    },
+    {
+      "chainId": 97477,
+      "status": "open_stack",
+      "software": "op-reth (Conduit)",
+      "basis": "clientVersions conduit-op-reth/v2.5.2; hosted rollup"
+    },
+    {
+      "chainId": 97741,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/vlocal; Orbit chain"
+    },
+    {
+      "chainId": 99110,
+      "status": "open_source",
+      "software": "dorsen-chain (BSC fork)",
+      "basis": "dorsen-labs/dorsen-chain and node-deploy (CHAIN_ID=99110) are public",
+      "repositories": [
+        "https://github.com/dorsen-labs/dorsen-chain",
+        "https://github.com/dorsen-labs/node-deploy"
+      ]
+    },
+    {
+      "chainId": 99566,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/rpc-0/v26.10.2; private genesis"
+    },
+    {
+      "chainId": 99801,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/vlocal; Orbit chain"
+    },
+    {
+      "chainId": 99901,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.12.4; Orbit chain"
+    },
+    {
+      "chainId": 101101,
+      "status": "closed_source",
+      "software": "Vordium node (binary)",
+      "basis": "vordium/node repo has releases.json with signed binaries only, no client source"
+    },
+    {
+      "chainId": 101102,
+      "status": "closed_source",
+      "software": "Vordium node (binary)",
+      "basis": "Vordium/node publishes releases and genesis hashes only, no client source"
+    },
+    {
+      "chainId": 101122,
+      "status": "unknown",
+      "software": null,
+      "basis": "Bare version v1.15.0 and no repo found; software not identified"
+    },
+    {
+      "chainId": 114514,
+      "status": "closed_source",
+      "software": "MetaFlux",
+      "basis": "Custom client MetaFlux/v0.0.1 with no public repo"
+    },
+    {
+      "chainId": 122605,
+      "status": "closed_source",
+      "software": "SwssChain",
+      "basis": "Custom client SwssChain v3.2.8 with no public repo"
+    },
+    {
+      "chainId": 122766,
+      "status": "closed_source",
+      "software": "ACE-Chain (Rust)",
+      "basis": "Custom client ACE-Chain/0.1.0 with no public repo"
+    },
+    {
+      "chainId": 123456,
+      "status": "open_stack",
+      "software": "Geth 1.3.0-unstable",
+      "basis": "Geth client with RouteMesh hosting; AdilChain GitHub has only ethereum-lists fork"
+    },
+    {
+      "chainId": 127823,
+      "status": "open_source",
+      "software": "octez-evm-node (Etherlink)",
+      "basis": "Source is on GitLab tezos/tezos",
+      "repositories": []
+    },
+    {
+      "chainId": 138565,
+      "status": "unknown",
+      "software": null,
+      "basis": "Client is an erpc proxy; no repo and underlying software not identified"
+    },
+    {
+      "chainId": 139420,
+      "status": "closed_source",
+      "software": "midx.io",
+      "basis": "Custom closed client midx.io/v0.8.0-test with no public repo"
+    },
+    {
+      "chainId": 153871,
+      "status": "unknown",
+      "software": null,
+      "basis": "Empty client version and no GitHub or client info on orqus.io"
+    },
+    {
+      "chainId": 179170,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/v25.12.0; private genesis, no config repo"
+    },
+    {
+      "chainId": 179205,
+      "status": "open_stack",
+      "software": "avalanchego subnet-evm",
+      "basis": "Avalanche L1 client v1.15.0; no per-chain repo"
+    },
+    {
+      "chainId": 190278,
+      "status": "unknown",
+      "software": null,
+      "basis": "Bare version v0.7.9 and no infoURL; project not identifiable"
+    },
+    {
+      "chainId": 200025,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "RPC reports besu/v26.11.3; operator not identifiable but client is stock Besu"
+    },
+    {
+      "chainId": 202110,
+      "status": "open_stack",
+      "software": "avalanchego subnet-evm",
+      "basis": "Avalanche L1 client v1.15.0; no per-chain repo"
+    },
+    {
+      "chainId": 202308,
+      "status": "open_stack",
+      "software": "Geth 1.13.15",
+      "basis": "Client string Geth/v1.13.15; project unidentifiable but client is standard Geth"
+    },
+    {
+      "chainId": 202610,
+      "status": "unknown",
+      "software": null,
+      "basis": "Dev-build Go client and project not identifiable"
+    },
+    {
+      "chainId": 202611,
+      "status": "unknown",
+      "software": null,
+      "basis": "Empty client version and no repo found"
+    },
+    {
+      "chainId": 220312,
+      "status": "open_stack",
+      "software": "Nethermind",
+      "basis": "clientVersions Nethermind/v1.31.5; no repo links"
+    },
+    {
+      "chainId": 221978,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.9.7; Orbit chain"
+    },
+    {
+      "chainId": 224433,
+      "status": "open_stack",
+      "software": "Geth (thirdweb hosted)",
+      "basis": "thirdweb hosted RPC; CoNET repos hold no genesis or chainspec for 224433"
+    },
+    {
+      "chainId": 232425,
+      "status": "open_source",
+      "software": "Cosmos EVM (evmd)",
+      "basis": "arieschainorg/Aries-Chain and Validator-Kit state chain id 232425",
+      "repositories": [
+        "https://github.com/arieschainorg/Aries-Chain",
+        "https://github.com/arieschainorg/Validator-Kit"
+      ]
+    },
+    {
+      "chainId": 240884,
+      "status": "open_stack",
+      "software": "Geth 1.13.14",
+      "basis": "Client string Geth/v1.13.14; no repo found"
+    },
+    {
+      "chainId": 250210,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/v24.10.0; no repo found"
+    },
+    {
+      "chainId": 250611,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/v24.10.0; private network, no config published"
+    },
+    {
+      "chainId": 259251,
+      "status": "open_stack",
+      "software": "Geth 1.9.10 (KUB L2)",
+      "basis": "Geth-style client; Bitkub repos cover only L1 chain 96, not this L2"
+    },
+    {
+      "chainId": 266256,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/v26.11.2; no repo found"
+    },
+    {
+      "chainId": 274630,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.11.5; Orbit chain"
+    },
+    {
+      "chainId": 274663,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.11.5; Orbit chain"
+    },
+    {
+      "chainId": 286623,
+      "status": "unknown",
+      "software": null,
+      "basis": "Client is an erpc proxy; only docs and SDKs are public, node software not identified"
+    },
+    {
+      "chainId": 290290,
+      "status": "unknown",
+      "software": null,
+      "basis": "Dev-build Go client with no repo or project info; software not identified"
+    },
+    {
+      "chainId": 290783,
+      "status": "unknown",
+      "software": null,
+      "basis": "Dev-build Go client, site down, GitHub org has only chainlist metadata; software not identified"
+    },
+    {
+      "chainId": 303030,
+      "status": "open_stack",
+      "software": "Geth 1.10.26",
+      "basis": "Client string Geth/v1.10.26; axionteam645 repos hold no node or genesis"
+    },
+    {
+      "chainId": 309075,
+      "status": "open_stack",
+      "software": "Nethermind",
+      "basis": "clientVersions Nethermind/v1.29.0 with RouteMesh; no genesis repo"
+    },
+    {
+      "chainId": 314169,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/v26.7.0; operator not identifiable but client is stock Besu"
+    },
+    {
+      "chainId": 323432,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.13.0; Orbit chain"
+    },
+    {
+      "chainId": 326663,
+      "status": "open_stack",
+      "software": "avalanchego subnet-evm",
+      "basis": "Avalanche L1 client v1.15.3; no per-chain repo"
+    },
+    {
+      "chainId": 327126,
+      "status": "open_stack",
+      "software": "Geth 1.3.0-unstable",
+      "basis": "Geth client string; no GitHub repo found for WABA"
+    },
+    {
+      "chainId": 330844,
+      "status": "open_stack",
+      "software": "Geth 1.10 fork",
+      "basis": "Geth client with thirdweb hosting; TTCOIN-TC/tc holds only COPYING and info.json"
+    },
+    {
+      "chainId": 360890,
+      "status": "open_stack",
+      "software": "thirdweb/RouteMesh hosted",
+      "basis": "Hosted by thirdweb/RouteMesh; no own repo"
+    },
+    {
+      "chainId": 369369,
+      "status": "open_stack",
+      "software": "Cosmos-style EVM node (thirdweb hosted)",
+      "basis": "Dev-build Go client string with thirdweb hosting; no public repo"
+    },
+    {
+      "chainId": 420000,
+      "status": "open_stack",
+      "software": "thirdweb hosted",
+      "basis": "Hosted by thirdweb; no own repo"
+    },
+    {
+      "chainId": 421018,
+      "status": "open_source",
+      "software": "infinited (cosmos/evm)",
+      "basis": "42chain/infinite holds the infinited node and evmd upgrade handlers",
+      "repositories": [
+        "https://github.com/42chain/infinite"
+      ]
+    },
+    {
+      "chainId": 428428,
+      "status": "open_source",
+      "software": "Substrate node with eth-rpc",
+      "basis": "incentium/incentium-chain on self-hosted Forgejo is the public node repo",
+      "repositories": [
+        "https://git.incentium.org/incentium/incentium-chain"
+      ]
+    },
+    {
+      "chainId": 440017,
+      "status": "open_stack",
+      "software": "Geth fork",
+      "basis": "Client string Geth/v1.1.1; atgraphite org has no node or genesis repo"
+    },
+    {
+      "chainId": 450815,
+      "status": "open_stack",
+      "software": "CometBFT/Cosmos SDK EVM",
+      "basis": "Docs describe Cosmos SDK EVM stack; no repo or genesis published"
+    },
+    {
+      "chainId": 482120,
+      "status": "open_stack",
+      "software": "Besu QBFT",
+      "basis": "clientVersions besu/v26.2.0; genesis.json hosted only on project site, no repository"
+    },
+    {
+      "chainId": 485590,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.12.1; Orbit chain"
+    },
+    {
+      "chainId": 511111,
+      "status": "open_stack",
+      "software": "op-reth (OP Stack)",
+      "basis": "clientVersions op-reth/v2.5.0; not in superchain-registry, no own repo"
+    },
+    {
+      "chainId": 535600,
+      "status": "closed_source",
+      "software": "supra-rpc",
+      "basis": "Custom client supra-rpc/v0.5.0 with no public repo"
+    },
+    {
+      "chainId": 552981,
+      "status": "open_stack",
+      "software": "Nethermind",
+      "basis": "clientVersions Nethermind/v1.29.0; no genesis repo"
+    },
+    {
+      "chainId": 563321,
+      "status": "open_source",
+      "software": "peercash (go-ethereum fork)",
+      "basis": "PeerCashChain/PeerCashChain genesis/testnet.json holds this chain config",
+      "repositories": [
+        "https://github.com/PeerCashChain/PeerCashChain"
+      ]
+    },
+    {
+      "chainId": 613419,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.12.1; Orbit chain"
+    },
+    {
+      "chainId": 620156,
+      "status": "open_source",
+      "software": "peercash (go-ethereum fork)",
+      "basis": "PeerCashChain/PeerCashChain params/config.go holds mainnet chain config",
+      "repositories": [
+        "https://github.com/PeerCashChain/PeerCashChain"
+      ]
+    },
+    {
+      "chainId": 641230,
+      "status": "closed_source",
+      "software": "bnes (geth-derived)",
+      "basis": "Custom client name bnes with no public source; BearNetwork repos are docs only"
+    },
+    {
+      "chainId": 641371,
+      "status": "unknown",
+      "software": null,
+      "basis": "Custom client Galdrion; project not identifiable and no repo"
+    },
+    {
+      "chainId": 651940,
+      "status": "open_stack",
+      "software": "Nethermind",
+      "basis": "clientVersions Nethermind/v1.29.2; no chainspec found"
+    },
+    {
+      "chainId": 666888,
+      "status": "open_stack",
+      "software": "oasis-core ParaTime runtime",
+      "basis": "Oasis ParaTime runtime on public oasis-core; no HeLa repo"
+    },
+    {
+      "chainId": 685685,
+      "status": "open_stack",
+      "software": "op-reth (Conduit)",
+      "basis": "clientVersions op-reth/v2.11.0; hosted OP Stack testnet"
+    },
+    {
+      "chainId": 685689,
+      "status": "open_stack",
+      "software": "op-reth (Conduit)",
+      "basis": "clientVersions conduit-op-reth/v2.5.2; hosted rollup"
+    },
+    {
+      "chainId": 704851,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.12.4; Orbit chain"
+    },
+    {
+      "chainId": 704852,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.12.4; Orbit chain"
+    },
+    {
+      "chainId": 710520,
+      "status": "open_stack",
+      "software": "avalanchego subnet-evm",
+      "basis": "Avalanche Subnet-EVM v1.15.1; GitHub DramaCenter has 0 repos"
+    },
+    {
+      "chainId": 710823,
+      "status": "closed_source",
+      "software": "PYRAX (Rust)",
+      "basis": "Custom client PYRAX/v0.1.0 with no public repo"
+    },
+    {
+      "chainId": 712217,
+      "status": "open_stack",
+      "software": "CoreGeth",
+      "basis": "clientVersions CoreGeth/v1.12.23; project not identifiable but client is public CoreGeth"
+    },
+    {
+      "chainId": 716777,
+      "status": "unknown",
+      "software": null,
+      "basis": "Dev-build Go client with no repo or project info; software not identified"
+    },
+    {
+      "chainId": 723487,
+      "status": "closed_source",
+      "software": "Radius",
+      "basis": "Client 0.1.0 of closed Radius network; no public repo"
+    },
+    {
+      "chainId": 770101,
+      "status": "open_source",
+      "software": "reth (Rome canton-zk-evm)",
+      "basis": "rome-protocol/canton-zk-evm network/genesis.json is the Ostia genesis",
+      "repositories": [
+        "https://github.com/rome-protocol/canton-zk-evm"
+      ]
+    },
+    {
+      "chainId": 777001,
+      "status": "open_stack",
+      "software": "Geth 1.13.9",
+      "basis": "Client string Geth/v1.13.9; no GitHub published"
+    },
+    {
+      "chainId": 777178,
+      "status": "open_stack",
+      "software": "avalanchego subnet-evm (Zeeve)",
+      "basis": "Avalanche L1 orchestrated by Zeeve; client v1.15.3; org has only a hyperlane-registry repo"
+    },
+    {
+      "chainId": 787222,
+      "status": "unknown",
+      "software": null,
+      "basis": "Client string tempo/v1.18.4 only; findings do not say what software it is or whether source is public"
+    },
+    {
+      "chainId": 787223,
+      "status": "unknown",
+      "software": null,
+      "basis": "Client string tempo/v1.18.4 only; findings do not say what software it is or whether source is public"
+    },
+    {
+      "chainId": 787878,
+      "status": "open_stack",
+      "software": "Geth 1.17.2",
+      "basis": "Client string Geth/v1.17.2; no GitHub org found"
+    },
+    {
+      "chainId": 797290,
+      "status": "open_stack",
+      "software": "zksync-os",
+      "basis": "clientVersions zksync-os/v0.23.0; public ZKsync OS stack"
+    },
+    {
+      "chainId": 800000,
+      "status": "unknown",
+      "software": null,
+      "basis": "Generic client string \"EVM Node\" and no repo found"
+    },
+    {
+      "chainId": 812242,
+      "status": "open_stack",
+      "software": "op-reth (Conduit)",
+      "basis": "clientVersions conduit-op-reth/v2.6.0; hosted rollup"
+    },
+    {
+      "chainId": 821207,
+      "status": "open_source",
+      "software": "gembad (cosmos/evm)",
+      "basis": "ivanovslavy/GembaBlockchain holds the node source and testnet genesis.json",
+      "repositories": [
+        "https://github.com/ivanovslavy/GembaBlockchain"
+      ]
+    },
+    {
+      "chainId": 837291,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/v26.1.0; docs repo has no genesis or fork config"
+    },
+    {
+      "chainId": 843843,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.13.0; Orbit chain"
+    },
+    {
+      "chainId": 882026,
+      "status": "unknown",
+      "software": null,
+      "basis": "Custom WargaNetwork-Engine client but no website and no repo; project not identifiable"
+    },
+    {
+      "chainId": 886699,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.12.4; Orbit chain"
+    },
+    {
+      "chainId": 913702,
+      "status": "closed_source",
+      "software": "fortress-evm-rpc",
+      "basis": "Custom client fortress-evm-rpc/1.8.2 with no public repo"
+    },
+    {
+      "chainId": 936485,
+      "status": "open_stack",
+      "software": "reth",
+      "basis": "clientVersions reth/v2.6.0; no repo found"
+    },
+    {
+      "chainId": 955305,
+      "status": "closed_source",
+      "software": "elvmasterd",
+      "basis": "elvmasterd is not public; eluv-io org has no node repo"
+    },
+    {
+      "chainId": 963369,
+      "status": "open_stack",
+      "software": "Geth 1.10.26 fork (avi)",
+      "basis": "Geth client string; avicoin.org lists params only, no repo"
+    },
+    {
+      "chainId": 970803,
+      "status": "unknown",
+      "software": null,
+      "basis": "Dev-build Go client with no repo or project info; software not identified"
+    },
+    {
+      "chainId": 999999,
+      "status": "open_stack",
+      "software": "Geth PoA (thirdweb hosted)",
+      "basis": "Geth client string with thirdweb hosting; no repo"
+    },
+    {
+      "chainId": 1000001,
+      "status": "closed_source",
+      "software": "WebChain node",
+      "basis": "Custom non-EVM-client WebChain node; no GitHub org or repo found"
+    },
+    {
+      "chainId": 1000101,
+      "status": "open_stack",
+      "software": "reth",
+      "basis": "clientVersions reth/v2.8.0; no repo found"
+    },
+    {
+      "chainId": 1001996,
+      "status": "open_stack",
+      "software": "cdk-erigon",
+      "basis": "clientVersions cdk-erigon/v2.61.21; no repo found"
+    },
+    {
+      "chainId": 1234571,
+      "status": "unknown",
+      "software": null,
+      "basis": "Dev-build Go client with no repo found; software not identified"
+    },
+    {
+      "chainId": 1501869,
+      "status": "open_source",
+      "software": "gwat (Waterfall geth fork)",
+      "basis": "waterfall-network/wf-go-ethereum holds gwat with Testnet9 overrides in config.go",
+      "repositories": [
+        "https://github.com/waterfall-network/wf-go-ethereum"
+      ]
+    },
+    {
+      "chainId": 1658000,
+      "status": "open_stack",
+      "software": "op-geth (OP Stack L2)",
+      "basis": "Geth/v1.101511.1 op-geth style; not in superchain-registry, no repo"
+    },
+    {
+      "chainId": 1998991,
+      "status": "unknown",
+      "software": null,
+      "basis": "Empty client version with RouteMesh only; no repo found"
+    },
+    {
+      "chainId": 2000251,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/v26.11.3; no repo found"
+    },
+    {
+      "chainId": 2121217,
+      "status": "closed_source",
+      "software": "GGCHAIN-Node",
+      "basis": "Custom client GGCHAIN-Node/v1.0 with no public repo"
+    },
+    {
+      "chainId": 2222222,
+      "status": "unknown",
+      "software": null,
+      "basis": "Coinweb eth-rpc-service facade; org has only docs and libs, node software not identified"
+    },
+    {
+      "chainId": 2611555,
+      "status": "open_stack",
+      "software": "Geth 1.10.17",
+      "basis": "Client string Geth/v1.10.17 with thirdweb hosting; project not identifiable"
+    },
+    {
+      "chainId": 3690369,
+      "status": "open_stack",
+      "software": "op-reth",
+      "basis": "clientVersions op-reth/v2.8.0; pagachain org has no rollup config"
+    },
+    {
+      "chainId": 5261646,
+      "status": "open_stack",
+      "software": "CoreGeth",
+      "basis": "Unmodified core-geth v1.13.0 with custom genesis; no Pinch repo"
+    },
+    {
+      "chainId": 5511555,
+      "status": "open_stack",
+      "software": "Geth 1.3.1",
+      "basis": "Client string Geth/v1.3.1; pointpay.io has no repo"
+    },
+    {
+      "chainId": 5552020,
+      "status": "open_stack",
+      "software": "Geth fork",
+      "basis": "Client string Geth/v1.8.0-alpha; no source found"
+    },
+    {
+      "chainId": 7771777,
+      "status": "open_stack",
+      "software": "avalanchego subnet-evm",
+      "basis": "Avalanche L1 via /ext/bc/ RPC path, v1.15.3; valygo org has no chain config"
+    },
+    {
+      "chainId": 7773777,
+      "status": "open_stack",
+      "software": "avalanchego subnet-evm",
+      "basis": "Avalanche L1 via /ext/bc/ RPC path, v1.15.3; valygo org has no chain config"
+    },
+    {
+      "chainId": 9322252,
+      "status": "open_stack",
+      "software": "go-opera (Sonic-style)",
+      "basis": "clientVersions go-opera/v1.1.3 with thirdweb hosting; no XCAP repo found"
+    },
+    {
+      "chainId": 10241024,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.5.6; Orbit chain"
+    },
+    {
+      "chainId": 11111327,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/rpcnode/v26.11.0; no repo found"
+    },
+    {
+      "chainId": 12082025,
+      "status": "open_stack",
+      "software": "Geth 1.13.14",
+      "basis": "Client string Geth/v1.13.14; onfachain.com has no repo"
+    },
+    {
+      "chainId": 13863860,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.12.4; Orbit chain"
+    },
+    {
+      "chainId": 15112026,
+      "status": "open_stack",
+      "software": "Geth 1.10.18",
+      "basis": "Client string Geth/v1.10.18; bleno-developer/bleno has only README and LICENSE"
+    },
+    {
+      "chainId": 20181205,
+      "status": "closed_source",
+      "software": "qk_node",
+      "basis": "Custom client qk_node with no public repo"
+    },
+    {
+      "chainId": 20240603,
+      "status": "open_source",
+      "software": "op-geth fork (DeBank, OP Stack)",
+      "basis": "DeBankDeFi/rollup-node-dbkchain holds genesis.json and rollup.json for chain 20240603",
+      "repositories": [
+        "https://github.com/DeBankDeFi/go-ethereum-debank",
+        "https://github.com/DeBankDeFi/rollup-node-dbkchain"
+      ]
+    },
+    {
+      "chainId": 20250825,
+      "status": "open_stack",
+      "software": "Polygon Edge fork",
+      "basis": "Client vcitychain-mainnet is a Polygon Edge fork; VornLabs/vcitychain not verified as official and has no network genesis"
+    },
+    {
+      "chainId": 20260131,
+      "status": "closed_source",
+      "software": "Gma (geth 1.13.15 fork)",
+      "basis": "Custom client Gma with no public repo found"
+    },
+    {
+      "chainId": 20261001,
+      "status": "open_source",
+      "software": "Besu QBFT",
+      "basis": "cookarmyofficial-alt/cookchain-rpc-node is the official node package with genesis",
+      "repositories": [
+        "https://github.com/cookarmyofficial-alt/cookchain-rpc-node"
+      ]
+    },
+    {
+      "chainId": 20261118,
+      "status": "open_stack",
+      "software": "Substrate node with eth-rpc",
+      "basis": "eth-rpc client string; no testnet-specific repo found"
+    },
+    {
+      "chainId": 21072026,
+      "status": "open_source",
+      "software": "Zagros-Core (Rust)",
+      "basis": "2bsrwjskys-coder/Zagros-Core holds the node source with activation heights",
+      "repositories": [
+        "https://github.com/2bsrwjskys-coder/Zagros-Core"
+      ]
+    },
+    {
+      "chainId": 21519080,
+      "status": "open_stack",
+      "software": "cdk-erigon",
+      "basis": "clientVersions cdk-erigon/v2.61.24; no repo found"
+    },
+    {
+      "chainId": 22052002,
+      "status": "open_stack",
+      "software": "Nethermind",
+      "basis": "clientVersions Nethermind/v1.35.3 with RouteMesh; no chainspec repo"
+    },
+    {
+      "chainId": 22052010,
+      "status": "unknown",
+      "software": null,
+      "basis": "Dev-build Go client with no repo found; software not identified"
+    },
+    {
+      "chainId": 24772477,
+      "status": "open_stack",
+      "software": "Geth 1.16.7",
+      "basis": "Client string Geth/v1.16.7; no repo published"
+    },
+    {
+      "chainId": 38391207,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/v24.3.0; private network, project not identifiable"
+    },
+    {
+      "chainId": 42424242,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/vlocal; Orbit chain"
+    },
+    {
+      "chainId": 46630022,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "spcx-chain README names a Nitro node; repo holds only validator/staking tools"
+    },
+    {
+      "chainId": 47382916,
+      "status": "open_stack",
+      "software": "Nethermind",
+      "basis": "clientVersions Nethermind/v1.32.0; project not identifiable"
+    },
+    {
+      "chainId": 55452773,
+      "status": "unknown",
+      "software": null,
+      "basis": "Custom dotnet client Elyonchain; project not identifiable and no repo"
+    },
+    {
+      "chainId": 61022448,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.9.9; Orbit chain"
+    },
+    {
+      "chainId": 65536001,
+      "status": "open_stack",
+      "software": "ethrex",
+      "basis": "clientVersions ethrex/v9.0.0; no chain-specific repo"
+    },
+    {
+      "chainId": 76857769,
+      "status": "open_source",
+      "software": "Lumera (Cosmos SDK + EVM)",
+      "basis": "LumeraProtocol/lumera is the public chain repo",
+      "repositories": [
+        "https://github.com/LumeraProtocol/lumera"
+      ]
+    },
+    {
+      "chainId": 77777777,
+      "status": "open_stack",
+      "software": "Geth",
+      "basis": "Client string Geth/go1.24.5; no GitHub found"
+    },
+    {
+      "chainId": 79479957,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.12.4; Orbit chain"
+    },
+    {
+      "chainId": 84538453,
+      "status": "open_stack",
+      "software": "base reth fork",
+      "basis": "Client reth/.../base; public base/base has no vibenet chainspec"
+    },
+    {
+      "chainId": 89127398,
+      "status": "open_stack",
+      "software": "Geth 1.16.2",
+      "basis": "Client string Geth/v1.16.2; Krown-Network org has no node or genesis repo"
+    },
+    {
+      "chainId": 101001000,
+      "status": "open_stack",
+      "software": "cdk-erigon (prismo build)",
+      "basis": "Client cdk-erigon/2.0-prismo; no chain config repo found"
+    },
+    {
+      "chainId": 421018001,
+      "status": "unknown",
+      "software": null,
+      "basis": "Dev-build Go client with no repo found; software not identified"
+    },
+    {
+      "chainId": 737998412,
+      "status": "open_stack",
+      "software": "cdk-erigon",
+      "basis": "clientVersions cdk-erigon/v2.65.0; no repo found"
+    },
+    {
+      "chainId": 973164827,
+      "status": "unknown",
+      "software": null,
+      "basis": "Dev-build Go client with no repo found; software not identified"
+    },
+    {
+      "chainId": 1215655279,
+      "status": "open_stack",
+      "software": "Besu",
+      "basis": "clientVersions besu/v26.11.1; no repo found"
+    },
+    {
+      "chainId": 1313161567,
+      "status": "open_stack",
+      "software": "Aurora Engine (NEAR)",
+      "basis": "EVM runs as the public Aurora Engine contract on NEAR"
+    },
+    {
+      "chainId": 1313161573,
+      "status": "open_stack",
+      "software": "Aurora Engine (NEAR)",
+      "basis": "EVM runs as the public Aurora Engine contract on NEAR"
+    },
+    {
+      "chainId": 1313161916,
+      "status": "open_stack",
+      "software": "Aurora Engine (NEAR)",
+      "basis": "Aurora engine on NEAR"
+    },
+    {
+      "chainId": 1415006552,
+      "status": "open_stack",
+      "software": "Cosmos EVM-style node",
+      "basis": "Client string matches public Cosmos EVM chains; no repo found"
+    },
+    {
+      "chainId": 1417429182,
+      "status": "open_stack",
+      "software": "cdk-erigon",
+      "basis": "clientVersions cdk-erigon/v2.65.0-RC2 with RouteMesh; no repo found"
+    },
+    {
+      "chainId": 3078101055,
+      "status": "unknown",
+      "software": null,
+      "basis": "Dev-build Go client with no repo or site info; software not identified"
+    },
+    {
+      "chainId": 60531373273,
+      "status": "open_stack",
+      "software": "Arbitrum Nitro",
+      "basis": "clientVersions nitro/v3.11.2; Orbit chain"
+    }
+  ]
+}

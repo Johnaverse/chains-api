@@ -2,6 +2,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readStaticJson } from '../util/staticJson.js';
 import { safeExternalUrl } from '../util/publicHost.js';
+import { listsSuperchainChain, superchainRegistryVersion } from './superchainRegistry.js';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 const DATASET_PATH = join(__dir, '..', '..', 'data', 'network-research.json');
@@ -10,6 +11,7 @@ const HARDWARE_PATH = join(__dir, '..', '..', 'data', 'node-hardware.json');
 const CHANNELS_PATH = join(__dir, '..', '..', 'data', 'channel-research.json');
 const REGISTRY_OVERRIDES_PATH = join(__dir, '..', '..', 'data', 'client-registry-overrides.json');
 const CLIENT_LINEAGE_PATH = join(__dir, '..', '..', 'data', 'client-lineage.json');
+const SOURCE_RESEARCH_PATH = join(__dir, '..', '..', 'data', 'source-research.json');
 
 function indexByChainId(parsed) {
   const byChainId = new Map();
@@ -88,6 +90,24 @@ let hardware = loadNodeHardware();
 let channels = loadChannelResearch();
 let registryOverrides = loadClientRegistryOverrides();
 let clientLineage = loadClientLineage();
+let sourceResearch = loadSourceResearch();
+
+/**
+ * Source availability research, in data/source-research.json: per reviewed network, whether
+ * its node software is public, from a review of the live networks no client repository is
+ * linked to (their sites, docs, GitHub/GitLab organisations, node-setup guides and RPC client
+ * strings). Each entry: `status` (open_source / open_stack / closed_source / unknown), the
+ * `software` it runs, and the `basis` a reader can check. Never fetched.
+ */
+export function loadSourceResearch(path = SOURCE_RESEARCH_PATH) {
+  return indexByChainId(readStaticJson(path, 'Source research dataset'));
+}
+
+/** Test-only: swap the source research (a path, or nothing to reload the checked-in file). */
+export function _setSourceResearchForTests(path) {
+  sourceResearch = loadSourceResearch(path);
+  sourceRepos = { from: null, overrides: null, value: null };
+}
 
 /** Test-only: swap the datasets (pass paths, or nothing to reload the checked-in files). */
 export function _setNetworkResearchForTests(path, forumsPath, hardwarePath, channelsPath, overridesPath, lineagePath) {
@@ -124,6 +144,107 @@ export function getNetworkResearchInfo() {
     channelNetworks: channels.byChainId.size,
     channelsUpdatedAt: channels.updatedAt
   };
+}
+
+export const SOURCE_STATUSES = ['open_source', 'open_stack', 'closed_source', 'unknown'];
+const STATUSES = new Set(SOURCE_STATUSES);
+
+// Repository roles (client registry review) and research kinds that are a network's node
+// software or its configuration; docs, contracts, SDKs, unrelated and dead repositories are not.
+const SOURCE_ROLES = new Set(['client', 'client-fork', 'node-packaging']);
+const SOURCE_KINDS = new Set(['node', 'execution', 'consensus', 'rollup', 'packaging']);
+
+let sourceRepos = { from: null, overrides: null, value: null };
+
+/**
+ * Chain id -> the public repositories holding its node source or configuration (`source`), and
+ * the repositories that only ship its node's binaries (`binaries`).
+ */
+function sourceRepositories() {
+  if (sourceRepos.from === dataset && sourceRepos.overrides === registryOverrides) return sourceRepos.value;
+  const reviewed = registryOverrides?.repositories ?? {};
+  const value = new Map();
+  const binaries = new Map();
+  const put = (into, chainId, url) => {
+    if (!into.has(chainId)) into.set(chainId, new Set());
+    into.get(chainId).add(url);
+  };
+  // The review's role says what the repository is; without one, the research's kind (or, for a
+  // link the review added, the kind it gave). A repository that only ships binaries
+  // (`binaries: true`) is not source: it marks the chain binaries-only instead.
+  const counts = (o, kind) => (o?.role ? SOURCE_ROLES.has(o.role) : SOURCE_KINDS.has(kind));
+  const linkTo = (o, chainId, kind, url) => {
+    if (o?.binaries === true) put(binaries, chainId, url);
+    else if (counts(o, kind)) put(value, chainId, url);
+  };
+  for (const [chainId, entry] of dataset.byChainId) {
+    for (const r of entry?.repositories ?? []) {
+      const id = repositorySourceId(r);
+      if (!id) continue;
+      const o = reviewed[id];
+      if (o?.exclude === true) continue;
+      if (Array.isArray(o?.keep) && !o.keep.includes(chainId)) continue;
+      if (Array.isArray(o?.drop) && o.drop.includes(chainId)) continue;
+      linkTo(o, chainId, r.kind, r.url);
+    }
+  }
+  // Links the review added for chains the research does not list the repository under.
+  for (const [id, o] of Object.entries(reviewed)) {
+    if (o?.exclude === true) continue;
+    const [host, path] = id.split(':');
+    const url = o.url ?? `https://${host}.com/${path}`;
+    for (const [c, kind] of Object.entries(o?.add ?? {})) if (Number.isSafeInteger(Number(c))) linkTo(o, Number(c), kind, url);
+  }
+  sourceRepos = { from: dataset, overrides: registryOverrides, value: { source: value, binaries } };
+  return sourceRepos.value;
+}
+
+const SUPERCHAIN_REGISTRY_URL = 'https://github.com/ethereum-optimism/superchain-registry';
+
+/**
+ * Whether a network's node software is open source, as one of four statuses:
+ * - `open_source`: a public repository holds the network's own node source or configuration
+ *   (its research repository links, after the client registry review; or its file in the OP
+ *   superchain-registry);
+ * - `open_stack`: it runs public open-source node software (op-geth, Nitro, Subnet-EVM, Besu…)
+ *   but publishes nothing of its own;
+ * - `closed_source`: its node is proprietary, private, or handed out as binaries only;
+ * - `unknown`: not reviewed, or the review could not tell.
+ * The last three come from the source research; a linked repository outranks it, and a linked
+ * repository that only ships binaries (`binaries: true` in the client registry review) makes the
+ * chain `closed_source`.
+ */
+export function getSourceStatus(chainId) {
+  const id = Number(chainId);
+  // A set of whole URLs: the registry is added once, compared as an element, never as a substring.
+  const { source, binaries } = sourceRepositories();
+  const linked = new Set(source.get(id) ?? []);
+  if (listsSuperchainChain(id)) linked.add(SUPERCHAIN_REGISTRY_URL);
+  const repositories = [...linked];
+  if (repositories.length) {
+    return { status: 'open_source', software: null, basis: 'Public repository linked to the network in the research.', repositories, origin: 'repositories', checkedAt: dataset.updatedAt };
+  }
+  const shipped = [...(binaries.get(id) ?? [])];
+  if (shipped.length) {
+    return { status: 'closed_source', software: null, basis: 'Only the node\'s binaries are published.', repositories: shipped, origin: 'repositories', checkedAt: dataset.updatedAt };
+  }
+  const reviewed = sourceResearch.byChainId.get(id);
+  if (reviewed && STATUSES.has(reviewed.status)) {
+    return {
+      status: reviewed.status,
+      software: reviewed.software ?? null,
+      basis: reviewed.basis ?? null,
+      repositories: Array.isArray(reviewed.repositories) ? [...reviewed.repositories] : [],
+      origin: 'review',
+      checkedAt: reviewed.checkedAt ?? sourceResearch.updatedAt
+    };
+  }
+  return { status: 'unknown', software: null, basis: null, repositories: [], origin: null, checkedAt: null };
+}
+
+/** Changes whenever a source status can change: part of the chain list's memo key. */
+export function sourceStatusVersion() {
+  return `${superchainRegistryVersion()}`;
 }
 
 const hasItems = entry => entry.repositories?.length > 0 || entry.papers?.length > 0 || entry.features?.length > 0;

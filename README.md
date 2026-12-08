@@ -531,6 +531,7 @@ Get all indexed chains.
 **Query Parameters:**
 - `tag` (optional): Filter chains by tag (e.g., `Testnet`, `L2`, `Beacon`)
 - `family` (optional): Filter by technology family from the research dataset. Labels are free text (`OP Stack / Zora`, `Matchain / OP Stack`), so this is a case-insensitive substring match: `?family=op stack` finds every OP Stack chain
+- `source` (optional): Filter by whether the chain's node software is open source (`sourceStatus`): `open_source` (a public repository holds the chain's own node source or configuration: its research repository links after the client registry review, or its file in the OP superchain-registry), `open_stack` (it runs public open-source node software such as op-geth, Nitro, Subnet-EVM or Besu but publishes nothing of its own), `closed_source` (its node is proprietary, private or binaries only; a linked repository the client registry review marks `binaries: true` ships only binaries and makes the chain `closed_source` unless real source is linked too) or `unknown` (not reviewed, or the review could not tell). Every chain carries `sourceStatus`; `/chains/:id` adds the `source` block with the `software`, the `basis` for the status, the public `repositories`, its `origin` (`repositories` or `review`) and `checkedAt`
 
 **Example:** `GET /chains?tag=Testnet`
 

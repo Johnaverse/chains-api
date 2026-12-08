@@ -12,6 +12,7 @@ import {
   attachNetworkResearch,
   getRepositoryInputs,
   getRepositoryChains,
+  getSourceStatus,
   loadClientRegistryOverrides, loadClientLineage,
   _setNetworkResearchForTests
 } from '../../../src/sources/networkResearch.js';
@@ -395,7 +396,8 @@ describe('queries — research reaches the API projections', () => {
       family: 'OP Stack-derived', repositories: [repo], forums: [expect.objectContaining({ access: 'archived' })], channels: [channel],
       hardware: { identityStatus: 'confirmed', profiles: [expect.objectContaining({ role: 'full_node' })] }
     });
-    expect(getChainDetail(999)).toEqual(getChainById(999));
+    // An unresearched chain's detail is its list entry plus its (unknown) source status.
+    expect(getChainDetail(999)).toEqual({ ...getChainById(999), source: getSourceStatus(999) });
     expect(getChainDetail(424242)).toBeNull();
   });
 
