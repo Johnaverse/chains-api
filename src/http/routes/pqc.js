@@ -1,5 +1,5 @@
 import { getChainById } from '../../store/queries.js';
-import { PQC_STATUSES, getPqcStatus, getPqcResearchInfo, getRecentPqcPosts, listPqcNetworks } from '../../sources/pqcResearch.js';
+import { PQC_STATUSES, getPqcStatus, getPqcResearchInfo, getRecentPqcPosts, getPqcDiscussions, listPqcNetworks } from '../../sources/pqcResearch.js';
 import { parseIntParam } from '../util/parseIntParam.js';
 import { sendError } from '../util/sendError.js';
 import { pqcBlock } from '../schemas/chainDetail.js';
@@ -14,6 +14,7 @@ const network = {
 
 /**
  * /pqc — every network with post-quantum cryptography work (EVM or not), strongest first.
+ * /pqc/discussions — every archived forum and news post about PQC, grouped by chain.
  * /pqc/:id — one chain's PQC block plus the recent forum and news posts about it.
  */
 export async function pqcRoutes(fastify) {
@@ -49,6 +50,20 @@ export async function pqcRoutes(fastify) {
     const byStatus = Object.fromEntries(RESEARCHED.map(s => [s, networks.filter(n => n.status === s).length]));
     return { updatedAt: getPqcResearchInfo().updatedAt, count: networks.length, byStatus, networks };
   });
+
+  fastify.get('/pqc/discussions', {
+    schema: {
+      description: 'Which chains discuss post-quantum cryptography: every forum and news post the feeds have archived about it, grouped by chain (with its reviewed status), busiest first.',
+      querystring: {
+        type: 'object',
+        properties: {
+          since: { type: 'string', format: 'date-time', description: 'Only posts published at or after this time.' },
+          limit: { type: 'integer', minimum: 0, maximum: 50, default: 5, description: 'Posts listed per chain.' }
+        },
+        additionalProperties: false
+      }
+    }
+  }, async (request) => getPqcDiscussions(request.query));
 
   fastify.get('/pqc/:id', {
     schema: {

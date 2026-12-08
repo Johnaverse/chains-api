@@ -2819,6 +2819,43 @@
         }
       }
     },
+    "/pqc/discussions": {
+      "get": {
+        "tags": [
+          "Chains"
+        ],
+        "description": "Which chains discuss post-quantum cryptography: every forum and news post the feeds have archived about it, grouped by chain (with its reviewed status), busiest first.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "in": "query",
+            "name": "since",
+            "required": false,
+            "description": "Only posts published at or after this time."
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 50,
+              "default": 5
+            },
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "description": "Posts listed per chain."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
     "/pqc/{id}": {
       "get": {
         "tags": [

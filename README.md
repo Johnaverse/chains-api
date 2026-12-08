@@ -583,8 +583,15 @@ Post-quantum cryptography readiness of every researched network, strongest statu
 
 Each network carries `status`, a one-sentence `summary`, `since`, its `evidence` links, and `schemes[]`: `scheme` (standard name: ML-DSA-44/65/87, Falcon-512/1024, SLH-DSA with its parameter set, XMSS, WOTS+, ML-KEM-768...), `family` (`lattice`, `hash-based`, `isogeny`, `code-based`, `unspecified`), `use` (`accounts`, `consensus`, `precompile`, `vault`, `light-client`, `p2p`, `identity`, `proofs`) and `stage` (`mainnet`, `testnet`, `planned`, `discussed`). The response also counts networks `byStatus`.
 
+### `GET /pqc/discussions`
+Which chains discuss post-quantum cryptography: every forum and news post the feeds have archived about it (their `topic=pqc` search over the whole archive), grouped by the chain each is tied to, busiest first. Each chain carries its `pqcStatus`, `total` / `forum` / `news` counts, `latestAt` and its latest `posts`; posts tied to no chain are counted as `unattributed`, and `complete` is false when a feed could not be read.
+
+**Query Parameters:**
+- `since` (optional): only posts published at or after this ISO time
+- `limit` (optional): posts listed per chain (default 5, max 50)
+
 ### `GET /pqc/:id`
-One chain's `pqc` block plus `recentPosts`: the forum and news posts tied to the chain that are about post-quantum cryptography, newest first, from the live forum and news feeds.
+One chain's `pqc` block plus `recentPosts`: its forum and news posts about post-quantum cryptography from the whole feed archives, newest first.
 
 ### `GET /chains/:id`
 Get a specific chain by its chain ID. Unlike the list, the single-chain response also carries the chain's `research` block when it has research items or a hardware research entry (including checks that found no profile; see below). `price` is the native-asset quote or `null` when unavailable. The OpenAPI response schema documents the `200` detail and `400` / `404` error bodies; optional source metadata is retained rather than stripped by response serialization.

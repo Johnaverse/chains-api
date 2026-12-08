@@ -4,19 +4,24 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 vi.mock('../../../src/sources/forumNews.js', () => ({
-  getForumNews: vi.fn(async ({ match }) => ({
-    news: [
-      { title: 'EIP draft: ML-DSA precompile', url: 'https://f/1', publishedAt: '2026-12-01T00:00:00Z', forum: { id: 'ethereum', name: 'Ethereum Magicians' } },
-      { title: 'Gas limit increase', url: 'https://f/2', publishedAt: '2026-12-05T00:00:00Z', forum: { id: 'ethereum' } }
-    ].filter(match)
-  }))
+  getForumTopicPosts: vi.fn(async ({ chainId }) => [
+    { title: 'EIP draft: ML-DSA precompile', url: 'https://f/1', publishedAt: '2026-12-01T00:00:00Z', forum: { id: 'ethereum', name: 'Ethereum Magicians' }, chains: [{ chainId: 1, name: 'Ethereum' }] },
+    { title: 'Falcon accounts', url: 'https://f/2', publishedAt: '2026-11-01T00:00:00Z', forum: { id: 'algorand' }, chains: [{ chainId: 4160, name: 'Algorand' }] }
+  ].filter(p => chainId == null || p.chains.some(c => c.chainId === chainId)))
 }));
+let newsDown = true;
 vi.mock('../../../src/sources/web3News.js', () => ({
-  getWeb3News: vi.fn(async () => { throw new Error('down'); })
+  getWeb3TopicPosts: vi.fn(async () => {
+    if (newsDown) throw new Error('down');
+    return [
+      { title: 'Bitcoin quantum plan', url: 'https://n/1', publishedAt: '2026-12-05T00:00:00Z', source: { id: 'coindesk', name: 'CoinDesk' }, chains: [] },
+      { title: 'Ethereum PQ roadmap', url: 'https://n/2', publishedAt: '2026-12-03T00:00:00Z', source: { id: 'ef', name: 'EF blog' }, chains: [{ chainId: 1, name: 'Ethereum' }] }
+    ];
+  })
 }));
 
 const {
-  PQC_STATUSES, PQC_TERMS, getPqcStatus, listPqcNetworks, getRecentPqcPosts, getPqcResearchInfo, _setPqcResearchForTests
+  PQC_STATUSES, PQC_TERMS, getPqcStatus, listPqcNetworks, getRecentPqcPosts, getPqcDiscussions, getPqcResearchInfo, _setPqcResearchForTests
 } = await import('../../../src/sources/pqcResearch.js');
 const { filterChainsByPqc } = await import('../../../src/store/queries.js');
 
@@ -92,13 +97,27 @@ describe('PQC research', () => {
     for (const t of ['Post-Quantum roadmap', 'quantum-resistant accounts', 'Falcon-512 verifier', 'SLH-DSA precompile', 'BIP-360 P2QRH', 'Kyber KEM']) {
       expect(PQC_TERMS.test(t), t).toBe(true);
     }
-    for (const t of ['Gas limit increase', 'Quantum of solace', 'Falcon Finance launch']) {
+    for (const t of ['Gas limit increase', 'Quantum of solace', 'Falcon Finance launch', 'KyberSwap listing']) {
       expect(PQC_TERMS.test(t), t).toBe(false);
     }
   });
 
   it('collects recent PQC posts and survives a feed that is down', async () => {
+    newsDown = true;
     const posts = await getRecentPqcPosts(1);
     expect(posts).toEqual([{ kind: 'forum', from: 'Ethereum Magicians', title: 'EIP draft: ML-DSA precompile', url: 'https://f/1', publishedAt: '2026-12-01T00:00:00Z' }]);
+  });
+
+  it('groups every PQC post by chain, busiest first, with the reviewed status', async () => {
+    newsDown = false;
+    const d = await getPqcDiscussions({ limit: 1 });
+    expect(d).toMatchObject({ complete: true, totalPosts: 4, unattributed: 1, count: 2 });
+    expect(d.chains[0]).toMatchObject({ chainId: 1, name: 'Ethereum', pqcStatus: 'planned', total: 2, forum: 1, news: 1, latestAt: '2026-12-03T00:00:00Z' });
+    expect(d.chains[0].posts).toHaveLength(1);
+    expect(d.chains[1]).toMatchObject({ chainId: 4160, pqcStatus: 'supported', total: 1 });
+    const recent = await getPqcDiscussions({ since: '2026-12-02T00:00:00Z' });
+    expect(recent).toMatchObject({ totalPosts: 2, unattributed: 1, count: 1 });
+    newsDown = true;
+    expect((await getPqcDiscussions()).complete).toBe(false);
   });
 });

@@ -180,3 +180,32 @@ describe('getForumNews (REST fallback — WS unreachable)', () => {
     expect(results.every((r) => r.count === 1)).toBe(true);
   });
 });
+
+describe('getForumNews topic (archive search)', () => {
+  beforeEach(async () => {
+    _resetForumNewsForTests();
+    (await import('../../../src/sources/topicNews.js'))._resetTopicNewsForTests();
+    proxyFetch.mockReset();
+  });
+  afterAll(() => _resetForumNewsForTests());
+
+  it('asks the feed archive for the topic and pages the answer', async () => {
+    proxyFetch.mockResolvedValue(okResponse([
+      newsItem({ title: 'Post-quantum accounts', publishedAt: '2026-07-05T00:00:00Z' }),
+      newsItem({ title: 'XMSS signatures', publishedAt: '2025-01-05T00:00:00Z', forum: { id: 'other' } })
+    ]));
+    const result = await getForumNews({ topic: 'pqc', chainId: 1, limit: 1 });
+    expect(proxyFetch.mock.calls[0][0]).toBe('http://127.0.0.1:1/news?topic=pqc&limit=500&chainId=1');
+    expect(result).toMatchObject({ source: 'archive', count: 1, totalMatched: 2 });
+    expect(result.news[0].title).toBe('Post-quantum accounts');
+    expect((await getForumNews({ topic: 'pqc', chainId: 1, forum: 'other' })).news.map(n => n.title)).toEqual(['XMSS signatures']);
+  });
+
+  it('falls back to the posts held here when the feed has no topic filter', async () => {
+    proxyFetch.mockImplementation(async (url) => (url.includes('topic=')
+      ? { ok: false, status: 400, json: async () => ({ error: 'invalid_topic' }) }
+      : okResponse([newsItem({ title: 'Post-quantum accounts' }), newsItem({ title: 'Gas limit' })])));
+    const result = await getForumNews({ topic: 'pqc' });
+    expect(result.news.map(n => n.title)).toEqual(['Post-quantum accounts']);
+  });
+});

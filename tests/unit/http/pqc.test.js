@@ -4,8 +4,8 @@ import Fastify from 'fastify';
 vi.mock('../../../src/store/queries.js', () => ({
   getChainById: vi.fn(id => (id === 4160 ? { chainId: 4160, name: 'Algorand' } : null))
 }));
-vi.mock('../../../src/sources/forumNews.js', () => ({ getForumNews: vi.fn(async () => ({ news: [] })) }));
-vi.mock('../../../src/sources/web3News.js', () => ({ getWeb3News: vi.fn(async () => ({ news: [] })) }));
+vi.mock('../../../src/sources/forumNews.js', () => ({ getForumTopicPosts: vi.fn(async () => []) }));
+vi.mock('../../../src/sources/web3News.js', () => ({ getWeb3TopicPosts: vi.fn(async () => []) }));
 
 const { pqcRoutes } = await import('../../../src/http/routes/pqc.js');
 
@@ -32,6 +32,12 @@ describe('/pqc', () => {
     const falcon = (await app.inject('/pqc?scheme=Falcon')).json();
     expect(falcon.networks.every(n => n.schemes.some(s => s.scheme.toLowerCase().startsWith('falcon')))).toBe(true);
     expect((await app.inject('/pqc?status=maybe')).statusCode).toBe(400);
+  });
+
+  it('serves the discussions view and validates since', async () => {
+    const body = (await app.inject('/pqc/discussions?limit=2')).json();
+    expect(body).toMatchObject({ complete: true, totalPosts: 0, count: 0, chains: [] });
+    expect((await app.inject('/pqc/discussions?since=yesterday')).statusCode).toBe(400);
   });
 
   it('serves one chain with its recent posts, and 404 for an unknown chain', async () => {

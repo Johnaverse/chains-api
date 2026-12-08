@@ -1,8 +1,9 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readStaticJson } from '../util/staticJson.js';
-import { getForumNews } from './forumNews.js';
-import { getWeb3News } from './web3News.js';
+import { getForumTopicPosts } from './forumNews.js';
+import { getWeb3TopicPosts } from './web3News.js';
+import { PQC_TERMS } from './topicNews.js';
 import { logger } from '../util/logger.js';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
@@ -28,9 +29,9 @@ export const PQC_STAGES = ['mainnet', 'testnet', 'planned', 'discussed'];
 const STATUSES = new Set(PQC_STATUSES);
 const RANK = Object.fromEntries(PQC_STATUSES.map((s, i) => [s, i]));
 
-// Terms that mark a post as being about post-quantum cryptography: the generic phrases, and the
-// standardised and widely used scheme names.
-export const PQC_TERMS = /post[- ]?quantum|quantum[- ](?:resist|safe|secure|proof|threat|attack|computing|computer)|\bPQC?\b|\bML-DSA|\bSLH-DSA|\bFN-DSA|\bML-KEM|Dilithium|\bFalcon[- ]?(?:512|1024|signature)|SPHINCS|\bXMSS\b|Kyber|lattice[- ]based|hash[- ]based signature|Winternitz|BIP[- ]?360|P2QRH|Q-Day/i;
+// Terms that mark a post as being about post-quantum cryptography (shared with the feed topic
+// filter, src/sources/topicNews.js).
+export { PQC_TERMS };
 
 let research = load();
 
@@ -112,26 +113,64 @@ export function listPqcNetworks({ status, scheme } = {}) {
     .map(copy);
 }
 
-const mentionsPqc = it => PQC_TERMS.test(`${it.title ?? ''} ${it.summary ?? ''}`);
+const forumPost = it => ({ kind: 'forum', from: it.forum?.name ?? it.forum?.id ?? null, title: it.title, url: it.url, publishedAt: it.publishedAt ?? null, chains: it.chains ?? [] });
+const newsPost = it => ({ kind: 'news', from: it.source?.name ?? it.source?.id ?? null, title: it.title, url: it.url, publishedAt: it.publishedAt ?? null, chains: it.chains ?? [] });
+const at = p => Date.parse(p.publishedAt ?? '') || 0;
 
 /**
- * Recent forum and news posts tied to a chain that are about post-quantum cryptography, newest
- * first: what the feeds say now, beside the reviewed status. A feed that is down only drops its
+ * Every forum and news post about post-quantum cryptography the feeds have archived (their
+ * `topic=pqc` filter), newest first, optionally for one chain. A feed that is down only drops its
  * share of the posts.
  */
-export async function getRecentPqcPosts(chainId, { limit = 20 } = {}) {
-  const id = Number(chainId);
+async function pqcPosts(chainId) {
   const [forum, news] = await Promise.allSettled([
-    getForumNews({ chainId: id, match: mentionsPqc, limit: 50 }),
-    getWeb3News({ chainId: id, match: mentionsPqc, limit: 50 })
+    getForumTopicPosts({ topic: 'pqc', chainId }),
+    getWeb3TopicPosts({ topic: 'pqc', chainId })
   ]);
   const posts = [];
-  if (forum.status === 'fulfilled') {
-    for (const it of forum.value.news) posts.push({ kind: 'forum', from: it.forum?.name ?? it.forum?.id ?? null, title: it.title, url: it.url, publishedAt: it.publishedAt ?? null });
-  } else logger.warn({ err: forum.reason?.message }, 'PQC posts: forum feed unavailable');
-  if (news.status === 'fulfilled') {
-    for (const it of news.value.news) posts.push({ kind: 'news', from: it.source?.name ?? it.source?.id ?? null, title: it.title, url: it.url, publishedAt: it.publishedAt ?? null });
-  } else logger.warn({ err: news.reason?.message }, 'PQC posts: news feed unavailable');
-  const at = p => Date.parse(p.publishedAt ?? '') || 0;
-  return posts.sort((a, b) => at(b) - at(a)).slice(0, limit);
+  if (forum.status === 'fulfilled') posts.push(...forum.value.map(forumPost));
+  else logger.warn({ err: forum.reason?.message }, 'PQC posts: forum feed unavailable');
+  if (news.status === 'fulfilled') posts.push(...news.value.map(newsPost));
+  else logger.warn({ err: news.reason?.message }, 'PQC posts: news feed unavailable');
+  return { posts: posts.sort((a, b) => at(b) - at(a)), complete: forum.status === 'fulfilled' && news.status === 'fulfilled' };
+}
+
+/** A chain's most recent forum and news posts about post-quantum cryptography, newest first. */
+export async function getRecentPqcPosts(chainId, { limit = 20 } = {}) {
+  const { posts } = await pqcPosts(Number(chainId));
+  return posts.slice(0, limit).map(({ chains: _chains, ...p }) => p);
+}
+
+/**
+ * Who is discussing post-quantum cryptography: every archived forum and news post about it,
+ * grouped by the chain it is tied to (with that chain's reviewed status), busiest first. Posts
+ * tied to no chain (Bitcoin, Solana and the market press) are counted under `unattributed`.
+ * `since` keeps only posts published at or after it; `limit` caps the posts listed per chain.
+ */
+export async function getPqcDiscussions({ since, limit = 5 } = {}) {
+  const sinceMs = since ? Date.parse(since) : null;
+  const { posts, complete } = await pqcPosts();
+  const kept = Number.isFinite(sinceMs) ? posts.filter(p => at(p) >= sinceMs) : posts;
+  const byChain = new Map();
+  let unattributed = 0;
+  for (const p of kept) {
+    if (!p.chains.length) { unattributed += 1; continue; }
+    for (const c of p.chains) {
+      if (!byChain.has(c.chainId)) byChain.set(c.chainId, { chainId: c.chainId, name: c.name ?? null, forum: 0, news: 0, posts: [] });
+      const entry = byChain.get(c.chainId);
+      entry[p.kind] += 1;
+      entry.posts.push(p);
+    }
+  }
+  const chains = [...byChain.values()].map(e => ({
+    chainId: e.chainId,
+    name: e.name,
+    pqcStatus: getPqcStatus(e.chainId).status,
+    total: e.forum + e.news,
+    forum: e.forum,
+    news: e.news,
+    latestAt: e.posts[0]?.publishedAt ?? null,
+    posts: e.posts.slice(0, limit).map(({ chains: _chains, ...p }) => p)
+  })).sort((a, b) => b.total - a.total || at({ publishedAt: b.latestAt }) - at({ publishedAt: a.latestAt }));
+  return { since: since ?? null, complete, totalPosts: kept.length, unattributed, count: chains.length, chains };
 }

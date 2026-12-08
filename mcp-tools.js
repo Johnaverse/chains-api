@@ -31,7 +31,8 @@ import {
 import { getLiveIncidents } from './src/sources/liveIncidents.js';
 import { getForumNews } from './src/sources/forumNews.js';
 import { getWeb3News } from './src/sources/web3News.js';
-import { PQC_STATUSES, getPqcStatus, getRecentPqcPosts, listPqcNetworks } from './src/sources/pqcResearch.js';
+import { PQC_STATUSES, getPqcStatus, getRecentPqcPosts, getPqcDiscussions, listPqcNetworks } from './src/sources/pqcResearch.js';
+import { TOPIC_IDS } from './src/sources/topicNews.js';
 import { getClientReleases, getFeedClient, getFeedClients, getNetworkClients, ClientFeedNotFoundError } from './src/sources/clientFeed.js';
 import { getChainUpgrades } from './src/services/upgrades.js';
 import { getForks } from './src/services/forks.js';
@@ -434,6 +435,11 @@ export function getToolDefinitions() {
             type: 'string',
             description: 'Only posts from this forum id (e.g. "ethereum", "arbitrum")',
           },
+          topic: {
+            type: 'string',
+            enum: TOPIC_IDS,
+            description: 'Only posts about this topic, searched over the whole forum archive, not just recent posts: "pqc" = post-quantum cryptography',
+          },
           limit: {
             type: 'number',
             description: 'Max posts to return (default 15, max 50)',
@@ -453,6 +459,8 @@ export function getToolDefinitions() {
           network: { type: 'string', description: 'Network name (e.g. "Bitcoin", "Algorand")' },
           status: { type: 'string', enum: PQC_STATUSES.filter(s => s !== 'unknown'), description: 'Only networks with this status' },
           scheme: { type: 'string', description: 'Only networks using this scheme (name prefix such as "ML-DSA" or "Falcon", or a family such as "hash-based")' },
+          discussions: { type: 'boolean', description: 'Instead: which chains discuss PQC in the forum and news archives, with post counts per chain and the latest posts' },
+          since: { type: 'string', description: 'With discussions: only posts at or after this ISO time' },
         },
       },
     },
@@ -565,6 +573,11 @@ export function getToolDefinitions() {
             type: 'string',
             enum: ['primary', 'secondary'],
             description: 'primary = protocol/research publishing (EF, Vitalik, Consensys), secondary = news desks including market coverage',
+          },
+          topic: {
+            type: 'string',
+            enum: TOPIC_IDS,
+            description: 'Only articles about this topic, searched over the whole news archive, not just recent articles: "pqc" = post-quantum cryptography',
           },
           limit: {
             type: 'number',
@@ -1460,9 +1473,9 @@ function handleGetStatusPageBySymbol(args) {
 }
 
 async function handleGetForumNews(args) {
-  const { chainId, forum, limit } = args ?? {};
+  const { chainId, forum, topic, limit } = args ?? {};
   try {
-    const result = await getForumNews({ chainId, forum, limit });
+    const result = await getForumNews({ chainId, forum, topic, limit });
     // publishedMs/freshMs are internal sort/recency keys; drop from tool output
     return textResponse({
       ...result,
@@ -1474,7 +1487,12 @@ async function handleGetForumNews(args) {
 }
 
 async function handleGetPqcStatus(args) {
-  const { chainId, network, status, scheme } = args ?? {};
+  const { chainId, network, status, scheme, discussions, since } = args ?? {};
+  if (discussions) {
+    const result = await getPqcDiscussions({ since, limit: 2 });
+    const shown = result.chains.slice(0, 40);
+    return textResponse({ ...result, count: shown.length, totalChains: result.chains.length, truncated: result.chains.length > shown.length, chains: shown });
+  }
   if (chainId != null) {
     const chain = getChainById(chainId);
     if (!chain) return errorResponse('Chain not found', `No chain with ID ${chainId}`);
@@ -1513,9 +1531,9 @@ async function handleGetProviderStats(args) {
 }
 
 async function handleGetWeb3News(args) {
-  const { chainId, sourceId, weight, limit } = args ?? {};
+  const { chainId, sourceId, weight, topic, limit } = args ?? {};
   try {
-    const result = await getWeb3News({ chainId, sourceId, weight, limit });
+    const result = await getWeb3News({ chainId, sourceId, weight, topic, limit });
     // publishedMs is an internal sort key; drop it from tool output.
     return textResponse({
       ...result,
