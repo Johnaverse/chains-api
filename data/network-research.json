@@ -8772,8 +8772,20 @@
       "websiteCorrection": null,
       "coverage": "partial",
       "auditStatus": "qualified",
-      "checkedAt": "2026-10-10T07:42:51.399Z",
-      "repositories": [],
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/worldecomoney/smartnet",
+          "repo": "worldecomoney/smartnet",
+          "kind": "node",
+          "kindLabel": "node client source (genesis fork config)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/worldecomoney/smartnet/blob/main/smartnet/crates/chainspec/res/genesis/fork_default.json"
+          ]
+        }
+      ],
       "papers": [],
       "features": [
         {
@@ -10492,8 +10504,20 @@
       "websiteCorrection": null,
       "coverage": "partial",
       "auditStatus": "confirmed",
-      "checkedAt": "2026-10-10T07:50:33.007Z",
-      "repositories": [],
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/BlackFortGroup/bxn-ansible",
+          "repo": "BlackFortGroup/bxn-ansible",
+          "kind": "packaging",
+          "kindLabel": "network configuration (Besu mainnet genesis)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/BlackFortGroup/bxn-ansible/blob/main/roles/blackfort_besu/files/genesis-mainnet.json"
+          ]
+        }
+      ],
       "papers": [
         {
           "url": "https://storage.googleapis.com/boyard-static/whitepaperV2.pdf",
@@ -14083,8 +14107,20 @@
       "websiteCorrection": null,
       "coverage": "partial",
       "auditStatus": "qualified",
-      "checkedAt": "2026-10-10T07:50:35.081Z",
-      "repositories": [],
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/0xfirechain/genesis-files",
+          "repo": "0xfirechain/genesis-files",
+          "kind": "packaging",
+          "kindLabel": "network configuration (Rinia genesis)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/0xfirechain/genesis-files/blob/main/rinia/genesis.json"
+          ]
+        }
+      ],
       "papers": [],
       "features": [
         {
@@ -22083,9 +22119,21 @@
       "family": "INNBC",
       "websiteCorrection": null,
       "coverage": "partial",
-      "auditStatus": "unresolved",
-      "checkedAt": "2026-10-10T07:41:06.950Z",
-      "repositories": [],
+      "auditStatus": "confirmed",
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/InnovativeBioresearch/INNBC-chain",
+          "repo": "InnovativeBioresearch/INNBC-chain",
+          "kind": "packaging",
+          "kindLabel": "network configuration (genesis with fork blocks)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/InnovativeBioresearch/INNBC-chain/blob/main/genesis.json"
+          ]
+        }
+      ],
       "papers": [],
       "features": []
     },
@@ -27184,9 +27232,21 @@
       "family": "Tajir Chain",
       "websiteCorrection": null,
       "coverage": "partial",
-      "auditStatus": "no_populated_claims_to_audit",
-      "checkedAt": "2026-10-10T07:19:40.777Z",
-      "repositories": [],
+      "auditStatus": "confirmed",
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/Tajir-Chain/tajir-chain-registry",
+          "repo": "Tajir-Chain/tajir-chain-registry",
+          "kind": "packaging",
+          "kindLabel": "network configuration (rollup config and genesis with OP fork times)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/Tajir-Chain/tajir-chain-registry/blob/main/mainnet/rollup.json"
+          ]
+        }
+      ],
       "papers": [],
       "features": []
     },
@@ -27368,9 +27428,21 @@
       "family": "JFINPOS",
       "websiteCorrection": null,
       "coverage": "partial",
-      "auditStatus": "no_populated_claims_to_audit",
-      "checkedAt": "2026-10-10T07:19:40.777Z",
-      "repositories": [],
+      "auditStatus": "confirmed",
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/jfinchain/jfinpos",
+          "repo": "jfinchain/jfinpos",
+          "kind": "packaging",
+          "kindLabel": "network configuration (mainnet genesis and fork epochs)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/jfinchain/jfinpos/blob/main/mainnet/config/genesis.json"
+          ]
+        }
+      ],
       "papers": [],
       "features": []
     },
@@ -31950,9 +32022,22 @@
       "family": "LoraChain",
       "websiteCorrection": null,
       "coverage": "partial",
-      "auditStatus": "no_populated_claims_to_audit",
-      "checkedAt": "2026-10-10T07:14:44.145Z",
-      "repositories": [],
+      "auditStatus": "confirmed",
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/LORA-Chain/lora",
+          "repo": "LORA-Chain/lora",
+          "kind": "node",
+          "kindLabel": "node client source (chain config; chain id in tvconfig/id.go)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/LORA-Chain/lora/blob/main/tvconfig/id.go",
+            "https://github.com/LORA-Chain/lora/blob/main/params/config.go"
+          ]
+        }
+      ],
       "papers": [],
       "features": []
     },
@@ -36047,8 +36132,20 @@
       "websiteCorrection": null,
       "coverage": "partial",
       "auditStatus": "qualified",
-      "checkedAt": "2026-10-10T07:47:04.344Z",
-      "repositories": [],
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/VyvoSmartChain/vsc-genesis",
+          "repo": "VyvoSmartChain/vsc-genesis",
+          "kind": "packaging",
+          "kindLabel": "network configuration (genesis)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/VyvoSmartChain/vsc-genesis/blob/main/genesis.json"
+          ]
+        }
+      ],
       "papers": [
         {
           "url": "https://www.vyvo.org/files/VyvoSmartChainWhitepaper.pdf",
@@ -37160,8 +37257,20 @@
       "websiteCorrection": null,
       "coverage": "partial",
       "auditStatus": "qualified",
-      "checkedAt": "2026-10-10T07:47:04.345Z",
-      "repositories": [],
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/LarissaBlockchain/Core",
+          "repo": "LarissaBlockchain/Core",
+          "kind": "node",
+          "kindLabel": "node client source (chain config)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/LarissaBlockchain/Core/blob/master/params/config.go"
+          ]
+        }
+      ],
       "papers": [
         {
           "url": "https://larissa.network/whitepaper.pdf",
@@ -38732,9 +38841,21 @@
       "family": "L2 Protocol",
       "websiteCorrection": null,
       "coverage": "partial",
-      "auditStatus": "unresolved",
-      "checkedAt": "2026-10-10T07:47:04.346Z",
-      "repositories": [],
+      "auditStatus": "confirmed",
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/L2Protocol/l2p",
+          "repo": "L2Protocol/l2p",
+          "kind": "node",
+          "kindLabel": "node client source (chain config with Shanghai and later fork times)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/L2Protocol/l2p/blob/master/params/config.go"
+          ]
+        }
+      ],
       "papers": [],
       "features": []
     },
@@ -43169,8 +43290,20 @@
       "websiteCorrection": null,
       "coverage": "partial",
       "auditStatus": "qualified",
-      "checkedAt": "2026-10-10T07:47:04.349Z",
-      "repositories": [],
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/Bitgert/brise-chain",
+          "repo": "Bitgert/brise-chain",
+          "kind": "packaging",
+          "kindLabel": "network configuration (mainnet genesis)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/Bitgert/brise-chain/blob/master/brise_mainnet.json"
+          ]
+        }
+      ],
       "papers": [
         {
           "url": "https://bitgert.com/wp-content/uploads/2021/12/Bitgert_Whitepaper.pdf",
@@ -43787,9 +43920,21 @@
       "family": "Q",
       "websiteCorrection": null,
       "coverage": "partial",
-      "auditStatus": "unresolved",
-      "checkedAt": "2026-10-10T07:47:04.350Z",
-      "repositories": [],
+      "auditStatus": "confirmed",
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://gitlab.com/q-dev/testnet-public-tools",
+          "repo": null,
+          "kind": "packaging",
+          "kindLabel": "network configuration (testnet genesis, GitLab)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://gitlab.com/q-dev/testnet-public-tools/-/blob/master/clef-setup/genesis.json"
+          ]
+        }
+      ],
       "papers": [],
       "features": []
     },
@@ -48535,10 +48680,22 @@
       "chainId": 66666,
       "family": "Bitasset Chain",
       "websiteCorrection": null,
-      "coverage": "not_found",
-      "auditStatus": "no_populated_claims_to_audit",
-      "checkedAt": "2026-10-10T07:15:28.975Z",
-      "repositories": [],
+      "coverage": "partial",
+      "auditStatus": "confirmed",
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/bac-chain/bac",
+          "repo": "bac-chain/bac",
+          "kind": "packaging",
+          "kindLabel": "network configuration (testnet genesis with fork blocks)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/bac-chain/bac/blob/master/genesis_with_block_reward.json"
+          ]
+        }
+      ],
       "papers": [],
       "features": []
     },
@@ -52210,10 +52367,22 @@
       "chainId": 99110,
       "family": "Dorsen",
       "websiteCorrection": null,
-      "coverage": "not_found",
-      "auditStatus": "no_populated_claims_to_audit",
-      "checkedAt": "2026-10-10T06:41:09.417Z",
-      "repositories": [],
+      "coverage": "partial",
+      "auditStatus": "confirmed",
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/dorsen-labs/node-deploy",
+          "repo": "dorsen-labs/node-deploy",
+          "kind": "packaging",
+          "kindLabel": "network configuration (fork time settings)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/dorsen-labs/node-deploy/blob/main/chain.env.example"
+          ]
+        }
+      ],
       "papers": [],
       "features": []
     },
@@ -57872,8 +58041,20 @@
       "websiteCorrection": null,
       "coverage": "partial",
       "auditStatus": "qualified",
-      "checkedAt": "2026-10-10T07:45:01.469Z",
-      "repositories": [],
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/Tayfuntaner/NodeInfo",
+          "repo": "Tayfuntaner/NodeInfo",
+          "kind": "packaging",
+          "kindLabel": "network configuration (mainnet genesis, linked from the full-node guide)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/Tayfuntaner/NodeInfo/blob/master/tc_mainnet.json"
+          ]
+        }
+      ],
       "papers": [
         {
           "url": "https://ttscan.net/wp/whitepaper.pdf",
@@ -59573,9 +59754,21 @@
       "family": "PeerCash",
       "websiteCorrection": null,
       "coverage": "partial",
-      "auditStatus": "no_populated_claims_to_audit",
-      "checkedAt": "2026-10-10T07:09:38.253Z",
-      "repositories": [],
+      "auditStatus": "confirmed",
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/PeerCashChain/PeerCashChain",
+          "repo": "PeerCashChain/PeerCashChain",
+          "kind": "packaging",
+          "kindLabel": "network configuration (testnet genesis)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/PeerCashChain/PeerCashChain/blob/main/genesis/testnet.json"
+          ]
+        }
+      ],
       "papers": [],
       "features": []
     },
@@ -66210,8 +66403,20 @@
       "websiteCorrection": null,
       "coverage": "partial",
       "auditStatus": "qualified",
-      "checkedAt": "2026-10-10T07:51:53.008Z",
-      "repositories": [],
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/DeBankDeFi/rollup-node-dbkchain",
+          "repo": "DeBankDeFi/rollup-node-dbkchain",
+          "kind": "packaging",
+          "kindLabel": "network configuration (rollup config with hardfork times)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/DeBankDeFi/rollup-node-dbkchain/blob/main/config/rollup.json"
+          ]
+        }
+      ],
       "papers": [],
       "features": [
         {
@@ -66486,9 +66691,21 @@
       "family": "Zagros",
       "websiteCorrection": null,
       "coverage": "partial",
-      "auditStatus": "unresolved",
-      "checkedAt": "2026-10-10T07:51:53.008Z",
-      "repositories": [],
+      "auditStatus": "confirmed",
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/2bsrwjskys-coder/Zagros-Core",
+          "repo": "2bsrwjskys-coder/Zagros-Core",
+          "kind": "node",
+          "kindLabel": "node client source (rule activation heights)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/2bsrwjskys-coder/Zagros-Core/blob/main/crates/zagros-types/src/lib.rs"
+          ]
+        }
+      ],
       "papers": [],
       "features": []
     },
@@ -72494,6 +72711,144 @@
           "audit": "confirmed",
           "evidence": [
             "https://github.com/Lakylife/quinvium/blob/main/networks/testnet.json"
+          ]
+        }
+      ],
+      "papers": [],
+      "features": []
+    },
+    {
+      "chainId": 20261001,
+      "family": "Cookchain",
+      "websiteCorrection": null,
+      "coverage": "partial",
+      "auditStatus": "confirmed",
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/cookarmyofficial-alt/cookchain-rpc-node",
+          "repo": "cookarmyofficial-alt/cookchain-rpc-node",
+          "kind": "packaging",
+          "kindLabel": "network configuration (genesis with Cancun, Prague and Osaka times)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/cookarmyofficial-alt/cookchain-rpc-node/blob/main/config/genesis.json"
+          ]
+        }
+      ],
+      "papers": [],
+      "features": []
+    },
+    {
+      "chainId": 620156,
+      "family": "PeerCash",
+      "websiteCorrection": null,
+      "coverage": "partial",
+      "auditStatus": "confirmed",
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/PeerCashChain/PeerCashChain",
+          "repo": "PeerCashChain/PeerCashChain",
+          "kind": "node",
+          "kindLabel": "node client source (mainnet chain config with fork times)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/PeerCashChain/PeerCashChain/blob/main/params/config.go"
+          ]
+        }
+      ],
+      "papers": [],
+      "features": []
+    },
+    {
+      "chainId": 723,
+      "family": "Bitasset Chain",
+      "websiteCorrection": null,
+      "coverage": "partial",
+      "auditStatus": "confirmed",
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/bac-chain/bac",
+          "repo": "bac-chain/bac",
+          "kind": "node",
+          "kindLabel": "node client source (BACChainConfig with fork times)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/bac-chain/bac/blob/master/params/config.go"
+          ]
+        }
+      ],
+      "papers": [],
+      "features": []
+    },
+    {
+      "chainId": 52401,
+      "family": "Quinvium",
+      "websiteCorrection": null,
+      "coverage": "partial",
+      "auditStatus": "confirmed",
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/Lakylife/quinvium",
+          "repo": "Lakylife/quinvium",
+          "kind": "node",
+          "kindLabel": "node client source (per-network fork heights)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/Lakylife/quinvium/blob/main/packages/node/src/params.js"
+          ]
+        }
+      ],
+      "papers": [],
+      "features": []
+    },
+    {
+      "chainId": 7872,
+      "family": "NVNM Chain",
+      "websiteCorrection": null,
+      "coverage": "partial",
+      "auditStatus": "confirmed",
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/NVNM-Chain/nvnmchain-tempo",
+          "repo": "NVNM-Chain/nvnmchain-tempo",
+          "kind": "node",
+          "kindLabel": "node client source (mainnet genesis with Tempo fork times)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/NVNM-Chain/nvnmchain-tempo/blob/main/crates/chainspec/src/genesis/nvnm-mainnet.json"
+          ]
+        }
+      ],
+      "papers": [],
+      "features": []
+    },
+    {
+      "chainId": 770101,
+      "family": "Ostia",
+      "websiteCorrection": null,
+      "coverage": "partial",
+      "auditStatus": "confirmed",
+      "checkedAt": "2026-12-08T01:30:00Z",
+      "repositories": [
+        {
+          "url": "https://github.com/rome-protocol/canton-zk-evm",
+          "repo": "rome-protocol/canton-zk-evm",
+          "kind": "packaging",
+          "kindLabel": "network configuration (genesis)",
+          "status": "checked",
+          "audit": "confirmed",
+          "evidence": [
+            "https://github.com/rome-protocol/canton-zk-evm/blob/main/network/genesis.json"
           ]
         }
       ],
