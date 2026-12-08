@@ -37,7 +37,10 @@ vi.mock('../../src/sources/web3icons.js', () => ({
 vi.mock('../../src/sources/networkResearch.js', () => ({
   attachNetworkResearch: vi.fn(),
   getNetworkResearch: vi.fn(() => null),
-  getNetworkResearchInfo: vi.fn(() => ({ loaded: false, updatedAt: null, networks: 0 }))
+  getNetworkResearchInfo: vi.fn(() => ({ loaded: false, updatedAt: null, networks: 0 })),
+  getSourceStatus: vi.fn(() => ({ status: 'unknown', software: null, basis: null, repositories: [], origin: null, checkedAt: null })),
+  sourceStatusVersion: vi.fn(() => '0'),
+  SOURCE_STATUSES: ['open_source', 'open_stack', 'closed_source', 'unknown']
 }));
 
 // Mock fetchUtil to use standard fetch

@@ -137,7 +137,10 @@ describe('chain detail response contract and serialization', () => {
   it('omits research for an unresearched chain and retains a null price', async () => {
     const response = await app.inject('/chains/999');
     expect(response.statusCode).toBe(200);
-    expect(response.json()).toEqual({ chainId: 999, name: 'Unresearched', price: null });
+    expect(response.json()).toEqual({
+      chainId: 999, name: 'Unresearched', price: null, sourceStatus: 'unknown',
+      source: { status: 'unknown', software: null, basis: null, repositories: [], origin: null, checkedAt: null }
+    });
   });
 
   it('keeps list and search projections free of research', async () => {

@@ -83,7 +83,12 @@ vi.mock('../../dataService.js', () => ({
 
 const mockGetNodeHardware = vi.hoisted(() => vi.fn(() => null));
 const mockGetNetworkResearch = vi.hoisted(() => vi.fn(() => null));
-vi.mock('../../src/sources/networkResearch.js', () => ({ getNodeHardware: mockGetNodeHardware, getNetworkResearch: mockGetNetworkResearch }));
+vi.mock('../../src/sources/networkResearch.js', () => ({
+  getNodeHardware: mockGetNodeHardware, getNetworkResearch: mockGetNetworkResearch,
+  getSourceStatus: () => ({ status: 'unknown', software: null, basis: null, repositories: [], origin: null, checkedAt: null }),
+  sourceStatusVersion: () => '0',
+  SOURCE_STATUSES: ['open_source', 'open_stack', 'closed_source', 'unknown']
+}));
 
 vi.mock('../../src/services/l2beatRefresher.js', () => ({
   getL2BeatRefreshStatus: vi.fn(() => ({

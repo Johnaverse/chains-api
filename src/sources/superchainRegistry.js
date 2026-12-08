@@ -105,6 +105,11 @@ export function superchainRegistryVersion() {
   return state.version;
 }
 
+/** Whether the registry lists the chain: its chain configuration is public there. */
+export function listsSuperchainChain(chainId) {
+  return state.chains.some(c => c.chainId === chainId);
+}
+
 export function getSuperchainRegistryStatus() {
   return { source: state.source, fetchedAt: state.fetchedAt, chains: state.chains.length };
 }

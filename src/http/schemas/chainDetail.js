@@ -177,6 +177,15 @@ export const chainDetailSchema = {
     statusReason: string,
     bridges: array({ anyOf: [string, object({ url: string })] }),
     forumUrl: string,
+    sourceStatus: { type: 'string', description: 'Whether the node software is open source: open_source, open_stack, closed_source or unknown.' },
+    source: object({
+      status: string,
+      software: nullableString,
+      basis: nullableString,
+      repositories: strings,
+      origin: nullableString,
+      checkedAt: nullableString
+    }),
     l2Beat: object({
       slug: string,
       displayName: string,
