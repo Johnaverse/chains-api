@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import Fastify from 'fastify';
 import { applyDataToCache } from '../../../src/store/cache.js';
 import { summaryRoute, _resetSummaryCacheForTests } from '../../../src/http/routes/summary.js';
+import { getPqcStatus } from '../../../src/sources/pqcResearch.js';
 
 function seed(overrides = {}) {
   applyDataToCache({
@@ -29,7 +30,7 @@ function seed(overrides = {}) {
           explorers: [{ url: 'https://etherscan.io' }], // heavy field → not in slim
           theGraph: { id: 'mainnet' }
         },
-        { chainId: 999, name: 'Bare Chain' }
+        { chainId: 987654322, name: 'Bare Chain' }
       ]
     },
     l2beat: {
@@ -132,10 +133,22 @@ describe('GET /summary', () => {
     expect(chains.find(c => c.chainId === 1).status).toBeUndefined(); // active is implied
   });
 
+  it('ships the post-quantum status and omits the implied unknown', async () => {
+    seed({
+      indexed: { byChainId: {}, byName: {}, all: [{ chainId: 1, name: 'Ethereum Mainnet' }, { chainId: 987654321, name: 'Unreviewed' }] },
+      lastUpdated: '2026-06-04T00:00:00.000Z'
+    });
+    _resetSummaryCacheForTests();
+    const chains = (await app.inject({ method: 'GET', url: '/summary' })).json().chains;
+    expect(chains.find(c => c.chainId === 1).pqc).toBe(getPqcStatus(1).status);
+    expect(chains.find(c => c.chainId === 1).pqc).not.toBe('unknown');
+    expect(chains.find(c => c.chainId === 987654321).pqc).toBeUndefined();
+  });
+
   it('omits empty optional fields and defaults rpcCount to 0', async () => {
     const res = await app.inject({ method: 'GET', url: '/summary' });
-    const bare = res.json().chains.find(c => c.chainId === 999);
-    expect(bare).toEqual({ chainId: 999, name: 'Bare Chain', rpcCount: 0 });
+    const bare = res.json().chains.find(c => c.chainId === 987654322);
+    expect(bare).toEqual({ chainId: 987654322, name: 'Bare Chain', rpcCount: 0 });
   });
 
   it('slims l2beat projects to headline fields', async () => {

@@ -769,6 +769,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
    labelled lines. */
 #chainsTable.cols-l2b-off .col-l2b { display: none; }
 #chainsTable.cols-incident-off .col-incident { display: none; }
+#chainsTable.cols-pqc-off .col-pqc { display: none; }
 .data-table tbody tr { transition: background var(--dur-fast) var(--ease); }
 .data-table tbody tr.is-clickable { cursor: pointer; }
 .data-table tbody tr.is-clickable:hover { background: var(--surface-2); }
@@ -1356,6 +1357,40 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .kv-val { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 600; flex-shrink: 0; }
 .kv-bar { flex: 1; height: 3px; background: var(--surface-3); overflow: hidden; min-width: 40px; }
 .kv-bar-fill { height: 100%; background: var(--ink-3); }
+
+/* Rows that act (filter the table, open a chain): a full-width button styled as the row. */
+.kv-row--btn {
+    width: 100%; background: none; border: 0; border-bottom: 1px solid var(--rule);
+    color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.kv-row--btn:hover { background: var(--surface-2); }
+.kv-row--btn:focus-visible { outline: 2px solid var(--focus, var(--cat-1)); outline-offset: -2px; }
+.kv-key { display: inline-flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+.kv-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 16ch; color: var(--ink-1); }
+/* Fixed label column so the bars share one baseline and compare by length. */
+.kv-list--pqc .kv-key { width: 15ch; flex-shrink: 0; }
+.kv-list--named .kv-key { width: 30ch; justify-content: space-between; }
+.kv-sub { width: 9ch; flex-shrink: 0; text-align: right; color: var(--ink-3); font-size: var(--fs-100); }
+
+/* ═══ Post-quantum readiness ═════════════════════════════════════════
+   Readiness is ordinal, so one sequential hue: the further along, the
+   stronger the step (seq-7 is the strongest against either surface).
+   Not supported is the neutral gray; unknown is a hollow mark — it was
+   not reviewed, so it must not read as a level. Always a label beside
+   the mark, never color alone. */
+.pqc { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-100); font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+.pqc-mark { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--cat-0); }
+.pqc-supported .pqc-mark, .pqc-mark.pqc-supported, .pqc-fill-supported { background: var(--seq-7); }
+.pqc-partial .pqc-mark, .pqc-mark.pqc-partial, .pqc-fill-partial { background: var(--seq-5); }
+.pqc-planned .pqc-mark, .pqc-mark.pqc-planned, .pqc-fill-planned { background: var(--seq-4); }
+.pqc-discussed .pqc-mark, .pqc-mark.pqc-discussed, .pqc-fill-discussed { background: var(--seq-2); }
+.pqc-not_supported .pqc-mark, .pqc-mark.pqc-not_supported { background: var(--cat-0); }
+.pqc-unknown .pqc-mark, .pqc-mark.pqc-unknown { background: none; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+.pqc-supported, .pqc-partial { color: var(--ink-1); }
+.pqc-unknown { color: var(--ink-3); }
+.pqc-summary { margin: var(--sp-2) 0; color: var(--ink-2); font-size: var(--fs-200); line-height: 1.5; }
+.pqc-schemes { display: flex; flex-direction: column; gap: 2px; }
+.pqc-scheme { display: flex; align-items: baseline; gap: var(--sp-2); flex-wrap: wrap; }
 
 /* ── Live panel with a bounded height ──
    The impact table is populated by a WebSocket ~2s after paint. Letting it grow
