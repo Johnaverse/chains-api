@@ -71,8 +71,10 @@ export async function pqcRoutes(fastify) {
       params: {
         type: 'object',
         properties: { id: { type: 'string', pattern: '^-?\\d+$', errorMessage: 'Invalid chain ID' } },
-        required: ['id']
-      }
+        required: ['id'],
+        additionalProperties: false
+      },
+      querystring: { type: 'object', properties: {}, additionalProperties: false }
     }
   }, async (request, reply) => {
     const chainId = parseIntParam(request.params.id);

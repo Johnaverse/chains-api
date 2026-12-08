@@ -451,7 +451,7 @@ export function getToolDefinitions() {
       name: 'get_pqc_status',
       annotations: { readOnlyHint: true },
       description:
-        'Post-quantum cryptography (PQC) readiness of networks: status supported (PQ signatures usable for user accounts on mainnet), partial (another PQ component live on mainnet such as a verification precompile, validator keys or node key exchange, or anything live only on a testnet), planned (official roadmap or improvement proposal), discussed (community/research discussion only) or unknown (nothing found). Each network lists its schemes (standard names: ML-DSA-65, Falcon-512, SLH-DSA, XMSS, ML-KEM-768, ...), each with its family, what it protects (accounts, consensus, precompile, vault, p2p, ...) and its stage (mainnet / testnet / planned / discussed). With chainId: that chain plus its recent forum and news posts about PQC. With network: a name match, for networks with no EVM chain id (Bitcoin, Solana, Cardano...). Otherwise: every researched network, filterable by status or scheme (compact; evidence only on a single network).',
+        'Post-quantum cryptography (PQC) readiness of networks: status supported (PQ signatures usable for user accounts on mainnet), partial (another PQ component live on mainnet such as a verification precompile, validator keys or node key exchange, or anything live only on a testnet), planned (official roadmap or improvement proposal), discussed (community/research discussion only), not_supported (reviewed and no PQ work found) or unknown (not reviewed, or its website could not be read — never report unknown as "not supported"). Each network lists its schemes (standard names: ML-DSA-65, Falcon-512, SLH-DSA, XMSS, ML-KEM-768, ...), each with its family, what it protects (accounts, consensus, precompile, vault, p2p, ...) and its stage (mainnet / testnet / planned / discussed). With chainId: that chain plus its recent forum and news posts about PQC. With network: an exact name returns that network with its evidence (for networks with no EVM chain id: Bitcoin, Solana, Cardano...); otherwise a name match. With discussions: true, which chains discuss PQC in the forum and news archives. Otherwise: researched networks with PQ work, filterable by status or scheme (compact, capped: when truncated, narrow by status or scheme).',
       inputSchema: {
         type: 'object',
         properties: {
@@ -1498,16 +1498,20 @@ async function handleGetPqcStatus(args) {
     if (!chain) return errorResponse('Chain not found', `No chain with ID ${chainId}`);
     return textResponse({ chainId, name: chain.name, ...getPqcStatus(chainId), recentPosts: await getRecentPqcPosts(chainId, { limit: 10 }) });
   }
-  let networks = listPqcNetworks({ status, scheme });
+  // A name lookup also finds networks reviewed as not_supported; the plain list does not.
+  let networks = listPqcNetworks({ status, scheme, includeNotSupported: Boolean(network) });
   if (network) {
-    const wanted = String(network).toLowerCase();
+    const wanted = String(network).trim().toLowerCase();
+    const exact = networks.find(n => n.network.toLowerCase() === wanted);
+    if (exact) return textResponse(exact);
     networks = networks.filter(n => n.network.toLowerCase().includes(wanted));
     if (networks.length === 1) return textResponse(networks[0]);
   }
-  return textResponse({
-    count: networks.length,
-    networks: networks.map(({ evidence: _evidence, ...n }) => ({ ...n, schemes: n.schemes.map(x => `${x.scheme} (${x.use}, ${x.stage})`) })),
-  });
+  const compact = networks.map(({ evidence: _evidence, since: _since, ...n }) => ({ ...n, schemes: n.schemes.map(x => `${x.scheme} (${x.use}, ${x.stage})`) }));
+  // The assistant cuts tool results at ASSISTANT_TOOL_RESULT_MAX_CHARS, mid-value; whole entries
+  // are dropped here instead, and `truncated` says to narrow by status or scheme.
+  const respond = (kept) => ({ totalMatched: compact.length, count: kept.length, truncated: compact.length > kept.length, networks: kept });
+  return compactResponse(respond(fitWithinBudget(respond, compact, ASSISTANT_TOOL_RESULT_MAX_CHARS)));
 }
 
 async function handleGetChainUpgrades(args) {

@@ -1,6 +1,6 @@
 {
  "source": "Post-quantum cryptography review: the forum, news and client-release archives plus each network's own docs, improvement proposals and release notes",
- "updatedAt": "2026-12-08T03:02:13Z",
+ "updatedAt": "2026-12-08T03:15:42Z",
  "about": "Per network: post-quantum cryptography readiness. supported: post-quantum signatures usable for user accounts or transactions on mainnet; partial: another post-quantum component live on mainnet (verification precompile, validator keys, light client, node key exchange) or anything live only on a testnet; planned: official roadmap, improvement proposal or funded core-team work; discussed: researcher or community discussion only. schemes[]: scheme (standard name), family, use (what it protects) and stage (mainnet, testnet, planned, discussed). chainIds: the network's own EVM chain ids, empty for networks without one.",
  "networks": [
   {
@@ -709,6 +709,24 @@
    ]
   },
   {
+   "network": "BitBadges",
+   "chainIds": [
+    50024,
+    50025
+   ],
+   "status": "not_supported",
+   "summary": "The post-quantum post tied to it is about ML-DSA-65 support for IBC relaying in Hermes across Cosmos; nothing shows BitBadges enabling post-quantum keys.",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://forum.cosmos.network",
+     "date": null,
+     "title": "Cosmos Hub forum"
+    }
+   ]
+  },
+  {
    "network": "Bitcoin",
    "chainIds": [],
    "status": "planned",
@@ -803,6 +821,24 @@
      "url": "https://thequantuminsider.com/2026/01/12/btq-technologies-launches-bitcoin-quantum-testnet/",
      "date": "2026-01-12",
      "title": "BTQ launches Bitcoin Quantum testnet"
+    }
+   ]
+  },
+  {
+   "network": "Bitfinity",
+   "chainIds": [
+    355110,
+    355113
+   ],
+   "status": "not_supported",
+   "summary": "The post-quantum posts tied to it concern the Internet Computer's own roadmap; nothing covers Bitfinity's EVM accounts.",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://forum.dfinity.org",
+     "date": null,
+     "title": "DFINITY forum"
     }
    ]
   },
@@ -1430,6 +1466,24 @@
    ]
   },
   {
+   "network": "Etherlink",
+   "chainIds": [
+    42793,
+    127823
+   ],
+   "status": "not_supported",
+   "summary": "The post-quantum posts tied to it concern Tezos layer 1 (Quantumnet tz5/tz6 keys); Etherlink's EVM accounts are not covered by them.",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://forum.tezosagora.org",
+     "date": null,
+     "title": "Tezos Agora forum"
+    }
+   ]
+  },
+  {
    "network": "Etica",
    "chainIds": [
     61803
@@ -1614,6 +1668,24 @@
    ]
   },
   {
+   "network": "Gnosis",
+   "chainIds": [
+    100,
+    10200
+   ],
+   "status": "not_supported",
+   "summary": "The only matching post is a composability proposal (GIP) that mentions quantum terms in passing; no post-quantum work for Gnosis Chain.",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://forum.gnosis.io",
+     "date": null,
+     "title": "Gnosis forum"
+    }
+   ]
+  },
+  {
    "network": "GOAT Network",
    "chainIds": [
     2345
@@ -1634,6 +1706,26 @@
      "url": "https://www.goat.network",
      "date": null,
      "title": "GOAT Network insights"
+    }
+   ]
+  },
+  {
+   "network": "Godwoken",
+   "chainIds": [
+    71393,
+    71401,
+    71402,
+    868455272153094
+   ],
+   "status": "not_supported",
+   "summary": "The post-quantum posts tied to it concern Nervos CKB layer 1 locks (SPHINCS+, ML-DSA); Godwoken's EVM accounts are not covered by them.",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://talk.nervos.org",
+     "date": null,
+     "title": "Nervos Talk forum"
     }
    ]
   },
@@ -1749,7 +1841,8 @@
    "network": "Horizen",
    "chainIds": [
     26514,
-    2651420
+    2651420,
+    7332
    ],
    "status": "discussed",
    "summary": "Only ZENIP ideas on the Horizen forum for quantum-resistant private finance on Base; no official plan or scheme.",
@@ -2281,6 +2374,23 @@
      "url": "https://github.com/luxfi/precompile",
      "date": null,
      "title": "luxfi/precompile"
+    }
+   ]
+  },
+  {
+   "network": "Magnet Network",
+   "chainIds": [
+    19527
+   ],
+   "status": "not_supported",
+   "summary": "The post-quantum posts tied to it concern Polkadot as a whole; nothing names Magnet Network's own accounts.",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://forum.polkadot.network",
+     "date": null,
+     "title": "Polkadot forum"
     }
    ]
   },
@@ -2903,7 +3013,10 @@
    "network": "Polkadot",
    "chainIds": [
     420420419,
-    420420417
+    420420417,
+    420420418,
+    420420421,
+    420420422
    ],
    "status": "planned",
    "summary": "The Web3 Foundation roadmap for Polkadot/JAM moves account signatures to Falcon, validator GRANDPA/block signatures to ML-DSA and adds PQ BEEFY bridge signing (Kusama first); a draft Fellowship RFC proposes hybrid sr25519+Falcon accounts on Asset Hub.",
@@ -3765,9 +3878,25 @@
   },
   {
    "network": "SKALE",
-   "chainIds": [],
+   "chainIds": [
+    37084624,
+    324705682,
+    344106930,
+    476158412,
+    503129905,
+    974399131,
+    1020352220,
+    1187947933,
+    1350216234,
+    1351057110,
+    1444673419,
+    1482601649,
+    1517929550,
+    1564830818,
+    2046399126
+   ],
    "status": "planned",
-   "summary": "The SKALE Quantum-Resistance Manifesto plans an ML-DSA precompile, Solidity library and PQ vaults/multisigs on SKALE chains (Q4 2026-Q1 2027), then a native PQ transaction type (Q2-Q3 2027).",
+   "summary": "The SKALE Quantum-Resistance Manifesto plans an ML-DSA precompile, Solidity library and PQ vaults/multisigs on (Q4 2026-Q1 2027), then a native PQ transaction type (Q2-Q3 2027).",
    "schemes": [
     {
      "scheme": "ML-DSA",
@@ -4316,6 +4445,23 @@
    ]
   },
   {
+   "network": "Toliman Suave",
+   "chainIds": [
+    33626250
+   ],
+   "status": "not_supported",
+   "summary": "Only Flashbots research and newsletter posts mention post-quantum terms; nothing concerns this chain's cryptography.",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://collective.flashbots.net",
+     "date": null,
+     "title": "Flashbots forum"
+    }
+   ]
+  },
+  {
    "network": "TON",
    "chainIds": [],
    "status": "planned",
@@ -4345,7 +4491,9 @@
   {
    "network": "TRON",
    "chainIds": [
-    728126428
+    728126428,
+    2494104990,
+    3448148188
    ],
    "status": "partial",
    "summary": "Testnet only: Nile build GreatVoyage-v4.8.2-PQ1 adds Falcon-512 and ML-DSA-44 for transactions, block signing, P2P and TVM precompiles, with Falcon-512 activated by committee proposal on Nile; no mainnet date.",
@@ -4756,7 +4904,7 @@
  ],
  "screened": {
   "checkedAt": "2026-12-08T03:02:03.956Z",
-  "basis": "No post-quantum work found: the chain's website names no post-quantum scheme or term, and no forum, news or client-release post ties one to it.",
+  "basis": "No post-quantum work found: the chain's website names no post-quantum scheme or term, and no forum or news post about it is tied to the chain.",
   "chainIds": [
    7,
    8,
@@ -4807,7 +4955,6 @@
    94,
    95,
    98,
-   100,
    102,
    103,
    104,
@@ -5623,7 +5770,6 @@
    10088,
    10096,
    10101,
-   10200,
    10201,
    10218,
    10321,
@@ -5819,7 +5965,6 @@
    42420,
    42421,
    42431,
-   42793,
    42801,
    43000,
    43001,
@@ -5902,9 +6047,6 @@
    69923,
    70007,
    71111,
-   71393,
-   71401,
-   71402,
    72344,
    72992,
    73114,
@@ -6039,7 +6181,6 @@
    123456,
    124832,
    127001,
-   127823,
    131071,
    138565,
    139420,
@@ -6124,8 +6265,6 @@
    330844,
    333666,
    333777,
-   355110,
-   355113,
    360890,
    369369,
    373737,
@@ -6330,7 +6469,6 @@
    31415926,
    34949059,
    35855456,
-   37084624,
    42424242,
    44477701,
    50591822,
@@ -6358,22 +6496,17 @@
    192837465,
    245022929,
    311752642,
-   324705682,
    356256156,
-   420420418,
-   420420421,
    486217935,
    661898459,
    666666666,
    737998412,
    886229927,
    973164827,
-   974399131,
    994873017,
    999999999,
    1000000003,
    1122334455,
-   1187947933,
    1273227453,
    1313161554,
    1313161555,
@@ -6385,10 +6518,7 @@
    1380996178,
    1415006552,
    1417429182,
-   1444673419,
-   1482601649,
    1523903251,
-   1564830818,
    1570754601,
    1666600000,
    1666600001,
@@ -6405,11 +6535,8 @@
    2021121117,
    2026092601,
    2030232745,
-   2046399126,
    2478899481,
-   2494104990,
    3416255149,
-   3448148188,
    4216137055,
    8691942025,
    11297108099,

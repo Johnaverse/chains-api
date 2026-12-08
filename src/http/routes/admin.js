@@ -159,7 +159,8 @@ export async function adminRoutes(fastify) {
         l2beat: cachedData.l2beat?.projects?.length > 0 ? 'loaded' : 'not loaded',
         defillama: cachedData.defillama?.chains?.length > 0 ? 'loaded' : 'not loaded',
         web3icons: cachedData.web3icons?.networks?.length > 0 ? 'loaded' : 'not loaded',
-        research: getNetworkResearchInfo().loaded ? 'loaded' : 'not loaded'
+        research: getNetworkResearchInfo().loaded ? 'loaded' : 'not loaded',
+        pqc: getPqcResearchInfo().loaded ? 'loaded' : 'not loaded'
       }
     };
   });

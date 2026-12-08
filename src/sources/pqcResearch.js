@@ -100,13 +100,13 @@ export function getPqcStatus(chainId) {
 
 /**
  * Every researched network with post-quantum work, strongest status first; `not_supported` ones
- * only when asked for by status. Optionally only those using a scheme (matched on its name or
+ * only when asked for by status or with `includeNotSupported`. Optionally only those using a scheme (matched on its name or
  * family, case-insensitively: "ML-DSA" finds ML-DSA-65).
  */
-export function listPqcNetworks({ status, scheme } = {}) {
+export function listPqcNetworks({ status, scheme, includeNotSupported = false } = {}) {
   const wanted = scheme ? String(scheme).toLowerCase() : null;
   return research.networks
-    .filter(n => (status ? n.status === status : n.status !== 'not_supported'))
+    .filter(n => (status ? n.status === status : includeNotSupported || n.status !== 'not_supported'))
     .filter(n => !wanted || n.schemes.some(s =>
       String(s.scheme ?? '').toLowerCase().startsWith(wanted) || String(s.family ?? '').toLowerCase() === wanted))
     .sort((a, b) => RANK[a.status] - RANK[b.status] || a.network.localeCompare(b.network))

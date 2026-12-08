@@ -2,11 +2,14 @@
 // Usage: node scripts/pqc-screen.mjs [--api https://chains-api.johnaverse.cc] [--write]
 //
 // Each non-deprecated chain's website (its infoURL origin) is fetched once and searched for
-// PQC_TERMS. Chains a researched network already claims are skipped. The rest fall in three groups:
-// - mentions: the site names a post-quantum term — printed as JSON for review (classify each and
-//   add it to `networks`, as `not_supported` when the mention is not about the chain's own crypto);
-// - clean: the site loaded and names none — with --write these become `screened.chainIds`
-//   (status not_supported: no post-quantum work found);
+// PQC_TERMS, and the API's /pqc/discussions (the forum and news archives' topic=pqc search) says
+// which chains have posts about it. Chains a researched network already claims are skipped. The
+// rest fall in three groups:
+// - mentions: the site names a post-quantum term, or a forum or news post is tied to the chain —
+//   printed as JSON for review (classify each and add it to `networks`, as `not_supported` when
+//   the mention is not about the chain's own cryptography);
+// - clean: the site loaded and names none, and no post is tied to it — with --write these become
+//   `screened.chainIds` (status not_supported: no post-quantum work found);
 // - unreachable or no website — left `unknown`.
 // Pages are only searched as text, never executed.
 import { readFile, writeFile } from 'node:fs/promises';
@@ -22,6 +25,13 @@ const MAX_BYTES = 4_000_000;
 const research = JSON.parse(await readFile(DATA, 'utf8'));
 const claimed = new Set(research.networks.flatMap(n => n.chainIds ?? []));
 const { chains } = await (await fetch(`${api}/chains`, { signal: AbortSignal.timeout(60000) })).json();
+// Chains with forum or news posts about post-quantum cryptography. Refuses to go on without them:
+// the basis written for clean chains says the archives were checked.
+const discussions = await fetch(`${api}/pqc/discussions?limit=3`, { signal: AbortSignal.timeout(120000) });
+if (!discussions.ok) throw new Error(`${api}/pqc/discussions answered ${discussions.status}`);
+const discussed = await discussions.json();
+if (!discussed.complete) throw new Error('a feed archive could not be read; rerun when both answer');
+const posts = new Map(discussed.chains.map(c => [c.chainId, c.posts]));
 
 const sites = new Map();
 for (const c of chains) {
@@ -39,7 +49,8 @@ async function screen(origin) {
     const res = await fetch(origin, { redirect: 'follow', signal: AbortSignal.timeout(20000), headers: { 'user-agent': 'Mozilla/5.0' } });
     if (!res.ok) return { reachable: false };
     const html = (await res.text()).slice(0, MAX_BYTES);
-    const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    // Not a sanitiser: the text is only searched, never rendered or executed.
+    const text = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1[^>]*>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
     const snippets = [];
     for (const m of text.matchAll(global)) {
       snippets.push(text.slice(Math.max(0, m.index - 160), m.index + 160));
@@ -65,8 +76,10 @@ const clean = [];
 let unreachable = 0;
 for (const [origin, r] of results) {
   const ids = sites.get(origin);
-  if (!r.reachable) unreachable += ids.length;
-  else if (r.snippets.length) mentions.push({ site: origin, chains: ids, snippets: r.snippets });
+  const withPosts = ids.filter(c => posts.has(c.chainId));
+  if (r.reachable && r.snippets.length) mentions.push({ site: origin, chains: ids, snippets: r.snippets });
+  else if (withPosts.length) mentions.push({ site: origin, chains: ids, posts: withPosts.flatMap(c => posts.get(c.chainId)) });
+  else if (!r.reachable) unreachable += ids.length;
   else clean.push(...ids.map(c => c.chainId));
 }
 
