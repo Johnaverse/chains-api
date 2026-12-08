@@ -31,6 +31,8 @@ import {
 import { getLiveIncidents } from './src/sources/liveIncidents.js';
 import { getForumNews } from './src/sources/forumNews.js';
 import { getWeb3News } from './src/sources/web3News.js';
+import { PQC_STATUSES, getPqcStatus, getRecentPqcPosts, getPqcDiscussions, listPqcNetworks } from './src/sources/pqcResearch.js';
+import { TOPIC_IDS } from './src/sources/topicNews.js';
 import { getClientReleases, getFeedClient, getFeedClients, getNetworkClients, ClientFeedNotFoundError } from './src/sources/clientFeed.js';
 import { getChainUpgrades } from './src/services/upgrades.js';
 import { getForks } from './src/services/forks.js';
@@ -433,10 +435,32 @@ export function getToolDefinitions() {
             type: 'string',
             description: 'Only posts from this forum id (e.g. "ethereum", "arbitrum")',
           },
+          topic: {
+            type: 'string',
+            enum: TOPIC_IDS,
+            description: 'Only posts about this topic, searched over the whole forum archive, not just recent posts: "pqc" = post-quantum cryptography. `complete: false` = only part of the matches came back (the feed truncated them or has no archive search): say the list may be partial',
+          },
           limit: {
             type: 'number',
             description: 'Max posts to return (default 15, max 50)',
           },
+        },
+      },
+    },
+    {
+      name: 'get_pqc_status',
+      annotations: { readOnlyHint: true },
+      description:
+        'Post-quantum cryptography (PQC) readiness of networks: status supported (PQ signatures usable for user accounts on mainnet), partial (another PQ component live on mainnet such as a verification precompile, validator keys or node key exchange, or anything live only on a testnet), planned (official roadmap or improvement proposal), discussed (community/research discussion only), not_supported (reviewed and no PQ work found) or unknown (not reviewed, or its website could not be read — never report unknown as "not supported"). Each network lists its schemes (standard names: ML-DSA-65, Falcon-512, SLH-DSA, XMSS, ML-KEM-768, ...), each with its family, what it protects (accounts, consensus, precompile, vault, p2p, ...) and its stage (mainnet / testnet / planned / discussed). With chainId: that chain plus its recent forum and news posts about PQC. With network: an exact name returns that network with its evidence (for networks with no EVM chain id: Bitcoin, Solana, Cardano...); otherwise a name match. With discussions: true, which chains discuss PQC in the forum and news archives. Otherwise: researched networks with PQ work, filterable by status or scheme (compact, capped: when truncated, narrow by status or scheme).',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          chainId: { type: 'number', description: 'One chain by EVM chain ID' },
+          network: { type: 'string', description: 'Network name (e.g. "Bitcoin", "Algorand")' },
+          status: { type: 'string', enum: PQC_STATUSES.filter(s => s !== 'unknown'), description: 'Only networks with this status' },
+          scheme: { type: 'string', description: 'Only networks using this scheme (name prefix such as "ML-DSA" or "Falcon", or a family such as "hash-based")' },
+          discussions: { type: 'boolean', description: 'Instead: which chains discuss PQC in the forum and news archives, with post counts per chain and the latest posts; `complete: false` means a feed was down, truncated or not searched in full, so the counts may be partial' },
+          since: { type: 'string', description: 'With discussions: only posts at or after this ISO time' },
         },
       },
     },
@@ -549,6 +573,11 @@ export function getToolDefinitions() {
             type: 'string',
             enum: ['primary', 'secondary'],
             description: 'primary = protocol/research publishing (EF, Vitalik, Consensys), secondary = news desks including market coverage',
+          },
+          topic: {
+            type: 'string',
+            enum: TOPIC_IDS,
+            description: 'Only articles about this topic, searched over the whole news archive, not just recent articles: "pqc" = post-quantum cryptography. `complete: false` = only part of the matches came back (the feed truncated them or has no archive search): say the list may be partial',
           },
           limit: {
             type: 'number',
@@ -1444,9 +1473,9 @@ function handleGetStatusPageBySymbol(args) {
 }
 
 async function handleGetForumNews(args) {
-  const { chainId, forum, limit } = args ?? {};
+  const { chainId, forum, topic, limit } = args ?? {};
   try {
-    const result = await getForumNews({ chainId, forum, limit });
+    const result = await getForumNews({ chainId, forum, topic, limit });
     // publishedMs/freshMs are internal sort/recency keys; drop from tool output
     return textResponse({
       ...result,
@@ -1455,6 +1484,35 @@ async function handleGetForumNews(args) {
   } catch (error) {
     return errorResponse('Forum news feed unavailable', error.message);
   }
+}
+
+async function handleGetPqcStatus(args) {
+  const { chainId, network, status, scheme, discussions, since } = args ?? {};
+  if (discussions) {
+    const { chains, ...result } = await getPqcDiscussions({ since, limit: 2 });
+    // Whole chain entries, busiest first, up to the assistant's tool-result budget.
+    const respond = (kept) => ({ ...result, totalChains: chains.length, count: kept.length, truncated: chains.length > kept.length, chains: kept });
+    return compactResponse(respond(fitWithinBudget(respond, chains, ASSISTANT_TOOL_RESULT_MAX_CHARS)));
+  }
+  if (chainId != null) {
+    const chain = getChainById(chainId);
+    if (!chain) return errorResponse('Chain not found', `No chain with ID ${chainId}`);
+    return textResponse({ chainId, name: chain.name, ...getPqcStatus(chainId), recentPosts: await getRecentPqcPosts(chainId, { limit: 10 }) });
+  }
+  // A name lookup also finds networks reviewed as not_supported; the plain list does not.
+  let networks = listPqcNetworks({ status, scheme, includeNotSupported: Boolean(network) });
+  if (network) {
+    const wanted = String(network).trim().toLowerCase();
+    const exact = networks.find(n => n.network.toLowerCase() === wanted);
+    if (exact) return textResponse(exact);
+    networks = networks.filter(n => n.network.toLowerCase().includes(wanted));
+    if (networks.length === 1) return textResponse(networks[0]);
+  }
+  const compact = networks.map(({ evidence: _evidence, since: _since, ...n }) => ({ ...n, schemes: n.schemes.map(x => `${x.scheme} (${x.use}, ${x.stage})`) }));
+  // The assistant cuts tool results at ASSISTANT_TOOL_RESULT_MAX_CHARS, mid-value; whole entries
+  // are dropped here instead, and `truncated` says to narrow by status or scheme.
+  const respond = (kept) => ({ totalMatched: compact.length, count: kept.length, truncated: compact.length > kept.length, networks: kept });
+  return compactResponse(respond(fitWithinBudget(respond, compact, ASSISTANT_TOOL_RESULT_MAX_CHARS)));
 }
 
 async function handleGetChainUpgrades(args) {
@@ -1478,9 +1536,9 @@ async function handleGetProviderStats(args) {
 }
 
 async function handleGetWeb3News(args) {
-  const { chainId, sourceId, weight, limit } = args ?? {};
+  const { chainId, sourceId, weight, topic, limit } = args ?? {};
   try {
-    const result = await getWeb3News({ chainId, sourceId, weight, limit });
+    const result = await getWeb3News({ chainId, sourceId, weight, topic, limit });
     // publishedMs is an internal sort key; drop it from tool output.
     return textResponse({
       ...result,
@@ -1763,6 +1821,7 @@ const toolHandlers = {
   get_status_page_by_symbol: handleGetStatusPageBySymbol,
   get_live_incidents: handleGetLiveIncidents,
   get_forum_news: handleGetForumNews,
+  get_pqc_status: handleGetPqcStatus,
   get_web3_news: handleGetWeb3News,
   get_client_releases: handleGetClientReleases,
   get_latest_release: handleGetLatestRelease,

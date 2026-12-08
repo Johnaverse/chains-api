@@ -6,6 +6,7 @@ import {
 } from '../../config.js';
 import { proxyFetch } from '../../fetchUtil.js';
 import { logger } from '../util/logger.js';
+import { fetchTopicItems, matchesTopic } from './topicNews.js';
 
 /**
  * Forum/governance news feed (chains-forum-news). Aggregates official chain
@@ -74,11 +75,16 @@ export function stopForumNewsWs() {
  * @param {object} [options]
  * @param {number} [options.chainId] only posts tied to this chain
  * @param {string} [options.forum] only posts from this forum id (e.g. "ethereum")
+ * @param {string} [options.topic] only posts about this topic (`pqc`), searched over the feed's whole archive
  * @param {number} [options.limit] max posts returned (default 15, max 50)
  * @returns {Promise<{fetchedAt: string, source: string, count: number, totalMatched: number, news: object[]}>}
  * @throws when neither the WS nor the REST feed has produced any data
  */
-export async function getForumNews({ chainId, forum, limit = DEFAULT_LIMIT } = {}) {
+export async function getForumNews({ chainId, forum, topic, limit = DEFAULT_LIMIT } = {}) {
+  if (topic) {
+    const { items, complete } = await getForumTopicPosts({ topic, chainId, forum });
+    return { ...pageOf(items, limit, complete ? 'archive' : 'partial'), complete };
+  }
   ensureWs();
   // A live WS keeps the store current on its own; only hit REST while the
   // socket is down (or before its replay has landed anything).
@@ -99,6 +105,35 @@ export async function getForumNews({ chainId, forum, limit = DEFAULT_LIMIT } = {
     totalMatched: filtered.length,
     news: sliced
   };
+}
+
+/**
+ * Every post the feed archives about a topic (`pqc`), newest first, at most 500, optionally for one
+ * chain or forum, as `{ items, complete }`. A feed without the topic filter falls back to the
+ * recent posts held here, which is never complete.
+ */
+export async function getForumTopicPosts({ topic, chainId, forum } = {}) {
+  const raw = await fetchTopicItems('forum', { topic, chainId });
+  let items;
+  if (raw) {
+    items = raw.items.map(normalizeItem);
+  } else {
+    ensureWs();
+    if (!wsOpen || store.size === 0) await restSeed();
+    items = [...store.values()].filter((it) => matchesTopic(it, topic));
+    if (chainId != null) items = items.filter((it) => it.chains.some((c) => c.chainId === chainId));
+  }
+  if (forum) {
+    const f = String(forum).toLowerCase();
+    items = items.filter((it) => it.forum.id?.toLowerCase() === f);
+  }
+  return { items: items.sort((a, b) => (b.publishedMs ?? 0) - (a.publishedMs ?? 0)), complete: Boolean(raw?.complete) };
+}
+
+function pageOf(items, limit, source) {
+  const capped = Math.max(1, Math.min(Number(limit) || DEFAULT_LIMIT, MAX_LIMIT));
+  const sliced = items.slice(0, capped);
+  return { fetchedAt: new Date().toISOString(), source, count: sliced.length, totalMatched: items.length, news: sliced };
 }
 
 // ── WebSocket (primary) ──────────────────────────────────────────────────────

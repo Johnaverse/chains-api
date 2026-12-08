@@ -131,3 +131,31 @@ describe('getWeb3News', () => {
     await expect(getWeb3News()).rejects.toThrow(/502/);
   });
 });
+
+describe('getWeb3News topic (archive search)', () => {
+  beforeEach(async () => {
+    _resetWeb3NewsCacheForTests();
+    (await import('../../../src/sources/topicNews.js'))._resetTopicNewsForTests();
+    proxyFetch.mockReset();
+  });
+
+  it('asks the feed archive for the topic, then applies the other filters', async () => {
+    proxyFetch.mockResolvedValue(okResponse([
+      feedItem({ title: 'Quantum-resistant roadmap' }),
+      feedItem({ title: 'Bitcoin quantum defense', source: { id: 'coindesk', name: 'CoinDesk', weight: 'secondary' } })
+    ]));
+    const result = await getWeb3News({ topic: 'pqc', weight: 'primary' });
+    expect(proxyFetch.mock.calls[0][0]).toBe('https://chains-news.test/news?topic=pqc&limit=500');
+    expect(result.news.map(n => n.title)).toEqual(['Quantum-resistant roadmap']);
+    expect(result.complete).toBe(true);
+  });
+
+  it('falls back to recent articles when the feed has no topic filter', async () => {
+    proxyFetch.mockImplementation(async (url) => (url.includes('topic=')
+      ? { ok: false, status: 400, json: async () => ({}) }
+      : okResponse([feedItem({ title: 'Post-quantum wallets' }), feedItem({ title: 'ETF flows' })])));
+    const result = await getWeb3News({ topic: 'pqc', chainId: 1 });
+    expect(result.news.map(n => n.title)).toEqual(['Post-quantum wallets']);
+    expect(result.complete).toBe(false);
+  });
+});

@@ -532,6 +532,7 @@ Get all indexed chains.
 - `tag` (optional): Filter chains by tag (e.g., `Testnet`, `L2`, `Beacon`)
 - `family` (optional): Filter by technology family from the research dataset. Labels are free text (`OP Stack / Zora`, `Matchain / OP Stack`), so this is a case-insensitive substring match: `?family=op stack` finds every OP Stack chain
 - `source` (optional): Filter by whether the chain's node software is open source (`sourceStatus`): `open_source` (a public repository holds the chain's own node source or configuration: its research repository links after the client registry review, or its file in the OP superchain-registry), `open_stack` (it runs public open-source node software such as op-geth, Nitro, Subnet-EVM or Besu but publishes nothing of its own), `closed_source` (its node is proprietary, private or binaries only; a linked repository the client registry review marks `binaries: true` ships only binaries and makes the chain `closed_source` unless real source is linked too) or `unknown` (not reviewed, or the review could not tell). Every chain carries `sourceStatus`; `/chains/:id` adds the `source` block with the `software`, the `basis` for the status, the public `repositories`, its `origin` (`repositories` or `review`) and `checkedAt`
+- `pqc` (optional): Filter by post-quantum cryptography readiness (`pqcStatus`): `supported` (post-quantum signatures usable for user accounts or transactions on mainnet), `partial` (another post-quantum component live on mainnet, such as a verification precompile, validator keys or node key exchange, or anything live only on a testnet), `planned` (official roadmap, improvement proposal or funded core-team work), `discussed` (researcher or community discussion only), `not_supported` (reviewed, no post-quantum work found) or `unknown` (not reviewed, or its website could not be read). Every chain carries `pqcStatus`; `/chains/:id` adds the `pqc` block (see `GET /pqc`)
 
 **Example:** `GET /chains?tag=Testnet`
 
@@ -572,6 +573,25 @@ Get all indexed chains.
 ```
 
 **Note:** Chain info no longer includes `rpc` or `relations` fields. Use `/endpoints/:id` for RPC endpoints and `/relations/:id` for chain relations.
+
+### `GET /pqc`
+Post-quantum cryptography readiness of every researched network, strongest status first. Networks with no EVM chain id (Bitcoin, Solana, Cardano...) are listed too, with empty `chainIds`.
+
+**Query Parameters:**
+- `status` (optional): `supported`, `partial`, `planned`, `discussed` or `not_supported` (networks reviewed and found to have none; left out unless asked for)
+- `scheme` (optional): a scheme name prefix (`ML-DSA`, `Falcon-512`, `SLH-DSA`, `XMSS`) or a family (`lattice`, `hash-based`)
+
+Each network carries `status`, a one-sentence `summary`, `since`, its `evidence` links, and `schemes[]`: `scheme` (standard name: ML-DSA-44/65/87, Falcon-512/1024, SLH-DSA with its parameter set, XMSS, WOTS+, ML-KEM-768...), `family` (`lattice`, `hash-based`, `isogeny`, `code-based`, `unspecified`), `use` (`accounts`, `consensus`, `precompile`, `vault`, `light-client`, `p2p`, `identity`, `proofs`) and `stage` (`mainnet`, `testnet`, `planned`, `discussed`). The response also counts networks `byStatus`.
+
+### `GET /pqc/discussions`
+Which chains discuss post-quantum cryptography: every forum and news post the feeds have archived about it (their `topic=pqc` search over the whole archive), grouped by the chain each is tied to, busiest first. Each chain carries its `pqcStatus`, `total` / `forum` / `news` counts, `latestAt` and its latest `posts`; posts tied to no chain are counted as `unattributed`, and `complete` is false when a feed could not be read.
+
+**Query Parameters:**
+- `since` (optional): only posts published at or after this ISO time
+- `limit` (optional): posts listed per chain (default 5, max 50)
+
+### `GET /pqc/:id`
+One chain's `pqc` block plus `recentPosts`: its forum and news posts about post-quantum cryptography from the whole feed archives, newest first.
 
 ### `GET /chains/:id`
 Get a specific chain by its chain ID. Unlike the list, the single-chain response also carries the chain's `research` block when it has research items or a hardware research entry (including checks that found no profile; see below). `price` is the native-asset quote or `null` when unavailable. The OpenAPI response schema documents the `200` detail and `400` / `404` error bodies; optional source metadata is retained rather than stripped by response serialization.

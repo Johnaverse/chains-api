@@ -5,6 +5,7 @@ import {
 } from '../../config.js';
 import { proxyFetch } from '../../fetchUtil.js';
 import { logger } from '../util/logger.js';
+import { fetchTopicItems, matchesTopic } from './topicNews.js';
 
 /**
  * Ecosystem/editorial news feed (chains-news). Distinct from the other two feeds:
@@ -38,12 +39,14 @@ export function _resetWeb3NewsCacheForTests() {
  * @param {string} [options.sourceId] only posts from this source id (e.g. "coindesk")
  * @param {'primary'|'secondary'} [options.weight] primary = protocol/research publishing,
  *   secondary = news desks whose output includes market coverage
+ * @param {string} [options.topic] only posts about this topic (`pqc`), searched over the feed's whole archive
  * @param {number} [options.limit] max posts returned (default 15, max 50)
  * @returns {Promise<{fetchedAt: string, count: number, totalMatched: number, news: object[]}>}
  * @throws when the feed is unreachable and no cached data exists
  */
-export async function getWeb3News({ chainId, sourceId, weight, limit = DEFAULT_LIMIT } = {}) {
-  const items = await loadNews();
+export async function getWeb3News({ chainId, sourceId, weight, topic, limit = DEFAULT_LIMIT } = {}) {
+  const topical = topic ? await getWeb3TopicPosts({ topic, chainId }) : null;
+  const items = topical?.items ?? await loadNews();
   let filtered = items;
   if (chainId != null) filtered = filtered.filter((it) => it.chains.some((c) => c.chainId === chainId));
   if (sourceId) {
@@ -54,11 +57,24 @@ export async function getWeb3News({ chainId, sourceId, weight, limit = DEFAULT_L
   const capped = Math.max(1, Math.min(Number(limit) || DEFAULT_LIMIT, MAX_LIMIT));
   const sliced = filtered.slice(0, capped);
   return {
-    fetchedAt: new Date(cache.fetchedAt).toISOString(),
+    fetchedAt: new Date(topical ? Date.now() : cache.fetchedAt).toISOString(),
     count: sliced.length,
     totalMatched: filtered.length,
-    news: sliced
+    news: sliced,
+    ...(topical ? { complete: topical.complete } : {})
   };
+}
+
+/**
+ * Every post the feed archives about a topic (`pqc`), newest first, at most 500, optionally for one
+ * chain, as `{ items, complete }`. A feed without the topic filter falls back to the recent
+ * posts, which is never complete.
+ */
+export async function getWeb3TopicPosts({ topic, chainId } = {}) {
+  const raw = await fetchTopicItems('news', { topic, chainId });
+  if (raw) return { items: normalizeItems(raw.items), complete: raw.complete };
+  const items = (await loadNews()).filter((it) => matchesTopic(it, topic));
+  return { items: chainId == null ? items : items.filter((it) => it.chains.some((c) => c.chainId === chainId)), complete: false };
 }
 
 async function loadNews() {
