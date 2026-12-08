@@ -29,12 +29,15 @@ const SAME_ORIGIN_API =
     // while looking like it shows that deployment's.
     || location.pathname.startsWith('/ui');
 const API_BASE = SAME_ORIGIN_API ? '' : 'https://chains-api.johnaverse.cc';
-const STATUS_NEWS_BASE = 'https://chains-status-news.johnaverse.cc';
-const FORUM_NEWS_BASE = 'https://chains-forum-news.johnaverse.cc';
-// chains-news: the third feed (ecosystem news). Kept in lock-step with
-// DASHBOARD_FEED_ORIGINS in src/http/app.js, which allow-lists it for the /ui
-// mirror's CSP.
-const NEWS_BASE = 'https://chains-news.johnaverse.cc';
+// The three live feeds have no public hostnames of their own: the chains-api edge proxies
+// exactly the paths read here (/events or /news, plus /ws) under /feeds/<feed>/, GET only.
+// Always production, as before. Kept in lock-step with DASHBOARD_FEED_ORIGINS in
+// src/http/app.js, which allow-lists this origin (https + wss) for the /ui mirror's CSP.
+const FEED_ORIGIN = 'https://chains-api.johnaverse.cc';
+const STATUS_NEWS_BASE = `${FEED_ORIGIN}/feeds/status-news`;
+const FORUM_NEWS_BASE = `${FEED_ORIGIN}/feeds/forum-news`;
+// chains-news: the third feed (ecosystem news).
+const NEWS_BASE = `${FEED_ORIGIN}/feeds/news`;
 
 const ALL_SOURCES = ['chains', 'chainlist', 'theGraph', 'slip44', 'l2beat'];
 const SOURCE_LABELS = {

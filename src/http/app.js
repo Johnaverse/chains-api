@@ -32,16 +32,12 @@ import {
   WEB3ICONS_SVG_BASE_URL
 } from '../../config.js';
 
-// Browser feed origins the /ui dashboard fetches from — kept in lock-step
-// with STATUS_NEWS_BASE / FORUM_NEWS_BASE / NEWS_BASE in public/app.js.
-// http + ws each.
+// Browser feed origin the /ui dashboard fetches from — kept in lock-step with
+// FEED_ORIGIN in public/app.js. The feeds are served by the chains-api edge under
+// /feeds/<feed>/ (they have no public hostnames), so this is the production API origin,
+// listed explicitly so a /ui served from any other host still reaches it, http + ws.
 const DASHBOARD_FEED_ORIGINS = [
-  'https://chains-status-news.johnaverse.cc', 'wss://chains-status-news.johnaverse.cc',
-  'https://chains-forum-news.johnaverse.cc', 'wss://chains-forum-news.johnaverse.cc',
-  // chains-news (ecosystem news relay). Listed ahead of its public rollout so
-  // the dashboard's News tab works the moment DNS resolves; until then the
-  // fetch simply fails and the view shows its unavailable state.
-  'https://chains-news.johnaverse.cc', 'wss://chains-news.johnaverse.cc'
+  'https://chains-api.johnaverse.cc', 'wss://chains-api.johnaverse.cc'
 ];
 // The origin the dashboard loads network icons from (chain.icon.url), for img-src.
 const ICON_ORIGINS = (() => {

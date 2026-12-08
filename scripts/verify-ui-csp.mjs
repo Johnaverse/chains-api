@@ -60,10 +60,7 @@ const CSP = [
   "style-src 'self'",
   "font-src 'self'",
   "img-src 'self' data: https://cdn.jsdelivr.net",
-  "connect-src 'self' https://chains-api.johnaverse.cc"
-    + ' https://chains-status-news.johnaverse.cc wss://chains-status-news.johnaverse.cc'
-    + ' https://chains-forum-news.johnaverse.cc wss://chains-forum-news.johnaverse.cc'
-    + ' https://chains-news.johnaverse.cc wss://chains-news.johnaverse.cc'
+  "connect-src 'self' https://chains-api.johnaverse.cc wss://chains-api.johnaverse.cc"
 ].join('; ');
 
 const MIME = {
