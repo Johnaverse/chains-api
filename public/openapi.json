@@ -208,10 +208,11 @@
                 "partial",
                 "planned",
                 "discussed",
+                "not_supported",
                 "unknown"
               ],
               "errorMessage": {
-                "enum": "Invalid pqc. Allowed: supported, partial, planned, discussed, unknown"
+                "enum": "Invalid pqc. Allowed: supported, partial, planned, discussed, not_supported, unknown"
               }
             },
             "in": "query",
@@ -431,14 +432,14 @@
                     },
                     "pqcStatus": {
                       "type": "string",
-                      "description": "Post-quantum cryptography readiness: supported, partial, planned, discussed or unknown."
+                      "description": "Post-quantum cryptography readiness: supported, partial, planned, discussed, not_supported or unknown."
                     },
                     "pqc": {
                       "type": "object",
                       "properties": {
                         "status": {
                           "type": "string",
-                          "description": "supported (PQ signatures for accounts on mainnet), partial (another PQ component on mainnet, or testnet only), planned, discussed or unknown."
+                          "description": "supported (PQ signatures for accounts on mainnet), partial (another PQ component on mainnet, or testnet only), planned, discussed, not_supported (reviewed, none found) or unknown."
                         },
                         "network": {
                           "type": [
@@ -2663,7 +2664,7 @@
         "tags": [
           "Chains"
         ],
-        "description": "Post-quantum cryptography readiness of every researched network (EVM chain ids where it has them), with its schemes and evidence.",
+        "description": "Post-quantum cryptography readiness of every researched network with post-quantum work (EVM chain ids where it has them), with its schemes and evidence. `status=not_supported` lists the reviewed networks found to have none.",
         "parameters": [
           {
             "schema": {
@@ -2672,10 +2673,11 @@
                 "supported",
                 "partial",
                 "planned",
-                "discussed"
+                "discussed",
+                "not_supported"
               ],
               "errorMessage": {
-                "enum": "Invalid status. Allowed: supported, partial, planned, discussed"
+                "enum": "Invalid status. Allowed: supported, partial, planned, discussed, not_supported"
               }
             },
             "in": "query",
@@ -2725,7 +2727,7 @@
                         "properties": {
                           "status": {
                             "type": "string",
-                            "description": "supported (PQ signatures for accounts on mainnet), partial (another PQ component on mainnet, or testnet only), planned, discussed or unknown."
+                            "description": "supported (PQ signatures for accounts on mainnet), partial (another PQ component on mainnet, or testnet only), planned, discussed, not_supported (reviewed, none found) or unknown."
                           },
                           "network": {
                             "type": [

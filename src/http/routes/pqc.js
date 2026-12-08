@@ -19,7 +19,7 @@ const network = {
 export async function pqcRoutes(fastify) {
   fastify.get('/pqc', {
     schema: {
-      description: 'Post-quantum cryptography readiness of every researched network (EVM chain ids where it has them), with its schemes and evidence.',
+      description: 'Post-quantum cryptography readiness of every researched network with post-quantum work (EVM chain ids where it has them), with its schemes and evidence. `status=not_supported` lists the reviewed networks found to have none.',
       querystring: {
         type: 'object',
         properties: {

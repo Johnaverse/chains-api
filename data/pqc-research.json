@@ -1,6 +1,6 @@
 {
  "source": "Post-quantum cryptography review: the forum, news and client-release archives plus each network's own docs, improvement proposals and release notes",
- "updatedAt": "2026-12-08T12:00:00Z",
+ "updatedAt": "2026-12-08T03:02:13Z",
  "about": "Per network: post-quantum cryptography readiness. supported: post-quantum signatures usable for user accounts or transactions on mainnet; partial: another post-quantum component live on mainnet (verification precompile, validator keys, light client, node key exchange) or anything live only on a testnet; planned: official roadmap, improvement proposal or funded core-team work; discussed: researcher or community discussion only. schemes[]: scheme (standard name), family, use (what it protects) and stage (mainnet, testnet, planned, discussed). chainIds: the network's own EVM chain ids, empty for networks without one.",
  "networks": [
   {
@@ -34,6 +34,48 @@
      "url": "https://pqabelian.io/",
      "date": null,
      "title": "Abelian homepage"
+    }
+   ]
+  },
+  {
+   "network": "ACE Chain",
+   "chainIds": [
+    122766,
+    122776
+   ],
+   "status": "discussed",
+   "summary": "Portal title says 'Post-Quantum Layer 1 Testnet' but no scheme or mechanism is documented on pages checked.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://acechain.io",
+     "date": null,
+     "title": "ACE Chain Portal"
+    }
+   ]
+  },
+  {
+   "network": "ACI Network",
+   "chainIds": [
+    6567731
+   ],
+   "status": "not_supported",
+   "summary": "Match was social links in page markup (acismart), no PQ work",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://aci-token.net",
+     "date": null,
+     "title": "https://aci-token.net"
     }
    ]
   },
@@ -164,6 +206,108 @@
    ]
   },
   {
+   "network": "All About Health (IEUM)",
+   "chainIds": [
+    21133
+   ],
+   "status": "partial",
+   "summary": "Site banner says IEUM chain upgraded to ML-DSA with ieum1 addresses; network (main/test) and mapping to chain 21133 not confirmed, only homepage claim plus wallet releases link.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://aah.name",
+     "date": null,
+     "title": "AAH / IEUM"
+    }
+   ]
+  },
+  {
+   "network": "AltLayer",
+   "chainIds": [
+    9997,
+    4000003
+   ],
+   "status": "not_supported",
+   "summary": "PQ items are side products (altpq Go library, ETH2030 experimental client), not PQ on AltLayer chains.",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://altlayer.io",
+     "date": null,
+     "title": "AltLayer"
+    }
+   ]
+  },
+  {
+   "network": "AMA",
+   "chainIds": [
+    36968,
+    36969
+   ],
+   "status": "not_supported",
+   "summary": "Kyber here is the KyberSwap partner logo",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://ama.one",
+     "date": null,
+     "title": "Site"
+    }
+   ]
+  },
+  {
+   "network": "AME Chain",
+   "chainIds": [
+    180
+   ],
+   "status": "discussed",
+   "summary": "Marketed as quantum secured via QRNG (randomness); no post-quantum signature scheme named.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "consensus",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://amechain.io",
+     "date": null,
+     "title": "AME Chain"
+    }
+   ]
+  },
+  {
+   "network": "Ancient8",
+   "chainIds": [
+    28122024,
+    888888888
+   ],
+   "status": "not_supported",
+   "summary": "Only match was base64 noise in page markup; no PQ work found.",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://ancient8.gg",
+     "date": null,
+     "title": "Ancient8"
+    }
+   ]
+  },
+  {
    "network": "Aptos",
    "chainIds": [],
    "status": "partial",
@@ -269,6 +413,114 @@
    ]
   },
   {
+   "network": "ArmaChain",
+   "chainIds": [
+    2028
+   ],
+   "status": "partial",
+   "summary": "Incentivized testnet; site states orders are signed with ML-DSA-65 and a built-in PQ wallet; protocol docs do not confirm it and mainnet is not live",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://armadex.io",
+     "date": null,
+     "title": "Site"
+    },
+    {
+     "url": "https://docs.armadex.io/whitepaper/architecture",
+     "date": null,
+     "title": "Architecture (no PQ mention)"
+    }
+   ]
+  },
+  {
+   "network": "ArmChain",
+   "chainIds": [
+    27600,
+    27601
+   ],
+   "status": "discussed",
+   "summary": "The homepage calls it a \"Quantum Safe Layer 1\" (mainnet coming soon) but names no scheme or mechanism.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://armchain.org",
+     "date": null,
+     "title": "ArmChain homepage"
+    }
+   ]
+  },
+  {
+   "network": "Aura Network",
+   "chainIds": [
+    6321,
+    6322
+   ],
+   "status": "not_supported",
+   "summary": "'kyber' is an SVG element id in page markup, not PQ",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://aura.network",
+     "date": null,
+     "title": "https://aura.network"
+    }
+   ]
+  },
+  {
+   "network": "Autheo",
+   "chainIds": [
+    785
+   ],
+   "status": "planned",
+   "summary": "Autheo states PQC (Kyber, Dilithium, Falcon) as a planned/rolling-out primitive at identity and key layer; not shown live",
+   "schemes": [
+    {
+     "scheme": "ML-KEM-768",
+     "family": "lattice",
+     "use": "identity",
+     "stage": "planned"
+    },
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "identity",
+     "stage": "planned"
+    },
+    {
+     "scheme": "Falcon-512",
+     "family": "lattice",
+     "use": "identity",
+     "stage": "planned"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://autheo.com",
+     "date": null,
+     "title": "Site"
+    }
+   ]
+  },
+  {
    "network": "Autonomys",
    "chainIds": [
     870,
@@ -330,6 +582,32 @@
    ]
   },
   {
+   "network": "Avalanche",
+   "chainIds": [
+    78430,
+    78431,
+    78432
+   ],
+   "status": "planned",
+   "summary": "Ava Labs published a PQ roadmap and proof-of-concept signature verification; nothing live on these subnets.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-12",
+   "evidence": [
+    {
+     "url": "https://www.avax.network",
+     "date": null,
+     "title": "Avalanche Publishes Working Proof-of-Concept Post-Quantum Signature Verification"
+    }
+   ]
+  },
+  {
    "network": "Base",
    "chainIds": [
     8453,
@@ -373,6 +651,60 @@
      "url": "https://github.com/ethereum/kohaku/blob/master/packages/pq-account/deployments/deployments.json",
      "date": null,
      "title": "Kohaku pq-account deployments"
+    }
+   ]
+  },
+  {
+   "network": "BB84",
+   "chainIds": [
+    42069000
+   ],
+   "status": "supported",
+   "summary": "Live OP-stack L2 on Ethereum mainnet where user tx authorization uses hash-chain preimage reveal instead of ECDSA (batcher/proposer keys still ECDSA; experimental)",
+   "schemes": [
+    {
+     "scheme": "hash-based",
+     "family": "hash-based",
+     "use": "accounts",
+     "stage": "mainnet"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://bb84.com",
+     "date": null,
+     "title": "BB84 site"
+    },
+    {
+     "url": "https://bb84.com/docs",
+     "date": null,
+     "title": "BB84 docs"
+    }
+   ]
+  },
+  {
+   "network": "Bear Network Chain",
+   "chainIds": [
+    641230,
+    751230
+   ],
+   "status": "discussed",
+   "summary": "Only a meta-tag marketing claim of 'post-quantum cryptography (PQC)'; no scheme or docs found.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://bearnetwork.net",
+     "date": null,
+     "title": "BearNetworkChain"
     }
    ]
   },
@@ -558,6 +890,35 @@
    ]
   },
   {
+   "network": "C4EI",
+   "chainIds": [
+    21004
+   ],
+   "status": "partial",
+   "summary": "Site announces completed upgrade of the IEUM chain to ML-DSA signatures with ieum1 addresses (network not stated; only the homepage announcement was verified). Homepage claim only; network and release not stated.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://c4ei.net",
+     "date": null,
+     "title": "C4EI homepage"
+    },
+    {
+     "url": "https://aah.name/",
+     "date": null,
+     "title": "AAH / IEUM ML-DSA announcement"
+    }
+   ]
+  },
+  {
    "network": "Canton Network",
    "chainIds": [],
    "status": "planned",
@@ -702,6 +1063,42 @@
    ]
   },
   {
+   "network": "CHEESE Blockchain",
+   "chainIds": [
+    20250
+   ],
+   "status": "discussed",
+   "summary": "Homepage claims 'quantum-resistant, post-quantum cryptography' with no scheme or mechanism.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://cheeseblockchain.com",
+     "date": null,
+     "title": "Cheese homepage"
+    }
+   ]
+  },
+  {
+   "network": "CIC Chain",
+   "chainIds": [
+    1252,
+    1353
+   ],
+   "status": "not_supported",
+   "summary": "Snippet is base64 page noise; no PQ work.",
+   "schemes": [],
+   "since": null,
+   "evidence": []
+  },
+  {
    "network": "Cosmos Hub",
    "chainIds": [],
    "status": "partial",
@@ -735,6 +1132,31 @@
    ]
   },
   {
+   "network": "Daily Network",
+   "chainIds": [
+    824,
+    825
+   ],
+   "status": "discussed",
+   "summary": "Site claims an integrated CRYSTALS-Dilithium3 layer and 'quantum-resistant today', but no docs/explorer show it live (quantum-secure counter reads 0).",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://dailycrypto.net",
+     "date": null,
+     "title": "Daily Network"
+    }
+   ]
+  },
+  {
    "network": "Dash",
    "chainIds": [],
    "status": "discussed",
@@ -753,6 +1175,55 @@
      "url": "https://dashpay.github.io/grovedb/quantum-cryptography.html",
      "date": null,
      "title": "GroveDB Book: quantum cryptography"
+    }
+   ]
+  },
+  {
+   "network": "Datachain Rope",
+   "chainIds": [
+    271828,
+    271829
+   ],
+   "status": "discussed",
+   "summary": "Site claims hybrid Ed25519 + CRYSTALS-Dilithium but gives no docs or live evidence.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://datachain.network",
+     "date": null,
+     "title": "Datachain Rope"
+    }
+   ]
+  },
+  {
+   "network": "Dilithium3 Testnet",
+   "chainIds": [
+    30939
+   ],
+   "status": "partial",
+   "summary": "Testnet chain built around Dilithium3/ML-DSA-65 signatures (an IANA provisional registration for chain 30939 says so); site itself gives no detail, and it is testnet only.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    }
+   ],
+   "since": "2026-01",
+   "evidence": [
+    {
+     "url": "https://dilithium3.com",
+     "date": null,
+     "title": "Dilithium3 | Post-Quantum Blockchain Certification"
     }
    ]
   },
@@ -786,6 +1257,86 @@
      "url": "https://dlnews.com/articles/defi/dogecoin-developers-prepare-for-quantum-threat",
      "date": "2026-04-10",
      "title": "Dogecoin developers prepare for quantum threat"
+    }
+   ]
+  },
+  {
+   "network": "EAV7",
+   "chainIds": [
+    72020
+   ],
+   "status": "supported",
+   "summary": "Mainnet explorer lists secp256k1 + ML-DSA-44 as the chain signature scheme; usage details not documented on the page.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-44",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://eavscan.com",
+     "date": null,
+     "title": "EAV7 explorer"
+    }
+   ]
+  },
+  {
+   "network": "EGGY Chain",
+   "chainIds": [
+    9988,
+    9989
+   ],
+   "status": "planned",
+   "summary": "Protocol reserves ML-DSA-44 account key type in code, but it is not yet enabled; to be opened by a governance-approved upgrade.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-44",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://eggychain.com",
+     "date": null,
+     "title": "EGGY Chain whitepaper section 5.10"
+    }
+   ]
+  },
+  {
+   "network": "ENULS",
+   "chainIds": [
+    119,
+    120
+   ],
+   "status": "planned",
+   "summary": "NULS Mars maps ML-DSA, ML-KEM, SHA-3 suite as an experiment; not stated live and not tied to ENULS EVM chains",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "ML-KEM-768",
+     "family": "lattice",
+     "use": "p2p",
+     "stage": "planned"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://nuls.io",
+     "date": null,
+     "title": "Site"
     }
    ]
   },
@@ -879,6 +1430,107 @@
    ]
   },
   {
+   "network": "Etica",
+   "chainIds": [
+    61803
+   ],
+   "status": "not_supported",
+   "summary": "'Quantum' refers to AQGenesis, a research community using quantum computing, not post-quantum cryptography.",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://eticaprotocol.org",
+     "date": null,
+     "title": "Etica"
+    }
+   ]
+  },
+  {
+   "network": "Ferrum Quantum Portal Network",
+   "chainIds": [
+    26100
+   ],
+   "status": "not_supported",
+   "summary": "Name match only ('Quantum Portal'); no PQ work found",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://ferrum.network",
+     "date": null,
+     "title": "Site"
+    }
+   ]
+  },
+  {
+   "network": "Fhenix",
+   "chainIds": [
+    8008135
+   ],
+   "status": "discussed",
+   "summary": "Marketing that the FHE maths is lattice-based and 'quantum-safe'; chain signatures remain classical, no PQ signature/KEM mechanism for the chain.",
+   "schemes": [
+    {
+     "scheme": "lattice",
+     "family": "lattice",
+     "use": "proofs",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://www.fhenix.io",
+     "date": null,
+     "title": "Fhenix"
+    }
+   ]
+  },
+  {
+   "network": "Final Chain",
+   "chainIds": [
+    20678,
+    48359
+   ],
+   "status": "discussed",
+   "summary": "Final DeFi markets a post-quantum identity wallet but names no scheme or mechanism for the chain.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "identity",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://final-de.fi",
+     "date": null,
+     "title": "Final DeFi"
+    }
+   ]
+  },
+  {
+   "network": "Firechain zkEVM",
+   "chainIds": [
+    814,
+    3885
+   ],
+   "status": "not_supported",
+   "summary": "Snippet is page-script noise; no PQ work found.",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://docs.thefirechain.com",
+     "date": null,
+     "title": "Firechain docs"
+    }
+   ]
+  },
+  {
    "network": "Flare",
    "chainIds": [
     14
@@ -899,6 +1551,113 @@
      "url": "https://dev.flare.network/pdf/whitepapers/20220722-HybridPostQuantumDigitalSignatureSchemeForTheEthereumVirtualMachine.pdf",
      "date": "2022-07-22",
      "title": "Hybrid PQ signature scheme for the EVM"
+    }
+   ]
+  },
+  {
+   "network": "FORTYX Network",
+   "chainIds": [
+    913702
+   ],
+   "status": "planned",
+   "summary": "Research testnet; ML-DSA / FN-DSA listed as in development.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "Falcon-512",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://fortyx-dashboard.zerolayer-tools-01.workers.dev",
+     "date": null,
+     "title": "FORTYX dashboard"
+    }
+   ]
+  },
+  {
+   "network": "FractalAI",
+   "chainIds": [
+    62124
+   ],
+   "status": "planned",
+   "summary": "Site claims ML-DSA-65 (also called Dilithium2) signs blocks/transactions on its native Rust L1, but network status is unclear (roadmap shows mainnet beta/stable in 2026) and no verifiable live source was found.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://fractalai.net.co",
+     "date": null,
+     "title": "FractalAI"
+    },
+    {
+     "url": "https://fractalai.net.co/pqc",
+     "date": null,
+     "title": "FractalAI PQC page"
+    }
+   ]
+  },
+  {
+   "network": "GOAT Network",
+   "chainIds": [
+    2345
+   ],
+   "status": "planned",
+   "summary": "ML-DSA is the scheme planned for GOAT validator keys per project blog; research toward a post-quantum Bitcoin bridge; nothing live.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "consensus",
+     "stage": "planned"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://www.goat.network",
+     "date": null,
+     "title": "GOAT Network insights"
+    }
+   ]
+  },
+  {
+   "network": "Goliath",
+   "chainIds": [
+    327
+   ],
+   "status": "discussed",
+   "summary": "Only an Onyx blog headline about a post-quantum future; no scheme or live feature found.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://onyx.org",
+     "date": null,
+     "title": "Onyx"
     }
    ]
   },
@@ -936,6 +1695,53 @@
      "url": "https://hedera.com/blog/post-quantum-cryptography-and-blockchain/",
      "date": "2026-04-10",
      "title": "Hedera: PQC and blockchain"
+    }
+   ]
+  },
+  {
+   "network": "Hemi",
+   "chainIds": [
+    43111,
+    743111
+   ],
+   "status": "not_supported",
+   "summary": "Only a blog/AMA titled 'Post-Quantum Reality Check' that pushes back on quantum narratives; no PQ work for the chain.",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://hemi.xyz/blog/midweek-with-max-minerfi-zk-updates-and-addressing-quantum-fud",
+     "date": null,
+     "title": "Midweek with Max"
+    }
+   ]
+  },
+  {
+   "network": "HIPERCAPITAL FINANCE",
+   "chainIds": [
+    240884
+   ],
+   "status": "discussed",
+   "summary": "Only a 'Post-Quantum L1' footer link to a separate site (pq.hipercapitalfinance.com) citing NIST FIPS 203/204/205 with no scheme or live evidence; not shown to be this chain",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://hipercapitalfinance.com",
+     "date": null,
+     "title": "Site"
+    },
+    {
+     "url": "https://pq.hipercapitalfinance.com",
+     "date": null,
+     "title": "PQ L1 page"
     }
    ]
   },
@@ -1001,6 +1807,116 @@
    ]
   },
   {
+   "network": "Imperium",
+   "chainIds": [
+    9818,
+    9819
+   ],
+   "status": "planned",
+   "summary": "Quantum-safe L1 using Dilithium2 (ML-DSA-44) and Kyber512 via liboqs; public testnet roadmap Q2 2026, PQ accounts live not confirmed.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-44",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "ML-KEM-768",
+     "family": "lattice",
+     "use": "p2p",
+     "stage": "planned"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://imperiumchain.com",
+     "date": null,
+     "title": "Quantum Imperium"
+    }
+   ]
+  },
+  {
+   "network": "Incentium",
+   "chainIds": [
+    428428,
+    20261118
+   ],
+   "status": "planned",
+   "summary": "Runtime 20 includes PQ accounts (ML-DSA-65, Falcon-512) but sending is refused until enabled by on-chain decision; activation not confirmed.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "Falcon-512",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://incentium.org/wallet/quantum/",
+     "date": null,
+     "title": "Quantum-safe wallet"
+    }
+   ]
+  },
+  {
+   "network": "Inco",
+   "chainIds": [
+    21097
+   ],
+   "status": "partial",
+   "summary": "Inco testnet encrypts user inputs with the X-Wing hybrid KEM (ML-KEM based); testnet only, no PQ accounts.",
+   "schemes": [
+    {
+     "scheme": "ML-KEM-768",
+     "family": "lattice",
+     "use": "vault",
+     "stage": "testnet"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://www.inco.org/blog/post-quantum-security",
+     "date": null,
+     "title": "Onchain Privacy Protocols Need To Be Post-Quantum Secure From Launch"
+    }
+   ]
+  },
+  {
+   "network": "Inco",
+   "chainIds": [
+    9090
+   ],
+   "status": "discussed",
+   "summary": "Homepage claims 'post-quantum secure' NIST-approved encryption for a testnet; no scheme named.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "proofs",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://www.inco.org",
+     "date": null,
+     "title": "Inco"
+    }
+   ]
+  },
+  {
    "network": "Injective",
    "chainIds": [
     1776,
@@ -1022,6 +1938,30 @@
      "url": "https://phemex.com/news/article/injective-adopts-niststandardized-lattice-cryptography-for-quantumresistant-infrastructure-105513",
      "date": "2026-12-03",
      "title": "Injective adopts NIST lattice cryptography"
+    }
+   ]
+  },
+  {
+   "network": "INKG Sovereign EVM",
+   "chainIds": [
+    777001
+   ],
+   "status": "discussed",
+   "summary": "Vague 'Quantum-Resistant Encryption' marketing bullet with no scheme",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://inkg.org",
+     "date": null,
+     "title": "Site"
     }
    ]
   },
@@ -1110,6 +2050,37 @@
    ]
   },
   {
+   "network": "JMDT",
+   "chainIds": [
+    7000700,
+    8000800
+   ],
+   "status": "planned",
+   "summary": "Claims hash-based zk-STARK proofs and PQ hybrid transport encryption plus a PQ migration programme; no scheme named or docs verified, account signatures remain classical.",
+   "schemes": [
+    {
+     "scheme": "hash-based",
+     "family": "hash-based",
+     "use": "proofs",
+     "stage": "discussed"
+    },
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "p2p",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://jmdt.io",
+     "date": null,
+     "title": "JMDT"
+    }
+   ]
+  },
+  {
    "network": "Kaspa",
    "chainIds": [],
    "status": "discussed",
@@ -1140,6 +2111,64 @@
      "title": "Kaspa PQ vault report"
     }
    ]
+  },
+  {
+   "network": "Kinto Testnet / Aves Testnet",
+   "chainIds": [
+    42888,
+    333331
+   ],
+   "status": "not_supported",
+   "summary": "ethereum.org snippets are about Ethereum's own PQ roadmap, not these chains",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://ethereum.org",
+     "date": null,
+     "title": "https://ethereum.org"
+    }
+   ]
+  },
+  {
+   "network": "KLYNTAR",
+   "chainIds": [
+    7331
+   ],
+   "status": "planned",
+   "summary": "Site and docs advertise PQ addresses/transactions (Dilithium named as an option, BLISS planned); live mainnet use not verified.",
+   "schemes": [
+    {
+     "scheme": "lattice",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://klyntar.org",
+     "date": null,
+     "title": "KLYNTAR"
+    },
+    {
+     "url": "https://github.com/KLYN74R/MasteringKlyntar/blob/main/beginning/cryptography/post-quantum-cryptography.md",
+     "date": null,
+     "title": "MasteringKlyntar post-quantum cryptography"
+    }
+   ]
+  },
+  {
+   "network": "Lattice",
+   "chainIds": [
+    141421
+   ],
+   "status": "not_supported",
+   "summary": "Name match only; no PQ work found.",
+   "schemes": [],
+   "since": null,
+   "evidence": []
   },
   {
    "network": "LayerZero Zero",
@@ -1214,6 +2243,107 @@
    ]
   },
   {
+   "network": "Lux Network",
+   "chainIds": [
+    96368,
+    96369
+   ],
+   "status": "partial",
+   "summary": "ML-DSA-65 verify precompile and ML-KEM/ML-DSA/SLH-DSA listed in luxfi repos/docs; mainnet activation of the precompile not independently confirmed, user-account use unspecified.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "precompile",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "ML-KEM-768",
+     "family": "lattice",
+     "use": "p2p",
+     "stage": "discussed"
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash-based",
+     "use": "precompile",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://lux.network",
+     "date": null,
+     "title": "Lux Network"
+    },
+    {
+     "url": "https://github.com/luxfi/precompile",
+     "date": null,
+     "title": "luxfi/precompile"
+    }
+   ]
+  },
+  {
+   "network": "Markr Go",
+   "chainIds": [
+    431140
+   ],
+   "status": "not_supported",
+   "summary": "Kyber here is KyberSwap listed on the site.",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://www.markr.io",
+     "date": null,
+     "title": "Markr"
+    }
+   ]
+  },
+  {
+   "network": "MAZZE",
+   "chainIds": [
+    199991
+   ],
+   "status": "partial",
+   "summary": "Shielded Space uses hash-based STARK proofs (Plonky3) described as post-quantum, but only on devnet/testnet and it does not cover native/eSpace account signatures.",
+   "schemes": [
+    {
+     "scheme": "hash-based",
+     "family": "hash-based",
+     "use": "proofs",
+     "stage": "testnet"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://mazze.io",
+     "date": null,
+     "title": "Mazze: DAG Layer 1 with post-quantum private cash"
+    }
+   ]
+  },
+  {
+   "network": "Mind Network",
+   "chainIds": [
+    228,
+    192940
+   ],
+   "status": "not_supported",
+   "summary": "Snippet is about FHE being lattice-based in general, not PQ signatures or PQ work for the chain.",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://mindnetwork.xyz",
+     "date": null,
+     "title": "Mind Network"
+    }
+   ]
+  },
+  {
    "network": "Minima",
    "chainIds": [],
    "status": "supported",
@@ -1271,7 +2401,8 @@
    "network": "Monad",
    "chainIds": [
     143,
-    10143
+    10143,
+    20143
    ],
    "status": "planned",
    "summary": "Draft MIPs propose flexible account authentication that lets existing accounts rotate to ML-DSA keys (AuthConfigManager precompile) and an SLH-DSA-SHA2-128s verification precompile (MIP-24); not implemented.",
@@ -1333,6 +2464,61 @@
      "url": "https://github.com/monero-project/research-lab/issues/159",
      "date": null,
      "title": "MRL #159 PQ signatures"
+    }
+   ]
+  },
+  {
+   "network": "Monolythium",
+   "chainIds": [
+    6940,
+    6941
+   ],
+   "status": "planned",
+   "summary": "Design targets ML-DSA-65 tx/operator/round signatures; development RPC stale, mainnet gated.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "consensus",
+     "stage": "planned"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://monolythium.com",
+     "date": null,
+     "title": "Monolythium"
+    }
+   ]
+  },
+  {
+   "network": "MultiVAC",
+   "chainIds": [
+    62621
+   ],
+   "status": "planned",
+   "summary": "Roadmap says researching/working towards PQ signatures such as CRYSTALS-Dilithium; no live implementation",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-44",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://mtv.ac",
+     "date": null,
+     "title": "Site"
     }
    ]
   },
@@ -1498,6 +2684,55 @@
    ]
   },
   {
+   "network": "NV-CHAIN",
+   "chainIds": [
+    73790
+   ],
+   "status": "discussed",
+   "summary": "Governance records are signed with an unnamed NIST PQ signature scheme in an evidence boundary; not user transactions, no scheme or on-chain proof.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "identity",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://neurovatic.ai",
+     "date": null,
+     "title": "https://neurovatic.ai"
+    }
+   ]
+  },
+  {
+   "network": "One World Chain",
+   "chainIds": [
+    309075,
+    552981
+   ],
+   "status": "discussed",
+   "summary": "Homepage only says 'Quantum Resistance on the way', no scheme or details.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://oneworldchain.org",
+     "date": null,
+     "title": "One World Chain"
+    }
+   ]
+  },
+  {
    "network": "OP Mainnet",
    "chainIds": [
     10,
@@ -1529,6 +2764,108 @@
    ]
   },
   {
+   "network": "Opside",
+   "chainIds": [
+    23118
+   ],
+   "status": "not_supported",
+   "summary": "Snippet is base64 page noise; no PQ work.",
+   "schemes": [],
+   "since": null,
+   "evidence": []
+  },
+  {
+   "network": "Ostia (Rome)",
+   "chainIds": [
+    770101
+   ],
+   "status": "partial",
+   "summary": "On Ostia TestNet, blocks are proven with a hash-based Blake3 STARK (since 2026-12-06) and ML-DSA-44/65 precompiles 0x12/0x13 (since 2026-12-07) support PQ accounts; testnet only, ordinary wallets still classical.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-44",
+     "family": "lattice",
+     "use": "precompile",
+     "stage": "testnet"
+    },
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    },
+    {
+     "scheme": "hash-based",
+     "family": "hash-based",
+     "use": "proofs",
+     "stage": "testnet"
+    }
+   ],
+   "since": "2026-12",
+   "evidence": [
+    {
+     "url": "https://docs.rome.builders/canton-zk-evm/quantum-safety.md",
+     "date": null,
+     "title": "Ostia Quantum safety"
+    }
+   ]
+  },
+  {
+   "network": "Ozone Chain",
+   "chainIds": [
+    401,
+    4000
+   ],
+   "status": "discussed",
+   "summary": "Site claims a 'Quantum Resistant Blockchain' using lattice-based cryptography for the network layer; no algorithm named and no live evidence.",
+   "schemes": [
+    {
+     "scheme": "lattice",
+     "family": "lattice",
+     "use": "p2p",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://ozonechain.io",
+     "date": null,
+     "title": "Ozone Chain"
+    }
+   ]
+  },
+  {
+   "network": "Parallax",
+   "chainIds": [
+    2110
+   ],
+   "status": "planned",
+   "summary": "Post-quantum shielded pool (STARK proofs, ML-KEM-768 note encryption) listed as in development; not live.",
+   "schemes": [
+    {
+     "scheme": "ML-KEM-768",
+     "family": "lattice",
+     "use": "proofs",
+     "stage": "planned"
+    },
+    {
+     "scheme": "hash-based",
+     "family": "hash-based",
+     "use": "proofs",
+     "stage": "planned"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://parallaxprotocol.org",
+     "date": null,
+     "title": "Parallax"
+    }
+   ]
+  },
+  {
    "network": "Parano1d",
    "chainIds": [],
    "status": "supported",
@@ -1549,6 +2886,18 @@
      "title": "Lessons from a live PQ proof-native protocol"
     }
    ]
+  },
+  {
+   "network": "Pocket Chain",
+   "chainIds": [
+    7258,
+    7259
+   ],
+   "status": "not_supported",
+   "summary": "Snippet is base64 page noise; no PQ work.",
+   "schemes": [],
+   "since": null,
+   "evidence": []
   },
   {
    "network": "Polkadot",
@@ -1635,6 +2984,23 @@
    ]
   },
   {
+   "network": "ProbeChain",
+   "chainIds": [
+    8004
+   ],
+   "status": "not_supported",
+   "summary": "Only a listed arXiv paper title mentions post-quantum; no scheme or deployment; mainnet not live",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://probechain.org",
+     "date": null,
+     "title": "Site"
+    }
+   ]
+  },
+  {
    "network": "QANplatform",
    "chainIds": [],
    "status": "partial",
@@ -1658,6 +3024,91 @@
      "url": "https://qrindex.org/projects/qanplatform/",
      "date": null,
      "title": "qrindex: QANplatform"
+    }
+   ]
+  },
+  {
+   "network": "QDay",
+   "chainIds": [
+    44001,
+    44005
+   ],
+   "status": "planned",
+   "summary": "Roadmap: hybrid ECDSA + ML-DSA-65 then native PQ accounts; native PQ testnet 2027 Q2; none live yet.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://qday.io",
+     "date": null,
+     "title": "QDay Network"
+    }
+   ]
+  },
+  {
+   "network": "QMS",
+   "chainIds": [
+    1948,
+    19480
+   ],
+   "status": "discussed",
+   "summary": "Describes itself as a post-quantum-era L1 with 'quantum-resistant by design' consensus (no signatures) and a post-quantum finality layer; no scheme named, only testnet v0.1 live.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "consensus",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://qms.finance",
+     "date": null,
+     "title": "QMS"
+    },
+    {
+     "url": "https://docs.qms.finance",
+     "date": null,
+     "title": "QMS docs"
+    }
+   ]
+  },
+  {
+   "network": "QOM",
+   "chainIds": [
+    33303
+   ],
+   "status": "supported",
+   "summary": "Mainnet validators sign votes with ML-DSA-87 and accounts can opt in to an ML-DSA-87 key (Quantum Vault, since v1.1.0); block proposals/commits, p2p, IBC remain classical.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-87",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "ML-DSA-87",
+     "family": "lattice",
+     "use": "consensus",
+     "stage": "mainnet"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://qomx.io",
+     "date": null,
+     "title": "QOM Post-Quantum EVM"
     }
    ]
   },
@@ -1697,6 +3148,112 @@
    ]
   },
   {
+   "network": "QoreChain",
+   "chainIds": [
+    9800
+   ],
+   "status": "partial",
+   "summary": "QoreChain claims ML-DSA-87 signing (mandatory in QoreX wallet) and ML-KEM-1024; chain 9800 is the testnet, docs lack per-feature detail.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-87",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    },
+    {
+     "scheme": "ML-KEM-1024",
+     "family": "lattice",
+     "use": "p2p",
+     "stage": "testnet"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://www.qorechain.io",
+     "date": null,
+     "title": "https://www.qorechain.io"
+    }
+   ]
+  },
+  {
+   "network": "Quai Network",
+   "chainIds": [
+    9,
+    15000
+   ],
+   "status": "discussed",
+   "summary": "Only 'post-quantum resilience' marketing; no scheme or mechanism found.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://qu.ai",
+     "date": null,
+     "title": "Quai Network"
+    }
+   ]
+  },
+  {
+   "network": "Quantum Chain Mainnet",
+   "chainIds": [
+    81720
+   ],
+   "status": "not_supported",
+   "summary": "Name match only; no PQ work found.",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://quantumnetwork.gg",
+     "date": null,
+     "title": "Quantum Network"
+    }
+   ]
+  },
+  {
+   "network": "Quantum Chain Testnet",
+   "chainIds": [
+    12890
+   ],
+   "status": "not_supported",
+   "summary": "Name match only; no PQ content found.",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://quantumnetwork.gg",
+     "date": null,
+     "title": "Quantum Network"
+    }
+   ]
+  },
+  {
+   "network": "Quantum Network",
+   "chainIds": [
+    44445
+   ],
+   "status": "not_supported",
+   "summary": "Name match only; no PQ work found.",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://avescoin.io/",
+     "date": null,
+     "title": "Quantum Network"
+    }
+   ]
+  },
+  {
    "network": "Quantum Resistant Ledger (QRL)",
    "chainIds": [],
    "status": "supported",
@@ -1721,6 +3278,58 @@
      "url": "https://www.theqrl.org/blog/celebrating-8-years/",
      "date": null,
      "title": "QRL: celebrating 8 years"
+    }
+   ]
+  },
+  {
+   "network": "Quantum Sharded Network Testnet",
+   "chainIds": [
+    99991
+   ],
+   "status": "not_supported",
+   "summary": "Name match only; no site or PQ evidence.",
+   "schemes": [],
+   "since": null,
+   "evidence": []
+  },
+  {
+   "network": "QuantumAI Blockchain",
+   "chainIds": [
+    3303
+   ],
+   "status": "partial",
+   "summary": "Site lists ML-DSA-87 signatures live in production (no audit); use (user txs vs operator/commitment signing) and mainnet/testnet status not stated.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-87",
+     "family": "lattice",
+     "use": "consensus",
+     "stage": "mainnet"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://qbc.network",
+     "date": null,
+     "title": "QBC network"
+    }
+   ]
+  },
+  {
+   "network": "QuantumBit",
+   "chainIds": [
+    90909
+   ],
+   "status": "not_supported",
+   "summary": "Name match only, no PQ work found",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://quantumbit.foo",
+     "date": null,
+     "title": "https://quantumbit.foo"
     }
    ]
   },
@@ -1873,6 +3482,96 @@
    ]
   },
   {
+   "network": "RANNTA X-Chain",
+   "chainIds": [
+    13113
+   ],
+   "status": "discussed",
+   "summary": "Site links ML-DSA-65 verification docs on a separate 'PQ Cloud' service, but nothing shows X-Chain accounts or transactions use it.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "identity",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://rannta.com",
+     "date": null,
+     "title": "RANNTA"
+    }
+   ]
+  },
+  {
+   "network": "Rayls Mainnet",
+   "chainIds": [
+    72957
+   ],
+   "status": "discussed",
+   "summary": "Enygma privacy product is marketed as 'quantum-private' with no scheme or mechanism given.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "proofs",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://rayls.com",
+     "date": null,
+     "title": "Rayls"
+    }
+   ]
+  },
+  {
+   "network": "Reya Network",
+   "chainIds": [
+    1729
+   ],
+   "status": "not_supported",
+   "summary": "Snippet is a generic 'quantum computing milestone' news ticker in the page template.",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://reya.network",
+     "date": null,
+     "title": "Reya Network"
+    }
+   ]
+  },
+  {
+   "network": "Rollux",
+   "chainIds": [
+    570,
+    57000
+   ],
+   "status": "discussed",
+   "summary": "'Quantum Secure' is a marketing bullet inherited from Syscoin/Bitcoin PoW, with no scheme or mechanism.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "consensus",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://rollux.com",
+     "date": null,
+     "title": "Rollux"
+    }
+   ]
+  },
+  {
    "network": "Rootstock",
    "chainIds": [
     30,
@@ -1909,6 +3608,79 @@
    ]
   },
   {
+   "network": "RWA Chain",
+   "chainIds": [
+    7741,
+    77410
+   ],
+   "status": "discussed",
+   "summary": "Only a 'POST-QUANTUM LATTICE' UI label in page text, with no documentation of a scheme or mechanism.",
+   "schemes": [
+    {
+     "scheme": "lattice",
+     "family": "lattice",
+     "use": "proofs",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://rwa-chain.io",
+     "date": null,
+     "title": "RWA Chain"
+    }
+   ]
+  },
+  {
+   "network": "SCDO",
+   "chainIds": [
+    5680
+   ],
+   "status": "partial",
+   "summary": "SCDO Ledger 3.1.64 adds optional hybrid secp256k1 + ML-DSA-44 signatures on Classic Shards 1-4; Shard0 (this chain) not explicitly covered.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-44",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://scdo.com.au",
+     "date": null,
+     "title": "SCDO"
+    }
+   ]
+  },
+  {
+   "network": "SciMatic",
+   "chainIds": [
+    481
+   ],
+   "status": "supported",
+   "summary": "Live (beta) EVM network accepting optional CRYSTALS-Dilithium2 (ML-DSA-44) signed transactions alongside ECDSA.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-44",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://scimatic.net",
+     "date": null,
+     "title": "SciChain: EVM blockchain with post-quantum signatures"
+    }
+   ]
+  },
+  {
    "network": "Sei",
    "chainIds": [
     1329
@@ -1936,6 +3708,60 @@
      "title": "Keeping Sei safe from quantum computers"
     }
    ]
+  },
+  {
+   "network": "Shinerium",
+   "chainIds": [
+    54004,
+    54040
+   ],
+   "status": "partial",
+   "summary": "Site documents ML-DSA-44/FN-DSA-512 account keys and ML-DSA-44 validator keys as running on the test network (release 0.2.6); no mainnet status stated.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-44",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    },
+    {
+     "scheme": "Falcon-512",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    },
+    {
+     "scheme": "ML-DSA-44",
+     "family": "lattice",
+     "use": "consensus",
+     "stage": "testnet"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://shinerium.org",
+     "date": null,
+     "title": "Shinerium"
+    },
+    {
+     "url": "https://shinerium.org/technology/",
+     "date": null,
+     "title": "Shinerium technology - post-quantum"
+    }
+   ]
+  },
+  {
+   "network": "Singularity ZERO",
+   "chainIds": [
+    12051,
+    12052
+   ],
+   "status": "not_supported",
+   "summary": "Snippet is a blog-listing about quantum computing in digital marketing; no PQ work.",
+   "schemes": [],
+   "since": null,
+   "evidence": []
   },
   {
    "network": "SKALE",
@@ -2023,6 +3849,23 @@
    ]
   },
   {
+   "network": "Sonic",
+   "chainIds": [
+    146
+   ],
+   "status": "not_supported",
+   "summary": "Kyber here is KyberSwap in the ecosystem list.",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://soniclabs.com",
+     "date": null,
+     "title": "Sonic"
+    }
+   ]
+  },
+  {
    "network": "Soqucoin",
    "chainIds": [],
    "status": "supported",
@@ -2041,6 +3884,31 @@
      "url": "https://github.com/soqucoin/soqucoin",
      "date": null,
      "title": "soqucoin repo"
+    }
+   ]
+  },
+  {
+   "network": "Splendor",
+   "chainIds": [
+    2691,
+    2692
+   ],
+   "status": "discussed",
+   "summary": "Title claims 'Quantum-Safe' self-custody with no scheme or mechanism found.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "vault",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://splendor.org",
+     "date": null,
+     "title": "https://splendor.org"
     }
    ]
   },
@@ -2200,6 +4068,122 @@
    ]
   },
   {
+   "network": "Supra",
+   "chainIds": [
+    535556,
+    535558,
+    535600
+   ],
+   "status": "planned",
+   "summary": "Quantum-readiness page says consensus (BLS) and account keys are classical today; PQ account types and consensus migration are on the 2027 roadmap.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "consensus",
+     "stage": "planned"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://supra.com/quantum-readiness",
+     "date": null,
+     "title": "Supra quantum readiness"
+    }
+   ]
+  },
+  {
+   "network": "Synergy Network",
+   "chainIds": [
+    469,
+    9969
+   ],
+   "status": "planned",
+   "summary": "GitHub describes an Aegis PQ engine with ML-DSA/ML-KEM (a fork mentions Dilithium-3); no confirmation it is live on mainnet-beta or testnet.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "ML-KEM-768",
+     "family": "lattice",
+     "use": "p2p",
+     "stage": "planned"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://synergy-network.io",
+     "date": null,
+     "title": "Synergy Network"
+    },
+    {
+     "url": "https://github.com/synergy-network-hq",
+     "date": null,
+     "title": "Synergy GitHub"
+    }
+   ]
+  },
+  {
+   "network": "Syscoin",
+   "chainIds": [
+    57
+   ],
+   "status": "discussed",
+   "summary": "Homepage slogan 'Quantum Secure' with no scheme or mechanism.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://www.syscoin.org",
+     "date": null,
+     "title": "https://www.syscoin.org"
+    }
+   ]
+  },
+  {
+   "network": "Syscoin",
+   "chainIds": [
+    5700
+   ],
+   "status": "discussed",
+   "summary": "Only a 'Quantum Secure' slogan tied to Bitcoin PoW; no PQ scheme.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "consensus",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://syscoin.org",
+     "date": null,
+     "title": "Syscoin"
+    }
+   ]
+  },
+  {
    "network": "Taraxa",
    "chainIds": [
     841,
@@ -2226,6 +4210,31 @@
      "url": "https://www.coinlore.com/coin/taraxa/news",
      "date": null,
      "title": "Taraxa Cacti upgrade activated (news feed)"
+    }
+   ]
+  },
+  {
+   "network": "Telos",
+   "chainIds": [
+    40,
+    41
+   ],
+   "status": "partial",
+   "summary": "Telos announced a separate quantum testnet with post-quantum accounts and migration (Oct 2026); not on EVM mainnet. Article itself could not be opened; scheme unknown.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "testnet"
+    }
+   ],
+   "since": "2026-10",
+   "evidence": [
+    {
+     "url": "https://telos.net",
+     "date": null,
+     "title": "Telos now has its own quantum testnet"
     }
    ]
   },
@@ -2376,6 +4385,30 @@
    ]
   },
   {
+   "network": "Two-Trader",
+   "chainIds": [
+    3330
+   ],
+   "status": "discussed",
+   "summary": "Site lists 'PQ-Ready Dilithium' and 'quantum-ready' on testnet but does not state whether Dilithium signatures are implemented.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://www.two-trader.com",
+     "date": null,
+     "title": "Two-Trader"
+    }
+   ]
+  },
+  {
    "network": "Verona (formerly XION)",
    "chainIds": [],
    "status": "supported",
@@ -2400,6 +4433,24 @@
      "url": "https://github.com/burnt-labs/xion/releases/tag/v32.0.0",
      "date": "2026-10-23",
      "title": "xion v32.0.0"
+    }
+   ]
+  },
+  {
+   "network": "World Chain",
+   "chainIds": [
+    480,
+    4801
+   ],
+   "status": "not_supported",
+   "summary": "PQ claim concerns World ID 4.0 app/ZK proving toolkit, not World Chain account or consensus cryptography.",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://world.org",
+     "date": null,
+     "title": "World"
     }
    ]
   },
@@ -2480,6 +4531,31 @@
    ]
   },
   {
+   "network": "XMTP",
+   "chainIds": [
+    24132016,
+    241320161
+   ],
+   "status": "partial",
+   "summary": "XMTP messaging uses hybrid XWing (ML-KEM) key encapsulation for MLS Welcome messages; this is a messaging-layer component, not chain accounts.",
+   "schemes": [
+    {
+     "scheme": "ML-KEM-768",
+     "family": "lattice",
+     "use": "p2p",
+     "stage": "mainnet"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://xmtp.org",
+     "date": null,
+     "title": "XMTP"
+    }
+   ]
+  },
+  {
    "network": "XRP Ledger",
    "chainIds": [],
    "status": "partial",
@@ -2518,6 +4594,23 @@
    ]
   },
   {
+   "network": "XUSD ONE StableChain",
+   "chainIds": [
+    20441
+   ],
+   "status": "not_supported",
+   "summary": "Snippet is base64 noise in page markup; no PQ work found",
+   "schemes": [],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://xusd.co",
+     "date": null,
+     "title": "Site"
+    }
+   ]
+  },
+  {
    "network": "Zcash",
    "chainIds": [],
    "status": "planned",
@@ -2546,6 +4639,62 @@
      "url": "https://www.coindesk.com/tech/2026/12/03/zcash-developers-line-up-quantum-resistant-upgrades-as-nsa-urges-faster-shift",
      "date": "2026-12-03",
      "title": "Zcash lines up quantum-resistant upgrades"
+    }
+   ]
+  },
+  {
+   "network": "Zeroth",
+   "chainIds": [
+    4088,
+    14088
+   ],
+   "status": "planned",
+   "summary": "Whitepaper v3.0 describes PoSAQ consensus with hybrid ML-DSA signature precompiles and ML-KEM validator P2P via a hard fork, but no activation or live evidence found.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "precompile",
+     "stage": "planned"
+    },
+    {
+     "scheme": "ML-KEM-768",
+     "family": "lattice",
+     "use": "p2p",
+     "stage": "planned"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://www.zeroth.foundation",
+     "date": null,
+     "title": "Zeroth Foundation"
+    }
+   ]
+  },
+  {
+   "network": "ZETAPHY",
+   "chainIds": [
+    3659,
+    77390
+   ],
+   "status": "discussed",
+   "summary": "Page title claims a 'post-quantum EVM chain' but names no scheme, shows a Testnet badge and the node was unreachable.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://app.sawasdeecoin.com",
+     "date": null,
+     "title": "ZETAPHY"
     }
    ]
   },
@@ -2579,6 +4728,1715 @@
      "title": "PQ signatures via pluggable cryptography"
     }
    ]
+  },
+  {
+   "network": "Zoo",
+   "chainIds": [
+    200200
+   ],
+   "status": "discussed",
+   "summary": "Zoo Labs publishes open PQ specs/ZIPs (ML-KEM, ML-DSA, SLH-DSA) as research proposals; nothing shows them live on chain 200200.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "identity",
+     "stage": "discussed"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://zoo.network",
+     "date": null,
+     "title": "Zoo Labs Foundation"
+    }
+   ]
   }
- ]
+ ],
+ "screened": {
+  "checkedAt": "2026-12-08T03:02:03.956Z",
+  "basis": "No post-quantum work found: the chain's website names no post-quantum scheme or term, and no forum, news or client-release post ties one to it.",
+  "chainIds": [
+   7,
+   8,
+   11,
+   12,
+   13,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   32,
+   33,
+   34,
+   36,
+   37,
+   39,
+   42,
+   43,
+   45,
+   46,
+   47,
+   55,
+   58,
+   60,
+   63,
+   64,
+   71,
+   74,
+   75,
+   76,
+   78,
+   79,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   88,
+   89,
+   94,
+   95,
+   98,
+   100,
+   102,
+   103,
+   104,
+   105,
+   106,
+   108,
+   109,
+   110,
+   111,
+   112,
+   114,
+   117,
+   122,
+   123,
+   129,
+   130,
+   132,
+   133,
+   139,
+   140,
+   142,
+   144,
+   148,
+   150,
+   151,
+   152,
+   153,
+   154,
+   157,
+   158,
+   159,
+   160,
+   161,
+   165,
+   167,
+   168,
+   169,
+   171,
+   172,
+   173,
+   174,
+   175,
+   176,
+   177,
+   178,
+   179,
+   181,
+   182,
+   183,
+   184,
+   185,
+   186,
+   187,
+   190,
+   191,
+   193,
+   196,
+   199,
+   204,
+   205,
+   206,
+   207,
+   208,
+   210,
+   212,
+   213,
+   215,
+   221,
+   223,
+   224,
+   225,
+   226,
+   227,
+   230,
+   232,
+   233,
+   237,
+   238,
+   239,
+   240,
+   246,
+   247,
+   248,
+   250,
+   252,
+   254,
+   255,
+   259,
+   262,
+   263,
+   266,
+   267,
+   268,
+   269,
+   270,
+   273,
+   287,
+   288,
+   291,
+   293,
+   300,
+   302,
+   303,
+   311,
+   312,
+   313,
+   314,
+   315,
+   320,
+   321,
+   323,
+   324,
+   329,
+   332,
+   333,
+   335,
+   337,
+   338,
+   339,
+   345,
+   360,
+   361,
+   362,
+   363,
+   364,
+   365,
+   369,
+   375,
+   385,
+   388,
+   395,
+   410,
+   416,
+   422,
+   426,
+   428,
+   430,
+   434,
+   444,
+   445,
+   454,
+   455,
+   456,
+   462,
+   463,
+   466,
+   475,
+   488,
+   495,
+   499,
+   500,
+   501,
+   505,
+   510,
+   516,
+   520,
+   529,
+   530,
+   545,
+   550,
+   555,
+   558,
+   567,
+   571,
+   579,
+   587,
+   589,
+   592,
+   595,
+   596,
+   597,
+   601,
+   614,
+   632,
+   634,
+   647,
+   648,
+   680,
+   681,
+   684,
+   686,
+   689,
+   690,
+   698,
+   699,
+   701,
+   713,
+   714,
+   717,
+   718,
+   721,
+   723,
+   731,
+   739,
+   743,
+   747,
+   753,
+   766,
+   770,
+   771,
+   777,
+   787,
+   789,
+   799,
+   810,
+   813,
+   820,
+   831,
+   852,
+   863,
+   869,
+   876,
+   877,
+   890,
+   904,
+   911,
+   917,
+   919,
+   920,
+   938,
+   943,
+   956,
+   963,
+   969,
+   970,
+   971,
+   972,
+   979,
+   980,
+   986,
+   988,
+   989,
+   996,
+   1000,
+   1001,
+   1003,
+   1004,
+   1005,
+   1006,
+   1007,
+   1011,
+   1012,
+   1015,
+   1020,
+   1029,
+   1030,
+   1050,
+   1062,
+   1071,
+   1073,
+   1075,
+   1089,
+   1096,
+   1100,
+   1101,
+   1111,
+   1112,
+   1113,
+   1114,
+   1115,
+   1116,
+   1123,
+   1129,
+   1134,
+   1135,
+   1149,
+   1155,
+   1166,
+   1170,
+   1177,
+   1188,
+   1200,
+   1201,
+   1209,
+   1210,
+   1213,
+   1221,
+   1223,
+   1225,
+   1227,
+   1228,
+   1229,
+   1230,
+   1231,
+   1236,
+   1246,
+   1247,
+   1260,
+   1270,
+   1284,
+   1285,
+   1291,
+   1298,
+   1299,
+   1301,
+   1306,
+   1315,
+   1319,
+   1320,
+   1328,
+   1336,
+   1337,
+   1342,
+   1343,
+   1370,
+   1377,
+   1392,
+   1394,
+   1404,
+   1424,
+   1425,
+   1442,
+   1452,
+   1453,
+   1475,
+   1480,
+   1499,
+   1501,
+   1513,
+   1514,
+   1515,
+   1516,
+   1570,
+   1578,
+   1597,
+   1611,
+   1612,
+   1618,
+   1625,
+   1643,
+   1650,
+   1657,
+   1662,
+   1672,
+   1687,
+   1689,
+   1707,
+   1708,
+   1714,
+   1717,
+   1718,
+   1727,
+   1732,
+   1733,
+   1734,
+   1740,
+   1750,
+   1777,
+   1783,
+   1804,
+   1810,
+   1811,
+   1821,
+   1829,
+   1833,
+   1848,
+   1853,
+   1856,
+   1868,
+   1874,
+   1875,
+   1879,
+   1890,
+   1891,
+   1904,
+   1905,
+   1906,
+   1909,
+   1910,
+   1912,
+   1916,
+   1918,
+   1919,
+   1943,
+   1946,
+   1952,
+   1953,
+   1961,
+   1967,
+   1970,
+   1979,
+   1982,
+   1985,
+   1986,
+   1987,
+   1989,
+   1990,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1999,
+   2001,
+   2002,
+   2008,
+   2009,
+   2013,
+   2014,
+   2016,
+   2017,
+   2020,
+   2021,
+   2022,
+   2024,
+   2027,
+   2035,
+   2040,
+   2043,
+   2047,
+   2048,
+   2064,
+   2071,
+   2077,
+   2099,
+   2109,
+   2112,
+   2121,
+   2136,
+   2137,
+   2152,
+   2153,
+   2154,
+   2162,
+   2184,
+   2192,
+   2199,
+   2201,
+   2213,
+   2221,
+   2222,
+   2237,
+   2241,
+   2255,
+   2288,
+   2306,
+   2310,
+   2311,
+   2325,
+   2331,
+   2340,
+   2355,
+   2358,
+   2366,
+   2368,
+   2370,
+   2383,
+   2390,
+   2391,
+   2400,
+   2410,
+   2420,
+   2424,
+   2425,
+   2440,
+   2442,
+   2477,
+   2484,
+   2488,
+   2512,
+   2517,
+   2523,
+   2525,
+   2559,
+   2569,
+   2582,
+   2583,
+   2605,
+   2606,
+   2611,
+   2612,
+   2613,
+   2648,
+   2649,
+   2662,
+   2679,
+   2700,
+   2710,
+   2730,
+   2731,
+   2741,
+   2748,
+   2777,
+   2786,
+   2810,
+   2818,
+   2828,
+   2911,
+   2966,
+   2967,
+   2999,
+   3003,
+   3011,
+   3030,
+   3033,
+   3045,
+   3068,
+   3084,
+   3100,
+   3111,
+   3210,
+   3230,
+   3269,
+   3270,
+   3282,
+   3300,
+   3301,
+   3332,
+   3333,
+   3335,
+   3336,
+   3337,
+   3338,
+   3339,
+   3343,
+   3344,
+   3366,
+   3369,
+   3377,
+   3400,
+   3424,
+   3434,
+   3456,
+   3500,
+   3501,
+   3502,
+   3535,
+   3601,
+   3602,
+   3636,
+   3637,
+   3639,
+   3645,
+   3666,
+   3693,
+   3776,
+   3797,
+   3799,
+   3888,
+   3889,
+   3912,
+   3969,
+   3989,
+   3999,
+   4002,
+   4048,
+   4061,
+   4062,
+   4096,
+   4099,
+   4102,
+   4111,
+   4112,
+   4114,
+   4139,
+   4153,
+   4162,
+   4181,
+   4200,
+   4201,
+   4202,
+   4203,
+   4207,
+   4217,
+   4221,
+   4289,
+   4290,
+   4321,
+   4326,
+   4337,
+   4352,
+   4370,
+   4400,
+   4442,
+   4444,
+   4460,
+   4488,
+   4544,
+   4547,
+   4613,
+   4646,
+   4661,
+   4663,
+   4683,
+   4747,
+   4759,
+   4888,
+   4913,
+   5000,
+   5001,
+   5002,
+   5003,
+   5031,
+   5039,
+   5040,
+   5050,
+   5069,
+   5080,
+   5090,
+   5100,
+   5101,
+   5103,
+   5112,
+   5115,
+   5124,
+   5151,
+   5197,
+   5232,
+   5234,
+   5291,
+   5315,
+   5330,
+   5333,
+   5371,
+   5373,
+   5424,
+   5433,
+   5452,
+   5464,
+   5511,
+   5545,
+   5550,
+   5551,
+   5559,
+   5611,
+   5656,
+   5667,
+   5675,
+   5678,
+   5775,
+   5777,
+   5845,
+   5851,
+   5858,
+   5869,
+   5887,
+   5888,
+   6000,
+   6001,
+   6060,
+   6102,
+   6118,
+   6119,
+   6122,
+   6278,
+   6292,
+   6320,
+   6343,
+   6423,
+   6552,
+   6661,
+   6666,
+   6688,
+   6699,
+   6789,
+   6880,
+   6900,
+   6911,
+   6913,
+   6934,
+   6999,
+   7000,
+   7001,
+   7007,
+   7099,
+   7100,
+   7118,
+   7181,
+   7200,
+   7208,
+   7233,
+   7234,
+   7244,
+   7300,
+   7336,
+   7337,
+   7341,
+   7368,
+   7373,
+   7447,
+   7518,
+   7531,
+   7560,
+   7575,
+   7576,
+   7599,
+   7667,
+   7676,
+   7685,
+   7777,
+   7789,
+   7791,
+   7847,
+   7860,
+   7862,
+   7863,
+   7865,
+   7869,
+   7878,
+   7897,
+   7924,
+   7991,
+   8008,
+   8029,
+   8054,
+   8080,
+   8081,
+   8082,
+   8083,
+   8088,
+   8099,
+   8108,
+   8118,
+   8131,
+   8132,
+   8133,
+   8134,
+   8135,
+   8136,
+   8150,
+   8191,
+   8192,
+   8194,
+   8217,
+   8227,
+   8272,
+   8282,
+   8283,
+   8285,
+   8329,
+   8333,
+   8386,
+   8387,
+   8408,
+   8428,
+   8472,
+   8654,
+   8655,
+   8668,
+   8721,
+   8726,
+   8727,
+   8738,
+   8800,
+   8811,
+   8822,
+   8844,
+   8846,
+   8848,
+   8866,
+   8869,
+   8880,
+   8881,
+   8882,
+   8883,
+   8888,
+   8889,
+   8911,
+   8912,
+   8921,
+   8922,
+   8989,
+   8995,
+   9000,
+   9001,
+   9002,
+   9003,
+   9005,
+   9008,
+   9009,
+   9029,
+   9030,
+   9069,
+   9070,
+   9100,
+   9134,
+   9280,
+   9302,
+   9369,
+   9372,
+   9393,
+   9496,
+   9511,
+   9559,
+   9696,
+   9700,
+   9728,
+   9745,
+   9746,
+   9747,
+   9768,
+   9779,
+   9788,
+   9789,
+   9790,
+   9792,
+   9888,
+   9898,
+   9899,
+   9922,
+   9977,
+   9980,
+   9990,
+   9996,
+   9999,
+   10000,
+   10001,
+   10010,
+   10011,
+   10066,
+   10081,
+   10085,
+   10088,
+   10096,
+   10101,
+   10200,
+   10201,
+   10218,
+   10321,
+   10324,
+   10395,
+   10507,
+   10508,
+   10777,
+   10791,
+   10888,
+   10904,
+   10920,
+   11011,
+   11100,
+   11111,
+   11119,
+   11124,
+   11235,
+   11343,
+   11437,
+   11501,
+   11503,
+   11504,
+   11521,
+   11811,
+   11812,
+   11891,
+   12216,
+   12323,
+   12324,
+   12325,
+   12553,
+   12588,
+   12589,
+   12781,
+   13000,
+   13308,
+   13337,
+   13370,
+   13371,
+   13473,
+   13505,
+   13579,
+   13766,
+   14000,
+   14235,
+   14324,
+   14601,
+   14853,
+   15003,
+   15257,
+   15259,
+   15551,
+   15557,
+   15885,
+   15888,
+   16116,
+   16166,
+   16182,
+   16350,
+   16463,
+   16602,
+   16661,
+   16688,
+   16868,
+   16869,
+   16888,
+   17069,
+   17071,
+   17117,
+   17171,
+   17180,
+   17217,
+   17777,
+   18000,
+   18122,
+   18181,
+   18233,
+   18686,
+   18880,
+   18881,
+   19478,
+   19600,
+   19991,
+   19998,
+   20010,
+   20011,
+   20047,
+   20226,
+   20260,
+   20261,
+   20310,
+   20770,
+   20771,
+   20993,
+   21000,
+   21210,
+   21211,
+   21223,
+   21224,
+   21816,
+   21912,
+   22028,
+   22776,
+   22888,
+   23232,
+   23294,
+   23295,
+   23451,
+   23452,
+   24101,
+   24116,
+   24484,
+   24734,
+   25363,
+   25821,
+   25839,
+   25888,
+   26217,
+   26218,
+   26262,
+   26482,
+   26483,
+   26600,
+   26800,
+   26888,
+   26988,
+   27483,
+   28516,
+   28518,
+   28540,
+   28882,
+   29032,
+   29112,
+   29223,
+   29225,
+   29536,
+   29548,
+   30088,
+   30103,
+   31223,
+   31224,
+   31337,
+   31415,
+   31611,
+   31612,
+   32026,
+   32382,
+   32427,
+   32520,
+   32659,
+   32770,
+   32990,
+   33000,
+   33001,
+   33002,
+   33003,
+   33004,
+   33103,
+   33111,
+   33139,
+   33210,
+   33333,
+   33385,
+   33431,
+   33469,
+   33710,
+   33979,
+   33999,
+   34443,
+   34504,
+   34952,
+   35147,
+   35441,
+   35443,
+   36888,
+   37111,
+   37332,
+   38833,
+   38836,
+   39656,
+   39815,
+   40204,
+   41001,
+   41234,
+   41923,
+   42001,
+   42069,
+   42072,
+   42220,
+   42261,
+   42262,
+   42420,
+   42421,
+   42431,
+   42793,
+   42801,
+   43000,
+   43001,
+   43002,
+   43003,
+   43004,
+   43419,
+   43522,
+   45056,
+   45510,
+   46630,
+   46688,
+   47470,
+   47763,
+   47805,
+   48795,
+   48898,
+   48900,
+   49049,
+   49088,
+   49321,
+   50000,
+   50002,
+   50005,
+   50006,
+   50312,
+   50341,
+   50342,
+   50366,
+   52014,
+   52225,
+   52226,
+   52401,
+   52402,
+   53147,
+   53302,
+   53456,
+   53457,
+   53935,
+   54170,
+   54211,
+   54321,
+   54635,
+   55004,
+   55007,
+   55244,
+   55377,
+   55378,
+   56026,
+   56288,
+   56671,
+   56672,
+   56789,
+   57073,
+   59141,
+   59144,
+   60600,
+   60603,
+   60808,
+   60850,
+   61166,
+   61406,
+   61564,
+   61800,
+   62049,
+   62050,
+   62092,
+   62298,
+   62606,
+   63157,
+   64327,
+   64460,
+   65450,
+   65535,
+   65536,
+   66666,
+   66988,
+   68414,
+   69420,
+   69923,
+   70007,
+   71111,
+   71393,
+   71401,
+   71402,
+   72344,
+   72992,
+   73114,
+   73115,
+   73285,
+   73571,
+   73799,
+   73927,
+   75338,
+   75512,
+   75513,
+   76672,
+   76851,
+   77001,
+   77077,
+   77677,
+   77770,
+   77777,
+   77778,
+   78110,
+   78600,
+   78651,
+   78753,
+   78756,
+   79879,
+   80008,
+   80096,
+   80451,
+   80808,
+   80931,
+   81041,
+   81224,
+   81341,
+   81342,
+   81343,
+   81351,
+   81352,
+   81353,
+   81361,
+   81362,
+   81363,
+   81457,
+   81630,
+   82614,
+   83144,
+   83278,
+   83592,
+   83868,
+   84841,
+   84886,
+   88001,
+   88008,
+   88088,
+   88118,
+   88288,
+   88688,
+   88788,
+   88811,
+   88817,
+   88819,
+   88882,
+   88888,
+   88899,
+   88991,
+   90001,
+   90354,
+   91120,
+   91342,
+   91715,
+   92001,
+   93000,
+   93001,
+   93002,
+   93003,
+   93004,
+   93747,
+   97453,
+   97476,
+   97477,
+   97531,
+   97741,
+   98866,
+   98867,
+   98875,
+   98964,
+   98985,
+   99999,
+   100000,
+   100001,
+   100002,
+   100003,
+   100004,
+   100005,
+   100006,
+   100007,
+   100008,
+   100009,
+   100010,
+   100011,
+   100501,
+   101010,
+   101088,
+   101089,
+   101101,
+   101102,
+   101122,
+   102030,
+   102031,
+   102032,
+   103090,
+   104566,
+   105105,
+   110000,
+   110001,
+   110002,
+   110003,
+   110004,
+   110005,
+   110006,
+   110007,
+   110008,
+   110011,
+   110110,
+   111188,
+   112358,
+   119139,
+   121212,
+   121213,
+   121214,
+   121525,
+   122605,
+   123456,
+   124832,
+   127001,
+   127823,
+   131071,
+   138565,
+   139420,
+   140586,
+   141319,
+   153871,
+   161201,
+   161803,
+   164632,
+   167000,
+   167013,
+   168169,
+   175177,
+   175188,
+   175190,
+   175200,
+   179170,
+   181228,
+   190277,
+   190415,
+   193939,
+   197197,
+   197198,
+   198989,
+   200025,
+   200101,
+   200202,
+   200810,
+   200901,
+   200934,
+   200955,
+   200989,
+   201018,
+   201022,
+   201030,
+   201804,
+   202020,
+   202105,
+   202209,
+   202401,
+   202601,
+   202611,
+   202624,
+   205205,
+   210049,
+   210209,
+   210425,
+   212013,
+   220315,
+   221978,
+   222222,
+   222888,
+   224400,
+   224422,
+   224433,
+   230315,
+   235711,
+   241120,
+   246529,
+   247253,
+   250611,
+   258432,
+   262144,
+   266256,
+   272247,
+   272520,
+   274630,
+   274663,
+   281121,
+   281123,
+   281182,
+   282828,
+   286623,
+   290290,
+   292003,
+   313313,
+   314159,
+   320261,
+   322202,
+   323432,
+   327126,
+   330844,
+   333666,
+   333777,
+   355110,
+   355113,
+   360890,
+   369369,
+   373737,
+   380929,
+   381185,
+   381931,
+   381932,
+   411994,
+   420018,
+   420042,
+   440017,
+   444777,
+   450815,
+   471100,
+   473861,
+   482120,
+   485590,
+   486487,
+   490092,
+   504441,
+   511111,
+   513100,
+   524287,
+   534351,
+   534352,
+   535618,
+   555555,
+   555777,
+   560000,
+   563321,
+   612044,
+   612055,
+   620156,
+   622277,
+   622463,
+   631571,
+   651940,
+   656476,
+   666666,
+   666888,
+   668668,
+   685685,
+   685689,
+   695569,
+   696969,
+   698369,
+   706883,
+   710823,
+   715131,
+   716777,
+   723107,
+   723487,
+   737373,
+   747474,
+   763373,
+   763375,
+   767366,
+   776877,
+   777772,
+   777777,
+   777888,
+   787111,
+   787878,
+   797290,
+   800001,
+   806582,
+   808080,
+   808813,
+   810180,
+   810181,
+   812242,
+   820522,
+   821207,
+   838838,
+   839320,
+   839999,
+   846000,
+   855456,
+   879151,
+   886699,
+   888882,
+   888888,
+   888991,
+   900000,
+   910000,
+   911867,
+   912559,
+   918273,
+   920000,
+   920001,
+   955305,
+   963369,
+   978658,
+   984122,
+   984123,
+   988207,
+   999999,
+   1000001,
+   1001001,
+   1001996,
+   1100789,
+   1122005,
+   1212101,
+   1212111,
+   1234571,
+   1261120,
+   1313114,
+   1313500,
+   1398243,
+   1398244,
+   1440000,
+   1440002,
+   1449000,
+   1501869,
+   1637450,
+   1658000,
+   1698369,
+   1998991,
+   2000251,
+   2019775,
+   2021398,
+   2022091,
+   2121217,
+   2206132,
+   2222222,
+   2632500,
+   2702128,
+   3132023,
+   3141592,
+   3397901,
+   4278608,
+   4281033,
+   4284265,
+   4444444,
+   5167004,
+   5201420,
+   5261646,
+   5318007,
+   5318008,
+   5511555,
+   5555555,
+   5555558,
+   5734951,
+   6038361,
+   6231991,
+   6281971,
+   6666665,
+   6666666,
+   7080969,
+   7082400,
+   7225878,
+   7668378,
+   7771777,
+   7773777,
+   7777777,
+   7849306,
+   8000008,
+   8601152,
+   8794598,
+   9999999,
+   10058111,
+   10058112,
+   10101010,
+   10111945,
+   10241024,
+   10241025,
+   11111110,
+   11111111,
+   11142220,
+   11155931,
+   11166111,
+   12020498,
+   12082025,
+   12142816,
+   12227332,
+   13068200,
+   13600000,
+   13863860,
+   14288640,
+   17000920,
+   17081945,
+   18896214,
+   18896215,
+   19850818,
+   19880818,
+   20180427,
+   20180430,
+   20221001,
+   20230825,
+   20240324,
+   20241133,
+   20250217,
+   20250407,
+   20250825,
+   20260131,
+   20260532,
+   21000000,
+   21000001,
+   21072026,
+   24772477,
+   28945486,
+   31415926,
+   34949059,
+   35855456,
+   37084624,
+   42424242,
+   44477701,
+   50591822,
+   52164803,
+   61022448,
+   61717561,
+   65000000,
+   66666666,
+   68840142,
+   76857769,
+   77777777,
+   79479957,
+   82696765,
+   89346162,
+   91562037,
+   94204209,
+   99415706,
+   100100101,
+   108160679,
+   111557560,
+   123420111,
+   168587773,
+   188962142,
+   188962150,
+   192837465,
+   245022929,
+   311752642,
+   324705682,
+   356256156,
+   420420418,
+   420420421,
+   486217935,
+   661898459,
+   666666666,
+   737998412,
+   886229927,
+   973164827,
+   974399131,
+   994873017,
+   999999999,
+   1000000003,
+   1122334455,
+   1187947933,
+   1273227453,
+   1313161554,
+   1313161555,
+   1313161556,
+   1313161567,
+   1313161573,
+   1313161911,
+   1380012617,
+   1380996178,
+   1415006552,
+   1417429182,
+   1444673419,
+   1482601649,
+   1523903251,
+   1564830818,
+   1570754601,
+   1666600000,
+   1666600001,
+   1666700000,
+   1666700001,
+   1666900000,
+   1666900001,
+   1702448187,
+   1722641160,
+   1802203764,
+   1903648807,
+   1918988905,
+   1952959480,
+   2021121117,
+   2026092601,
+   2030232745,
+   2046399126,
+   2478899481,
+   2494104990,
+   3416255149,
+   3448148188,
+   4216137055,
+   8691942025,
+   11297108099,
+   11297108109,
+   44474237230,
+   60531373273,
+   88153591557,
+   96737205180,
+   107107114116,
+   111222333444,
+   111551119090,
+   123420000220,
+   123420000558,
+   123420000586,
+   123420000588,
+   197710212030,
+   197710212031,
+   202402181627,
+   383414847825,
+   6022140761023,
+   123354377739506,
+   195049586845898,
+   428962654539583,
+   920637907288165,
+   2713017997578000,
+   2716446429837000,
+   2716446429837001
+  ]
+ }
 }

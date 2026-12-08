@@ -23,7 +23,7 @@ export const pqcScheme = object({
 });
 export const pqcEvidence = object({ url: string, date: nullableString, title: nullableString });
 export const pqcBlock = object({
-  status: { type: 'string', description: 'supported (PQ signatures for accounts on mainnet), partial (another PQ component on mainnet, or testnet only), planned, discussed or unknown.' },
+  status: { type: 'string', description: 'supported (PQ signatures for accounts on mainnet), partial (another PQ component on mainnet, or testnet only), planned, discussed, not_supported (reviewed, none found) or unknown.' },
   network: nullableString,
   summary: nullableString,
   schemes: array(pqcScheme),
@@ -204,7 +204,7 @@ export const chainDetailSchema = {
       origin: nullableString,
       checkedAt: nullableString
     }),
-    pqcStatus: { type: 'string', description: 'Post-quantum cryptography readiness: supported, partial, planned, discussed or unknown.' },
+    pqcStatus: { type: 'string', description: 'Post-quantum cryptography readiness: supported, partial, planned, discussed, not_supported or unknown.' },
     pqc: pqcBlock,
     l2Beat: object({
       slug: string,

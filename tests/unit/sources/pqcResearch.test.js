@@ -29,8 +29,11 @@ const DATA = {
     { network: 'Bitcoin', chainIds: [], status: 'planned', summary: 'BIP-360', schemes: [scheme('hash-based', 'hash-based', 'vault', 'planned')], evidence: [] },
     // A weaker claim on chain 1 never overrides the stronger one.
     { network: 'Ethereum mirror', chainIds: [1], status: 'discussed', schemes: [], evidence: [] },
-    { network: 'Bad', chainIds: [5], status: 'nonsense' }
-  ]
+    { network: 'Bad', chainIds: [5], status: 'nonsense' },
+    { network: 'KyberSwap only', chainIds: [7], status: 'not_supported', summary: 'Kyber here is KyberSwap', schemes: [], evidence: [] }
+  ],
+  // The website screen: 7 is claimed by a network above, 8 is not.
+  screened: { checkedAt: '2026-12-09T00:00:00Z', basis: 'Nothing found', chainIds: [7, 8] }
 };
 
 let dir;
@@ -55,6 +58,11 @@ describe('PQC research', () => {
     expect(getPqcStatus(424242)).toMatchObject({ status: 'unknown', network: null, schemes: [], evidence: [] });
   });
 
+  it('marks reviewed chains with nothing found not_supported, a network entry first', () => {
+    expect(getPqcStatus(7)).toMatchObject({ status: 'not_supported', network: 'KyberSwap only', summary: 'Kyber here is KyberSwap' });
+    expect(getPqcStatus(8)).toMatchObject({ status: 'not_supported', network: null, summary: 'Nothing found', checkedAt: '2026-12-09T00:00:00Z' });
+  });
+
   it('returns copies', () => {
     getPqcStatus(4160).schemes[0].scheme = 'x';
     expect(getPqcStatus(4160).schemes[0].scheme).toBe('Falcon-1024');
@@ -62,10 +70,15 @@ describe('PQC research', () => {
 
   it('lists networks strongest first, with non-EVM ones, filtered by status or scheme', () => {
     expect(listPqcNetworks().map(n => n.network)).toEqual(['Algorand', 'Bitcoin', 'Ethereum', 'Ethereum mirror']);
+    expect(PQC_STATUSES).toContain('not_supported');
     expect(listPqcNetworks({ status: 'planned' }).map(n => n.network)).toEqual(['Bitcoin', 'Ethereum']);
     expect(listPqcNetworks({ scheme: 'falcon' }).map(n => n.network)).toEqual(['Algorand']);
     expect(listPqcNetworks({ scheme: 'hash-based' }).map(n => n.network)).toEqual(['Bitcoin', 'Ethereum']);
-    expect(getPqcResearchInfo()).toEqual({ loaded: true, updatedAt: '2026-12-08T00:00:00Z', networks: 4 });
+    expect(listPqcNetworks({ status: 'not_supported' }).map(n => n.network)).toEqual(['KyberSwap only']);
+    expect(getPqcResearchInfo()).toEqual({
+      loaded: true, updatedAt: '2026-12-08T00:00:00Z', networks: 5,
+      chains: { supported: 1, planned: 2, not_supported: 2 }
+    });
     expect(PQC_STATUSES).toContain('unknown');
   });
 
