@@ -3,7 +3,7 @@
   "info": {
     "title": "Chains API",
     "description": "Aggregated blockchain chain data from five external sources (TheGraph, Chainlist, Chain ID Network, SLIP-0044, L2BEAT): chain metadata, relations, RPC endpoints and health, L2 scaling, and operator status.",
-    "version": "1.7.122"
+    "version": "1.7.123"
   },
   "components": {
     "schemas": {}
@@ -182,6 +182,23 @@
             "in": "query",
             "name": "family",
             "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "open_source",
+                "open_stack",
+                "closed_source",
+                "unknown"
+              ],
+              "errorMessage": {
+                "enum": "Invalid source. Allowed: open_source, open_stack, closed_source, unknown"
+              }
+            },
+            "in": "query",
+            "name": "source",
+            "required": false
           }
         ],
         "responses": {
@@ -350,6 +367,49 @@
                     },
                     "forumUrl": {
                       "type": "string"
+                    },
+                    "sourceStatus": {
+                      "type": "string",
+                      "description": "Whether the node software is open source: open_source, open_stack, closed_source or unknown."
+                    },
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string"
+                        },
+                        "software": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "basis": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "repositories": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "origin": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "checkedAt": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        }
+                      },
+                      "additionalProperties": true
                     },
                     "l2Beat": {
                       "type": "object",
