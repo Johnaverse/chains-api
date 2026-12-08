@@ -842,7 +842,7 @@
   "github:tangle-network/tangle": {"role": "client", "poll": false, "note": "Archived"},
   "github:tao-network/tao2": {"role": "client", "poll": false, "note": "Stale since 2021; fork parent gitter-badger/tao2 dubious"},
   "github:taraxa-project/taraxa-node": {"role": "client", "poll": true},
-  "github:tayfuntaner/nodeinfo": {"role": "unrelated", "poll": false, "exclude": true, "note": "Personal info repo"},
+  "github:tayfuntaner/nodeinfo": {"role": "node-packaging", "poll": false, "note": "TTcoin (330844) mainnet genesis tc_mainnet.json; linked from the official full-node guide (docs.tscscan.com/smart-chain/developer/fullnode.html). No releases"},
   "github:teamegem/egem-node-install": {"role": "node-packaging", "poll": false, "note": "Moved to gitlab, stale 2018"},
   "github:teamegem/go-egem": {"role": "client-fork", "poll": false, "note": "Moved to gitlab, stale 2018"},
   "github:teapartycrypto/chain": {"role": "client", "poll": false, "note": "No releases, stale"},
