@@ -1,6 +1,7 @@
 import { cachedData } from './cache.js';
 import { getNetworkResearch, getSourceStatus, sourceStatusVersion } from '../sources/networkResearch.js';
 import { getL2MetricsBlock } from '../sources/growthepie.js';
+import { getPqcStatus, pqcStatusVersion } from '../sources/pqcResearch.js';
 
 function getChainByIdRaw(chainId) {
   if (!cachedData.indexed) return null;
@@ -44,6 +45,8 @@ function transformChain(chain) {
   if (chain.forumUrl) transformedChain.forumUrl = chain.forumUrl;
   // Whether its node software is open source (getSourceStatus); the full block is on the detail.
   transformedChain.sourceStatus = getSourceStatus(chain.chainId).status;
+  // Post-quantum cryptography readiness (getPqcStatus); the full block is on the detail.
+  transformedChain.pqcStatus = getPqcStatus(chain.chainId).status;
 
   return transformedChain;
 }
@@ -62,6 +65,12 @@ export function filterChainsBySource(chains, source) {
   return chains.filter(chain => chain.sourceStatus === source);
 }
 
+/** Chains whose `pqcStatus` is the one asked for. Shared by /chains. */
+export function filterChainsByPqc(chains, pqc) {
+  if (!pqc) return chains;
+  return chains.filter(chain => chain.pqcStatus === pqc);
+}
+
 export function filterChainsByFamily(chains, family) {
   if (!family) return chains;
   const wanted = String(family).toLowerCase();
@@ -78,7 +87,7 @@ export function getChainDetail(chainId) {
   const research = getNetworkResearch(chain.chainId);
   // growthepie's headline L2 metrics (compact; full detail at /l2-metrics/:chainId).
   const l2Metrics = getL2MetricsBlock(chain.chainId);
-  return { ...chain, source: getSourceStatus(chain.chainId), ...(research ? { research } : {}), ...(l2Metrics ? { l2Metrics } : {}) };
+  return { ...chain, source: getSourceStatus(chain.chainId), pqc: getPqcStatus(chain.chainId), ...(research ? { research } : {}), ...(l2Metrics ? { l2Metrics } : {}) };
 }
 
 // Memoize getAllChains() so /chains, /scaling, /stats, etc. can hit the same
@@ -88,20 +97,22 @@ export function getChainDetail(chainId) {
 // indexL2BeatSource adds fields without bumping lastUpdated).
 // The index object itself is part of the key: two loads inside one millisecond share a
 // lastUpdated, and the second must not be served the first one's chains.
-let allChainsCache = { lastUpdated: null, lastL2BeatFetchedAt: null, indexed: null, sourceVersion: null, value: null };
+let allChainsCache = { lastUpdated: null, lastL2BeatFetchedAt: null, indexed: null, sourceVersion: null, pqcVersion: null, value: null };
 
 function invalidateAllChainsCacheIfStale() {
   const current = {
     lastUpdated: cachedData.lastUpdated,
     lastL2BeatFetchedAt: cachedData.l2beat?.fetchedAt ?? null,
     indexed: cachedData.indexed,
-    sourceVersion: sourceStatusVersion()
+    sourceVersion: sourceStatusVersion(),
+    pqcVersion: pqcStatusVersion()
   };
   if (
     allChainsCache.lastUpdated !== current.lastUpdated ||
     allChainsCache.lastL2BeatFetchedAt !== current.lastL2BeatFetchedAt ||
     allChainsCache.indexed !== current.indexed ||
-    allChainsCache.sourceVersion !== current.sourceVersion
+    allChainsCache.sourceVersion !== current.sourceVersion ||
+    allChainsCache.pqcVersion !== current.pqcVersion
   ) {
     allChainsCache = { ...current, value: null };
   }
@@ -118,7 +129,7 @@ export function getAllChains() {
 
 // Test-only helper.
 export function _resetGetAllChainsCacheForTests() {
-  allChainsCache = { lastUpdated: null, lastL2BeatFetchedAt: null, indexed: null, sourceVersion: null, value: null };
+  allChainsCache = { lastUpdated: null, lastL2BeatFetchedAt: null, indexed: null, sourceVersion: null, pqcVersion: null, value: null };
 }
 
 // Words that describe WHICH network variant the user wants rather than the

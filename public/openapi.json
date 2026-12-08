@@ -3,7 +3,7 @@
   "info": {
     "title": "Chains API",
     "description": "Aggregated blockchain chain data from five external sources (TheGraph, Chainlist, Chain ID Network, SLIP-0044, L2BEAT): chain metadata, relations, RPC endpoints and health, L2 scaling, and operator status.",
-    "version": "1.7.123"
+    "version": "1.7.124"
   },
   "components": {
     "schemas": {}
@@ -198,6 +198,24 @@
             },
             "in": "query",
             "name": "source",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "partial",
+                "planned",
+                "discussed",
+                "unknown"
+              ],
+              "errorMessage": {
+                "enum": "Invalid pqc. Allowed: supported, partial, planned, discussed, unknown"
+              }
+            },
+            "in": "query",
+            "name": "pqc",
             "required": false
           }
         ],
@@ -401,6 +419,93 @@
                             "null",
                             "string"
                           ]
+                        },
+                        "checkedAt": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        }
+                      },
+                      "additionalProperties": true
+                    },
+                    "pqcStatus": {
+                      "type": "string",
+                      "description": "Post-quantum cryptography readiness: supported, partial, planned, discussed or unknown."
+                    },
+                    "pqc": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "description": "supported (PQ signatures for accounts on mainnet), partial (another PQ component on mainnet, or testnet only), planned, discussed or unknown."
+                        },
+                        "network": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "summary": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "schemes": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "scheme": {
+                                "type": "string",
+                                "description": "Standard name: ML-DSA-65, Falcon-512, SLH-DSA-SHA2-128s, XMSS, WOTS+, ML-KEM-768, hash-based, lattice or unspecified."
+                              },
+                              "family": {
+                                "type": "string",
+                                "description": "lattice, hash-based, isogeny, code-based or unspecified."
+                              },
+                              "use": {
+                                "type": "string",
+                                "description": "What it protects: accounts, consensus, precompile, vault, light-client, p2p, identity or proofs."
+                              },
+                              "stage": {
+                                "type": "string",
+                                "description": "mainnet, testnet, planned or discussed."
+                              }
+                            },
+                            "additionalProperties": true
+                          }
+                        },
+                        "since": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "url": {
+                                "type": "string"
+                              },
+                              "date": {
+                                "type": [
+                                  "null",
+                                  "string"
+                                ]
+                              },
+                              "title": {
+                                "type": [
+                                  "null",
+                                  "string"
+                                ]
+                              }
+                            },
+                            "additionalProperties": true
+                          }
                         },
                         "checkedAt": {
                           "type": [
@@ -2549,6 +2654,190 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/pqc": {
+      "get": {
+        "tags": [
+          "Chains"
+        ],
+        "description": "Post-quantum cryptography readiness of every researched network (EVM chain ids where it has them), with its schemes and evidence.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "partial",
+                "planned",
+                "discussed"
+              ],
+              "errorMessage": {
+                "enum": "Invalid status. Allowed: supported, partial, planned, discussed"
+              }
+            },
+            "in": "query",
+            "name": "status",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "in": "query",
+            "name": "scheme",
+            "required": false,
+            "description": "A scheme name prefix (ML-DSA, Falcon-512, SLH-DSA, XMSS…) or a family (lattice, hash-based)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "updatedAt": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "byStatus": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer"
+                      }
+                    },
+                    "networks": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "description": "supported (PQ signatures for accounts on mainnet), partial (another PQ component on mainnet, or testnet only), planned, discussed or unknown."
+                          },
+                          "network": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
+                          },
+                          "summary": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
+                          },
+                          "schemes": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "scheme": {
+                                  "type": "string",
+                                  "description": "Standard name: ML-DSA-65, Falcon-512, SLH-DSA-SHA2-128s, XMSS, WOTS+, ML-KEM-768, hash-based, lattice or unspecified."
+                                },
+                                "family": {
+                                  "type": "string",
+                                  "description": "lattice, hash-based, isogeny, code-based or unspecified."
+                                },
+                                "use": {
+                                  "type": "string",
+                                  "description": "What it protects: accounts, consensus, precompile, vault, light-client, p2p, identity or proofs."
+                                },
+                                "stage": {
+                                  "type": "string",
+                                  "description": "mainnet, testnet, planned or discussed."
+                                }
+                              },
+                              "additionalProperties": true
+                            }
+                          },
+                          "since": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
+                          },
+                          "evidence": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "url": {
+                                  "type": "string"
+                                },
+                                "date": {
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ]
+                                },
+                                "title": {
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": true
+                            }
+                          },
+                          "checkedAt": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
+                          },
+                          "chainIds": {
+                            "type": "array",
+                            "items": {
+                              "type": "integer"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pqc/{id}": {
+      "get": {
+        "tags": [
+          "Chains"
+        ],
+        "description": "One chain's post-quantum cryptography readiness, plus its recent forum and news posts about post-quantum cryptography.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^-?\\d+$",
+              "errorMessage": "Invalid chain ID"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
           }
         }
       }

@@ -68,6 +68,7 @@ import { repositoriesRoutes } from './routes/repositories.js';
 import { clientReleasesRoutes } from './routes/clientReleases.js';
 import { providersRoutes } from './routes/providers.js';
 import { feedbackRoutes } from './routes/feedback.js';
+import { pqcRoutes } from './routes/pqc.js';
 import { adminRoutes } from './routes/admin.js';
 import { metricsRoute } from './routes/metrics.js';
 import { refresherRoute } from './routes/refresher.js';
@@ -131,6 +132,7 @@ const TAG_BY_SEGMENT = {
   repositories: 'Clients',
   'client-releases': 'Clients',
   scaling: 'Scaling',
+  pqc: 'Chains',
   'status-pages': 'Status Pages',
   keywords: 'Keywords',
   validate: 'Validation',
@@ -385,6 +387,7 @@ export async function buildApp(options = {}) {
   await fastify.register(clientReleasesRoutes);
   await fastify.register(providersRoutes);
   await fastify.register(feedbackRoutes);
+  await fastify.register(pqcRoutes);
   await fastify.register(metricsRoute);
   await fastify.register(refresherRoute);
   await fastify.register(summaryRoute);

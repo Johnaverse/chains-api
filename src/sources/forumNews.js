@@ -74,11 +74,12 @@ export function stopForumNewsWs() {
  * @param {object} [options]
  * @param {number} [options.chainId] only posts tied to this chain
  * @param {string} [options.forum] only posts from this forum id (e.g. "ethereum")
+ * @param {(item: object) => boolean} [options.match] only posts this predicate accepts
  * @param {number} [options.limit] max posts returned (default 15, max 50)
  * @returns {Promise<{fetchedAt: string, source: string, count: number, totalMatched: number, news: object[]}>}
  * @throws when neither the WS nor the REST feed has produced any data
  */
-export async function getForumNews({ chainId, forum, limit = DEFAULT_LIMIT } = {}) {
+export async function getForumNews({ chainId, forum, match, limit = DEFAULT_LIMIT } = {}) {
   ensureWs();
   // A live WS keeps the store current on its own; only hit REST while the
   // socket is down (or before its replay has landed anything).
@@ -90,6 +91,7 @@ export async function getForumNews({ chainId, forum, limit = DEFAULT_LIMIT } = {
     const f = String(forum).toLowerCase();
     filtered = filtered.filter((it) => it.forum.id?.toLowerCase() === f);
   }
+  if (typeof match === 'function') filtered = filtered.filter(match);
   const capped = Math.max(1, Math.min(Number(limit) || DEFAULT_LIMIT, MAX_LIMIT));
   const sliced = filtered.slice(0, capped);
   return {

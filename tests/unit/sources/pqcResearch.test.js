@@ -1,0 +1,91 @@
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+vi.mock('../../../src/sources/forumNews.js', () => ({
+  getForumNews: vi.fn(async ({ match }) => ({
+    news: [
+      { title: 'EIP draft: ML-DSA precompile', url: 'https://f/1', publishedAt: '2026-12-01T00:00:00Z', forum: { id: 'ethereum', name: 'Ethereum Magicians' } },
+      { title: 'Gas limit increase', url: 'https://f/2', publishedAt: '2026-12-05T00:00:00Z', forum: { id: 'ethereum' } }
+    ].filter(match)
+  }))
+}));
+vi.mock('../../../src/sources/web3News.js', () => ({
+  getWeb3News: vi.fn(async () => { throw new Error('down'); })
+}));
+
+const {
+  PQC_STATUSES, PQC_TERMS, getPqcStatus, listPqcNetworks, getRecentPqcPosts, getPqcResearchInfo, _setPqcResearchForTests
+} = await import('../../../src/sources/pqcResearch.js');
+const { filterChainsByPqc } = await import('../../../src/store/queries.js');
+
+const scheme = (name, family, use, stage) => ({ scheme: name, family, use, stage });
+const DATA = {
+  updatedAt: '2026-12-08T00:00:00Z',
+  networks: [
+    { network: 'Algorand', chainIds: [4160], status: 'supported', summary: 'Falcon accounts', since: '2026-08', schemes: [scheme('Falcon-1024', 'lattice', 'accounts', 'mainnet')], evidence: [{ url: 'https://a', date: '2026-08-12', title: 'release' }] },
+    { network: 'Ethereum', chainIds: [1, 11155111], status: 'planned', summary: 'EIPs', schemes: [scheme('XMSS', 'hash-based', 'consensus', 'planned'), scheme('ML-DSA', 'lattice', 'precompile', 'planned')], evidence: [] },
+    { network: 'Bitcoin', chainIds: [], status: 'planned', summary: 'BIP-360', schemes: [scheme('hash-based', 'hash-based', 'vault', 'planned')], evidence: [] },
+    // A weaker claim on chain 1 never overrides the stronger one.
+    { network: 'Ethereum mirror', chainIds: [1], status: 'discussed', schemes: [], evidence: [] },
+    { network: 'Bad', chainIds: [5], status: 'nonsense' }
+  ]
+};
+
+let dir;
+beforeAll(() => {
+  dir = mkdtempSync(join(tmpdir(), 'pqc-'));
+  writeFileSync(join(dir, 'pqc.json'), JSON.stringify(DATA));
+  _setPqcResearchForTests(join(dir, 'pqc.json'));
+});
+afterAll(() => {
+  _setPqcResearchForTests();
+  rmSync(dir, { recursive: true, force: true });
+});
+
+describe('PQC research', () => {
+  it('gives a chain its network block, and unknown otherwise', () => {
+    const a = getPqcStatus(4160);
+    expect(a).toMatchObject({ status: 'supported', network: 'Algorand', checkedAt: '2026-12-08T00:00:00Z' });
+    expect(a.schemes[0]).toEqual({ scheme: 'Falcon-1024', family: 'lattice', use: 'accounts', stage: 'mainnet' });
+    expect(getPqcStatus(11155111).network).toBe('Ethereum');
+    expect(getPqcStatus(1).status).toBe('planned');
+    expect(getPqcStatus(5).status).toBe('unknown');
+    expect(getPqcStatus(424242)).toMatchObject({ status: 'unknown', network: null, schemes: [], evidence: [] });
+  });
+
+  it('returns copies', () => {
+    getPqcStatus(4160).schemes[0].scheme = 'x';
+    expect(getPqcStatus(4160).schemes[0].scheme).toBe('Falcon-1024');
+  });
+
+  it('lists networks strongest first, with non-EVM ones, filtered by status or scheme', () => {
+    expect(listPqcNetworks().map(n => n.network)).toEqual(['Algorand', 'Bitcoin', 'Ethereum', 'Ethereum mirror']);
+    expect(listPqcNetworks({ status: 'planned' }).map(n => n.network)).toEqual(['Bitcoin', 'Ethereum']);
+    expect(listPqcNetworks({ scheme: 'falcon' }).map(n => n.network)).toEqual(['Algorand']);
+    expect(listPqcNetworks({ scheme: 'hash-based' }).map(n => n.network)).toEqual(['Bitcoin', 'Ethereum']);
+    expect(getPqcResearchInfo()).toEqual({ loaded: true, updatedAt: '2026-12-08T00:00:00Z', networks: 4 });
+    expect(PQC_STATUSES).toContain('unknown');
+  });
+
+  it('filters chain projections on pqcStatus', () => {
+    const chains = [{ chainId: 1, pqcStatus: 'planned' }, { chainId: 2, pqcStatus: 'unknown' }];
+    expect(filterChainsByPqc(chains, 'planned')).toEqual([chains[0]]);
+    expect(filterChainsByPqc(chains, undefined)).toBe(chains);
+  });
+
+  it('matches post-quantum posts only', () => {
+    for (const t of ['Post-Quantum roadmap', 'quantum-resistant accounts', 'Falcon-512 verifier', 'SLH-DSA precompile', 'BIP-360 P2QRH', 'Kyber KEM']) {
+      expect(PQC_TERMS.test(t), t).toBe(true);
+    }
+    for (const t of ['Gas limit increase', 'Quantum of solace', 'Falcon Finance launch']) {
+      expect(PQC_TERMS.test(t), t).toBe(false);
+    }
+  });
+
+  it('collects recent PQC posts and survives a feed that is down', async () => {
+    const posts = await getRecentPqcPosts(1);
+    expect(posts).toEqual([{ kind: 'forum', from: 'Ethereum Magicians', title: 'EIP draft: ML-DSA precompile', url: 'https://f/1', publishedAt: '2026-12-01T00:00:00Z' }]);
+  });
+});

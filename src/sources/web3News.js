@@ -38,11 +38,12 @@ export function _resetWeb3NewsCacheForTests() {
  * @param {string} [options.sourceId] only posts from this source id (e.g. "coindesk")
  * @param {'primary'|'secondary'} [options.weight] primary = protocol/research publishing,
  *   secondary = news desks whose output includes market coverage
+ * @param {(item: object) => boolean} [options.match] only posts this predicate accepts
  * @param {number} [options.limit] max posts returned (default 15, max 50)
  * @returns {Promise<{fetchedAt: string, count: number, totalMatched: number, news: object[]}>}
  * @throws when the feed is unreachable and no cached data exists
  */
-export async function getWeb3News({ chainId, sourceId, weight, limit = DEFAULT_LIMIT } = {}) {
+export async function getWeb3News({ chainId, sourceId, weight, match, limit = DEFAULT_LIMIT } = {}) {
   const items = await loadNews();
   let filtered = items;
   if (chainId != null) filtered = filtered.filter((it) => it.chains.some((c) => c.chainId === chainId));
@@ -51,6 +52,7 @@ export async function getWeb3News({ chainId, sourceId, weight, limit = DEFAULT_L
     filtered = filtered.filter((it) => it.source.id?.toLowerCase() === id);
   }
   if (weight) filtered = filtered.filter((it) => it.source.weight === weight);
+  if (typeof match === 'function') filtered = filtered.filter(match);
   const capped = Math.max(1, Math.min(Number(limit) || DEFAULT_LIMIT, MAX_LIMIT));
   const sliced = filtered.slice(0, capped);
   return {

@@ -31,6 +31,7 @@ import {
 import { getLiveIncidents } from './src/sources/liveIncidents.js';
 import { getForumNews } from './src/sources/forumNews.js';
 import { getWeb3News } from './src/sources/web3News.js';
+import { PQC_STATUSES, getPqcStatus, getRecentPqcPosts, listPqcNetworks } from './src/sources/pqcResearch.js';
 import { getClientReleases, getFeedClient, getFeedClients, getNetworkClients, ClientFeedNotFoundError } from './src/sources/clientFeed.js';
 import { getChainUpgrades } from './src/services/upgrades.js';
 import { getForks } from './src/services/forks.js';
@@ -437,6 +438,21 @@ export function getToolDefinitions() {
             type: 'number',
             description: 'Max posts to return (default 15, max 50)',
           },
+        },
+      },
+    },
+    {
+      name: 'get_pqc_status',
+      annotations: { readOnlyHint: true },
+      description:
+        'Post-quantum cryptography (PQC) readiness of networks: status supported (PQ signatures usable for user accounts on mainnet), partial (another PQ component live on mainnet such as a verification precompile, validator keys or node key exchange, or anything live only on a testnet), planned (official roadmap or improvement proposal), discussed (community/research discussion only) or unknown (nothing found). Each network lists its schemes (standard names: ML-DSA-65, Falcon-512, SLH-DSA, XMSS, ML-KEM-768, ...), each with its family, what it protects (accounts, consensus, precompile, vault, p2p, ...) and its stage (mainnet / testnet / planned / discussed). With chainId: that chain plus its recent forum and news posts about PQC. With network: a name match, for networks with no EVM chain id (Bitcoin, Solana, Cardano...). Otherwise: every researched network, filterable by status or scheme (compact; evidence only on a single network).',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          chainId: { type: 'number', description: 'One chain by EVM chain ID' },
+          network: { type: 'string', description: 'Network name (e.g. "Bitcoin", "Algorand")' },
+          status: { type: 'string', enum: PQC_STATUSES.filter(s => s !== 'unknown'), description: 'Only networks with this status' },
+          scheme: { type: 'string', description: 'Only networks using this scheme (name prefix such as "ML-DSA" or "Falcon", or a family such as "hash-based")' },
         },
       },
     },
@@ -1457,6 +1473,25 @@ async function handleGetForumNews(args) {
   }
 }
 
+async function handleGetPqcStatus(args) {
+  const { chainId, network, status, scheme } = args ?? {};
+  if (chainId != null) {
+    const chain = getChainById(chainId);
+    if (!chain) return errorResponse('Chain not found', `No chain with ID ${chainId}`);
+    return textResponse({ chainId, name: chain.name, ...getPqcStatus(chainId), recentPosts: await getRecentPqcPosts(chainId, { limit: 10 }) });
+  }
+  let networks = listPqcNetworks({ status, scheme });
+  if (network) {
+    const wanted = String(network).toLowerCase();
+    networks = networks.filter(n => n.network.toLowerCase().includes(wanted));
+    if (networks.length === 1) return textResponse(networks[0]);
+  }
+  return textResponse({
+    count: networks.length,
+    networks: networks.map(({ evidence: _evidence, ...n }) => ({ ...n, schemes: n.schemes.map(x => `${x.scheme} (${x.use}, ${x.stage})`) })),
+  });
+}
+
 async function handleGetChainUpgrades(args) {
   const { chainId, network, limit } = args ?? {};
   try {
@@ -1763,6 +1798,7 @@ const toolHandlers = {
   get_status_page_by_symbol: handleGetStatusPageBySymbol,
   get_live_incidents: handleGetLiveIncidents,
   get_forum_news: handleGetForumNews,
+  get_pqc_status: handleGetPqcStatus,
   get_web3_news: handleGetWeb3News,
   get_client_releases: handleGetClientReleases,
   get_latest_release: handleGetLatestRelease,

@@ -14,6 +14,24 @@ const evidenceProperties = {
   evidence: strings
 };
 
+// Post-quantum cryptography readiness (src/sources/pqcResearch.js); shared with /pqc.
+export const pqcScheme = object({
+  scheme: { type: 'string', description: 'Standard name: ML-DSA-65, Falcon-512, SLH-DSA-SHA2-128s, XMSS, WOTS+, ML-KEM-768, hash-based, lattice or unspecified.' },
+  family: { type: 'string', description: 'lattice, hash-based, isogeny, code-based or unspecified.' },
+  use: { type: 'string', description: 'What it protects: accounts, consensus, precompile, vault, light-client, p2p, identity or proofs.' },
+  stage: { type: 'string', description: 'mainnet, testnet, planned or discussed.' }
+});
+export const pqcEvidence = object({ url: string, date: nullableString, title: nullableString });
+export const pqcBlock = object({
+  status: { type: 'string', description: 'supported (PQ signatures for accounts on mainnet), partial (another PQ component on mainnet, or testnet only), planned, discussed or unknown.' },
+  network: nullableString,
+  summary: nullableString,
+  schemes: array(pqcScheme),
+  since: nullableString,
+  evidence: array(pqcEvidence),
+  checkedAt: nullableString
+});
+
 const requirement = object({
   component: string,
   metric: string,
@@ -186,6 +204,8 @@ export const chainDetailSchema = {
       origin: nullableString,
       checkedAt: nullableString
     }),
+    pqcStatus: { type: 'string', description: 'Post-quantum cryptography readiness: supported, partial, planned, discussed or unknown.' },
+    pqc: pqcBlock,
     l2Beat: object({
       slug: string,
       displayName: string,

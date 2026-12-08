@@ -1,5 +1,6 @@
-import { searchChains, getChainDetail, getAllChains, filterChainsByFamily, filterChainsBySource } from '../../store/queries.js';
+import { searchChains, getChainDetail, getAllChains, filterChainsByFamily, filterChainsBySource, filterChainsByPqc } from '../../store/queries.js';
 import { SOURCE_STATUSES } from '../../sources/networkResearch.js';
+import { PQC_STATUSES } from '../../sources/pqcResearch.js';
 import { getPricesForChains, getPriceForChain } from '../../../priceService.js';
 import { MAX_SEARCH_QUERY_LENGTH, RATE_LIMIT_WINDOW_MS, SEARCH_RATE_LIMIT_MAX } from '../../../config.js';
 import { parseIntParam } from '../util/parseIntParam.js';
@@ -25,19 +26,25 @@ export async function chainsRoutes(fastify) {
             type: 'string',
             enum: SOURCE_STATUSES,
             errorMessage: { enum: `Invalid source. Allowed: ${SOURCE_STATUSES.join(', ')}` }
+          },
+          pqc: {
+            type: 'string',
+            enum: PQC_STATUSES,
+            errorMessage: { enum: `Invalid pqc. Allowed: ${PQC_STATUSES.join(', ')}` }
           }
         },
         additionalProperties: false
       }
     }
   }, async (request) => {
-    const { tag, family, source } = request.query;
+    const { tag, family, source, pqc } = request.query;
     let chains = getAllChains();
     if (tag) {
       chains = chains.filter(chain => chain.tags?.includes(tag));
     }
     chains = filterChainsByFamily(chains, family);
     chains = filterChainsBySource(chains, source);
+    chains = filterChainsByPqc(chains, pqc);
     const chainIds = chains.map(c => c.chainId);
     const priceMap = await getPricesForChains(chainIds);
     const enriched = chains.map(chain => ({

@@ -16,6 +16,7 @@ import {
   loadClientRegistryOverrides, loadClientLineage,
   _setNetworkResearchForTests
 } from '../../../src/sources/networkResearch.js';
+import { getPqcStatus } from '../../../src/sources/pqcResearch.js';
 import { indexData } from '../../../src/store/indexer.js';
 import { cachedData } from '../../../src/store/cache.js';
 import { getChainById, getChainDetail, searchChains, getAllChains, _resetGetAllChainsCacheForTests } from '../../../src/store/queries.js';
@@ -397,7 +398,7 @@ describe('queries — research reaches the API projections', () => {
       hardware: { identityStatus: 'confirmed', profiles: [expect.objectContaining({ role: 'full_node' })] }
     });
     // An unresearched chain's detail is its list entry plus its (unknown) source status.
-    expect(getChainDetail(999)).toEqual({ ...getChainById(999), source: getSourceStatus(999) });
+    expect(getChainDetail(999)).toEqual({ ...getChainById(999), source: getSourceStatus(999), pqc: getPqcStatus(999) });
     expect(getChainDetail(424242)).toBeNull();
   });
 

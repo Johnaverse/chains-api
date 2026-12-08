@@ -1,0 +1,2584 @@
+{
+ "source": "Post-quantum cryptography review: the forum, news and client-release archives plus each network's own docs, improvement proposals and release notes",
+ "updatedAt": "2026-12-08T12:00:00Z",
+ "about": "Per network: post-quantum cryptography readiness. supported: post-quantum signatures usable for user accounts or transactions on mainnet; partial: another post-quantum component live on mainnet (verification precompile, validator keys, light client, node key exchange) or anything live only on a testnet; planned: official roadmap, improvement proposal or funded core-team work; discussed: researcher or community discussion only. schemes[]: scheme (standard name), family, use (what it protects) and stage (mainnet, testnet, planned, discussed). chainIds: the network's own EVM chain ids, empty for networks without one.",
+ "networks": [
+  {
+   "network": "Abelian",
+   "chainIds": [],
+   "status": "supported",
+   "summary": "Abelian's PoW mainnet uses native lattice-based (Module-SIS/LWE) signatures for all accounts since launch; the Blanc fork (2027, TBC) is planned to add Falcon or SLH-DSA options.",
+   "schemes": [
+    {
+     "scheme": "lattice",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash-based",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": "2022",
+   "evidence": [
+    {
+     "url": "https://pqabelian.io/",
+     "date": null,
+     "title": "Abelian homepage"
+    }
+   ]
+  },
+  {
+   "network": "Aere Network",
+   "chainIds": [
+    2800
+   ],
+   "status": "supported",
+   "summary": "Aere's EVM L1 migrated in block-height upgrades to ML-DSA-authorized native transactions (block 19,900,000), PQ validator keys and Falcon-512 block header seals (block 25,080,000).",
+   "schemes": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "Falcon-512",
+     "family": "lattice",
+     "use": "consensus",
+     "stage": "mainnet"
+    }
+   ],
+   "since": "2026-11",
+   "evidence": [
+    {
+     "url": "https://securitybrief.com.au/story/aere-replaces-blockchain-signatures-with-quantum-safe-seals",
+     "date": null,
+     "title": "Aere replaces signatures with quantum-safe seals"
+    }
+   ]
+  },
+  {
+   "network": "Akash Network",
+   "chainIds": [],
+   "status": "planned",
+   "summary": "Draft AEP-97 (merged Dec 2026) plans ML-DSA-65 account keys with in-place rotation and hybrid ML-KEM on tenant channels on akashnet-2 by 31 Mar 2027; validator keys follow later.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "consensus",
+     "stage": "planned"
+    },
+    {
+     "scheme": "ML-KEM",
+     "family": "lattice",
+     "use": "p2p",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-12-03",
+   "evidence": [
+    {
+     "url": "https://github.com/akash-network/AEP/blob/main/spec/aep-97/README.md",
+     "date": null,
+     "title": "AEP-97 Quantum Proofing Akash"
+    },
+    {
+     "url": "https://github.com/akash-network/AEP/pull/148",
+     "date": "2026-12-03",
+     "title": "AEP-97 PR"
+    }
+   ]
+  },
+  {
+   "network": "Algorand",
+   "chainIds": [
+    4160
+   ],
+   "status": "supported",
+   "summary": "Algorand mainnet supports Falcon-1024 PQ accounts (LogicSig since Nov 2025, native accounts via the go-algorand 5.0.0 consensus upgrade), Falcon-signed State Proofs since 2022 and a falcon_verify opcode; Falcon-512 and hybrid accounts are in go-algorand 5.1.x (BetaNet), consensus votes stay Ed25519.",
+   "schemes": [
+    {
+     "scheme": "Falcon-1024",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "Falcon-1024",
+     "family": "lattice",
+     "use": "light-client",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "Falcon-1024",
+     "family": "lattice",
+     "use": "precompile",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "Falcon-512",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    }
+   ],
+   "since": "2025-11",
+   "evidence": [
+    {
+     "url": "https://algorand.co/blog/algorand-post-quantum-ledger",
+     "date": null,
+     "title": "Algorand post-quantum ledger"
+    },
+    {
+     "url": "https://github.com/algorand/go-algorand/releases/tag/v5.0.0-stable",
+     "date": "2026-08-12",
+     "title": "Algorand 5.0.0"
+    },
+    {
+     "url": "https://forum.algorand.co/t/mainnet-and-testnet-update-go-algorand-5-0-0/15409",
+     "date": "2026-08-12",
+     "title": "MainNet and TestNet Update: Go-Algorand 5.0.0"
+    },
+    {
+     "url": "https://github.com/algorand/go-algorand/releases/tag/v5.1.0-beta",
+     "date": "2026-11-06",
+     "title": "Algorand BetaNet 5.1.0"
+    }
+   ]
+  },
+  {
+   "network": "Aptos",
+   "chainIds": [],
+   "status": "partial",
+   "summary": "Accepted AIP-137 adds opt-in SLH-DSA-SHA2-128s account signatures (addresses unchanged); live on devnet only as of late Oct 2026, not yet on testnet or mainnet.",
+   "schemes": [
+    {
+     "scheme": "SLH-DSA-SHA2-128s",
+     "family": "hash-based",
+     "use": "accounts",
+     "stage": "testnet"
+    }
+   ],
+   "since": "2026-10",
+   "evidence": [
+    {
+     "url": "https://gregnazario.github.io/AIPs/aips/137/",
+     "date": null,
+     "title": "AIP-137"
+    },
+    {
+     "url": "https://cryptobriefing.com/aptos-aip-137-post-quantum-signatures/",
+     "date": null,
+     "title": "Aptos AIP-137 post-quantum signatures"
+    }
+   ]
+  },
+  {
+   "network": "Arbitrum One",
+   "chainIds": [
+    42161,
+    421614
+   ],
+   "status": "partial",
+   "summary": "Testnet only: the Ethereum Foundation Kohaku pq-account package has hybrid ECDSA+ML-DSA/Falcon ERC-4337 account factories and verifiers deployed on Arbitrum Sepolia; nothing on Arbitrum One mainnet and no Offchain Labs PQ plan.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    },
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    }
+   ],
+   "since": "2026-05-24",
+   "evidence": [
+    {
+     "url": "https://github.com/ethereum/kohaku/blob/master/packages/pq-account/deployments/deployments.json",
+     "date": null,
+     "title": "Kohaku pq-account deployments"
+    },
+    {
+     "url": "https://github.com/ZKNoxHQ/ETHDILITHIUM",
+     "date": null,
+     "title": "ZKNox ETHDILITHIUM"
+    }
+   ]
+  },
+  {
+   "network": "Arc (Circle)",
+   "chainIds": [
+    5042,
+    5042002
+   ],
+   "status": "partial",
+   "summary": "Arc mainnet has a PQ signature-verify precompile for SLH-DSA-SHA2-128s (app-layer authorization); native PQ transaction signing and PQ validator signatures are roadmap items.",
+   "schemes": [
+    {
+     "scheme": "SLH-DSA-SHA2-128s",
+     "family": "hash-based",
+     "use": "precompile",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "consensus",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026",
+   "evidence": [
+    {
+     "url": "https://docs.arc.io/arc/concepts/post-quantum-security",
+     "date": null,
+     "title": "Arc post-quantum security"
+    },
+    {
+     "url": "https://www.circle.com/blog/the-quantum-gap-is-closing",
+     "date": null,
+     "title": "The quantum gap is closing"
+    }
+   ]
+  },
+  {
+   "network": "Autonomys",
+   "chainIds": [
+    870,
+    8700,
+    490000
+   ],
+   "status": "planned",
+   "summary": "The official Autonomys engineering roadmap includes a research phase on post-quantum and information-theoretic signatures; no scheme chosen.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": "2025-11-27",
+   "evidence": [
+    {
+     "url": "https://forum.autonomys.xyz/t/autonomys-engineering-roadmap-designing-for-the-long-term/5001",
+     "date": "2025-11-27",
+     "title": "Autonomys Engineering Roadmap"
+    }
+   ]
+  },
+  {
+   "network": "Avalanche",
+   "chainIds": [
+    43114,
+    43113
+   ],
+   "status": "planned",
+   "summary": "Avalanche's Post-Quantum Working Group plans PQ authentication for smart-contract wallets on its EVM chains and PQ transaction signing on the P-Chain and X-Chain, scheme and dates not given; the earlier community ACP idea AIP-QR-001 was closed unmerged.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-12-03",
+   "evidence": [
+    {
+     "url": "https://theblock.co/news/ecosystems/2026-12-03-solana-ethereum-major-blockchains-advance-post-quantum-roadmaps-fresh-cryptography-scares-449707",
+     "date": "2026-12-03",
+     "title": "Major blockchains advance PQ roadmaps"
+    },
+    {
+     "url": "https://forum.avax.network/t/acp-idea-staged-transition-to-quantum-resistant-cryptography-aip-qr-001/7055",
+     "date": "2026-02-21",
+     "title": "ACP idea AIP-QR-001"
+    },
+    {
+     "url": "https://github.com/avalanche-foundation/ACPs/pull/278",
+     "date": null,
+     "title": "ACPs PR #278"
+    }
+   ]
+  },
+  {
+   "network": "Base",
+   "chainIds": [
+    8453,
+    84532
+   ],
+   "status": "partial",
+   "summary": "Testnet only: Ethereum Foundation Kohaku hybrid ECDSA+ML-DSA/Falcon ERC-4337 accounts are deployed on Base Sepolia; Base plans PQ signatures and account migration (via EIP-8430 Base Transactions) for Q1 2027 and a full-stack PQ upgrade by mid-2027.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    },
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    },
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "consensus",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-11-23",
+   "evidence": [
+    {
+     "url": "https://phemex.com/news/article/base-targets-q1-2027-for-postquantum-signature-support-full-upgrade-by-mid2027-105723",
+     "date": "2026-12-05",
+     "title": "Base targets Q1 2027 for PQ signatures"
+    },
+    {
+     "url": "https://cointelegraph.com/interview/base-quantum-security-2027-priority-regulators-warn-risks",
+     "date": "2026-11-23",
+     "title": "Base: quantum security a 2027 priority"
+    },
+    {
+     "url": "https://github.com/ethereum/kohaku/blob/master/packages/pq-account/deployments/deployments.json",
+     "date": null,
+     "title": "Kohaku pq-account deployments"
+    }
+   ]
+  },
+  {
+   "network": "Bitcoin",
+   "chainIds": [],
+   "status": "planned",
+   "summary": "BIP-360 (P2MR, Draft) removes the quantum-exposed Taproot key path and Bitcoin Core developers committed to PQ signature proposals by end of Jan 2027 (hash-based SHRINCS is the frontrunner); Espresso's hash-based lock spent on mainnet is a third-party experiment without consensus change.",
+   "schemes": [
+    {
+     "scheme": "hash-based",
+     "family": "hash-based",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash-based",
+     "use": "accounts",
+     "stage": "discussed"
+    },
+    {
+     "scheme": "hash-based",
+     "family": "hash-based",
+     "use": "vault",
+     "stage": "discussed"
+    }
+   ],
+   "since": "2024-12-18",
+   "evidence": [
+    {
+     "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+     "date": null,
+     "title": "BIP-360 Pay-to-Merkle-Root"
+    },
+    {
+     "url": "https://www.coindesk.com/markets/2026/12/03/bitcoin-core-developers-promise-quantum-fix-proposals-by-end-january-2027",
+     "date": "2026-12-03",
+     "title": "Core devs promise quantum proposals by end Jan 2027"
+    },
+    {
+     "url": "https://decrypt.co/383666/meet-shrincs-bitcoin-emerging-frontrunner-post-quantum-signature",
+     "date": "2026-11-19",
+     "title": "Meet SHRINCS"
+    },
+    {
+     "url": "https://www.theblock.co/news/ecosystems/2026-12-04-espresso-reveals-quantum-safe-bitcoin-method-behind-unusual-mainnet-transaction-450625",
+     "date": "2026-12-04",
+     "title": "Espresso quantum-safe mainnet transaction"
+    }
+   ]
+  },
+  {
+   "network": "Bitcoin Cash",
+   "chainIds": [],
+   "status": "planned",
+   "summary": "Draft CHIP-2026-06 adds a scheme registry to the check-signature opcodes, starting with hybrid secp256k1+SLH-DSA-SHA2-128s keys (BCHN prototype); proposed lock-in 2027-11-15, activation 2028-05-15.",
+   "schemes": [
+    {
+     "scheme": "SLH-DSA-SHA2-128s",
+     "family": "hash-based",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-06-09",
+   "evidence": [
+    {
+     "url": "https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs",
+     "date": null,
+     "title": "CHIP-2026-06"
+    },
+    {
+     "url": "https://bitcoincashresearch.org/t/chip-2026-06-post-quantum-and-hybrid-signatures/1864",
+     "date": null,
+     "title": "CHIP-2026-06 discussion"
+    }
+   ]
+  },
+  {
+   "network": "Bitcoin Quantum (BTQ)",
+   "chainIds": [],
+   "status": "partial",
+   "summary": "BTQ Technologies' Bitcoin fork with ML-DSA instead of ECDSA runs as a permissionless testnet since 12 Jan 2026; no confirmed mainnet.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    }
+   ],
+   "since": "2026-01-12",
+   "evidence": [
+    {
+     "url": "https://thequantuminsider.com/2026/01/12/btq-technologies-launches-bitcoin-quantum-testnet/",
+     "date": "2026-01-12",
+     "title": "BTQ launches Bitcoin Quantum testnet"
+    }
+   ]
+  },
+  {
+   "network": "Bittensor",
+   "chainIds": [
+    964,
+    945
+   ],
+   "status": "supported",
+   "summary": "Subtensor runtime 487/488 added opt-in PQ wallet types (ML-DSA-65, Falcon-512, Falcon-1024) for coldkeys and hotkeys with optional key rotation, live on finney mainnet; validator authoring stays Sr25519.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "Falcon-512",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "Falcon-1024",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    }
+   ],
+   "since": "2026-11",
+   "evidence": [
+    {
+     "url": "https://github.com/RaoFoundation/subtensor/releases/tag/v488",
+     "date": "2026-11-05",
+     "title": "Runtime 488"
+    },
+    {
+     "url": "https://github.com/RaoFoundation/subtensor/pull/3220",
+     "date": null,
+     "title": "Subtensor PQ wallets PR"
+    },
+    {
+     "url": "https://cryptobriefing.com/bittensor-quantum-resistant-wallet-signatures/",
+     "date": null,
+     "title": "Bittensor quantum-resistant wallets"
+    }
+   ]
+  },
+  {
+   "network": "BNB Smart Chain",
+   "chainIds": [
+    56,
+    97
+   ],
+   "status": "planned",
+   "summary": "BNB Chain team proof of concept (bsc PR #3660): tx type 0x05 with ML-DSA-44, a PQ key-registry precompile and pqSTARK replacing BLS vote aggregation; benchmarked, not deployed.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-44",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "hash-based",
+     "family": "hash-based",
+     "use": "consensus",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-05-14",
+   "evidence": [
+    {
+     "url": "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report",
+     "date": "2026-05-14",
+     "title": "BSC PQC migration report"
+    },
+    {
+     "url": "https://forum.bnbchain.org/t/qbc-quantum-resistance-for-bnb-chain-vaults-and-ai-agents-a-research-proposal/5798",
+     "date": "2026-12-04",
+     "title": "QBC research proposal"
+    }
+   ]
+  },
+  {
+   "network": "Canton Network",
+   "chainIds": [],
+   "status": "planned",
+   "summary": "Digital Asset made ML-DSA signing available in Canton behind an experimental flag and plans PQC for signing and encryption over 6-12 months, then wallet/MPC/exchange support and party key migration.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-08-26",
+   "evidence": [
+    {
+     "url": "https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877/3",
+     "date": "2026-08-26",
+     "title": "DA position on PQC"
+    }
+   ]
+  },
+  {
+   "network": "Cardano",
+   "chainIds": [],
+   "status": "planned",
+   "summary": "Draft CIPs in the official repo propose ML-DSA/SLH-DSA Plutus verification builtins, an ML-DSA-44 KES leaf for PQ consensus and PQ credential migration; Hoskinson published a 'verify old, sign new' migration plan in Dec 2026.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "precompile",
+     "stage": "planned"
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash-based",
+     "use": "precompile",
+     "stage": "planned"
+    },
+    {
+     "scheme": "ML-DSA-44",
+     "family": "lattice",
+     "use": "consensus",
+     "stage": "planned"
+    },
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-05-12",
+   "evidence": [
+    {
+     "url": "https://github.com/cardano-foundation/CIPs/pull/1300",
+     "date": null,
+     "title": "CIP PR #1300 PQ Plutus builtins"
+    },
+    {
+     "url": "https://github.com/cardano-foundation/CIPs/pull/1341",
+     "date": null,
+     "title": "CIP PR #1341 ML-DSA-44 KES"
+    },
+    {
+     "url": "https://crypto.news/cardano-post-quantum-migration-roadmap/",
+     "date": "2026-12-03",
+     "title": "Cardano PQ migration roadmap"
+    }
+   ]
+  },
+  {
+   "network": "Celestia",
+   "chainIds": [],
+   "status": "planned",
+   "summary": "Celestia Labs ADR-035 adds ML-DSA-65 (pure and hybrid secp256k1+ML-DSA-65) user accounts in celestia-app v13 behind a governance gate, with PQ validator keys (ADR-037) to follow; rollout targeted late Q1 2027.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "consensus",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-12-04",
+   "evidence": [
+    {
+     "url": "https://github.com/celestiaorg/celestia-app/pull/8885",
+     "date": null,
+     "title": "ADR-035 PR"
+    },
+    {
+     "url": "https://en.cryptonomist.ch/2026/12/04/celestia-post-quantum-cryptography/",
+     "date": "2026-12-04",
+     "title": "Celestia post-quantum cryptography"
+    }
+   ]
+  },
+  {
+   "network": "Cellframe",
+   "chainIds": [],
+   "status": "supported",
+   "summary": "Cellframe Backbone mainnet wallets use post-quantum signature types, with Falcon, Dilithium (ML-DSA) or SPHINCS+ (SLH-DSA) recommended.",
+   "schemes": [
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash-based",
+     "use": "accounts",
+     "stage": "mainnet"
+    }
+   ],
+   "since": "2022-04",
+   "evidence": [
+    {
+     "url": "https://cellframe.net/blog/AMA-April-4-News-major-changes-and-preparations-for-the-mainnet-launch/",
+     "date": null,
+     "title": "Cellframe AMA: mainnet launch preparations"
+    },
+    {
+     "url": "https://t.me/s/cellframeworld/1354",
+     "date": null,
+     "title": "Cellframe channel post"
+    }
+   ]
+  },
+  {
+   "network": "Cosmos Hub",
+   "chainIds": [],
+   "status": "partial",
+   "summary": "Gaia v29.2.0 on mainnet verifies ML-DSA-65 signatures in IBC counterparty headers (light client); ML-DSA-65 validator keys exist in Cosmos SDK v0.55/CometBFT v0.40 but are not enabled on the Hub, and accounts stay secp256k1.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "light-client",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "consensus",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-12-01",
+   "evidence": [
+    {
+     "url": "https://github.com/cosmos/gaia/releases/tag/v29.2.0",
+     "date": "2026-12-01",
+     "title": "Gaia v29.2.0"
+    },
+    {
+     "url": "https://forum.cosmos.network/t/one-validator-switching-to-ml-dsa-keys-can-stop-old-ibc-clients-of-its-chain/17537",
+     "date": "2026-11-04",
+     "title": "ML-DSA validator keys and old IBC clients"
+    }
+   ]
+  },
+  {
+   "network": "Dash",
+   "chainIds": [],
+   "status": "discussed",
+   "summary": "The GroveDB Book's post-quantum chapter proposes, at design stage, a hybrid Pallas ECDH + ML-KEM-768 note-encryption KDF for Dash Platform shielded transactions; no DIP or schedule.",
+   "schemes": [
+    {
+     "scheme": "ML-KEM-768",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "discussed"
+    }
+   ],
+   "since": "2026",
+   "evidence": [
+    {
+     "url": "https://dashpay.github.io/grovedb/quantum-cryptography.html",
+     "date": null,
+     "title": "GroveDB Book: quantum cryptography"
+    }
+   ]
+  },
+  {
+   "network": "Dogecoin",
+   "chainIds": [],
+   "status": "planned",
+   "summary": "Dogecoin Foundation developers merged liboqs Falcon/ML-DSA support and a draft BIP into libdogecoin and ran experimental commit/reveal PQ proof transactions on mainnet; no consensus-level PQ spending yet.",
+   "schemes": [
+    {
+     "scheme": "Falcon-512",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-04-07",
+   "evidence": [
+    {
+     "url": "https://github.com/dogecoinfoundation/libdogecoin/pull/288",
+     "date": "2026-04-07",
+     "title": "libdogecoin PR #288"
+    },
+    {
+     "url": "https://dlnews.com/articles/defi/dogecoin-developers-prepare-for-quantum-threat",
+     "date": "2026-04-10",
+     "title": "Dogecoin developers prepare for quantum threat"
+    }
+   ]
+  },
+  {
+   "network": "Ethereum",
+   "chainIds": [
+    1,
+    11155111,
+    560048
+   ],
+   "status": "partial",
+   "summary": "Mainnet has no PQ component yet; EF Kohaku hybrid ECDSA+ML-DSA/Falcon ERC-4337 accounts are deployed on Sepolia, and the EF PQ roadmap (Hegota reprioritised around PQ) covers draft EIPs for ML-DSA and SLH-DSA precompiles, a PQ validator key registry and XMSS consensus signatures with STARK aggregation.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    },
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "precompile",
+     "stage": "planned"
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash-based",
+     "use": "precompile",
+     "stage": "planned"
+    },
+    {
+     "scheme": "XMSS",
+     "family": "hash-based",
+     "use": "consensus",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-05-24",
+   "evidence": [
+    {
+     "url": "https://pq.ethereum.org/",
+     "date": null,
+     "title": "Ethereum PQ roadmap"
+    },
+    {
+     "url": "https://ethereum-magicians.org/t/eip-8530-post-quantum-consensus-signatures/30592",
+     "date": "2026-12-03",
+     "title": "EIP-8530 PQ consensus signatures"
+    },
+    {
+     "url": "https://ethereum-magicians.org/t/eip-8355-precompiles-for-ml-dsa-verification/29211",
+     "date": "2026-07-31",
+     "title": "EIP-8355 ML-DSA precompiles"
+    },
+    {
+     "url": "https://github.com/ethereum/kohaku/blob/master/packages/pq-account/deployments/deployments.json",
+     "date": null,
+     "title": "Kohaku pq-account deployments"
+    }
+   ]
+  },
+  {
+   "network": "Ethereum Classic",
+   "chainIds": [
+    61
+   ],
+   "status": "planned",
+   "summary": "Draft ECIP-1122 (WIP, with a core-geth implementation PR) proposes an ML-DSA verification precompile for ETC; not scheduled for any fork.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "precompile",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-01-26",
+   "evidence": [
+    {
+     "url": "https://github.com/ethereumclassic/ECIPs/pull/557",
+     "date": "2026-01-26",
+     "title": "ECIP-1122 PR"
+    }
+   ]
+  },
+  {
+   "network": "Flare",
+   "chainIds": [
+    14
+   ],
+   "status": "discussed",
+   "summary": "A 2022 Flare Research whitepaper proposes a hybrid ECDSA+Dilithium (ML-DSA) signature scheme for the EVM; no prototype, roadmap or deployment.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "discussed"
+    }
+   ],
+   "since": "2022-07-22",
+   "evidence": [
+    {
+     "url": "https://dev.flare.network/pdf/whitepapers/20220722-HybridPostQuantumDigitalSignatureSchemeForTheEthereumVirtualMachine.pdf",
+     "date": "2022-07-22",
+     "title": "Hybrid PQ signature scheme for the EVM"
+    }
+   ]
+  },
+  {
+   "network": "Hedera",
+   "chainIds": [
+    295,
+    296
+   ],
+   "status": "planned",
+   "summary": "Hedera's official four-phase migration plans PQ/hybrid TLS for nodes, hybrid then pure FN-DSA (Falcon) node event signing, and an opt-in PQ user key type in HAPI targeted for 2027.",
+   "schemes": [
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "use": "consensus",
+     "stage": "planned"
+    },
+    {
+     "scheme": "ML-KEM",
+     "family": "lattice",
+     "use": "p2p",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-04-10",
+   "evidence": [
+    {
+     "url": "https://hedera.com/blog/post-quantum-cryptography-and-blockchain/",
+     "date": "2026-04-10",
+     "title": "Hedera: PQC and blockchain"
+    }
+   ]
+  },
+  {
+   "network": "Horizen",
+   "chainIds": [
+    26514,
+    2651420
+   ],
+   "status": "discussed",
+   "summary": "Only ZENIP ideas on the Horizen forum for quantum-resistant private finance on Base; no official plan or scheme.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "discussed"
+    }
+   ],
+   "since": "2026-10-29",
+   "evidence": [
+    {
+     "url": "https://horizen.discourse.group/t/zenip-idea-quantum-resistant-private-finance-on-base/1170",
+     "date": "2026-10-29",
+     "title": "ZENIP idea: quantum-resistant private finance on Base"
+    }
+   ]
+  },
+  {
+   "network": "Hyperliquid",
+   "chainIds": [
+    999,
+    998
+   ],
+   "status": "planned",
+   "summary": "Hyperliquid made moving L1 user and validator secp256k1 signatures to post-quantum signatures a top priority, with a technical proposal expected in Q1 2027 before testnet and mainnet releases; scheme not chosen.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "consensus",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-12-04",
+   "evidence": [
+    {
+     "url": "https://www.coindesk.com/business/2026/12/04/hyperliquid-says-its-main-blockchain-is-well-positioned-to-move-to-post-quantum",
+     "date": "2026-12-04",
+     "title": "Hyperliquid well-positioned to move to PQ"
+    },
+    {
+     "url": "https://cointelegraph.com/news/hyperliquid-post-quantum-technical-proposal-q1-2027",
+     "date": null,
+     "title": "Hyperliquid PQ proposal Q1 2027"
+    }
+   ]
+  },
+  {
+   "network": "Injective",
+   "chainIds": [
+    1776,
+    1439
+   ],
+   "status": "planned",
+   "summary": "Injective announced it is building post-quantum protection for INJ, RWAs and on-chain markets with NIST lattice cryptography; no spec, testnet or governance proposal yet.",
+   "schemes": [
+    {
+     "scheme": "lattice",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-12-03",
+   "evidence": [
+    {
+     "url": "https://phemex.com/news/article/injective-adopts-niststandardized-lattice-cryptography-for-quantumresistant-infrastructure-105513",
+     "date": "2026-12-03",
+     "title": "Injective adopts NIST lattice cryptography"
+    }
+   ]
+  },
+  {
+   "network": "Internet Computer",
+   "chainIds": [],
+   "status": "planned",
+   "summary": "DFINITY pull requests move node-to-node TLS to hybrid X25519MLKEM768 key exchange (PR #12420 open); user and threshold signatures stay classical, and the community is asking for a broader PQ roadmap.",
+   "schemes": [
+    {
+     "scheme": "ML-KEM-768",
+     "family": "lattice",
+     "use": "p2p",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-12-03",
+   "evidence": [
+    {
+     "url": "https://github.com/dfinity/ic/pull/12420",
+     "date": null,
+     "title": "dfinity/ic PR #12420"
+    },
+    {
+     "url": "https://github.com/dfinity/ic/pull/12403",
+     "date": null,
+     "title": "dfinity/ic PR #12403"
+    },
+    {
+     "url": "https://forum.dfinity.org/t/post-quantum-cryptography-on-icp-where-do-we-stand-after-the-joint-industry-statement-and-how-do-we-get-this-on-the-roadmap/76737",
+     "date": "2026-12-03",
+     "title": "PQC on ICP: where do we stand"
+    }
+   ]
+  },
+  {
+   "network": "IOTA",
+   "chainIds": [],
+   "status": "discussed",
+   "summary": "IOTA Identity 1.7 beta added experimental ML-DSA and hybrid PQ signatures for off-ledger verifiable credentials; ledger signing stays Ed25519/BLS with no PQ plan.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "identity",
+     "stage": "discussed"
+    }
+   ],
+   "since": "2025-10-16",
+   "evidence": [
+    {
+     "url": "https://blog.iota.org/iota-identity-1-7-beta/",
+     "date": "2025-10-16",
+     "title": "IOTA Identity 1.7 beta"
+    },
+    {
+     "url": "https://github.com/iotaledger/identity/pull/1625",
+     "date": null,
+     "title": "identity PR #1625"
+    }
+   ]
+  },
+  {
+   "network": "IoTeX",
+   "chainIds": [
+    4689,
+    4690
+   ],
+   "status": "planned",
+   "summary": "Draft IIP-65 'Bunker Mode' proposes opt-in quantum-safe staking buckets secured with SLH-DSA-SHA2-192s.",
+   "schemes": [
+    {
+     "scheme": "SLH-DSA-SHA2-192s",
+     "family": "hash-based",
+     "use": "vault",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-11-10",
+   "evidence": [
+    {
+     "url": "https://community.iotex.io/t/iip-65-bunker-mode-quantum-safe-staking-buckets/16804",
+     "date": "2026-11-10",
+     "title": "IIP-65 Bunker Mode"
+    }
+   ]
+  },
+  {
+   "network": "Kaspa",
+   "chainIds": [],
+   "status": "discussed",
+   "summary": "Draft KIP-22 is a pubkey-hiding P2SH wallet convention ahead of a future PQ migration (not a PQ scheme), and a core developer reported a locally tested experimental hash-based PQ vault on covenants; no PQ scheme scheduled.",
+   "schemes": [
+    {
+     "scheme": "hash-based",
+     "family": "hash-based",
+     "use": "vault",
+     "stage": "discussed"
+    }
+   ],
+   "since": "2026-10-19",
+   "evidence": [
+    {
+     "url": "https://github.com/kaspanet/kips/pull/48",
+     "date": null,
+     "title": "KIP-22 PR"
+    },
+    {
+     "url": "https://github.com/kaspanet/kips/pull/37",
+     "date": null,
+     "title": "KIP P2MR PR"
+    },
+    {
+     "url": "https://coinalertnews.com/news/2026/12/04/kaspa-aave-quantum-opportunity",
+     "date": "2026-12-04",
+     "title": "Kaspa PQ vault report"
+    }
+   ]
+  },
+  {
+   "network": "LayerZero Zero",
+   "chainIds": [],
+   "status": "planned",
+   "summary": "LayerZero targets end-to-end PQ protection of the Zero L1 and ATLAS via four hard forks (18 Dec 2026 to 5 Feb 2027), with ML-DSA Guardian signatures, lattice (Akita) and hash-based proving paths; user custody and consensus still outstanding.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "consensus",
+     "stage": "planned"
+    },
+    {
+     "scheme": "lattice",
+     "family": "lattice",
+     "use": "proofs",
+     "stage": "planned"
+    },
+    {
+     "scheme": "hash-based",
+     "family": "hash-based",
+     "use": "proofs",
+     "stage": "planned"
+    },
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-11-30",
+   "evidence": [
+    {
+     "url": "https://www.coingabbar.com/en/post-quantum-upgrade-schedule-layerzero-zero-atlas-2027",
+     "date": "2026-12-05",
+     "title": "LayerZero PQ upgrade schedule"
+    },
+    {
+     "url": "https://www.theblock.co/news/ecosystems/2026-11-30-layerzero-second-post-quantum-path-447648",
+     "date": "2026-11-30",
+     "title": "LayerZero hash-based prover"
+    },
+    {
+     "url": "https://crypto.news/layerzero-post-quantum-prover-zero-mainnet-launch/",
+     "date": null,
+     "title": "LayerZero PQ prover"
+    }
+   ]
+  },
+  {
+   "network": "Litecoin",
+   "chainIds": [],
+   "status": "discussed",
+   "summary": "Only community requests for quantum security (litecoin issue #1104, LIPs issue #18); no LIP or developer plan.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "discussed"
+    }
+   ],
+   "since": "2026-09-09",
+   "evidence": [
+    {
+     "url": "https://github.com/litecoin-project/litecoin/issues/1104",
+     "date": null,
+     "title": "Quantum Security issue #1104"
+    }
+   ]
+  },
+  {
+   "network": "Minima",
+   "chainIds": [],
+   "status": "supported",
+   "summary": "All Minima coin signatures are Winternitz one-time signatures over SHA3-256 aggregated in Merkle (MMR) key trees, by design since mainnet launch.",
+   "schemes": [
+    {
+     "scheme": "WOTS+",
+     "family": "hash-based",
+     "use": "accounts",
+     "stage": "mainnet"
+    }
+   ],
+   "since": null,
+   "evidence": [
+    {
+     "url": "https://github.com/minima-global/Minima/blob/master/src/org/minima/objects/keys/Winternitz.java",
+     "date": null,
+     "title": "Minima Winternitz.java"
+    },
+    {
+     "url": "https://minima.global/post/future-proofing-the-blockchain",
+     "date": null,
+     "title": "Future-proofing the blockchain"
+    }
+   ]
+  },
+  {
+   "network": "Mochimo",
+   "chainIds": [],
+   "status": "supported",
+   "summary": "Mochimo's PoW mainnet uses WOTS+ hash-based one-time signatures for all native addresses and spends since 2018.",
+   "schemes": [
+    {
+     "scheme": "WOTS+",
+     "family": "hash-based",
+     "use": "accounts",
+     "stage": "mainnet"
+    }
+   ],
+   "since": "2018",
+   "evidence": [
+    {
+     "url": "https://github.com/mochimodev/mochimo",
+     "date": null,
+     "title": "mochimo repo"
+    },
+    {
+     "url": "https://qrindex.org/projects/mochimo/",
+     "date": null,
+     "title": "qrindex: Mochimo"
+    }
+   ]
+  },
+  {
+   "network": "Monad",
+   "chainIds": [
+    143,
+    10143
+   ],
+   "status": "planned",
+   "summary": "Draft MIPs propose flexible account authentication that lets existing accounts rotate to ML-DSA keys (AuthConfigManager precompile) and an SLH-DSA-SHA2-128s verification precompile (MIP-24); not implemented.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "SLH-DSA-SHA2-128s",
+     "family": "hash-based",
+     "use": "precompile",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-08-24",
+   "evidence": [
+    {
+     "url": "https://forum.monad.xyz/t/mip-24-slh-dsa-verification-precompile/608",
+     "date": "2026-11-20",
+     "title": "MIP-24 SLH-DSA precompile"
+    },
+    {
+     "url": "https://cryptobriefing.com/monad-wallet-upgrade-quantum-resistant/",
+     "date": null,
+     "title": "Monad wallet upgrade"
+    }
+   ]
+  },
+  {
+   "network": "Monero",
+   "chainIds": [],
+   "status": "discussed",
+   "summary": "Monero Research Lab issues sketch a fully post-quantum Monero (hash-based proofs, isogeny-based KEM for Jamtis-PQ) and PQ signatures after FCMP++/Carrot; nothing scheduled.",
+   "schemes": [
+    {
+     "scheme": "hash-based",
+     "family": "hash-based",
+     "use": "accounts",
+     "stage": "discussed"
+    },
+    {
+     "scheme": "unspecified",
+     "family": "isogeny",
+     "use": "accounts",
+     "stage": "discussed"
+    }
+   ],
+   "since": "2026-12-05",
+   "evidence": [
+    {
+     "url": "https://github.com/monero-project/research-lab/issues/167",
+     "date": null,
+     "title": "MRL #167 fully PQ Monero"
+    },
+    {
+     "url": "https://github.com/monero-project/research-lab/issues/159",
+     "date": null,
+     "title": "MRL #159 PQ signatures"
+    }
+   ]
+  },
+  {
+   "network": "Naoris Protocol",
+   "chainIds": [],
+   "status": "supported",
+   "summary": "Naoris launched a PQ-native L1 mainnet with ML-DSA-87 transaction signatures on 2 Apr 2026 (limited validator set, no public chain id); the NAORIS ERC-20 on Ethereum stays ECDSA.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-87",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    }
+   ],
+   "since": "2026-04-02",
+   "evidence": [
+    {
+     "url": "https://decrypt.co/363207/naoris-launches-post-quantum-blockchain-bitcoin-ethereum",
+     "date": "2026-04-02",
+     "title": "Naoris launches PQ blockchain"
+    },
+    {
+     "url": "https://qrindex.org/projects/naoris-protocol/",
+     "date": null,
+     "title": "qrindex: Naoris"
+    }
+   ]
+  },
+  {
+   "network": "NEAR Protocol",
+   "chainIds": [
+    397,
+    398
+   ],
+   "status": "supported",
+   "summary": "NEP-645 made ML-DSA-65 an opt-in native access-key signature scheme on mainnet (protocol v85, nearcore 2.13), and nearcore 2.14 added an ml_dsa_verify host function for contracts plus post-quantum-safe universal accounts; validator keys stay classical.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "precompile",
+     "stage": "mainnet"
+    }
+   ],
+   "since": "2026-07",
+   "evidence": [
+    {
+     "url": "https://github.com/near/neps/pull/645",
+     "date": null,
+     "title": "NEP-645"
+    },
+    {
+     "url": "https://github.com/near/nearcore/releases/tag/2.14.0",
+     "date": "2026-10-26",
+     "title": "nearcore 2.14.0"
+    },
+    {
+     "url": "https://www.fireblocks.com/blog/post-quantum-key-rotation-ml-dsa-near",
+     "date": null,
+     "title": "Fireblocks: PQ key rotation on NEAR"
+    }
+   ]
+  },
+  {
+   "network": "Neptune Cash",
+   "chainIds": [],
+   "status": "supported",
+   "summary": "Neptune Cash mainnet unlocks UTXOs with STARK proofs over hash-based lock scripts instead of EC signatures, and its generation addresses use a lattice KEM, since v0.1.0 (Feb 2025).",
+   "schemes": [
+    {
+     "scheme": "hash-based",
+     "family": "hash-based",
+     "use": "accounts",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "lattice",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    }
+   ],
+   "since": "2025-02-11",
+   "evidence": [
+    {
+     "url": "https://github.com/Neptune-Crypto/neptune-core",
+     "date": null,
+     "title": "neptune-core"
+    },
+    {
+     "url": "https://neptune.cash/",
+     "date": null,
+     "title": "Neptune Cash"
+    }
+   ]
+  },
+  {
+   "network": "Nervos CKB",
+   "chainIds": [],
+   "status": "supported",
+   "summary": "An optional audited SPHINCS+ (SLH-DSA) lock script is live on CKB mainnet (usable via Quantum Purse; default addresses stay secp256k1), and an ML-DSA lock is prototyped on testnet.",
+   "schemes": [
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash-based",
+     "use": "accounts",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    }
+   ],
+   "since": "2025",
+   "evidence": [
+    {
+     "url": "https://docs.nervos.org/docs/ckb-features/native-quantum-resistance",
+     "date": null,
+     "title": "CKB native quantum resistance"
+    },
+    {
+     "url": "https://talk.nervos.org/t/a-second-post-quantum-lock-for-ckb-ml-dsa-beside-sphincs-checked-and-measured/11217",
+     "date": "2026-11-15",
+     "title": "A second PQ lock for CKB: ML-DSA beside SPHINCS+"
+    }
+   ]
+  },
+  {
+   "network": "Nexus (NXS)",
+   "chainIds": [],
+   "status": "supported",
+   "summary": "Nexus Tritium signature chains let users choose Falcon (or Brainpool ECC) as the key scheme for their transactions on mainnet.",
+   "schemes": [
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    }
+   ],
+   "since": "2019",
+   "evidence": [
+    {
+     "url": "https://github.com/Nexusoft/LLL-TAO/blob/master/docs/API/TEMPLATES.MD",
+     "date": null,
+     "title": "LLL-TAO API templates"
+    },
+    {
+     "url": "https://nexus-wiki.org/index.php/Quantum_Resistance",
+     "date": null,
+     "title": "Nexus wiki: Quantum Resistance"
+    }
+   ]
+  },
+  {
+   "network": "OP Mainnet",
+   "chainIds": [
+    10,
+    11155420
+   ],
+   "status": "planned",
+   "summary": "OP Labs' Superchain PQ roadmap moves ECDSA EOAs to PQ-verifying smart accounts (EIP-7702/AA), moves sequencer and batcher off ECDSA and deprecates ECDSA EOA transactions by January 2036, subject to governance; scheme not chosen.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "consensus",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-01-14",
+   "evidence": [
+    {
+     "url": "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain",
+     "date": "2026-01-14",
+     "title": "A post-quantum roadmap for the Superchain"
+    }
+   ]
+  },
+  {
+   "network": "Parano1d",
+   "chainIds": [],
+   "status": "supported",
+   "summary": "Proof-native UTXO chain where spends are authorized by a hash-based ZK proof of knowledge of the owner-address preimage instead of signatures; the author reports mainnet launched in Aug 2026.",
+   "schemes": [
+    {
+     "scheme": "hash-based",
+     "family": "hash-based",
+     "use": "accounts",
+     "stage": "mainnet"
+    }
+   ],
+   "since": "2026-08",
+   "evidence": [
+    {
+     "url": "https://ethresear.ch/t/ethereum-lessons-from-a-live-end-to-end-pq-proof-native-protocol/25730",
+     "date": null,
+     "title": "Lessons from a live PQ proof-native protocol"
+    }
+   ]
+  },
+  {
+   "network": "Polkadot",
+   "chainIds": [
+    420420419,
+    420420417
+   ],
+   "status": "planned",
+   "summary": "The Web3 Foundation roadmap for Polkadot/JAM moves account signatures to Falcon, validator GRANDPA/block signatures to ML-DSA and adds PQ BEEFY bridge signing (Kusama first); a draft Fellowship RFC proposes hybrid sr25519+Falcon accounts on Asset Hub.",
+   "schemes": [
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "consensus",
+     "stage": "planned"
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "light-client",
+     "stage": "planned"
+    }
+   ],
+   "since": "2025-06-05",
+   "evidence": [
+    {
+     "url": "https://forum.polkadot.network/t/post-quantum-cryptography-roadmap-for-polkadot-and-jam/13232",
+     "date": "2025-06-05",
+     "title": "PQC roadmap for Polkadot and JAM"
+    },
+    {
+     "url": "https://forum.polkadot.network/t/our-post-quantum-and-ai-resilience-transition-after-the-advances-in-nov-2026/19829",
+     "date": "2026-12-04",
+     "title": "PQ and AI resilience transition"
+    }
+   ]
+  },
+  {
+   "network": "Polygon PoS",
+   "chainIds": [
+    137,
+    80002
+   ],
+   "status": "planned",
+   "summary": "A native ML-DSA-65 verification precompile runs on a Polygon devnet and is to ship via a hard fork on Amoy then mainnet, with SLH-DSA-SHA2-128s to follow; mainnet code is still in draft and Heimdall validator signatures move to PQ later.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "precompile",
+     "stage": "planned"
+    },
+    {
+     "scheme": "SLH-DSA-SHA2-128s",
+     "family": "hash-based",
+     "use": "precompile",
+     "stage": "planned"
+    },
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "consensus",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-12-03",
+   "evidence": [
+    {
+     "url": "https://blockonomi.com/polygon-rolls-out-post-quantum-signatures-on-devnet-ahead-of-amoy-and-mainnet/",
+     "date": "2026-12-03",
+     "title": "Polygon PQ signatures on devnet"
+    },
+    {
+     "url": "https://phemex.com/news/article/polygon-brings-postquantum-signatures-to-devnet-but-mainnet-code-still-in-draft-105581",
+     "date": null,
+     "title": "Polygon PQ devnet, mainnet code in draft"
+    }
+   ]
+  },
+  {
+   "network": "QANplatform",
+   "chainIds": [],
+   "status": "partial",
+   "summary": "The QAN L1 is testnet-only, with Dilithium5 and ML-DSA-87 verification precompiles benchmarked on its testnet; mainnet not launched and the QANX token on Ethereum/BSC stays ECDSA.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-87",
+     "family": "lattice",
+     "use": "precompile",
+     "stage": "testnet"
+    }
+   ],
+   "since": "2025",
+   "evidence": [
+    {
+     "url": "https://qanchain.gitbook.io/qan/quantum-proof-onchain/mldsa-87",
+     "date": null,
+     "title": "QAN ML-DSA-87"
+    },
+    {
+     "url": "https://qrindex.org/projects/qanplatform/",
+     "date": null,
+     "title": "qrindex: QANplatform"
+    }
+   ]
+  },
+  {
+   "network": "QoreChain",
+   "chainIds": [
+    9801
+   ],
+   "status": "supported",
+   "summary": "QoreChain's Cosmos SDK L1 with EVM pairs secp256k1 with ML-DSA-87 transaction signatures (plus ML-KEM-1024) on mainnet, with a first end-to-end PQ transfer on 2 Jul 2026 per the company.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-87",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "ML-KEM-1024",
+     "family": "lattice",
+     "use": "p2p",
+     "stage": "mainnet"
+    }
+   ],
+   "since": "2026-07-02",
+   "evidence": [
+    {
+     "url": "https://quantumcomputingreport.com/qorechain-implements-complete-nist-post-quantum-cryptography-stack-on-public-mainnet/",
+     "date": null,
+     "title": "QoreChain NIST PQC stack on mainnet"
+    },
+    {
+     "url": "https://thequantuminsider.com/2026/07/03/qorechain-first-post-quantum-blockchain-transaction/",
+     "date": "2026-07-03",
+     "title": "QoreChain first PQ transaction"
+    }
+   ]
+  },
+  {
+   "network": "Quantum Resistant Ledger (QRL)",
+   "chainIds": [],
+   "status": "supported",
+   "summary": "QRL 1.x mainnet signs every transaction with XMSS since 2018; QRL 2.0 (Zond) with ML-DSA-87 runs on testnet V2 pending audits.",
+   "schemes": [
+    {
+     "scheme": "XMSS",
+     "family": "hash-based",
+     "use": "accounts",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "ML-DSA-87",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    }
+   ],
+   "since": "2018-06",
+   "evidence": [
+    {
+     "url": "https://www.theqrl.org/blog/celebrating-8-years/",
+     "date": null,
+     "title": "QRL: celebrating 8 years"
+    }
+   ]
+  },
+  {
+   "network": "QuantumCoin",
+   "chainIds": [
+    123123
+   ],
+   "status": "supported",
+   "summary": "EVM-compatible go-ethereum fork whose native accounts require hybrid ML-DSA + SLH-DSA + Ed25519 signatures on mainnet, with ML-KEM-768 for P2P.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-44",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "ML-DSA-87",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "SLH-DSA-SHAKE-256f",
+     "family": "hash-based",
+     "use": "accounts",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "SLH-DSA-SHAKE-256s",
+     "family": "hash-based",
+     "use": "accounts",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "ML-KEM-768",
+     "family": "lattice",
+     "use": "p2p",
+     "stage": "mainnet"
+    }
+   ],
+   "since": "2023-12-31",
+   "evidence": [
+    {
+     "url": "https://quantumcoin.org/quantum-resistance.html",
+     "date": null,
+     "title": "QuantumCoin quantum resistance"
+    },
+    {
+     "url": "https://quantumcoin.org/faq.html",
+     "date": null,
+     "title": "QuantumCoin FAQ"
+    }
+   ]
+  },
+  {
+   "network": "Quantus Network",
+   "chainIds": [],
+   "status": "supported",
+   "summary": "PQ-native proof-of-work L1 where every mainnet transaction is signed with ML-DSA (65 default, 87 optional) and P2P uses ML-DSA/ML-KEM, since launch.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "ML-DSA-87",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "ML-KEM",
+     "family": "lattice",
+     "use": "p2p",
+     "stage": "mainnet"
+    }
+   ],
+   "since": "2026-09-09",
+   "evidence": [
+    {
+     "url": "https://news.bitcoin.com/security/quantus-targets-2-7-trillion-crypto-risk-with-quantum-safe-mainnet/",
+     "date": "2026-09-09",
+     "title": "Quantus quantum-safe mainnet"
+    },
+    {
+     "url": "https://quantus-website.pages.dev/whitepaper",
+     "date": null,
+     "title": "Quantus whitepaper"
+    }
+   ]
+  },
+  {
+   "network": "Quip Network",
+   "chainIds": [
+    20033
+   ],
+   "status": "discussed",
+   "summary": "Quip Network's research forum discusses hybrid PQ signatures, one-time/few-time signature replay protection and PQ signature libraries for its Substrate-based chain; no committed scheme.",
+   "schemes": [
+    {
+     "scheme": "hash-based",
+     "family": "hash-based",
+     "use": "accounts",
+     "stage": "discussed"
+    }
+   ],
+   "since": "2026-07-02",
+   "evidence": [
+    {
+     "url": "https://research.quip.network/t/proposal-hybrid-post-quantum-signatures/15",
+     "date": "2026-07-02",
+     "title": "Proposal: hybrid PQ signatures"
+    },
+    {
+     "url": "https://research.quip.network/t/replay-protection-in-one-time-few-time-post-quantum-signature-schemes/18",
+     "date": "2026-07-02",
+     "title": "Replay protection in one-time PQ signatures"
+    }
+   ]
+  },
+  {
+   "network": "Quranium",
+   "chainIds": [],
+   "status": "partial",
+   "summary": "EVM-compatible L1 signing transactions with SLH-DSA; activity is verifiable only on its testnet, mainnet unverified.",
+   "schemes": [
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash-based",
+     "use": "accounts",
+     "stage": "testnet"
+    }
+   ],
+   "since": "2025",
+   "evidence": [
+    {
+     "url": "https://docs.qsafewallet.com/technical-details/quranium-chain-transaction-signing",
+     "date": null,
+     "title": "Quranium transaction signing"
+    },
+    {
+     "url": "https://qrindex.org/projects/quranium/",
+     "date": null,
+     "title": "qrindex: Quranium"
+    }
+   ]
+  },
+  {
+   "network": "Rootstock",
+   "chainIds": [
+    30,
+    31
+   ],
+   "status": "planned",
+   "summary": "RootstockLabs' PQ roadmap starts with Dilithium (ML-DSA) and SPHINCS+ (SLH-DSA) verification precompiles in RSKj in a hybrid ECDSA+PQ model; no dates.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "precompile",
+     "stage": "planned"
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash-based",
+     "use": "precompile",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-04-02",
+   "evidence": [
+    {
+     "url": "https://rootstocklabs.com/blog/bitcoin-and-rootstock-addressing-the-quantum-concern/",
+     "date": "2026-04-02",
+     "title": "Bitcoin and Rootstock: the quantum concern"
+    },
+    {
+     "url": "https://research.rsk.dev/t/post-quantum-and-rootstock/497",
+     "date": "2025-07-24",
+     "title": "Post quantum and Rootstock"
+    }
+   ]
+  },
+  {
+   "network": "Sei",
+   "chainIds": [
+    1329
+   ],
+   "status": "planned",
+   "summary": "Draft SIP-5 lets Sei EVM EOAs register ML-DSA-44 keys, switch to PQ transactions and rotate keys, followed by a governance-set cutoff of classical EOA authorization.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-44",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-07-27",
+   "evidence": [
+    {
+     "url": "https://github.com/sei-protocol/sips/blob/main/sips/sip-5.md",
+     "date": null,
+     "title": "SIP-5"
+    },
+    {
+     "url": "https://blog.sei.io/keeping-the-sei-network-safe-from-quantum-computers/",
+     "date": null,
+     "title": "Keeping Sei safe from quantum computers"
+    }
+   ]
+  },
+  {
+   "network": "SKALE",
+   "chainIds": [],
+   "status": "planned",
+   "summary": "The SKALE Quantum-Resistance Manifesto plans an ML-DSA precompile, Solidity library and PQ vaults/multisigs on SKALE chains (Q4 2026-Q1 2027), then a native PQ transaction type (Q2-Q3 2027).",
+   "schemes": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "precompile",
+     "stage": "planned"
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "vault",
+     "stage": "planned"
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-12-07",
+   "evidence": [
+    {
+     "url": "https://forum.skale.network/t/skale-quantum-resistance-manifesto/1185",
+     "date": "2026-12-07",
+     "title": "SKALE Quantum-Resistance Manifesto"
+    }
+   ]
+  },
+  {
+   "network": "Solana",
+   "chainIds": [],
+   "status": "planned",
+   "summary": "Solana Foundation, Anza and Firedancer plan a native recovery-key program for pre-registered PQ backup keys (Falcon-512, ML-DSA-44, SLH-DSA-128s) on mainnet by 31 Mar 2027 and Quantumglow hash-based PQ consensus by end of 2027; the 2025 third-party Winternitz vault is an optional example program.",
+   "schemes": [
+    {
+     "scheme": "Falcon-512",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "ML-DSA-44",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "SLH-DSA-SHA2-128s",
+     "family": "hash-based",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "hash-based",
+     "family": "hash-based",
+     "use": "consensus",
+     "stage": "planned"
+    },
+    {
+     "scheme": "WOTS+",
+     "family": "hash-based",
+     "use": "vault",
+     "stage": "discussed"
+    }
+   ],
+   "since": "2026-12-03",
+   "evidence": [
+    {
+     "url": "https://solanacompass.com/news/solana-targets-post-quantum-asset-security-on-mainnet-by-march-31-2027",
+     "date": "2026-12-03",
+     "title": "Solana targets PQ asset security by Mar 2027"
+    },
+    {
+     "url": "https://thequantuminsider.com/2025/01/04/solana-takes-a-step-toward-pqc-era-with-quantum-resistant-vault/",
+     "date": "2025-01-04",
+     "title": "Solana quantum-resistant vault"
+    }
+   ]
+  },
+  {
+   "network": "Soqucoin",
+   "chainIds": [],
+   "status": "supported",
+   "summary": "Scrypt PoW L1 built from Dogecoin Core code that signs every mainnet transaction with ML-DSA-44 instead of ECDSA, since block 1 on 13 Oct 2026.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-44",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    }
+   ],
+   "since": "2026-10-13",
+   "evidence": [
+    {
+     "url": "https://github.com/soqucoin/soqucoin",
+     "date": null,
+     "title": "soqucoin repo"
+    }
+   ]
+  },
+  {
+   "network": "Stacks",
+   "chainIds": [],
+   "status": "planned",
+   "summary": "Stacks Labs targets April 2027 for ML-DSA block signatures and an opt-in PQ vault contract and H2 2027 for PQ account transactions via a SIP hard fork; a one-time hash-based sBTC vault withdrawal was demonstrated on mainnet in Nov 2026.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-44",
+     "family": "lattice",
+     "use": "consensus",
+     "stage": "planned"
+    },
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "vault",
+     "stage": "planned"
+    },
+    {
+     "scheme": "Falcon-512",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "Lamport",
+     "family": "hash-based",
+     "use": "vault",
+     "stage": "discussed"
+    }
+   ],
+   "since": "2026-12-04",
+   "evidence": [
+    {
+     "url": "https://phemex.com/news/article/stacks-labs-targets-april-2027-for-postquantum-block-signatures-and-asset-vault-105594",
+     "date": "2026-12-04",
+     "title": "Stacks Labs targets April 2027"
+    },
+    {
+     "url": "https://cryptobriefing.com/stacks-labs-post-quantum-sbtc-transfer/",
+     "date": null,
+     "title": "Stacks Labs PQ sBTC transfer"
+    }
+   ]
+  },
+  {
+   "network": "Starknet",
+   "chainIds": [],
+   "status": "supported",
+   "summary": "Via native account abstraction, experimental unaudited Falcon-512 account contracts can be deployed on Starknet mainnet (first transfer Jul 2026); StarkWare targets full PQ security in 2027, including research into an independent PQ L1.",
+   "schemes": [
+    {
+     "scheme": "Falcon-512",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "hash-based",
+     "family": "hash-based",
+     "use": "proofs",
+     "stage": "mainnet"
+    }
+   ],
+   "since": "2026-07",
+   "evidence": [
+    {
+     "url": "https://starkware.co/blog/starknets-quantum-edge-starks-and-native-account-abstraction/",
+     "date": null,
+     "title": "Starknet's quantum edge"
+    },
+    {
+     "url": "https://www.valuethemarkets.com/cryptocurrency/news/starknet-achieves-quantum-resistant-transactions-on-mainnet",
+     "date": null,
+     "title": "Starknet PQ transactions on mainnet"
+    },
+    {
+     "url": "https://www.theblock.co/news/ecosystems/2026-10-22-starknet-community-backs-independent-post-quantum-layer-1-421885",
+     "date": "2026-10-22",
+     "title": "Starknet backs PQ L1 research"
+    }
+   ]
+  },
+  {
+   "network": "Stellar",
+   "chainIds": [],
+   "status": "partial",
+   "summary": "Protocol 30 (CAP-87) on mainnet adds Soroban host functions so contracts such as contract wallets can verify ML-DSA-44/65 signatures; PQ signers for classic accounts are planned for 2027.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-44",
+     "family": "lattice",
+     "use": "precompile",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "precompile",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-11",
+   "evidence": [
+    {
+     "url": "https://www.digitaltoday.co.kr/en/view/134098/stellar-applies-protocol-30-upgrade-to-mainnet-adds-quantum-resistant-signature-verification",
+     "date": null,
+     "title": "Stellar Protocol 30 on mainnet"
+    },
+    {
+     "url": "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan",
+     "date": null,
+     "title": "Stellar quantum preparedness plan"
+    }
+   ]
+  },
+  {
+   "network": "Sui",
+   "chainIds": [],
+   "status": "partial",
+   "summary": "Native opt-in ML-DSA-65 account signatures are live on devnet (protocol 139) and testnet, with mainnet targeted Q1 2027 and SLH-DSA-SHA2-128s Move vaults in H1 2027.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    },
+    {
+     "scheme": "SLH-DSA-SHA2-128s",
+     "family": "hash-based",
+     "use": "vault",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-10-12",
+   "evidence": [
+    {
+     "url": "https://www.sui.io/blog/making-sui-quantum-ready",
+     "date": null,
+     "title": "Making Sui quantum-ready"
+    },
+    {
+     "url": "https://cryptobriefing.com/sui-first-quantum-safe-devnet-transaction/",
+     "date": null,
+     "title": "Sui first quantum-safe devnet transaction"
+    }
+   ]
+  },
+  {
+   "network": "Taraxa",
+   "chainIds": [
+    841,
+    842
+   ],
+   "status": "partial",
+   "summary": "taraxa-node v1.14.0 (Cacti) added a Falcon-512 post-quantum verifier to the EVM, activated on mainnet at PBFT block 24350801 (est. 2026-01-28); accounts stay classical.",
+   "schemes": [
+    {
+     "scheme": "Falcon-512",
+     "family": "lattice",
+     "use": "precompile",
+     "stage": "mainnet"
+    }
+   ],
+   "since": "2026-01-28",
+   "evidence": [
+    {
+     "url": "https://github.com/Taraxa-project/taraxa-node/releases/tag/v1.14.0",
+     "date": "2026-01-14",
+     "title": "taraxa-node v1.14.0"
+    },
+    {
+     "url": "https://www.coinlore.com/coin/taraxa/news",
+     "date": null,
+     "title": "Taraxa Cacti upgrade activated (news feed)"
+    }
+   ]
+  },
+  {
+   "network": "Tezos",
+   "chainIds": [],
+   "status": "partial",
+   "summary": "Testnet only: the Ushuaia amendment added feature-flagged ML-DSA-44 (tz5) user keys and the Quantumnet experimental testnet runs ML-DSA-44 manager keys with XMSS (tz6) consensus keys and STARK aggregation; core teams are accelerating a mainnet rollout with stateful accounts.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-44",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    },
+    {
+     "scheme": "XMSS",
+     "family": "hash-based",
+     "use": "consensus",
+     "stage": "testnet"
+    }
+   ],
+   "since": "2026-06-30",
+   "evidence": [
+    {
+     "url": "https://forum.tezosagora.org/t/quantumnet-an-experimental-post-quantum-testnet/7187",
+     "date": "2026-09-24",
+     "title": "Quantumnet experimental PQ testnet"
+    },
+    {
+     "url": "https://spotlight.tezos.com/why-post-quantum-why-now/",
+     "date": null,
+     "title": "Why post-quantum, why now"
+    },
+    {
+     "url": "https://forum.tezosagora.org/t/preparing-for-a-post-quantum-world/7284",
+     "date": "2026-12-04",
+     "title": "Preparing for a post-quantum world"
+    }
+   ]
+  },
+  {
+   "network": "Tidecoin",
+   "chainIds": [],
+   "status": "supported",
+   "summary": "Bitcoin Core-derived PoW chain where every mainnet transaction has used Falcon-512 signatures since genesis; Falcon-1024 and ML-DSA are implemented but activation-gated.",
+   "schemes": [
+    {
+     "scheme": "Falcon-512",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "Falcon-1024",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": "2020-12-27",
+   "evidence": [
+    {
+     "url": "https://docs-15j.pages.dev/learn/what-is-tidecoin/",
+     "date": null,
+     "title": "What is Tidecoin"
+    },
+    {
+     "url": "https://bitcointalk.org/index.php?topic=5306694",
+     "date": null,
+     "title": "Tidecoin announcement"
+    }
+   ]
+  },
+  {
+   "network": "TON",
+   "chainIds": [],
+   "status": "planned",
+   "summary": "TON core developers announced that TON wallets and validator tools will let mainnet users pre-register post-quantum keys linked to current keys for an emergency halt-and-hard-fork migration; schemes not named.",
+   "schemes": [
+    {
+     "scheme": "unspecified",
+     "family": "unspecified",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-12-05",
+   "evidence": [
+    {
+     "url": "https://t.me/s/anatolii_makosov",
+     "date": null,
+     "title": "Anatolii Makosov channel"
+    },
+    {
+     "url": "https://kod.ru/ton-postkvantovye-klyuchi",
+     "date": null,
+     "title": "TON post-quantum keys"
+    }
+   ]
+  },
+  {
+   "network": "TRON",
+   "chainIds": [
+    728126428
+   ],
+   "status": "partial",
+   "summary": "Testnet only: Nile build GreatVoyage-v4.8.2-PQ1 adds Falcon-512 and ML-DSA-44 for transactions, block signing, P2P and TVM precompiles, with Falcon-512 activated by committee proposal on Nile; no mainnet date.",
+   "schemes": [
+    {
+     "scheme": "Falcon-512",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    },
+    {
+     "scheme": "ML-DSA-44",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    },
+    {
+     "scheme": "Falcon-512",
+     "family": "lattice",
+     "use": "consensus",
+     "stage": "testnet"
+    },
+    {
+     "scheme": "Falcon-512",
+     "family": "lattice",
+     "use": "precompile",
+     "stage": "testnet"
+    }
+   ],
+   "since": "2026-06-30",
+   "evidence": [
+    {
+     "url": "https://cryptobriefing.com/tron-post-quantum-signatures-testnet/",
+     "date": null,
+     "title": "TRON PQ signatures on testnet"
+    }
+   ]
+  },
+  {
+   "network": "Verona (formerly XION)",
+   "chainIds": [],
+   "status": "supported",
+   "summary": "Xion v32 'Fermi' added ML-DSA-65 as a native account key type on xion-mainnet-1; validator key rotation to ML-DSA is a later phase.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "mainnet"
+    },
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "consensus",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-10-23",
+   "evidence": [
+    {
+     "url": "https://github.com/burnt-labs/xion/releases/tag/v32.0.0",
+     "date": "2026-10-23",
+     "title": "xion v32.0.0"
+    }
+   ]
+  },
+  {
+   "network": "XDC Network",
+   "chainIds": [
+    50,
+    51
+   ],
+   "status": "planned",
+   "summary": "The official XDC quantum roadmap plans hybrid ML-KEM-768 TLS (Q4 2026-Q2 2027), PQ EVM precompiles and account abstraction (2027-2028) and Falcon consensus signing (2029-2030), with a Falcon PoC branch on XDPoSChain.",
+   "schemes": [
+    {
+     "scheme": "ML-KEM-768",
+     "family": "lattice",
+     "use": "p2p",
+     "stage": "planned"
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "precompile",
+     "stage": "planned"
+    },
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "use": "precompile",
+     "stage": "planned"
+    },
+    {
+     "scheme": "SLH-DSA",
+     "family": "hash-based",
+     "use": "accounts",
+     "stage": "planned"
+    },
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "use": "consensus",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026",
+   "evidence": [
+    {
+     "url": "https://xdc.network/quantum-roadmap.html",
+     "date": null,
+     "title": "XDC quantum roadmap"
+    },
+    {
+     "url": "https://github.com/XinFinOrg/XDPoSChain/tree/poc_falcon",
+     "date": null,
+     "title": "XDPoSChain poc_falcon branch"
+    }
+   ]
+  },
+  {
+   "network": "Xeris",
+   "chainIds": [],
+   "status": "partial",
+   "summary": "Xeris block proposer signatures are hybrid Ed25519+ML-DSA-65 while transactions stay Ed25519; the Oct 2026 spec calls xrs-node 0.1.1 a mainnet candidate.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA-65",
+     "family": "lattice",
+     "use": "consensus",
+     "stage": "mainnet"
+    }
+   ],
+   "since": "2026-10",
+   "evidence": [
+    {
+     "url": "https://xeris.netlify.app/whitepaper",
+     "date": null,
+     "title": "Xeris whitepaper"
+    }
+   ]
+  },
+  {
+   "network": "XRP Ledger",
+   "chainIds": [],
+   "status": "partial",
+   "summary": "Testnet only: ML-DSA accounts, transactions, key rotation and consensus run on the XRPL Labs AlphaNet developer network; Ripple's roadmap plans a native PQ-signature amendment with full transition by 2028, now being accelerated.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "testnet"
+    },
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "consensus",
+     "stage": "testnet"
+    }
+   ],
+   "since": "2026-12-07",
+   "evidence": [
+    {
+     "url": "https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/",
+     "date": "2026-04-20",
+     "title": "Post-quantum readiness on the XRP Ledger"
+    },
+    {
+     "url": "https://coinedition.com/xrp-ledger-alphanet-tests-quantum-resistant-security-upgrade/",
+     "date": null,
+     "title": "XRPL AlphaNet tests PQ upgrade"
+    },
+    {
+     "url": "https://www.coindesk.com/tech/2026/12/07/xrp-ledger-tests-quantum-safe-security-without-restarting-its-network",
+     "date": "2026-12-07",
+     "title": "XRPL tests quantum-safe security"
+    }
+   ]
+  },
+  {
+   "network": "Zcash",
+   "chainIds": [],
+   "status": "planned",
+   "summary": "Zcash developers target hash-based Bonsai PQ signatures for transparent spends within weeks (Jan 2027), while the Ironwood upgrade only adds quantum-recoverability groundwork for shielded notes.",
+   "schemes": [
+    {
+     "scheme": "hash-based",
+     "family": "hash-based",
+     "use": "accounts",
+     "stage": "planned"
+    }
+   ],
+   "since": "2026-10-09",
+   "evidence": [
+    {
+     "url": "https://crypto.news/zcash-bonsai-quantum-resistant-signature-upgrade/",
+     "date": null,
+     "title": "Zcash Bonsai PQ signatures"
+    },
+    {
+     "url": "https://zcash.github.io/ironwood/concepts/quantum-recoverability.html",
+     "date": null,
+     "title": "Ironwood quantum recoverability"
+    },
+    {
+     "url": "https://www.coindesk.com/tech/2026/12/03/zcash-developers-line-up-quantum-resistant-upgrades-as-nsa-urges-faster-shift",
+     "date": "2026-12-03",
+     "title": "Zcash lines up quantum-resistant upgrades"
+    }
+   ]
+  },
+  {
+   "network": "Zilliqa",
+   "chainIds": [
+    32769,
+    33101
+   ],
+   "status": "discussed",
+   "summary": "A Zilliqa governance-forum ZIP proposal suggests ML-DSA (optional Falcon) hybrid signatures via pluggable cryptography; not approved.",
+   "schemes": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "discussed"
+    },
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "use": "accounts",
+     "stage": "discussed"
+    }
+   ],
+   "since": "2025-11-20",
+   "evidence": [
+    {
+     "url": "https://gov.zilliqa.com/t/introduction-of-post-quantum-digital-signatures-via-pluggable-cryptography/1989",
+     "date": "2025-11-20",
+     "title": "PQ signatures via pluggable cryptography"
+    }
+   ]
+  }
+ ]
+}
