@@ -156,36 +156,47 @@ const SOURCE_KINDS = new Set(['node', 'execution', 'consensus', 'rollup', 'packa
 
 let sourceRepos = { from: null, overrides: null, value: null };
 
-/** Chain id -> the public repositories holding its node source or configuration. */
+/**
+ * Chain id -> the public repositories holding its node source or configuration (`source`), and
+ * the repositories that only ship its node's binaries (`binaries`).
+ */
 function sourceRepositories() {
   if (sourceRepos.from === dataset && sourceRepos.overrides === registryOverrides) return sourceRepos.value;
   const reviewed = registryOverrides?.repositories ?? {};
   const value = new Map();
-  const put = (chainId, url) => {
-    if (!value.has(chainId)) value.set(chainId, new Set());
-    value.get(chainId).add(url);
+  const binaries = new Map();
+  const put = (into, chainId, url) => {
+    if (!into.has(chainId)) into.set(chainId, new Set());
+    into.get(chainId).add(url);
   };
+  // The review's role says what the repository is; without one, the research's kind (or, for a
+  // link the review added, the kind it gave). A repository that only ships binaries
+  // (`binaries: true`) is not source: it marks the chain binaries-only instead.
   const counts = (o, kind) => (o?.role ? SOURCE_ROLES.has(o.role) : SOURCE_KINDS.has(kind));
+  const linkTo = (o, chainId, kind, url) => {
+    if (o?.binaries === true) put(binaries, chainId, url);
+    else if (counts(o, kind)) put(value, chainId, url);
+  };
   for (const [chainId, entry] of dataset.byChainId) {
     for (const r of entry?.repositories ?? []) {
       const id = repositorySourceId(r);
       if (!id) continue;
       const o = reviewed[id];
-      if (o?.exclude === true || !counts(o, r.kind)) continue;
+      if (o?.exclude === true) continue;
       if (Array.isArray(o?.keep) && !o.keep.includes(chainId)) continue;
       if (Array.isArray(o?.drop) && o.drop.includes(chainId)) continue;
-      put(chainId, r.url);
+      linkTo(o, chainId, r.kind, r.url);
     }
   }
   // Links the review added for chains the research does not list the repository under.
   for (const [id, o] of Object.entries(reviewed)) {
-    if (o?.exclude === true || !SOURCE_ROLES.has(o?.role)) continue;
+    if (o?.exclude === true) continue;
     const [host, path] = id.split(':');
     const url = o.url ?? `https://${host}.com/${path}`;
-    for (const c of Object.keys(o?.add ?? {})) if (Number.isSafeInteger(Number(c))) put(Number(c), url);
+    for (const [c, kind] of Object.entries(o?.add ?? {})) if (Number.isSafeInteger(Number(c))) linkTo(o, Number(c), kind, url);
   }
-  sourceRepos = { from: dataset, overrides: registryOverrides, value };
-  return value;
+  sourceRepos = { from: dataset, overrides: registryOverrides, value: { source: value, binaries } };
+  return sourceRepos.value;
 }
 
 const SUPERCHAIN_REGISTRY_URL = 'https://github.com/ethereum-optimism/superchain-registry';
@@ -199,16 +210,23 @@ const SUPERCHAIN_REGISTRY_URL = 'https://github.com/ethereum-optimism/superchain
  *   but publishes nothing of its own;
  * - `closed_source`: its node is proprietary, private, or handed out as binaries only;
  * - `unknown`: not reviewed, or the review could not tell.
- * The last three come from the source research; a linked repository outranks it.
+ * The last three come from the source research; a linked repository outranks it, and a linked
+ * repository that only ships binaries (`binaries: true` in the client registry review) makes the
+ * chain `closed_source`.
  */
 export function getSourceStatus(chainId) {
   const id = Number(chainId);
   // A set of whole URLs: the registry is added once, compared as an element, never as a substring.
-  const linked = new Set(sourceRepositories().get(id) ?? []);
+  const { source, binaries } = sourceRepositories();
+  const linked = new Set(source.get(id) ?? []);
   if (listsSuperchainChain(id)) linked.add(SUPERCHAIN_REGISTRY_URL);
   const repositories = [...linked];
   if (repositories.length) {
     return { status: 'open_source', software: null, basis: 'Public repository linked to the network in the research.', repositories, origin: 'repositories', checkedAt: dataset.updatedAt };
+  }
+  const shipped = [...(binaries.get(id) ?? [])];
+  if (shipped.length) {
+    return { status: 'closed_source', software: null, basis: 'Only the node\'s binaries are published.', repositories: shipped, origin: 'repositories', checkedAt: dataset.updatedAt };
   }
   const reviewed = sourceResearch.byChainId.get(id);
   if (reviewed && STATUSES.has(reviewed.status)) {

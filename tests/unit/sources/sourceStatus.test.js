@@ -18,7 +18,11 @@ const DATASET = {
     // A node repository the client registry review excluded as unrelated.
     { chainId: 501, repositories: [row('https://github.com/someone/notes', 'node')], papers: [], features: [] },
     // Linked, but the review keeps the repository for another chain only.
-    { chainId: 502, repositories: [row('https://github.com/shared/node', 'node')], papers: [], features: [] }
+    { chainId: 502, repositories: [row('https://github.com/shared/node', 'node')], papers: [], features: [] },
+    // Only a binary distribution is linked.
+    { chainId: 503, repositories: [row('https://github.com/anubis/geth', 'node')], papers: [], features: [] },
+    // Binaries beside real source: the source decides.
+    { chainId: 504, repositories: [row('https://github.com/w/bin', 'packaging'), row('https://github.com/w/src', 'node')], papers: [], features: [] }
   ]
 };
 const OVERRIDES = {
@@ -26,7 +30,11 @@ const OVERRIDES = {
   repositories: {
     'github:someone/notes': { role: 'unrelated', poll: false, exclude: true },
     'github:shared/node': { role: 'client', poll: true, keep: [600] },
-    'github:x/added': { role: 'client', poll: true, add: { 700: 'execution' } }
+    'github:x/added': { role: 'client', poll: true, add: { 700: 'execution' } },
+    // No role: the kind given with each added chain decides.
+    'github:erigontech/erigon': { add: { 1: 'execution', 710: 'docs' } },
+    'github:anubis/geth': { role: 'client-fork', poll: false, binaries: true },
+    'github:w/bin': { role: 'node-packaging', poll: false, binaries: true }
   }
 };
 const REVIEW = {
@@ -70,6 +78,18 @@ describe('source status', () => {
     expect(getSourceStatus(501).status).toBe('unknown');
     expect(getSourceStatus(502).status).toBe('unknown');
     expect(getSourceStatus(700)).toMatchObject({ status: 'open_source', repositories: ['https://github.com/x/added'] });
+  });
+
+  it('makes a chain whose only linked repository ships binaries closed_source', () => {
+    useFixtures();
+    expect(getSourceStatus(503)).toMatchObject({ status: 'closed_source', origin: 'repositories', repositories: ['https://github.com/anubis/geth'] });
+    expect(getSourceStatus(504)).toMatchObject({ status: 'open_source', repositories: ['https://github.com/w/src'] });
+  });
+
+  it('reads the kind of a link the review added without a role', () => {
+    useFixtures();
+    expect(getSourceStatus(1)).toMatchObject({ status: 'open_source', repositories: ['https://github.com/erigontech/erigon'] });
+    expect(getSourceStatus(710).status).toBe('unknown');
   });
 
   it('is unknown when not reviewed, or the review status is not one of the four', () => {

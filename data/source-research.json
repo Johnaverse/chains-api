@@ -223,7 +223,7 @@
       "software": "go-pulse (geth fork)",
       "basis": "gitlab.com/pulsechaincom/go-pulse holds PulseChain fork schedule.",
       "repositories": [
-        "https://github.com/gitlab.com/pulsechaincom/go-pulse"
+        "https://gitlab.com/pulsechaincom/go-pulse"
       ]
     },
     {
@@ -2159,15 +2159,15 @@
     },
     {
       "chainId": 38833,
-      "status": "open_stack",
+      "status": "closed_source",
       "software": "reth fork (Igra)",
-      "basis": "Only a shared genesis template (chainId templated) is public; reth fork source not public"
+      "basis": "Only a shared genesis template (chain id templated) is public; the reth fork that runs it is not."
     },
     {
       "chainId": 38836,
-      "status": "open_stack",
+      "status": "closed_source",
       "software": "reth fork (Igra)",
-      "basis": "Only a shared genesis template (chainId templated) is public; reth fork source not public"
+      "basis": "Only a shared genesis template (chain id templated) is public; the reth fork that runs it is not."
     },
     {
       "chainId": 39500,
@@ -2202,9 +2202,9 @@
     },
     {
       "chainId": 43419,
-      "status": "open_stack",
+      "status": "closed_source",
       "software": "avalanchego subnet-evm",
-      "basis": "Avalanche L1 client v1.15.3; docs say code is not public on GitHub"
+      "basis": "Avalanche L1 whose docs say its code is not public on GitHub."
     },
     {
       "chainId": 44001,
@@ -2234,9 +2234,9 @@
     },
     {
       "chainId": 49321,
-      "status": "open_stack",
+      "status": "closed_source",
       "software": "avalanchego subnet-evm",
-      "basis": "Avalanche L1 client v1.15.3; docs say code is not public"
+      "basis": "Avalanche L1 whose docs say its code is not public."
     },
     {
       "chainId": 50000,
@@ -2881,7 +2881,7 @@
       "software": "Substrate node with eth-rpc",
       "basis": "incentium/incentium-chain on self-hosted Forgejo is the public node repo",
       "repositories": [
-        "https://github.com/incentium/incentium-chain"
+        "https://git.incentium.org/incentium/incentium-chain"
       ]
     },
     {

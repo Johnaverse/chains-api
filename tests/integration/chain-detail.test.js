@@ -6,7 +6,7 @@ import Ajv from 'ajv';
 import { buildApp } from '../../index.js';
 import { cachedData } from '../../src/store/cache.js';
 import { getChainDetail, _resetGetAllChainsCacheForTests } from '../../src/store/queries.js';
-import { _setNetworkResearchForTests, loadNodeHardware } from '../../src/sources/networkResearch.js';
+import { _setNetworkResearchForTests, loadNodeHardware, getSourceStatus } from '../../src/sources/networkResearch.js';
 
 const { quote } = vi.hoisted(() => ({ quote: {
   usd: 10.25, vol24h: null, marketCap: null, asOf: null, stale: false,
@@ -137,10 +137,9 @@ describe('chain detail response contract and serialization', () => {
   it('omits research for an unresearched chain and retains a null price', async () => {
     const response = await app.inject('/chains/999');
     expect(response.statusCode).toBe(200);
-    expect(response.json()).toEqual({
-      chainId: 999, name: 'Unresearched', price: null, sourceStatus: 'unknown',
-      source: { status: 'unknown', software: null, basis: null, repositories: [], origin: null, checkedAt: null }
-    });
+    // Its source status is whatever the checked-in research says of chain 999.
+    const source = getSourceStatus(999);
+    expect(response.json()).toEqual({ chainId: 999, name: 'Unresearched', price: null, sourceStatus: source.status, source });
   });
 
   it('keeps list and search projections free of research', async () => {
