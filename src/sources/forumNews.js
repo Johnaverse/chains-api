@@ -81,7 +81,10 @@ export function stopForumNewsWs() {
  * @throws when neither the WS nor the REST feed has produced any data
  */
 export async function getForumNews({ chainId, forum, topic, limit = DEFAULT_LIMIT } = {}) {
-  if (topic) return pageOf(await getForumTopicPosts({ topic, chainId, forum }), limit, 'archive');
+  if (topic) {
+    const { items, complete } = await getForumTopicPosts({ topic, chainId, forum });
+    return { ...pageOf(items, limit, complete ? 'archive' : 'partial'), complete };
+  }
   ensureWs();
   // A live WS keeps the store current on its own; only hit REST while the
   // socket is down (or before its replay has landed anything).
@@ -106,13 +109,14 @@ export async function getForumNews({ chainId, forum, topic, limit = DEFAULT_LIMI
 
 /**
  * Every post the feed archives about a topic (`pqc`), newest first, at most 500, optionally for one
- * chain or forum. A feed without the topic filter falls back to the posts held here.
+ * chain or forum, as `{ items, complete }`. A feed without the topic filter falls back to the
+ * recent posts held here, which is never complete.
  */
 export async function getForumTopicPosts({ topic, chainId, forum } = {}) {
   const raw = await fetchTopicItems('forum', { topic, chainId });
   let items;
   if (raw) {
-    items = raw.map(normalizeItem);
+    items = raw.items.map(normalizeItem);
   } else {
     ensureWs();
     if (!wsOpen || store.size === 0) await restSeed();
@@ -123,7 +127,7 @@ export async function getForumTopicPosts({ topic, chainId, forum } = {}) {
     const f = String(forum).toLowerCase();
     items = items.filter((it) => it.forum.id?.toLowerCase() === f);
   }
-  return items.sort((a, b) => (b.publishedMs ?? 0) - (a.publishedMs ?? 0));
+  return { items: items.sort((a, b) => (b.publishedMs ?? 0) - (a.publishedMs ?? 0)), complete: Boolean(raw?.complete) };
 }
 
 function pageOf(items, limit, source) {

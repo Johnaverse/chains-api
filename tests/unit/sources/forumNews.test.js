@@ -196,7 +196,7 @@ describe('getForumNews topic (archive search)', () => {
     ]));
     const result = await getForumNews({ topic: 'pqc', chainId: 1, limit: 1 });
     expect(proxyFetch.mock.calls[0][0]).toBe('http://127.0.0.1:1/news?topic=pqc&limit=500&chainId=1');
-    expect(result).toMatchObject({ source: 'archive', count: 1, totalMatched: 2 });
+    expect(result).toMatchObject({ source: 'archive', complete: true, count: 1, totalMatched: 2 });
     expect(result.news[0].title).toBe('Post-quantum accounts');
     expect((await getForumNews({ topic: 'pqc', chainId: 1, forum: 'other' })).news.map(n => n.title)).toEqual(['XMSS signatures']);
   });
@@ -207,5 +207,6 @@ describe('getForumNews topic (archive search)', () => {
       : okResponse([newsItem({ title: 'Post-quantum accounts' }), newsItem({ title: 'Gas limit' })])));
     const result = await getForumNews({ topic: 'pqc' });
     expect(result.news.map(n => n.title)).toEqual(['Post-quantum accounts']);
+    expect(result).toMatchObject({ source: 'partial', complete: false });
   });
 });

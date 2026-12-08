@@ -120,7 +120,8 @@ const at = p => Date.parse(p.publishedAt ?? '') || 0;
 /**
  * Every forum and news post about post-quantum cryptography the feeds have archived (their
  * `topic=pqc` filter), newest first, optionally for one chain. A feed that is down only drops its
- * share of the posts.
+ * share of the posts. `complete` holds only when both feeds answered from their whole archive
+ * with every match: a feed that is down, lacks the topic filter or truncated its answer clears it.
  */
 async function pqcPosts(chainId) {
   const [forum, news] = await Promise.allSettled([
@@ -128,11 +129,11 @@ async function pqcPosts(chainId) {
     getWeb3TopicPosts({ topic: 'pqc', chainId })
   ]);
   const posts = [];
-  if (forum.status === 'fulfilled') posts.push(...forum.value.map(forumPost));
+  if (forum.status === 'fulfilled') posts.push(...forum.value.items.map(forumPost));
   else logger.warn({ err: forum.reason?.message }, 'PQC posts: forum feed unavailable');
-  if (news.status === 'fulfilled') posts.push(...news.value.map(newsPost));
+  if (news.status === 'fulfilled') posts.push(...news.value.items.map(newsPost));
   else logger.warn({ err: news.reason?.message }, 'PQC posts: news feed unavailable');
-  return { posts: posts.sort((a, b) => at(b) - at(a)), complete: forum.status === 'fulfilled' && news.status === 'fulfilled' };
+  return { posts: posts.sort((a, b) => at(b) - at(a)), complete: [forum, news].every(r => r.status === 'fulfilled' && r.value.complete) };
 }
 
 /** A chain's most recent forum and news posts about post-quantum cryptography, newest first. */

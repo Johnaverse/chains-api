@@ -46,7 +46,7 @@ export function _resetWeb3NewsCacheForTests() {
  */
 export async function getWeb3News({ chainId, sourceId, weight, topic, limit = DEFAULT_LIMIT } = {}) {
   const topical = topic ? await getWeb3TopicPosts({ topic, chainId }) : null;
-  const items = topical ?? await loadNews();
+  const items = topical?.items ?? await loadNews();
   let filtered = items;
   if (chainId != null) filtered = filtered.filter((it) => it.chains.some((c) => c.chainId === chainId));
   if (sourceId) {
@@ -60,19 +60,21 @@ export async function getWeb3News({ chainId, sourceId, weight, topic, limit = DE
     fetchedAt: new Date(topical ? Date.now() : cache.fetchedAt).toISOString(),
     count: sliced.length,
     totalMatched: filtered.length,
-    news: sliced
+    news: sliced,
+    ...(topical ? { complete: topical.complete } : {})
   };
 }
 
 /**
  * Every post the feed archives about a topic (`pqc`), newest first, at most 500, optionally for one
- * chain. A feed without the topic filter falls back to the recent posts.
+ * chain, as `{ items, complete }`. A feed without the topic filter falls back to the recent
+ * posts, which is never complete.
  */
 export async function getWeb3TopicPosts({ topic, chainId } = {}) {
   const raw = await fetchTopicItems('news', { topic, chainId });
-  if (raw) return normalizeItems(raw);
+  if (raw) return { items: normalizeItems(raw.items), complete: raw.complete };
   const items = (await loadNews()).filter((it) => matchesTopic(it, topic));
-  return chainId == null ? items : items.filter((it) => it.chains.some((c) => c.chainId === chainId));
+  return { items: chainId == null ? items : items.filter((it) => it.chains.some((c) => c.chainId === chainId)), complete: false };
 }
 
 async function loadNews() {

@@ -41,7 +41,8 @@ export function _resetTopicNewsForTests() {
 
 /**
  * The raw items a feed archives about a topic, newest first (at most 500), optionally for one
- * chain. Null when the feed does not support the topic filter; throws when it is unreachable.
+ * chain, as `{ items, complete }`: `complete` is false when the feed matched more posts than it
+ * returned. Null when the feed does not support the topic filter; throws when it is unreachable.
  * Cached five minutes per query: the archive changes slowly and the search scans it.
  */
 export async function fetchTopicItems(feed, { topic, chainId } = {}) {
@@ -51,13 +52,16 @@ export async function fetchTopicItems(feed, { topic, chainId } = {}) {
   if (chainId != null) params.set('chainId', String(chainId));
   const url = `${f.url()}/news?${params}`;
   const hit = cache.get(url);
-  if (hit && Date.now() - hit.at < CACHE_TTL_MS) return hit.items;
+  if (hit && Date.now() - hit.at < CACHE_TTL_MS) return hit.result;
   const response = await proxyFetch(url, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(f.timeout()) });
   if (response.status === 400) return null;
   if (!response.ok) throw new Error(`Feed responded ${response.status}`);
   const body = await response.json();
   const items = Array.isArray(body?.news) ? body.news : [];
+  const total = Number(body?.totalMatched);
+  const complete = body?.truncated !== true && !(Number.isFinite(total) && total > items.length);
+  const result = { items, complete };
   if (cache.size >= MAX_CACHE) cache.delete(cache.keys().next().value);
-  cache.set(url, { at: Date.now(), items });
-  return items;
+  cache.set(url, { at: Date.now(), result });
+  return result;
 }

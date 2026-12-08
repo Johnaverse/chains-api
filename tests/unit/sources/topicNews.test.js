@@ -11,12 +11,19 @@ beforeEach(() => { fetchMock.mockReset(); _resetTopicNewsForTests(); });
 describe('topic news', () => {
   it('asks the feed for the topic over its archive, per chain, and caches the answer', async () => {
     fetchMock.mockResolvedValue(res(200, { news: [{ id: 'a' }] }));
-    expect(await fetchTopicItems('forum', { topic: 'pqc', chainId: 1 })).toEqual([{ id: 'a' }]);
+    expect(await fetchTopicItems('forum', { topic: 'pqc', chainId: 1 })).toEqual({ items: [{ id: 'a' }], complete: true });
     expect(fetchMock.mock.calls[0][0]).toMatch(/\/news\?topic=pqc&limit=500&chainId=1$/);
     await fetchTopicItems('forum', { topic: 'pqc', chainId: 1 });
     expect(fetchMock).toHaveBeenCalledTimes(1);
     await fetchTopicItems('news', { topic: 'pqc' });
     expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('reports an answer the feed truncated as incomplete', async () => {
+    fetchMock.mockResolvedValueOnce(res(200, { totalMatched: 600, truncated: true, news: [{ id: 'a' }] }));
+    expect((await fetchTopicItems('forum', { topic: 'pqc' })).complete).toBe(false);
+    fetchMock.mockResolvedValueOnce(res(200, { totalMatched: 2, news: [{ id: 'a' }] }));
+    expect((await fetchTopicItems('news', { topic: 'pqc' })).complete).toBe(false);
   });
 
   it('returns null for a feed without the filter or an unknown topic, and throws when the feed fails', async () => {

@@ -4,19 +4,20 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 vi.mock('../../../src/sources/forumNews.js', () => ({
-  getForumTopicPosts: vi.fn(async ({ chainId }) => [
+  getForumTopicPosts: vi.fn(async ({ chainId }) => ({ complete: forumComplete, items: [
     { title: 'EIP draft: ML-DSA precompile', url: 'https://f/1', publishedAt: '2026-12-01T00:00:00Z', forum: { id: 'ethereum', name: 'Ethereum Magicians' }, chains: [{ chainId: 1, name: 'Ethereum' }] },
     { title: 'Falcon accounts', url: 'https://f/2', publishedAt: '2026-11-01T00:00:00Z', forum: { id: 'algorand' }, chains: [{ chainId: 4160, name: 'Algorand' }] }
-  ].filter(p => chainId == null || p.chains.some(c => c.chainId === chainId)))
+  ].filter(p => chainId == null || p.chains.some(c => c.chainId === chainId)) }))
 }));
+let forumComplete = true;
 let newsDown = true;
 vi.mock('../../../src/sources/web3News.js', () => ({
   getWeb3TopicPosts: vi.fn(async () => {
     if (newsDown) throw new Error('down');
-    return [
+    return { complete: true, items: [
       { title: 'Bitcoin quantum plan', url: 'https://n/1', publishedAt: '2026-12-05T00:00:00Z', source: { id: 'coindesk', name: 'CoinDesk' }, chains: [] },
       { title: 'Ethereum PQ roadmap', url: 'https://n/2', publishedAt: '2026-12-03T00:00:00Z', source: { id: 'ef', name: 'EF blog' }, chains: [{ chainId: 1, name: 'Ethereum' }] }
-    ];
+    ] };
   })
 }));
 
@@ -119,5 +120,9 @@ describe('PQC research', () => {
     expect(recent).toMatchObject({ totalPosts: 2, unattributed: 1, count: 1 });
     newsDown = true;
     expect((await getPqcDiscussions()).complete).toBe(false);
+    newsDown = false;
+    forumComplete = false;
+    expect((await getPqcDiscussions()).complete).toBe(false);
+    forumComplete = true;
   });
 });

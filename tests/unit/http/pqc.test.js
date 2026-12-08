@@ -4,8 +4,8 @@ import Fastify from 'fastify';
 vi.mock('../../../src/store/queries.js', () => ({
   getChainById: vi.fn(id => (id === 4160 ? { chainId: 4160, name: 'Algorand' } : null))
 }));
-vi.mock('../../../src/sources/forumNews.js', () => ({ getForumTopicPosts: vi.fn(async () => []) }));
-vi.mock('../../../src/sources/web3News.js', () => ({ getWeb3TopicPosts: vi.fn(async () => []) }));
+vi.mock('../../../src/sources/forumNews.js', () => ({ getForumTopicPosts: vi.fn(async () => ({ items: [], complete: true })) }));
+vi.mock('../../../src/sources/web3News.js', () => ({ getWeb3TopicPosts: vi.fn(async () => ({ items: [], complete: true })) }));
 
 const { pqcRoutes } = await import('../../../src/http/routes/pqc.js');
 

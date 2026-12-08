@@ -438,7 +438,7 @@ export function getToolDefinitions() {
           topic: {
             type: 'string',
             enum: TOPIC_IDS,
-            description: 'Only posts about this topic, searched over the whole forum archive, not just recent posts: "pqc" = post-quantum cryptography',
+            description: 'Only posts about this topic, searched over the whole forum archive, not just recent posts: "pqc" = post-quantum cryptography. `complete: false` = only part of the matches came back (the feed truncated them or has no archive search): say the list may be partial',
           },
           limit: {
             type: 'number',
@@ -459,7 +459,7 @@ export function getToolDefinitions() {
           network: { type: 'string', description: 'Network name (e.g. "Bitcoin", "Algorand")' },
           status: { type: 'string', enum: PQC_STATUSES.filter(s => s !== 'unknown'), description: 'Only networks with this status' },
           scheme: { type: 'string', description: 'Only networks using this scheme (name prefix such as "ML-DSA" or "Falcon", or a family such as "hash-based")' },
-          discussions: { type: 'boolean', description: 'Instead: which chains discuss PQC in the forum and news archives, with post counts per chain and the latest posts' },
+          discussions: { type: 'boolean', description: 'Instead: which chains discuss PQC in the forum and news archives, with post counts per chain and the latest posts; `complete: false` means a feed was down, truncated or not searched in full, so the counts may be partial' },
           since: { type: 'string', description: 'With discussions: only posts at or after this ISO time' },
         },
       },
@@ -577,7 +577,7 @@ export function getToolDefinitions() {
           topic: {
             type: 'string',
             enum: TOPIC_IDS,
-            description: 'Only articles about this topic, searched over the whole news archive, not just recent articles: "pqc" = post-quantum cryptography',
+            description: 'Only articles about this topic, searched over the whole news archive, not just recent articles: "pqc" = post-quantum cryptography. `complete: false` = only part of the matches came back (the feed truncated them or has no archive search): say the list may be partial',
           },
           limit: {
             type: 'number',
