@@ -203,8 +203,10 @@ const SUPERCHAIN_REGISTRY_URL = 'https://github.com/ethereum-optimism/superchain
  */
 export function getSourceStatus(chainId) {
   const id = Number(chainId);
-  const repositories = [...(sourceRepositories().get(id) ?? [])];
-  if (listsSuperchainChain(id) && !repositories.includes(SUPERCHAIN_REGISTRY_URL)) repositories.push(SUPERCHAIN_REGISTRY_URL);
+  // A set of whole URLs: the registry is added once, compared as an element, never as a substring.
+  const linked = new Set(sourceRepositories().get(id) ?? []);
+  if (listsSuperchainChain(id)) linked.add(SUPERCHAIN_REGISTRY_URL);
+  const repositories = [...linked];
   if (repositories.length) {
     return { status: 'open_source', software: null, basis: 'Public repository linked to the network in the research.', repositories, origin: 'repositories', checkedAt: dataset.updatedAt };
   }
