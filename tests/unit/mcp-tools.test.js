@@ -176,7 +176,13 @@ vi.mock('../../priceService.js', () => ({
   clearPriceCache: vi.fn(),
 }));
 
+vi.mock('../../src/sources/pqcResearch.js', async (importOriginal) => ({
+  ...(await importOriginal()),
+  getPqcDiscussions: vi.fn(async () => ({ since: null, complete: true, totalPosts: 0, unattributed: 0, count: 0, chains: [] })),
+}));
+
 import * as dataService from '../../dataService.js';
+import * as pqcResearch from '../../src/sources/pqcResearch.js';
 import * as clientsView from '../../clientsView.js';
 import * as priceService from '../../priceService.js';
 import * as liveIncidents from '../../src/sources/liveIncidents.js';
@@ -1634,5 +1640,19 @@ describe('MCP Tools - Shared Module', () => {
       expect(JSON.parse(result.content[0].text).error).toBe('Forum news feed unavailable');
     });
   });
-});
 
+  describe('handleToolCall - get_pqc_status discussions', () => {
+    it('keeps whole chain entries within the tool-result budget and says it truncated', async () => {
+      const post = { kind: 'forum', from: 'Forum', title: 'Post-quantum signatures '.repeat(8), url: 'https://f/x', publishedAt: '2026-12-01T00:00:00Z' };
+      const chains = Array.from({ length: 200 }, (_, i) => ({ chainId: i + 1, name: `Chain ${i + 1}`, pqcStatus: 'discussed', total: 2, forum: 2, news: 0, latestAt: post.publishedAt, posts: [post, post] }));
+      pqcResearch.getPqcDiscussions.mockResolvedValueOnce({ since: null, complete: true, totalPosts: 400, unattributed: 3, count: 200, chains });
+      const text = (await handleToolCall('get_pqc_status', { discussions: true })).content[0].text;
+      const data = JSON.parse(text);
+      expect(text.length).toBeLessThanOrEqual(8000);
+      expect(data).toMatchObject({ complete: true, totalPosts: 400, unattributed: 3, totalChains: 200, truncated: true });
+      expect(data.count).toBe(data.chains.length);
+      expect(data.chains.length).toBeGreaterThan(0);
+      expect(data.chains.at(-1).posts).toHaveLength(2);
+    });
+  });
+});

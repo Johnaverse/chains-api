@@ -1489,9 +1489,10 @@ async function handleGetForumNews(args) {
 async function handleGetPqcStatus(args) {
   const { chainId, network, status, scheme, discussions, since } = args ?? {};
   if (discussions) {
-    const result = await getPqcDiscussions({ since, limit: 2 });
-    const shown = result.chains.slice(0, 40);
-    return textResponse({ ...result, count: shown.length, totalChains: result.chains.length, truncated: result.chains.length > shown.length, chains: shown });
+    const { chains, ...result } = await getPqcDiscussions({ since, limit: 2 });
+    // Whole chain entries, busiest first, up to the assistant's tool-result budget.
+    const respond = (kept) => ({ ...result, totalChains: chains.length, count: kept.length, truncated: chains.length > kept.length, chains: kept });
+    return compactResponse(respond(fitWithinBudget(respond, chains, ASSISTANT_TOOL_RESULT_MAX_CHARS)));
   }
   if (chainId != null) {
     const chain = getChainById(chainId);
