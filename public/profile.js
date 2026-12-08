@@ -216,14 +216,15 @@ async function renderChainProfile(chainId, { keepScroll = false } = {}) {
     const forumCard = profileCard('Recent forum posts');
     const activityCard = profileCard('Scaling & activity', { wide: true });
     const researchCard = profileCard('Research', { wide: true });
+    const pqcCard = profileCard('Post-quantum cryptography');
     const hardwareCard = profileCard('Node hardware', { wide: true });
     const qualityCard = profileCard('Data quality', { wide: true });
     const rawCard = profileCard('All data', { wide: true, meta: 'raw API records' });
     root.appendChild(el('div', { class: 'pf-grid' }, [
         graphCard, identityCard, incidentCard, rpcCard, liveClientCard, softwareCard,
-        forkCard, eventCard, forumCard, activityCard, researchCard, hardwareCard, qualityCard, rawCard
+        forkCard, eventCard, forumCard, pqcCard, activityCard, researchCard, hardwareCard, qualityCard, rawCard
     ]));
-    for (const card of [softwareCard, forumCard, activityCard, researchCard, hardwareCard]) card.classList.add('hidden');
+    for (const card of [softwareCard, forumCard, pqcCard, activityCard, researchCard, hardwareCard]) card.classList.add('hidden');
 
     // Headline figures, filled as their sources answer.
     const kpi = {};
@@ -328,6 +329,7 @@ async function renderChainProfile(chainId, { keepScroll = false } = {}) {
     });
     const forumBox = cardBody(forumCard);
     loadForumNews(chainId, forumBox, forumCard);
+    loadChainPqc(chainId, cardBody(pqcCard), pqcCard, { posts: 8 });
     settled(`/validate?chainId=${chainId}`, p => p.validation).then(r => {
         if (!live()) return;
         renderProfileQuality(qualityCard, chainId, r.ok ? r.v : null);

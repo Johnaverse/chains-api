@@ -47,7 +47,9 @@ export async function pqcRoutes(fastify) {
     }
   }, async (request) => {
     const networks = listPqcNetworks(request.query);
-    const byStatus = Object.fromEntries(RESEARCHED.map(s => [s, networks.filter(n => n.status === s).length]));
+    // Counted over every reviewed network matching the scheme, not_supported included, whatever the status filter.
+    const all = listPqcNetworks({ scheme: request.query.scheme, includeNotSupported: true });
+    const byStatus = Object.fromEntries(RESEARCHED.map(s => [s, all.filter(n => n.status === s).length]));
     return { updatedAt: getPqcResearchInfo().updatedAt, count: networks.length, byStatus, networks };
   });
 

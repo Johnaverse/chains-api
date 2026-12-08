@@ -89,7 +89,7 @@ const state = {
     l2beat: new Map(), l2beatProjects: [], l2beatMeta: null,
     statusPagesByChain: new Map(),
     lastUpdated: null,
-    stats: null, health: null, validate: null,
+    stats: null, health: null, validate: null, pqc: null, pqcDiscussions: null,
     // chainId → array of OPEN incidents affecting it (operator + provider fan-out)
     openByChain: new Map(),
     // statusPage ids with a maintenance window running now — see buildOpenIncidentIndex
@@ -341,6 +341,7 @@ document.addEventListener('DOMContentLoaded', () => {
     loadStatsLine();
     loadBulk();
     loadDiagnostics();
+    loadPqcOverview();
     // One snapshot, fetched at boot rather than on first visit to the tab: it is a single
     // small request, and having it already resolved means switching to Providers paints the
     // board immediately instead of after a round-trip.
@@ -1544,6 +1545,7 @@ function renderOverview({ force = false } = {}) {
     renderConcentration({ force });
     renderDataQuality();
     renderFreshness();
+    renderPqcOverview();
     const cc = byId('ovChainCount');
     if (cc) cc.textContent = state.chains.length ? fmtNum(state.chains.length) : 'the';
 }
@@ -1993,6 +1995,103 @@ function renderDataQuality() {
     }));
 }
 
+// ── Post-quantum readiness ──────────────────────────────────────────────
+// Left: how many reviewed networks sit at each readiness level (from /pqc), plus how many registry
+// chains that covers — each bar filters the Networks table. Right: which chains the forum and news
+// archives discuss PQC for (/pqc/discussions), busiest first, with their reviewed status.
+async function loadPqcOverview() {
+    const [pqc, disc] = await Promise.allSettled([api('/pqc'), api('/pqc/discussions?limit=1')]);
+    state.pqc = pqc.status === 'fulfilled' ? pqc.value : false;
+    state.pqcDiscussions = disc.status === 'fulfilled' ? disc.value : false;
+    if (activeView === 'overview') renderPqcOverview();
+}
+
+const PQC_DISCUSS_ROWS = 10;
+function renderPqcOverview() {
+    const host = byId('pqcReadinessBody');
+    if (host && state.pqc !== null) {
+        clear(host);
+        if (!state.pqc) {
+            host.appendChild(el('div', { class: 'feed-empty', text: 'Post-quantum research is unavailable.' }));
+        } else {
+            const byStatus = state.pqc.byStatus || {};
+            // Registry chains per status come from /summary, so they agree with the Networks filter.
+            const chains = new Map(PQC_ORDER.map(k => [k, 0]));
+            for (const c of state.chains) chains.set(pqcOf(c), chains.get(pqcOf(c)) + 1);
+            const meta = byId('pqcMeta');
+            if (meta) meta.textContent = `${fmtNum(Object.values(byStatus).reduce((a, b) => a + b, 0))} networks reviewed`;
+            const rows = PQC_ORDER.filter(k => k !== 'unknown' && k !== 'not_supported');
+            const max = Math.max(1, ...rows.map(k => byStatus[k] || 0));
+            const list = el('div', { class: 'kv-list kv-list--pqc' });
+            for (const k of rows) {
+                const bar = el('div', { class: 'kv-bar' }, [el('div', { class: `kv-bar-fill pqc-fill-${k}` })]);
+                bar.firstChild.style.width = `${((byStatus[k] || 0) / max) * 100}%`;
+                list.appendChild(el('button', {
+                    class: 'kv-row kv-row--btn', type: 'button', title: `${PQC_TEXT[k].hint} Click to list these chains.`,
+                    onclick: () => { setChainPqcFilter(k); switchView('networks'); }
+                }, [
+                    el('span', { class: 'kv-key' }, [pqcPill(k)]),
+                    bar,
+                    el('span', { class: 'kv-val', text: fmtNum(byStatus[k] || 0) }),
+                    el('span', { class: 'kv-sub', text: chains.get(k) ? `${fmtNum(chains.get(k))} chain${chains.get(k) === 1 ? '' : 's'}` : '' })
+                ]));
+            }
+            host.appendChild(list);
+            host.appendChild(el('p', {
+                class: 'note',
+                text: `Counts are networks; a network can cover several chain IDs (its testnets and L2s). `
+                    + `${fmtNum(chains.get('not_supported'))} chains were reviewed with nothing found, and `
+                    + `${fmtNum(chains.get('unknown'))} are not reviewed yet (unknown — not the same as not supported).`
+                    + `${state.pqc.updatedAt ? ` Research updated ${String(state.pqc.updatedAt).slice(0, 10)}.` : ''}`
+            }));
+        }
+    }
+
+    const dHost = byId('pqcDiscussBody');
+    const d = state.pqcDiscussions;
+    if (!dHost || d === null) return;
+    clear(dHost);
+    if (!d) {
+        dHost.appendChild(el('div', { class: 'feed-empty', text: 'The forum and news archives are unavailable.' }));
+        return;
+    }
+    const dMeta = byId('pqcDiscussMeta');
+    if (dMeta) dMeta.textContent = `${fmtNum(d.totalPosts)} posts · ${fmtNum(d.count)} chains`;
+    if (!d.chains?.length) {
+        // An empty answer from an archive that was not read in full is not "nobody discusses it".
+        dHost.appendChild(el('div', {
+            class: 'feed-empty',
+            text: d.complete === false
+                ? 'The forum and news archives could not be read in full.'
+                : 'No forum or news post about post-quantum cryptography yet.'
+        }));
+        return;
+    }
+    const max = Math.max(1, ...d.chains.map(c => c.total));
+    const list = el('div', { class: 'kv-list kv-list--pqc kv-list--named' });
+    for (const c of d.chains.slice(0, PQC_DISCUSS_ROWS)) {
+        const bar = el('div', { class: 'kv-bar' }, [el('div', { class: 'kv-bar-fill' })]);
+        bar.firstChild.style.width = `${(c.total / max) * 100}%`;
+        const known = state.byId.has(c.chainId);
+        const latest = c.posts?.[0];
+        list.appendChild(el(known ? 'button' : 'div', {
+            class: `kv-row${known ? ' kv-row--btn' : ''}`, type: known ? 'button' : null,
+            title: [`${fmtNum(c.forum)} forum · ${fmtNum(c.news)} news`, latest && `Latest: ${latest.title}`].filter(Boolean).join('\n'),
+            onclick: known ? () => openChainDetail(c.chainId) : null
+        }, [
+            el('span', { class: 'kv-key' }, [el('span', { class: 'kv-name', text: c.name || `Chain ${c.chainId}` }), pqcPill(c.pqcStatus)]),
+            bar,
+            el('span', { class: 'kv-val', text: fmtNum(c.total) }),
+            el('span', { class: 'kv-sub', text: c.latestAt ? relTime(c.latestAt) : '' })
+        ]));
+    }
+    dHost.appendChild(list);
+    const notes = [`${fmtNum(d.unattributed)} more posts are tied to no registry chain (Bitcoin, Solana, market press).`];
+    if (d.chains.length > PQC_DISCUSS_ROWS) notes.unshift(`Top ${PQC_DISCUSS_ROWS} of ${fmtNum(d.count)} chains.`);
+    if (d.complete === false) notes.push('A feed archive could not be read in full, so these counts may be partial.');
+    dHost.appendChild(el('p', { class: 'note', text: notes.join(' ') }));
+}
+
 // ── Source freshness ────────────────────────────────────────────────────
 function renderFreshness() {
     const host = byId('freshnessBody');
@@ -2043,6 +2142,7 @@ function renderFreshness() {
 let chainSort = { key: 'chainId', dir: 1 };
 let chainTypeFilter = 'all';
 let chainStatusFilter = 'all';
+let chainPqcFilter = 'all';
 let chainIncidentOnly = false;
 let chainTvsOnly = false;
 // Once the Incident column has appeared it stays for the session: its
@@ -2157,13 +2257,56 @@ function renderChainFilters() {
         mk('incubating', 'Incubating', byStatus.incubating);
     }
 
+    const pqcWrap = byId('chainPqcChips');
+    if (pqcWrap) {
+        const counts = new Map(PQC_ORDER.map(k => [k, 0]));
+        for (const c of state.chains) counts.set(pqcOf(c), counts.get(pqcOf(c)) + 1);
+        clear(pqcWrap);
+        const mk = (key, label, count, hint) => pqcWrap.appendChild(el('button', {
+            class: 'chip', type: 'button', title: hint || null,
+            'aria-pressed': String(chainPqcFilter === key),
+            onclick: () => setChainPqcFilter(key)
+        }, [
+            key !== 'all' ? el('span', { class: `pqc-mark pqc-${key}` }) : null,
+            label,
+            count != null ? el('span', { class: 'chip-count', text: fmtNum(count) }) : null
+        ]));
+        mk('all', 'Any', null);
+        for (const k of PQC_ORDER) if (counts.get(k)) mk(k, PQC_TEXT[k].label, counts.get(k), PQC_TEXT[k].hint);
+    }
+
     const ic = byId('chipIncidentCount');
     if (ic) ic.textContent = state.openByChain.size ? fmtNum(state.openByChain.size) : '';
+}
+
+// Also the Overview's way in: a readiness bar there filters this table.
+function setChainPqcFilter(key) {
+    chainPqcFilter = key;
+    chainShown = null;
+    renderChainFilters();
+    renderChainsTable();
 }
 
 // /summary omits `status` when the chain is active, so absence means active —
 // never render "unknown" for it.
 function statusOf(c) { return c.status || 'active'; }
+
+// Post-quantum readiness, strongest first. /summary omits `pqc` for a chain nobody reviewed, so
+// absence is `unknown` — which is never "not supported": the chain was not looked at.
+const PQC_ORDER = ['supported', 'partial', 'planned', 'discussed', 'not_supported', 'unknown'];
+const PQC_TEXT = {
+    supported: { label: 'Supported', hint: 'Post-quantum signatures usable for user accounts on mainnet.' },
+    partial: { label: 'Partial', hint: 'Another post-quantum component is live on mainnet (a verification precompile, validator keys, a light client, node key exchange), or post-quantum work runs only on a testnet.' },
+    planned: { label: 'Planned', hint: 'On an official roadmap or in an improvement proposal; nothing live yet.' },
+    discussed: { label: 'Discussed', hint: 'Community or research discussion only.' },
+    not_supported: { label: 'Not supported', hint: 'Reviewed: no post-quantum work found on the network\u2019s site, forums or news.' },
+    unknown: { label: 'Unknown', hint: 'Not reviewed, or the network\u2019s website could not be read. Not the same as not supported.' }
+};
+function pqcOf(c) { return c?.pqc || 'unknown'; }
+function pqcPill(status) {
+    const t = PQC_TEXT[status] || PQC_TEXT.unknown;
+    return el('span', { class: `pqc pqc-${status}`, title: t.hint }, [el('span', { class: 'pqc-mark' }), t.label]);
+}
 
 function chainRow(c) {
     const l2b = state.l2beat.get(c.chainId);
@@ -2179,6 +2322,9 @@ function chainRow(c) {
         tvs: l2b?.tvs ?? null,
         rpcs: c.rpcCount ?? 0,
         status: statusOf(c),
+        pqcStatus: pqcOf(c),
+        // Sort key for the PQC column: readiness rank, strongest first when ascending.
+        pqc: PQC_ORDER.indexOf(pqcOf(c)),
         openCount: open.length,
         // Sort key for the incident column: severity rank, then count.
         incident: open.length ? (SEVERITY_RANK[worst.key] || 0) * 1000 + open.length : 0,
@@ -2201,6 +2347,7 @@ function renderChainsTable() {
     const showL2b = chainTvsOnly || chainTypeFilter === 'l2'
         || chainSort.key === 'tvs' || chainSort.key === 'stage';
     const showIncident = chainIncidentOnly || incidentColLatched || state.openByChain.size > 0;
+    const showPqc = chainPqcFilter !== 'all' || chainSort.key === 'pqc';
     if (showIncident) incidentColLatched = true;
     // If the sort key's column is being hidden, fall back to the default
     // order — a table silently sorted by an invisible column is a puzzle.
@@ -2211,11 +2358,13 @@ function renderChainsTable() {
     const table = byId('chainsTable');
     table?.classList.toggle('cols-l2b-off', !showL2b);
     table?.classList.toggle('cols-incident-off', !showIncident);
-    const visibleCols = 8 - (showL2b ? 0 : 2) - (showIncident ? 0 : 1);
+    table?.classList.toggle('cols-pqc-off', !showPqc);
+    const visibleCols = 9 - (showL2b ? 0 : 2) - (showIncident ? 0 : 1) - (showPqc ? 0 : 1);
 
     let rows = state.chains.filter(c => {
         if (chainTypeFilter !== 'all' && netClass(c).key !== chainTypeFilter) return false;
         if (chainStatusFilter !== 'all' && statusOf(c) !== chainStatusFilter) return false;
+        if (chainPqcFilter !== 'all' && pqcOf(c) !== chainPqcFilter) return false;
         if (chainIncidentOnly && !state.openByChain.has(c.chainId)) return false;
         if (chainTvsOnly && !(state.l2beat.get(c.chainId)?.tvs > 0)) return false;
         if (q && !chainMatchesQuery(c, q)) return false;
@@ -2290,6 +2439,7 @@ function renderChainsTable() {
             td('Value secured', [r.tvs != null ? fmtUsd(r.tvs) : '—'], { num: true, empty: r.tvs == null, cls: 'col-l2b' }),
             td('RPCs', [r.rpcs ? fmtNum(r.rpcs) : '—'], { num: true, empty: !r.rpcs }),
             td('Status', [el('span', { class: `pill pill-${r.status}`, text: r.status })]),
+            td('Post-quantum', [pqcPill(r.pqcStatus)], { cls: 'col-pqc' }),
             td('Incident', [incidentCell], { empty: !r.openCount, cls: 'col-incident' })
         ]));
     }
@@ -4164,6 +4314,13 @@ function openChainDetail(chainId, opts = {}) {
     }
     body.appendChild(infoSec);
 
+    // ── post-quantum readiness (/pqc/:id) — hidden until it answers ──
+    const pqcSec = drawerSection('Post-quantum cryptography');
+    const pqcBox = el('div');
+    pqcSec.appendChild(pqcBox);
+    pqcSec.classList.add('hidden');
+    body.appendChild(pqcSec);
+
     // ── research (clients, papers, features) — filled by loadChainDetail, hidden until then ──
     const researchSec = drawerSection('Research');
     researchSec.classList.add('hidden');
@@ -4212,6 +4369,7 @@ function openChainDetail(chainId, opts = {}) {
     loadForumNews(chainId, forumBox, forumSec);
     loadNetworkClients(chainId, clientSec);
     loadChainHardforks(chainId, forkSec);
+    loadChainPqc(chainId, pqcBox, pqcSec);
     loadLiveRpc(chainId, rpcBox, headCell);
     loadLiveClients(chainId, clientBox);
 }
@@ -4569,6 +4727,55 @@ async function loadForumNews(chainId, box, section) {
         section.classList.remove('hidden');
     } catch { /* section stays hidden */ }
     finally { clearTimeout(timer); }
+}
+
+// One chain's post-quantum readiness from /pqc/:id: the reviewed status (of the network the chain
+// belongs to), the schemes with what they protect and how far along they are, the evidence, and the
+// latest forum and news posts about PQC tied to the chain. Shared by the drawer and the profile page.
+async function loadChainPqc(chainId, box, section, { posts = 4 } = {}) {
+    let d;
+    try { d = await api(`/pqc/${chainId}`); } catch { return; }
+    if (!chainOnScreen(chainId)) return;
+    renderPqcBlock(d, box, { posts });
+    section.classList.remove('hidden');
+}
+
+const PQC_STAGE_TEXT = { mainnet: 'mainnet', testnet: 'testnet', planned: 'planned', discussed: 'discussed' };
+function renderPqcBlock(d, section, { posts = 4 } = {}) {
+    clear(section);
+    const status = d.status || 'unknown';
+    const head = [pqcPill(status)];
+    // A testnet or L2 carries its network's review: name the network it came from.
+    if (d.network && d.network !== d.name) head.push(el('span', { class: 'r-note', text: `as ${d.network}` }));
+    if (d.since) head.push(el('span', { class: 'r-note', text: `since ${d.since}` }));
+    section.appendChild(detailRow('Status', head));
+    if (d.summary) section.appendChild(el('p', { class: 'pqc-summary', text: d.summary }));
+    if (status === 'unknown') {
+        section.appendChild(el('p', { class: 'note', text: PQC_TEXT.unknown.hint }));
+    }
+    if (d.schemes?.length) {
+        section.appendChild(detailRow('Schemes', el('div', { class: 'pqc-schemes' }, d.schemes.map(x =>
+            el('div', { class: 'pqc-scheme', title: `${x.family || 'unspecified'} family` }, [
+                el('span', { class: 'mono', text: x.scheme }),
+                el('span', { class: 'r-note', text: [x.use, PQC_STAGE_TEXT[x.stage] || x.stage].filter(Boolean).join(' · ') })
+            ])))));
+    }
+    if (d.evidence?.length) {
+        section.appendChild(detailRow('Evidence', d.evidence.slice(0, 4).map(e => {
+            const url = typeof e === 'string' ? e : e.url;
+            const label = (typeof e === 'object' && e.title) || safeHost(url) || url;
+            return el('a', { class: 'chip-link', href: safeUrl(url), target: '_blank', rel: 'noopener', title: url, text: label });
+        })));
+    }
+    const recent = (d.recentPosts || []).slice(0, posts);
+    if (recent.length) {
+        section.appendChild(detailRow('Discussed in', el('div', { class: 'rpc-list' }, recent.map(p =>
+            el('div', { class: 'forum-post' }, [
+                el('a', { href: safeUrl(p.url), target: '_blank', rel: 'noopener', text: p.title }),
+                el('span', { class: 'forum-when', text: [p.from, relTime(p.publishedAt)].filter(Boolean).join(' · ') })
+            ])))));
+    }
+    if (d.checkedAt) section.appendChild(el('p', { class: 'note', text: `Reviewed ${String(d.checkedAt).slice(0, 10)}.` }));
 }
 
 // The chain's hardforks from /timeline: what is coming, then history newest first, each with how

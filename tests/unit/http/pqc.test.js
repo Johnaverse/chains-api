@@ -21,7 +21,8 @@ describe('/pqc', () => {
     const body = (await app.inject('/pqc')).json();
     expect(body.count).toBe(body.networks.length);
     expect(body.count).toBeGreaterThan(0);
-    expect(Object.values(body.byStatus).reduce((a, b) => a + b, 0)).toBe(body.count);
+    // The list leaves out not_supported networks; byStatus still counts them.
+    expect(Object.values(body.byStatus).reduce((a, b) => a + b, 0) - body.byStatus.not_supported).toBe(body.count);
     expect(body.networks[0].status).toBe('supported');
     expect(body.networks[0].schemes[0]).toHaveProperty('stage');
   });
@@ -32,6 +33,10 @@ describe('/pqc', () => {
     const falcon = (await app.inject('/pqc?scheme=Falcon')).json();
     expect(falcon.networks.every(n => n.schemes.some(s => s.scheme.toLowerCase().startsWith('falcon')))).toBe(true);
     expect((await app.inject('/pqc?status=maybe')).statusCode).toBe(400);
+    // byStatus counts every reviewed network, whatever the status filter.
+    const all = (await app.inject('/pqc')).json();
+    expect(planned.byStatus).toEqual(all.byStatus);
+    expect(all.byStatus.not_supported).toBeGreaterThan(0);
   });
 
   it('serves the discussions view and validates since', async () => {

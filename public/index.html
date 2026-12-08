@@ -206,6 +206,24 @@
             <div class="grid grid-2 u-mt-4">
                 <div class="card">
                     <div class="card-head">
+                        <h3 class="card-title">Post-quantum readiness</h3>
+                        <span class="pill-meta" id="pqcMeta"></span>
+                    </div>
+                    <div id="pqcReadinessBody"><div class="feed-empty">Loading post-quantum research…</div></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <h3 class="card-title">Who is discussing post-quantum</h3>
+                        <span class="pill-meta" id="pqcDiscussMeta"></span>
+                    </div>
+                    <div id="pqcDiscussBody"><div class="feed-empty">Loading forum and news archives…</div></div>
+                </div>
+            </div>
+
+            <div class="grid grid-2 u-mt-4">
+                <div class="card">
+                    <div class="card-head">
                         <h3 class="card-title">Cross-source data quality</h3>
                         <span class="pill-meta" id="validateMeta"></span>
                         <span class="pill-meta" title="Found by the API's validation rules. These are known data conflicts between sources, not service errors.">source disagreements</span>
@@ -242,6 +260,10 @@
                     <div class="chip-row" id="chainStatusChips" role="group" aria-labelledby="lblStatus"></div>
                 </div>
                 <div class="toolbar-group">
+                    <span class="toolbar-label" id="lblPqc" title="Post-quantum cryptography readiness, from the PQC research dataset (/pqc)">Post-quantum</span>
+                    <div class="chip-row" id="chainPqcChips" role="group" aria-labelledby="lblPqc"></div>
+                </div>
+                <div class="toolbar-group">
                     <div class="chip-row">
                         <button class="chip" type="button" id="chipIncidentOnly" aria-pressed="false">
                             <span class="chip-dot chip-dot--critical"></span>Open incident only
@@ -258,7 +280,7 @@
             <div class="table-wrap">
                 <table class="data-table data-table--stack" id="chainsTable">
                     <caption class="sr-only">Blockchain networks with type, rollup stage, value secured, RPC endpoint
-                        count, lifecycle status and open incidents</caption>
+                        count, lifecycle status, post-quantum readiness and open incidents</caption>
                     <thead>
                         <tr>
                             <th class="num" data-sort="chainId" aria-sort="ascending" scope="col">ID<span class="sort-caret">▲</span></th>
@@ -268,6 +290,7 @@
                             <th class="num col-l2b" data-sort="tvs" aria-sort="none" scope="col" title="From L2BEAT, and only for classified rollups — L2BEAT could match a minority of its projects to a chain ID, so most rows are blank by design.">Value secured<span class="sort-caret">▲</span></th>
                             <th class="num" data-sort="rpcs" aria-sort="none" scope="col" title="Usable endpoint URLs listed in the registry. Larger than the up-to-5 sample the health monitor actually probes per chain.">RPCs<span class="sort-caret">▲</span></th>
                             <th data-sort="status" aria-sort="none" scope="col">Status<span class="sort-caret">▲</span></th>
+                            <th class="col-pqc" data-sort="pqc" aria-sort="none" scope="col" title="Post-quantum cryptography readiness. Unknown means not reviewed, never not supported.">Post-quantum<span class="sort-caret">▲</span></th>
                             <th class="col-incident" data-sort="incident" aria-sort="none" scope="col">Incident<span class="sort-caret">▲</span></th>
                         </tr>
                     </thead>
