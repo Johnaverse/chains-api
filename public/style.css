@@ -1369,7 +1369,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .kv-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 16ch; color: var(--ink-1); }
 /* Fixed label column so the bars share one baseline and compare by length. */
 .kv-list--pqc .kv-key { width: 15ch; flex-shrink: 0; }
-.kv-list--named .kv-key { width: 30ch; justify-content: space-between; }
+/* Chain names: up to 30ch, but shrinkable (the name ellipsizes) so the count and
+   time stay inside the card on a phone or a narrow two-column layout. */
+.kv-list--named .kv-key { width: auto; flex: 0 1 30ch; min-width: 0; justify-content: space-between; }
+.kv-list--named .kv-name { max-width: none; flex: 1 1 auto; min-width: 0; }
 .kv-sub { width: 9ch; flex-shrink: 0; text-align: right; color: var(--ink-3); font-size: var(--fs-100); }
 
 /* ═══ Post-quantum readiness ═════════════════════════════════════════

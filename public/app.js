@@ -2057,14 +2057,15 @@ function renderPqcOverview() {
     }
     const dMeta = byId('pqcDiscussMeta');
     if (dMeta) dMeta.textContent = `${fmtNum(d.totalPosts)} posts · ${fmtNum(d.count)} chains`;
+    const partialNote = 'A feed archive could not be read in full, so these counts may be partial.';
     if (!d.chains?.length) {
-        // An empty answer from an archive that was not read in full is not "nobody discusses it".
-        dHost.appendChild(el('div', {
-            class: 'feed-empty',
-            text: d.complete === false
-                ? 'The forum and news archives could not be read in full.'
-                : 'No forum or news post about post-quantum cryptography yet.'
-        }));
+        // No chain to list: say whether there were posts at all (all tied to no registry chain), and
+        // never call an archive that was not read in full "nobody discusses it".
+        let text = 'No forum or news post about post-quantum cryptography yet.';
+        if (d.totalPosts > 0) text = `${fmtNum(d.totalPosts)} post${d.totalPosts === 1 ? '' : 's'} about post-quantum cryptography, none tied to a registry chain (Bitcoin, Solana, market press).`;
+        else if (d.complete === false) text = 'The forum and news archives could not be read in full.';
+        dHost.appendChild(el('div', { class: 'feed-empty', text }));
+        if (d.complete === false && d.totalPosts > 0) dHost.appendChild(el('p', { class: 'note', text: partialNote }));
         return;
     }
     const max = Math.max(1, ...d.chains.map(c => c.total));
@@ -2088,7 +2089,7 @@ function renderPqcOverview() {
     dHost.appendChild(list);
     const notes = [`${fmtNum(d.unattributed)} more posts are tied to no registry chain (Bitcoin, Solana, market press).`];
     if (d.chains.length > PQC_DISCUSS_ROWS) notes.unshift(`Top ${PQC_DISCUSS_ROWS} of ${fmtNum(d.count)} chains.`);
-    if (d.complete === false) notes.push('A feed archive could not be read in full, so these counts may be partial.');
+    if (d.complete === false) notes.push(partialNote);
     dHost.appendChild(el('p', { class: 'note', text: notes.join(' ') }));
 }
 
