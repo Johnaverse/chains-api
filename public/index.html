@@ -7,9 +7,8 @@
     <title>Chains — Blockchain Network Analytics</title>
     <meta name="description" content="Analytics for blockchain networks: live operator and RPC-provider incidents joined to the chains they affect, L2 scaling value by stage, stack and data-availability layer, chain relationships, RPC endpoint health and cross-source data quality.">
 
-    <!-- Warm up the API + live-feed origins before the first fetch -->
+    <!-- Warm up the API origin (which also serves the live feeds) before the first fetch -->
     <link rel="preconnect" href="https://chains-api.johnaverse.cc" crossorigin>
-    <link rel="preconnect" href="https://chains-status-news.johnaverse.cc" crossorigin>
 
     <!-- Body weight is preloaded because it would otherwise be discovered only
          after fonts/inter.css parses — a serial request on the critical path.

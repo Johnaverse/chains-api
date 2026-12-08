@@ -44,14 +44,19 @@ changing a payload:
 
 1. **Server-side** — `chains-api`'s `src/sources/{liveIncidents,forumNews}.js`
    (feeding the MCP tools and the assistant).
-2. **Client-side** — the dashboard connects to the feeds' `/ws` **directly from the
-   browser**, with hosts hardcoded in `public/app.js`.
+2. **Client-side** — the dashboard reads the feeds and connects to their `/ws` **from the
+   browser**, through the chains-api edge: `https://chains-api.johnaverse.cc/feeds/<feed>/`
+   (`status-news`, `forum-news`, `news`), hardcoded in `public/app.js`. The feeds have no
+   public hostnames; the edge (johnaverse-fleet, `chains-api-edge.yaml`) proxies only the
+   paths the dashboard reads plus `/ws`, GET only, so a new browser-read path needs an edge
+   route too.
 
 ## Rules
 
 ### 1. Addressing
 In-cluster callers MUST use `http://<service>.<namespace>.svc.cluster.local:<port>`.
-Only browsers use the public `*.johnaverse.cc` hosts. Every cross-service URL is an
+Only browsers use public URLs, and for the feeds that is the chains-api edge's
+`/feeds/<feed>/` paths. Every cross-service URL is an
 explicit env var in the fleet ConfigMap — a code default MUST NOT point at the public
 internet, because an unset var then silently leaves the cluster and hairpins back
 through the Gateway to reach a Service in its own namespace.
