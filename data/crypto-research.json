@@ -1760,7 +1760,7 @@
       ]
     },
     {
-      "network": "OP Stack chains (OP Mainnet, Base, Unichain, Mode, Zora, Ink, Soneium, World Chain, Blast, opBNB...)",
+      "network": "OP Stack chains (OP Mainnet, Base, Unichain, Mode, Zora, Ink, Soneium, World Chain, Blast, ...)",
       "family": "OP Stack",
       "chainIds": [
         10,
@@ -2617,7 +2617,7 @@
       ]
     },
     {
-      "network": "Polygon zkEVM Mainnet Beta (sunset) / Polygon CDK chains (Astar zkEVM, X Layer)",
+      "network": "Polygon zkEVM Mainnet Beta (sunset) / Polygon CDK chains (Astar zkEVM)",
       "family": "Polygon zkEVM",
       "chainIds": [
         1101,
