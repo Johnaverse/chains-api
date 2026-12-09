@@ -2167,7 +2167,7 @@
       "chainIds": [],
       "accountSignatures": "Native account abstraction: every account is a contract that defines its own signature validation (docs). Stark-curve ECDSA is the curve defined in the Starknet cryptography spec and is what the sequencer's own signing uses (starknet_core ecdsa_sign); that it is the default for user accounts is not checked. secp256k1 and secp256r1 verification are available to contracts through syscalls.",
       "consensusSignatures": "Starknet v0.14.0 moved from a single sequencer to several that take turns proposing and agree via Tendermint-style BFT (Pathfinder's consensus crate builds on Malachite). In starkware-libs/sequencer, precommit votes and peer-identification challenges are signed with Stark-curve ECDSA (starknet_core::crypto::ecdsa_sign) over a BLAKE2s-derived digest. Pathfinder's consensus crate lists the Malachite ed25519 signing package as a dependency (actual use unconfirmed). SNIP-33 ties validator voting to staking.",
-      "hashes": "Pedersen (trie nodes), Poseidon (class-leaf hashing), Starknet Keccak (first 250 bits of Keccak-256, selectors), BLAKE2s (CASM class hash variant and vote message digests).",
+      "hashes": "Pedersen (trie nodes), Poseidon (class-leaf hashing), Starknet Keccak (Keccak-256 masked to its least-significant 250 bits by clearing the top six bits, for selectors), BLAKE2s (CASM class hash variant and vote message digests).",
       "transport": "libp2p over TCP with Noise encryption and yamux multiplexing (sequencer apollo_network: QUIC is a TODO; Pathfinder p2p enables the noise and tcp libp2p features). The draft's gRPC claim is not supported.",
       "zkProofs": "STARK proofs: S-two (Stwo, Circle STARK over the Mersenne-31 field with Blake2s and Poseidon252 Merkle/channel options) is the production Circle STARK prover for Starknet; Stone was the earlier prover (not checked); verification on Ethereum L1 by a verifier contract (internals not checked).",
       "pqcStatus": "supported (Falcon-512 accounts, hash-based proofs) per /pqc",
@@ -2216,6 +2216,9 @@
         },
         {
           "url": "https://github.com/eqlabs/pathfinder/blob/1700eb5cc5a20f403cdcbbc34c808707ae559aef/crates/consensus/Cargo.toml#L20"
+        },
+        {
+          "url": "https://github.com/software-mansion/pathfinder/blob/1700eb5cc5a20f403cdcbbc34c808707ae559aef/crates/common/src/lib.rs#L701-L705"
         }
       ],
       "confidence": "low",
@@ -2299,6 +2302,11 @@
           "claim": "Whether Pathfinder uses Ed25519 votes in production; L1 verifier internals; default user-account curve [code from eqlabs/pathfinder; no network-research repos for this row's chainIds]",
           "url": "https://github.com/eqlabs/pathfinder/blob/1700eb5cc5a20f403cdcbbc34c808707ae559aef/crates/consensus/Cargo.toml#L20",
           "result": "unconfirmed"
+        },
+        {
+          "claim": "Starknet Keccak keeps the low 250 bits (top six bits cleared), not the first 250",
+          "url": "https://github.com/software-mansion/pathfinder/blob/1700eb5cc5a20f403cdcbbc34c808707ae559aef/crates/common/src/lib.rs#L701-L705",
+          "result": "corrected"
         }
       ]
     },
@@ -4310,7 +4318,7 @@
       ],
       "accountSignatures": "Lotus signature types: secp256k1 (f1 addresses, Blake2b-160 payload hash), BLS12-381 (f3 addresses, signatures with DST BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_NUL_), and delegated signatures (f4, used for FEVM) that hash with legacy Keccak-256. Delegated/secp256k1 signatures are the types accepted for 'secpk' messages from network version 18.",
       "consensusSignatures": "Election VRF: Lotus computes and verifies it as a BLS signature of the miner worker key (ComputeVRF rejects non-BLS keys; VerifyVRF checks SigTypeBLS). Block signature: verified by the generic sigs.Verify against the worker key (CheckBlockSignature), not restricted to BLS in that function, so block signatures are BLS in practice because the same worker key must produce BLS VRFs (inference). Blocks also carry a BLS aggregate of the BLS messages. WinningPoSt is a storage proof, not a signature. drand quicknet beacon: scheme 'bls-unchained-g1-rfc9380' (BLS threshold beacon; curve BLS12-381 is the drand default, not stated in the chain info).",
-      "hashes": "Blake2b-256 for CIDs (abi.HashFunction = BLAKE2B_MIN+31), Blake2b-160 for f1/f2/f4 address payloads (go-address PayloadHashLength 20 via blake2b), SHA-256 and Poseidon in proofs (rust-fil-proofs uses filecoin-hashers sha256 and poseidon), Keccak-256 (go-keccak for delegated signatures/EVM).",
+      "hashes": "Blake2b-256 for CIDs (abi.HashFunction = BLAKE2B_MIN+31), Blake2b-160 for f1/f2 address payloads (go-address PayloadHashLength 20 via blake2b); f4 delegated addresses store the namespace and subaddress unhashed, SHA-256 and Poseidon in proofs (rust-fil-proofs uses filecoin-hashers sha256 and poseidon), Keccak-256 (go-keccak for delegated signatures/EVM).",
       "transport": "libp2p: Lotus builds the host with Noise preferred and TLS as the fallback (configurable preference); transports include QUIC; yamux muxer. Encrypted by default (a config switch can disable security).",
       "zkProofs": "Groth16 SNARKs on BLS12-381 for storage proofs via bellperson (Groth16 prover) and blstrs in rust-fil-proofs (PoRep, PoSt, SnapDeals are circuits there; per-proof-type mapping not re-checked).",
       "pqcStatus": "not listed in /pqc",
@@ -4392,6 +4400,9 @@
         },
         {
           "url": "https://github.com/filecoin-project/rust-fil-proofs/blob/4412ffd917d59c017c08aecf42801ee45588539d/filecoin-proofs/Cargo.toml"
+        },
+        {
+          "url": "https://github.com/filecoin-project/go-address/blob/eb837ed4798f7170f66f61587a2eed1fed989c0c/address.go#L196-L201"
         }
       ],
       "confidence": "medium",
@@ -4510,6 +4521,11 @@
           "claim": "Client repos: filecoin-project/lotus (qualified, chains 314 and 314159); ChainSafe/forest not examined; proof libraries from rust-fil-proofs/bellperson (not in research list)",
           "url": "https://github.com/filecoin-project/lotus",
           "result": "confirmed"
+        },
+        {
+          "claim": "f4 delegated addresses are not Blake2b-hashed: payload = namespace varint || subaddress",
+          "url": "https://github.com/filecoin-project/go-address/blob/eb837ed4798f7170f66f61587a2eed1fed989c0c/address.go#L196-L201",
+          "result": "corrected"
         }
       ]
     },
@@ -5861,7 +5877,7 @@
       "network": "Cosmos Hub / Cosmos SDK chains (Osmosis, Celestia, Akash, XION, etc.)",
       "family": "Cosmos SDK",
       "chainIds": [],
-      "accountSignatures": "Cosmos SDK ante-handler signature verification handles Ed25519, secp256k1 and secp256r1 public keys plus multisig (SigVerificationGasConsumer). secp256k1 address = RIPEMD-160(SHA-256(pubkey)) (legacy, per ADR-028 and code); newer key types derive addresses as sha256(keyTypePrefix || keyBytes)[:20] (ADR-028). ADR-036 specifies off-chain arbitrary message signing. Bech32 encoding of addresses and per-chain enablement (Osmosis, Akash, XION) not re-checked (unconfirmed).",
+      "accountSignatures": "Cosmos SDK ante-handler signature verification handles Ed25519, secp256k1 and secp256r1 public keys plus multisig (SigVerificationGasConsumer). secp256k1 address = RIPEMD-160(SHA-256(pubkey)) (legacy, per ADR-028 and code); newer key types derive 32-byte addresses as SHA-256(SHA-256(type) || key) (ADR-028 decision). ADR-036 specifies off-chain arbitrary message signing. Bech32 encoding of addresses and per-chain enablement (Osmosis, Akash, XION) not re-checked (unconfirmed).",
       "consensusSignatures": "CometBFT validator keys: Ed25519 is the only type allowed by default (DefaultValidatorParams). The CometBFT main branch also defines secp256k1, secp256k1eth, ML-DSA-65 and BLS12-381 key types (BLS only when built with the bls12381 build tag), selectable via consensus params. Celestia's default consensus params reuse CometBFT's default validator pubkey types (Ed25519).",
       "hashes": "SHA-256: CometBFT Merkle tree (tmhash = SHA-256; 0x00 leaf / 0x01 inner prefixes), Ed25519 validator address = SHA-256 truncated to 20 bytes. RIPEMD-160 (after SHA-256) for SDK secp256k1 addresses. ICS-23 proof specs support SHA256, SHA512, KECCAK256, RIPEMD160, BITCOIN (ripemd160(sha256)), SHA512_256, BLAKE2B_512, BLAKE2S_256, BLAKE3 hash ops. Celestia NMT base hash = SHA-256 (appconsts.NewBaseHashFunc = sha256.New).",
       "transport": "CometBFT SecretConnection: ephemeral X25519 Diffie-Hellman, HKDF-SHA256 key derivation, ChaCha20-Poly1305 AEAD framing; peers authenticate by signing a Merlin-transcript challenge with their Ed25519 node key (non-Ed25519 remote keys rejected). Applies to chains running CometBFT; Celestia's own p2p stack not re-checked (unconfirmed).",
@@ -5930,6 +5946,9 @@
         },
         {
           "url": "https://github.com/cometbft/cometbft/blob/044941ac84dc992d2b08ce94e4eb802afcd49fd8/crypto/bls12381/key_bls12381.go#L1-L12"
+        },
+        {
+          "url": "https://github.com/cosmos/cosmos-sdk/blob/0e8ec9ea68ba95a25191128539c4828c05a2649c/docs/architecture/adr-028-public-key-addresses.md#L102-L108"
         }
       ],
       "confidence": "medium",
@@ -6000,9 +6019,9 @@
           "result": "confirmed"
         },
         {
-          "claim": "ADR-028 address derivation (legacy secp256k1 ripemd160(sha256); new sha256(prefix||key)[:20])",
+          "claim": "ADR-028 address derivation (legacy secp256k1 ripemd160(sha256); new sha256(prefix||key)[:20]) [superseded: that was the rejected initial proposal]",
           "url": "https://github.com/cosmos/cosmos-sdk/blob/0e8ec9ea68ba95a25191128539c4828c05a2649c/docs/architecture/adr-028-public-key-addresses.md#L46-L86",
-          "result": "confirmed"
+          "result": "corrected"
         },
         {
           "claim": "ADR-036 off-chain arbitrary message signing specification",
@@ -6028,6 +6047,11 @@
           "claim": "ZK light clients Groth16 BN254; Bech32 address encoding; Celestia p2p transport; Osmosis/Akash/XION per-chain key support",
           "url": "https://github.com/cosmos/ics23",
           "result": "unconfirmed"
+        },
+        {
+          "claim": "ADR-028 address for newer key types: SHA-256(SHA-256(type) || key), 32 bytes",
+          "url": "https://github.com/cosmos/cosmos-sdk/blob/0e8ec9ea68ba95a25191128539c4828c05a2649c/docs/architecture/adr-028-public-key-addresses.md#L102-L108",
+          "result": "corrected"
         }
       ]
     },
@@ -6039,7 +6063,7 @@
       "consensusSignatures": "Historical/pre-migration: Tower BFT, with votes as ordinary transactions signed with the validator's vote authority key (Ed25519; vote-transaction signing not re-checked in code, unconfirmed). Current: Alpenglow (Votor only; Rotor/Turbine change deferred) switched on mainnet on 2026-10-21 (epoch 1064, slot 459,653,000) per Chainstack (third-party; official solana.com page returned HTTP 429). Agave main contains the Alpenglow implementation: BLS-signed votes and aggregate BLS certificates (votor-messages, bls-cert-verify, bls-sigverify) and the TowerBFT-to-Alpenglow migration logic. BLS12-381 curve and BLS pubkeys in vote accounts per SIMD-0326/SIMD-0387 (SIMD-0387 status Activated; SIMD-0326 itself still marked Review). Shreds carry leader signatures (shred signature verified in turbine sigverify).",
       "hashes": "SHA-256: Proof of History hash chain (hashv over sha256) and shred Merkle tree. Syscalls: sol_sha256, sol_keccak256, sol_blake3, sol_secp256k1_recover, Poseidon, alt_bn128. Account state is hashed with the accounts lattice hash (LtHash, SIMD-0215, status Activated, init = blake3), replacing the earlier per-account hash.",
       "transport": "Transaction ingestion (TPU) uses QUIC (TLS 1.3 under QUIC) with a self-signed X.509 certificate derived from the validator identity keypair (rustls); the server reads the client's identity pubkey from the connection. Gossip and Turbine/retransmit use plain UDP sockets; their messages and shreds are signed, not encrypted.",
-      "zkProofs": "No native zk proof system in the runtime. Syscalls available: sol_alt_bn128_group_op / sol_alt_bn128_compression (BN254 group ops and pairing, usable by on-chain Groth16 verifier programs) and sol_poseidon; the syscalls do not themselves verify Groth16 proofs.",
+      "zkProofs": "Native ZK ElGamal proof program (builtin, feature-gated by zk_elgamal_proof_program_enabled; verifies ciphertext and batched range proofs for confidential transfers; mainnet enablement unconfirmed). Separately, syscalls sol_alt_bn128_group_op / sol_alt_bn128_compression (BN254 group ops and pairing, used by on-chain Groth16 verifier programs) and sol_poseidon.",
       "pqcStatus": "planned (Falcon/ML-DSA/SLH-DSA) per /pqc",
       "sources": [
         {
@@ -6107,6 +6131,12 @@
         },
         {
           "url": "https://github.com/anza-xyz/agave/blob/5ed163bb2e9eb5b2ee5cd717f45f793f6eea9d8b/votor-messages/src/migration.rs#L1-L26"
+        },
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/5ed163bb2e9eb5b2ee5cd717f45f793f6eea9d8b/builtins/src/lib.rs#L100-L109"
+        },
+        {
+          "url": "https://github.com/anza-xyz/agave/blob/5ed163bb2e9eb5b2ee5cd717f45f793f6eea9d8b/programs/zk-elgamal-proof/src/lib.rs#L248-L267"
         }
       ],
       "confidence": "medium",
@@ -6225,6 +6255,11 @@
           "claim": "Ed25519 signing of Tower BFT vote transactions; base58 addresses; PDAs; Groth16 programs",
           "url": "https://github.com/anza-xyz/agave",
           "result": "unconfirmed"
+        },
+        {
+          "claim": "Agave registers the ZK ElGamal proof program as a feature-gated builtin",
+          "url": "https://github.com/anza-xyz/agave/blob/5ed163bb2e9eb5b2ee5cd717f45f793f6eea9d8b/builtins/src/lib.rs#L100-L109",
+          "result": "corrected"
         }
       ]
     },
