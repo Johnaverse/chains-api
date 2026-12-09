@@ -1,0 +1,2070 @@
+{
+  "source": "Reviewed research: each network's own docs, specifications, improvement proposals and client source code; claims checked against fetched sources are listed per network in verified[]",
+  "updatedAt": "2026-12-09T00:00:00Z",
+  "about": "Cryptographic primitives per network or stack: account/transaction signatures, consensus/validator signatures, hash functions, node-to-node transport encryption and zero-knowledge proof systems. Chains on an EVM stack inherit secp256k1 ECDSA accounts and Keccak-256 unless their row says otherwise. chainIds lists the registry chains a row covers (empty for networks without an EVM chain id). confidence: high/medium/low; verified[] records each checked claim as confirmed, corrected or unconfirmed with its source.",
+  "networks": [
+    {
+      "network": "Ethereum (execution + beacon)",
+      "family": "Ethereum",
+      "chainIds": [
+        1,
+        11155111,
+        17000,
+        560048
+      ],
+      "accountSignatures": "ECDSA secp256k1 (EIP-2 low-s, recoverable; sender = last 20 bytes of Keccak-256(pubkey)). Optional AA: ERC-4337 (smart accounts, any sig scheme in contract), EIP-7702 (EOA delegation). secp256r1/P-256 precompile: EIP-7951 at 0x100 (successor to RIP-7212), included in Fusaka (mainnet 2025-12-03).",
+      "consensusSignatures": "Beacon chain: BLS12-381 (min-pk: 48-byte G1 pubkeys, 96-byte G2 sigs, PoP ciphersuite) for attestations, sync committees, RANDAO reveals, deposits; aggregated per committee.",
+      "hashes": "Execution: Keccak-256 (hashes, MPT, addresses), SHA-256 & RIPEMD-160 precompiles, BLAKE2f precompile (EIP-152). Consensus: SHA-256 + SSZ Merkleization; KZG blob versioned hashes = 0x01||SHA-256(commitment)[1:].",
+      "transport": "Execution devp2p RLPx: ECIES secp256k1 handshake (ECDH, AES-128-CTR, Keccak-256 MAC), AES-256 frame encryption; discv4 secp256k1 signed packets, discv5 AES-128-GCM with secp256k1 ECDH. Consensus libp2p (per consensus-specs p2p-interface): QUIC (libp2p-tls, TLS 1.3) is the primary transport and TCP + libp2p-noise with secp256k1 identities is the mandatory second transport; ENRs carry a secp256k1 key.",
+      "zkProofs": "KZG commitments over BLS12-381 (EIP-4844 blobs, PeerDAS/EIP-7594); BN254 pairing precompiles (EIP-196/197) used by Groth16/PLONK verifiers on L1; BLS12-381 precompiles (EIP-2537, Pectra).",
+      "pqcStatus": "partial (testnet ML-DSA/Falcon work; ML-DSA precompile planned) per /pqc",
+      "sources": [
+        {
+          "url": "https://ethereum.github.io/yellowpaper/paper.pdf",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/ethereum/consensus-specs/blob/master/specs/phase0/beacon-chain.md",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/ethereum/devp2p",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/ethereum/consensus-specs/blob/master/specs/phase0/p2p-interface.md",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://ethereum.org/developers/docs/networking-layer/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://eips.ethereum.org/EIPS/eip-4844",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://eips.ethereum.org/EIPS/eip-2537",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://eips.ethereum.org/EIPS/eip-197",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://eips.ethereum.org/EIPS/eip-4337",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://eips.ethereum.org/EIPS/eip-7702",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://eips.ethereum.org/EIPS/eip-7951",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://eips.ethereum.org/EIPS/eip-7607",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ethereum/consensus-specs/master/specs/phase0/p2p-interface.md",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "high",
+      "verified": [
+        {
+          "claim": "EIP-7951 (secp256r1 P256VERIFY precompile) is Final and listed in the Fulu/Osaka (Fusaka) meta EIP",
+          "url": "https://eips.ethereum.org/EIPS/eip-7951",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Fusaka mainnet activation 2025-12-03 (slot 13,164,544, 21:49:11 UTC)",
+          "url": "https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Fusaka/Fulu includes EIP-7951",
+          "url": "https://eips.ethereum.org/EIPS/eip-7607",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Consensus-layer libp2p uses Noise XX only (old: Noise XX only; now: QUIC primary with TLS, TCP + Noise secondary, secp256k1 identities)",
+          "url": "https://raw.githubusercontent.com/ethereum/consensus-specs/master/specs/phase0/p2p-interface.md",
+          "result": "corrected"
+        }
+      ]
+    },
+    {
+      "network": "Ethereum Classic / Expanse / generic Ethash-era PoW EVM L1s",
+      "family": "Ethereum-derived PoW",
+      "chainIds": [
+        61,
+        2
+      ],
+      "accountSignatures": "ECDSA secp256k1 (as Ethereum, EIP-155 replay protection).",
+      "consensusSignatures": "PoW (Etchash/Ethash): Keccak-256-based Ethash; no validator signatures.",
+      "hashes": "Keccak-256; Ethash uses Keccak-512/256 + FNV.",
+      "transport": "devp2p RLPx (ECIES secp256k1, AES-CTR).",
+      "zkProofs": "none",
+      "pqcStatus": "planned (ETC: ML-DSA precompile) per /pqc",
+      "sources": [
+        {
+          "url": "https://ethereum.github.io/yellowpaper/paper.pdf",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/ethereum/devp2p",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "high",
+      "verified": []
+    },
+    {
+      "network": "BNB Smart Chain / opBNB",
+      "family": "BNB Chain",
+      "chainIds": [
+        56,
+        97,
+        204
+      ],
+      "accountSignatures": "ECDSA secp256k1 (Ethereum-identical); secp256r1 precompile (RIP-7212 style) added in the Haber hard fork (BSC v1.4.8, released 2024-05-21); EIP-7951 P256VERIFY implemented in BSC v1.7.0-alpha (2026-01-26).",
+      "consensusSignatures": "Parlia PoSA: block seal = ECDSA secp256k1 by validator; fast finality votes (BEP-126) = BLS12-381 aggregate signatures.",
+      "hashes": "Keccak-256 (EVM). Legacy Beacon Chain (Tendermint) used SHA-256/Ed25519-type keys; deprecated.",
+      "transport": "devp2p RLPx (go-ethereum fork): ECIES secp256k1 + AES-CTR.",
+      "zkProofs": "opBNB is OP Stack (see OP Stack row). Greenfield is a Cosmos SDK chain (see Cosmos row).",
+      "pqcStatus": "planned (ML-DSA-44 accounts, hash-based consensus) per /pqc",
+      "sources": [
+        {
+          "url": "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP126.md",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/bnb-chain/bsc",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/bnb-chain/bsc/releases/tag/v1.4.8",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/bnb-chain/bsc/releases/tag/v1.7.0-alpha",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/bnb-chain/BEPs/master/BEPs/BEP126.md",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": [
+        {
+          "claim": "secp256r1 precompile fork (was 'exact fork unconfirmed'): Haber hard fork, v1.4.8, 'core/vm: add secp256r1 into PrecompiledContractsHaber'",
+          "url": "https://github.com/bnb-chain/bsc/releases/tag/v1.4.8",
+          "result": "corrected"
+        },
+        {
+          "claim": "EIP-7951 implemented in BSC v1.7.0-alpha",
+          "url": "https://github.com/bnb-chain/bsc/releases/tag/v1.7.0-alpha",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Fast finality votes are BLS signatures aggregated by the proposer (BEP-126)",
+          "url": "https://raw.githubusercontent.com/bnb-chain/BEPs/master/BEPs/BEP126.md",
+          "result": "confirmed"
+        }
+      ]
+    },
+    {
+      "network": "Avalanche (C-Chain / X-Chain / P-Chain / Subnets-L1s)",
+      "family": "Avalanche",
+      "chainIds": [
+        43114,
+        43113
+      ],
+      "accountSignatures": "C-Chain: ECDSA secp256k1, Keccak-256 addresses (EVM). X/P-Chain: ECDSA secp256k1; address = Bech32(RIPEMD-160(SHA-256(compressed pubkey))) with X-/P- prefix. Subnet-EVM chains inherit C-Chain scheme.",
+      "consensusSignatures": "Snowman sampling consensus has no validator-signed votes, but the ProposerVM (Snowman++) wrapper that every Snowman chain including the C-Chain uses signs each post-fork block: the proposer's staking TLS certificate is embedded in the block and the block is signed with the staking key (ECDSA P-256, SHA-256 digest). BLS12-381 keys are used for Warp cross-chain messages (aggregate BLS signature by the validator set) and P-Chain proof-of-possession (ACP-77).",
+      "hashes": "SHA-256 (tx/block IDs on X/P), RIPEMD-160 (address), Keccak-256 (C-Chain EVM).",
+      "transport": "Mutual TLS (staking certificate = self-signed ECDSA P-256 in current avalanchego; NodeID = hash of cert), TLS 1.3.",
+      "zkProofs": "none native",
+      "pqcStatus": "planned (unspecified) per /pqc",
+      "sources": [
+        {
+          "url": "https://github.com/ava-labs/avalanchego/blob/master/staking/tls.go",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/ava-labs/avalanchego/tree/master/vms/platformvm/warp",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/avalanche-foundation/ACPs/tree/main/ACPs/77-reinventing-subnets",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ava-labs/avalanchego/master/vms/proposervm/README.md",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ava-labs/avalanchego/master/vms/proposervm/block/build.go",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ava-labs/avalanchego/master/staking/tls.go",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": [
+        {
+          "claim": "OLD: 'no per-block validator signatures on C-Chain'. NEW: ProposerVM blocks carry the proposer's staking Certificate and a Signature over the block header",
+          "url": "https://raw.githubusercontent.com/ava-labs/avalanchego/master/vms/proposervm/README.md",
+          "result": "corrected"
+        },
+        {
+          "claim": "ProposerVM signs with key.Sign(rand, headerHash, crypto.SHA256) using the staking signer",
+          "url": "https://raw.githubusercontent.com/ava-labs/avalanchego/master/vms/proposervm/block/build.go",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Staking certificate is self-signed with an ECDSA P-256 key (ecdsa.GenerateKey(elliptic.P256()))",
+          "url": "https://raw.githubusercontent.com/ava-labs/avalanchego/master/staking/tls.go",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Warp BLS aggregate signatures / ACP-77 BLS proof-of-possession (not re-checked this pass)",
+          "url": "https://github.com/ava-labs/avalanchego/tree/master/vms/platformvm/warp",
+          "result": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "network": "Polygon PoS",
+      "family": "Polygon PoS",
+      "chainIds": [
+        137,
+        80002
+      ],
+      "accountSignatures": "ECDSA secp256k1 (EVM); secp256r1 precompile (RIP-7212) shipped in Bor.",
+      "consensusSignatures": "Bor block seal: ECDSA secp256k1 (Clique-derived); Heimdall (CometBFT-based) validators: secp256k1 keys signing checkpoints/votes (not Ed25519). Heimdall v2 moved to Cosmos SDK 0.50/CometBFT.",
+      "hashes": "Keccak-256 (EVM), SHA-256 (CometBFT Merkle).",
+      "transport": "Bor: devp2p RLPx (ECIES secp256k1 + AES-CTR). Heimdall: CometBFT SecretConnection (X25519 + ChaCha20-Poly1305).",
+      "zkProofs": "none native",
+      "pqcStatus": "planned (ML-DSA/SLH-DSA precompiles) per /pqc",
+      "sources": [
+        {
+          "url": "https://docs.polygon.technology/pos/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/0xPolygon/bor",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/0xPolygon/heimdall-v2",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": []
+    },
+    {
+      "network": "Gnosis Chain",
+      "family": "Gnosis",
+      "chainIds": [
+        100,
+        10200
+      ],
+      "accountSignatures": "ECDSA secp256k1 (EVM).",
+      "consensusSignatures": "Beacon-chain consensus identical to Ethereum: BLS12-381 validator keys (post-Merge on Gnosis beacon chain).",
+      "hashes": "Keccak-256; SHA-256 (consensus).",
+      "transport": "Same as Ethereum: RLPx + libp2p Noise.",
+      "zkProofs": "none",
+      "pqcStatus": "not_supported (reviewed) per /pqc",
+      "sources": [
+        {
+          "url": "https://docs.gnosischain.com/",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": []
+    },
+    {
+      "network": "Celo",
+      "family": "Celo (OP Stack L2 since 2025)",
+      "chainIds": [
+        42220
+      ],
+      "accountSignatures": "ECDSA secp256k1; secp256r1 precompile (RIP-7212) available.",
+      "consensusSignatures": "L2: sequencer ECDSA (OP Stack). Legacy L1 (IBFT) used BLS12-381 aggregated validator signatures.",
+      "hashes": "Keccak-256.",
+      "transport": "OP Stack op-node libp2p + execution devp2p.",
+      "zkProofs": "none (OP Stack optimistic)",
+      "pqcStatus": "not listed in /pqc",
+      "sources": [
+        {
+          "url": "https://docs.celo.org/cel2",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://docs.celo.org/",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": []
+    },
+    {
+      "network": "Fantom Opera / Sonic",
+      "family": "Lachesis (Fantom/Sonic)",
+      "chainIds": [
+        250,
+        146
+      ],
+      "accountSignatures": "ECDSA secp256k1 (EVM).",
+      "consensusSignatures": "Lachesis aBFT: events are signed by validators with secp256k1 (inter.Signature is documented as a secp256k1 R|S signature; the validator public-key type table contains only Secp256k1). No BLS key type exists in Sonic's validator key code.",
+      "hashes": "Keccak-256 (EVM); the hash function for Lachesis event IDs was not verified (unconfirmed).",
+      "transport": "devp2p RLPx (go-opera/sonic derive from go-ethereum).",
+      "zkProofs": "none",
+      "pqcStatus": "not_supported (Sonic reviewed) per /pqc",
+      "sources": [
+        {
+          "url": "https://github.com/0xsoniclabs/sonic",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://docs.soniclabs.com/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/0xsoniclabs/sonic/main/inter/signature.go",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/0xsoniclabs/sonic/main/inter/validatorpk/pubkey.go",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/0xsoniclabs/sonic/main/inter/event.go",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": [
+        {
+          "claim": "OLD: 'unconfirmed for Sonic BLS usage'. NEW: Sonic event signatures are secp256k1; validatorpk.Types has only Secp256k1",
+          "url": "https://raw.githubusercontent.com/0xsoniclabs/sonic/main/inter/signature.go",
+          "result": "corrected"
+        },
+        {
+          "claim": "Validator pubkey type is Secp256k1 (0xc0) only",
+          "url": "https://raw.githubusercontent.com/0xsoniclabs/sonic/main/inter/validatorpk/pubkey.go",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Event hashes SHA-256 (draft said unconfirmed)",
+          "url": "https://raw.githubusercontent.com/0xsoniclabs/sonic/main/inter/event.go",
+          "result": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "network": "Cronos / Kava / Sei / Injective / Canto / Evmos-style Cosmos-EVM chains",
+      "family": "Cosmos SDK (EVM module)",
+      "chainIds": [
+        25,
+        2222,
+        1329,
+        1776
+      ],
+      "accountSignatures": "eth_secp256k1: ECDSA secp256k1 + Keccak-256 address (Ethermint/Cosmos EVM; coin type 60). Kava also native secp256k1 coin type 459 (SHA-256+RIPEMD-160 address). Sei/Injective accept Ethereum-style keys.",
+      "consensusSignatures": "CometBFT validators: Ed25519 (default); secp256k1 and (build-tag) BLS12-381 supported.",
+      "hashes": "SHA-256 (CometBFT Merkle), RIPEMD-160 (native addresses), Keccak-256 (EVM).",
+      "transport": "CometBFT SecretConnection: X25519 ECDH, HKDF-SHA256, ChaCha20-Poly1305, Ed25519 peer auth.",
+      "zkProofs": "none (Cronos zkEVM is a ZK Stack chain)",
+      "pqcStatus": "planned: Sei ML-DSA-44; Injective lattice; Cosmos Hub partial per /pqc",
+      "sources": [
+        {
+          "url": "https://github.com/cometbft/cometbft/blob/main/spec/p2p/legacy-docs/peer.md",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/cosmos/cosmos-sdk/blob/main/docs/architecture/adr-028-public-key-addresses.md",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://docs.cometbft.com/v0.38/spec/core/encoding",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/cometbft/cometbft/main/spec/p2p/legacy-docs/peer.md",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/cometbft/cometbft/main/crypto/bls12381/key_bls12381.go",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "high",
+      "verified": [
+        {
+          "claim": "CometBFT SecretConnection: X25519 key exchange (Station-to-Station) + ChaCha20-Poly1305",
+          "url": "https://raw.githubusercontent.com/cometbft/cometbft/main/spec/p2p/legacy-docs/peer.md",
+          "result": "confirmed"
+        },
+        {
+          "claim": "CometBFT BLS12-381 key type exists behind the `bls12381` build tag (blst, min-pk P1 pubkeys / P2 signatures)",
+          "url": "https://raw.githubusercontent.com/cometbft/cometbft/main/crypto/bls12381/key_bls12381.go",
+          "result": "confirmed"
+        }
+      ]
+    },
+    {
+      "network": "Berachain",
+      "family": "Cosmos SDK / BeaconKit",
+      "chainIds": [
+        80094
+      ],
+      "accountSignatures": "ECDSA secp256k1 (EVM).",
+      "consensusSignatures": "BeaconKit uses a modified CometBFT (berachain/cometbft) for consensus; the validator set published by the node RPC shows validator consensus pub_key type cometbft/PubKeyBls12_381, i.e. the CometBFT consensus key itself is BLS12-381 (not Ed25519 plus a separate BLS deposit key).",
+      "hashes": "Keccak-256.",
+      "transport": "CometBFT-derived P2P (BeaconKit README: modified CometBFT); SecretConnection in the Berachain fork not individually verified (inferred).",
+      "zkProofs": "none",
+      "pqcStatus": "not listed in /pqc",
+      "sources": [
+        {
+          "url": "https://docs.berachain.com/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://docs.berachain.com/nodes/guides/validator",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/berachain/beacon-kit/main/README.md",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": [
+        {
+          "claim": "OLD: 'CometBFT + BLS12-381 deposit key (unconfirmed exact roles)'. NEW: validator pub_key type is cometbft/PubKeyBls12_381",
+          "url": "https://docs.berachain.com/nodes/guides/validator",
+          "result": "corrected"
+        },
+        {
+          "claim": "BeaconKit = modified CometBFT consensus, no attestations/committees",
+          "url": "https://raw.githubusercontent.com/berachain/beacon-kit/main/README.md",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Berachain fork keeps SecretConnection transport",
+          "url": "https://raw.githubusercontent.com/berachain/beacon-kit/main/README.md",
+          "result": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "network": "Monad",
+      "family": "Monad",
+      "chainIds": [
+        143,
+        10143
+      ],
+      "accountSignatures": "ECDSA secp256k1 (EVM, Keccak-256 addresses).",
+      "consensusSignatures": "MonadBFT: blended scheme - BLS12-381 signatures only on aggregatable message types (votes and timeouts, aggregated into QCs/TCs); message integrity and authenticity otherwise by ECDSA secp256k1. Node identity key file is id-secp (secp256k1).",
+      "hashes": "Keccak-256 (EVM).",
+      "transport": "RaptorCast (erasure-coded broadcast) runs directly over UDP, one chunk per packet. Since v0.12.6 an authenticated-UDP port (8001) validates packets against signed name records (about 100x faster than per-packet ECDSA). Payload encryption is not documented (unconfirmed).",
+      "zkProofs": "none",
+      "pqcStatus": "planned (ML-DSA accounts, SLH-DSA precompile) per /pqc",
+      "sources": [
+        {
+          "url": "https://docs.monad.xyz/monad-arch/consensus/authentication",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://docs.monad.xyz/monad-arch/consensus/raptorcast",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://docs.monad.xyz/node-ops/upgrade-instructions/auth-udp",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": [
+        {
+          "claim": "OLD: per-message usage 'unconfirmed'. NEW: BLS12-381 only for votes/timeouts; ECDSA for message authenticity",
+          "url": "https://docs.monad.xyz/monad-arch/consensus/authentication",
+          "result": "corrected"
+        },
+        {
+          "claim": "RaptorCast runs directly over UDP",
+          "url": "https://docs.monad.xyz/monad-arch/consensus/raptorcast",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Authenticated UDP (port 8001, name-record signatures with the id-secp keystore)",
+          "url": "https://docs.monad.xyz/node-ops/upgrade-instructions/auth-udp",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Transport encryption of RaptorCast/authenticated UDP payloads",
+          "url": "https://docs.monad.xyz/node-ops/upgrade-instructions/auth-udp",
+          "result": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "network": "OP Stack chains (OP Mainnet, Base, Unichain, Mode, Zora, Ink, Soneium, World Chain, Blast, opBNB...)",
+      "family": "OP Stack",
+      "chainIds": [
+        10,
+        8453,
+        130,
+        34443,
+        7777777,
+        81457
+      ],
+      "accountSignatures": "ECDSA secp256k1 (EVM); secp256r1 precompile (RIP-7212/P256VERIFY, Fjord).",
+      "consensusSignatures": "Sequencer signs unsafe blocks with ECDSA secp256k1 (gossiped); batcher/proposer ECDSA to L1. Validators = Ethereum beacon BLS (settlement).",
+      "hashes": "Keccak-256; Cannon/Kona fault-proof VMs use Keccak preimage oracle.",
+      "transport": "op-node libp2p: Noise XX with secp256k1 identity, gossipsub, discv5; execution op-geth RLPx.",
+      "zkProofs": "None in fault-proof stack; OP Succinct (SP1) / zk variants: Groth16/PLONK over BN254 on L1. Some OP Stack chains are ZK/validium (L2BEAT stack OP Stack + ZK Rollup).",
+      "pqcStatus": "OP Mainnet/Base: Base & Arbitrum partial testnet ML-DSA/Falcon; OP Mainnet planned per /pqc",
+      "sources": [
+        {
+          "url": "https://specs.optimism.io/protocol/rollup-node-p2p.html",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://specs.optimism.io/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/ethereum-optimism/optimism",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "high",
+      "verified": []
+    },
+    {
+      "network": "Arbitrum One / Nova / Orbit chains",
+      "family": "Arbitrum Nitro",
+      "chainIds": [
+        42161,
+        42170
+      ],
+      "accountSignatures": "ECDSA secp256k1; secp256r1 precompile (ArbOS 30); Stylus WASM contracts.",
+      "consensusSignatures": "Sequencer/batch poster ECDSA to L1; BOLD fault proofs (Keccak). AnyTrust (Nova/Orbit): Data Availability Committee certificates = aggregated BLS signatures.",
+      "hashes": "Keccak-256; WAVM state hashing Keccak/Merkle.",
+      "transport": "Nitro nodes: devp2p RLPx execution; sequencer feed over WebSocket (TLS optional).",
+      "zkProofs": "none (optimistic); BOLD fault proofs.",
+      "pqcStatus": "Arbitrum One partial (ML-DSA/Falcon testnet) per /pqc",
+      "sources": [
+        {
+          "url": "https://docs.arbitrum.io/how-arbitrum-works/inside-anytrust",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://docs.arbitrum.io/how-arbitrum-works/bold/gentle-introduction",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/OffchainLabs/nitro",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": [
+        {
+          "claim": "AnyTrust (Nova/Orbit) Keysets hold BLS public keys of DAC members; DACerts need K signatures",
+          "url": "https://docs.arbitrum.io/how-arbitrum-works/inside-anytrust",
+          "result": "confirmed"
+        }
+      ]
+    },
+    {
+      "network": "ZKsync Era / ZK Stack (Abstract, Sophon, Lens, Cronos zkEVM)",
+      "family": "ZKsync",
+      "chainIds": [
+        324,
+        2741,
+        50104,
+        232,
+        388
+      ],
+      "accountSignatures": "ECDSA secp256k1 (EIP-712 tx type 113 / legacy). Native account abstraction: any account contract can define its own validation (passkeys secp256r1, multisig); paymasters. secp256r1 precompile.",
+      "consensusSignatures": "Single sequencer, no validator consensus signatures.",
+      "hashes": "Keccak-256 (EVM), BLAKE2s-256 (bytecode hash), Poseidon-family in proofs.",
+      "transport": "Standard devp2p/EN gossip is not used; external nodes sync over JSON-RPC/TLS (unconfirmed).",
+      "zkProofs": "Boojum STARK (FRI over Goldilocks) wrapped in PLONK/FFLONK over BN254 for L1 verification; Airbender RISC-V prover (newer).",
+      "pqcStatus": "not listed in /pqc (hash-based inner proof is PQ-friendly; BN254 wrapper is not)",
+      "sources": [
+        {
+          "url": "https://docs.zksync.io/zk-stack/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/matter-labs/era-boojum",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": []
+    },
+    {
+      "network": "Starknet (+ Kakarot, Madara appchains)",
+      "family": "Starknet",
+      "chainIds": [],
+      "accountSignatures": "Stark-curve ECDSA (252-bit STARK-friendly curve) by default; native account abstraction - every account is a contract; secp256k1/secp256r1 verification via syscalls (Ethereum/passkey accounts).",
+      "consensusSignatures": "Starknet v0.14.0 moved from one sequencer to several that take turns proposing and agree via Tendermint-style BFT (Pathfinder wraps the Malachite engine); SNIP-33 ties validator voting to staking. Validator vote signature scheme: unconfirmed.",
+      "hashes": "Pedersen (legacy), Poseidon (Starknet state/class hashes), Keccak (L1 messaging selectors), BLAKE2s (CASM class hashes).",
+      "transport": "gRPC/libp2p for fullnode p2p (unconfirmed).",
+      "zkProofs": "STARK proofs (Cairo VM; Stone then S-two Circle-STARK over Mersenne-31 with BLAKE2s/Poseidon); verified on Ethereum L1 by verifier contract (hash-based, no pairing).",
+      "pqcStatus": "supported (Falcon-512 accounts, hash-based proofs) per /pqc",
+      "sources": [
+        {
+          "url": "https://docs.starknet.io/learn/protocol/accounts",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://docs.starknet.io/learn/protocol/cryptography",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://starkware.co/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://community.starknet.io/t/snip-33-proposal-for-starknet-decentralized-validation/115811",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": [
+        {
+          "claim": "Decentralised validation: validators vote on blocks, tied to staking (SNIP 33); signature scheme not stated",
+          "url": "https://community.starknet.io/t/snip-33-proposal-for-starknet-decentralized-validation/115811",
+          "result": "unconfirmed"
+        },
+        {
+          "claim": "Starknet specs define Starknet Keccak and other STARK-field hash functions",
+          "url": "https://docs.starknet.io/learn/protocol/cryptography",
+          "result": "confirmed"
+        }
+      ]
+    },
+    {
+      "network": "Scroll",
+      "family": "Scroll",
+      "chainIds": [
+        534352
+      ],
+      "accountSignatures": "ECDSA secp256k1; P256VERIFY: RIP-7212 enabled with Euclid (l2geth v5.8.23/v5.8.33, March 2025); EIP-7951 adopted in l2geth v5.9.14 / v5.10.0 (Nov-Dec 2025).",
+      "consensusSignatures": "Single sequencer (decentralization in progress).",
+      "hashes": "Keccak-256; state commitment: Euclid added MPT (Keccak) state mode and mainnet genesis shows useZktrie=false, so the Poseidon zkTrie is no longer the live state trie.",
+      "transport": "L2 geth fork devp2p.",
+      "zkProofs": "Provers run the OpenVM zkVM (STARK backend built on Plonky3, BN254/BLS12-381 pairing intrinsics); halo2-KZG over BN254 was the pre-Euclid circuit. Exact on-chain wrapper after Euclid (Halo2 over BN254): unconfirmed.",
+      "pqcStatus": "not_supported / not listed per /pqc",
+      "sources": [
+        {
+          "url": "https://docs.scroll.io/en/technology/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/scroll-tech",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/scroll-tech/go-ethereum/releases/tag/scroll-v5.8.33",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/scroll-tech/go-ethereum/releases/tag/scroll-v5.10.0",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/openvm-org/openvm/main/README.md",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/scroll-tech/go-ethereum/releases/tag/scroll-v5.9.2",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": [
+        {
+          "claim": "OLD: 'P256VERIFY precompile (unconfirmed fork)'. NEW: RIP-7212 at Euclid (v5.8.23/33), EIP-7951 at v5.9.14/v5.10.0",
+          "url": "https://github.com/scroll-tech/go-ethereum/releases/tag/scroll-v5.8.33",
+          "result": "corrected"
+        },
+        {
+          "claim": "EIP-7951 adopted in l2geth v5.10.0",
+          "url": "https://github.com/scroll-tech/go-ethereum/releases/tag/scroll-v5.10.0",
+          "result": "confirmed"
+        },
+        {
+          "claim": "OLD: 'Poseidon (zkTrie state, historical; current unconfirmed)'. NEW: MPT state commitment live (useZktrie false)",
+          "url": "https://github.com/scroll-tech/go-ethereum/releases/tag/scroll-v5.9.2",
+          "result": "corrected"
+        },
+        {
+          "claim": "Prover layer runs OpenVM",
+          "url": "https://docs.scroll.io/en/technology/",
+          "result": "confirmed"
+        },
+        {
+          "claim": "OpenVM STARK backend on Plonky3 with BN254/BLS12-381 pairing support",
+          "url": "https://raw.githubusercontent.com/openvm-org/openvm/main/README.md",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Halo2 BN254 wrapper after Euclid; single sequencer status",
+          "url": "https://docs.scroll.io/en/technology/",
+          "result": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "network": "Linea (and Status Network)",
+      "family": "Linea",
+      "chainIds": [
+        59144
+      ],
+      "accountSignatures": "ECDSA secp256k1.",
+      "consensusSignatures": "Sequencer node = Maru (Linea's QBFT consensus client; validators propose, vote and sign payloads) paired with Linea Besu running sequencer plugins; Linea Mainnet runs Maru with a single validator by default. Validator signature curve: unconfirmed.",
+      "hashes": "Keccak-256; MiMC/Poseidon in prover.",
+      "transport": "Linea Besu execution nodes (Besu devp2p/RLPx assumed, unconfirmed); Maru runs its own consensus p2p layer (details unconfirmed).",
+      "zkProofs": "Prover implements the Vortex polynomial commitment and the Arcane compiler (prover README); inner proof is wrapped with gnark into an outer SNARK verified on L1; README references a PLONK setup. Lattice/Ring-SIS hash and Groth16-vs-PLONK/BN254 outer wrap: unconfirmed. Docs now brand the stack Lineth.",
+      "pqcStatus": "not listed in /pqc",
+      "sources": [
+        {
+          "url": "https://docs.linea.build/technology/prover",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/Consensys/linea-monorepo",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://docs.linea.build/protocol/architecture/sequencer.md",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://docs.linea.build/protocol/architecture/prover.md",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Consensys/linea-monorepo/main/prover/README.md",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "low",
+      "verified": [
+        {
+          "claim": "OLD: 'Besu-based sequencer (QBFT validators secp256k1 in design)'. NEW: Maru QBFT consensus client + Linea Besu sequencer plugins",
+          "url": "https://docs.linea.build/protocol/architecture/sequencer.md",
+          "result": "corrected"
+        },
+        {
+          "claim": "Prover = Vortex + Arcane (+ gnark wrap, plonk setup)",
+          "url": "https://raw.githubusercontent.com/Consensys/linea-monorepo/main/prover/README.md",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Outer proof wrapped with gnark",
+          "url": "https://docs.linea.build/protocol/architecture/prover.md",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Ring-SIS lattice hash in Vortex; MiMC/Poseidon; Groth16 final proof",
+          "url": "https://docs.linea.build/protocol/architecture/prover.md",
+          "result": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "network": "Polygon zkEVM Mainnet Beta (sunset) / Polygon CDK chains (Astar zkEVM, X Layer)",
+      "family": "Polygon zkEVM",
+      "chainIds": [
+        1101,
+        3776
+      ],
+      "accountSignatures": "ECDSA secp256k1.",
+      "consensusSignatures": "Polygon zkEVM Mainnet Beta: Polygon Labs announced a sequencer sunset on 2026-07-01 (forum, April 2026); legacy trusted sequencer + aggregator. CDK validium DAC committee signature scheme: unconfirmed (ECDSA in the draft).",
+      "hashes": "Keccak-256; Poseidon SMT state.",
+      "transport": "geth-style RPC.",
+      "zkProofs": "STARK (FRI, Goldilocks, Poseidon) recursively wrapped to Groth16/FFLONK over BN254 on L1.",
+      "pqcStatus": "not listed in /pqc",
+      "sources": [
+        {
+          "url": "https://docs.polygon.technology/zkEVM/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/0xPolygonHermez",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://forum.polygon.technology/t/polygon-zkevm-mainnet-beta-sunset-claim-your-funds/21856",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://forum.polygon.technology/t/sunsetting-polygon-zkevm-mainnet-beta-in-2026/21020",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "low",
+      "verified": [
+        {
+          "claim": "OLD: row presented as live. NEW: Mainnet Beta deprecation announced 2025-06-11, sequencer sunset scheduled 2026-07-01",
+          "url": "https://forum.polygon.technology/t/polygon-zkevm-mainnet-beta-sunset-claim-your-funds/21856",
+          "result": "corrected"
+        },
+        {
+          "claim": "Deprecation decision announced June 2025",
+          "url": "https://forum.polygon.technology/t/sunsetting-polygon-zkevm-mainnet-beta-in-2026/21020",
+          "result": "confirmed"
+        },
+        {
+          "claim": "CDK DAC ECDSA committee signatures; Poseidon SMT; FRI/Goldilocks recursion to Groth16/FFLONK",
+          "url": "https://docs.polygon.technology/zkEVM/",
+          "result": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "network": "Taiko (Alethia)",
+      "family": "Taiko",
+      "chainIds": [
+        167000
+      ],
+      "accountSignatures": "ECDSA secp256k1.",
+      "consensusSignatures": "Based rollup: L1 proposers; multi-proof - SGX (TEE, secp256k1 attestation) + RISC Zero/SP1 zkVM.",
+      "hashes": "Keccak-256.",
+      "transport": "L1-driven; devp2p for nodes.",
+      "zkProofs": "RISC Zero / SP1: STARK compressed to Groth16/PLONK over BN254; SGX attestation.",
+      "pqcStatus": "not listed in /pqc",
+      "sources": [
+        {
+          "url": "https://docs.taiko.xyz/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/taikoxyz/raiko",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": []
+    },
+    {
+      "network": "Mantle / EigenDA-using rollups",
+      "family": "OP Stack variants",
+      "chainIds": [
+        5000
+      ],
+      "accountSignatures": "ECDSA secp256k1.",
+      "consensusSignatures": "Sequencer ECDSA; EigenDA operators sign with BLS over BN254.",
+      "hashes": "Keccak-256.",
+      "transport": "As OP Stack.",
+      "zkProofs": "Mantle docs describe the network as a ZK validity rollup using ZK validity proofs plus modular DA; Mantle's blog ties its ZK proving to Succinct (OP Succinct/SP1). Proof system curve (BN254 wrapper): unconfirmed.",
+      "pqcStatus": "not listed in /pqc",
+      "sources": [
+        {
+          "url": "https://eigenda.xyz",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://docs.mantle.xyz/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://www.mantle.xyz/blog/announcements/op-succinct",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "low",
+      "verified": [
+        {
+          "claim": "OLD: 'none (Mantle: OP Succinct validity proofs ... unconfirmed)'. NEW: Mantle is documented as a ZK validity rollup",
+          "url": "https://docs.mantle.xyz/",
+          "result": "corrected"
+        },
+        {
+          "claim": "Mantle proving with Succinct",
+          "url": "https://www.mantle.xyz/blog/announcements/op-succinct",
+          "result": "confirmed"
+        }
+      ]
+    },
+    {
+      "network": "Etherlink (Tezos L2)",
+      "family": "Tezos Smart Rollup EVM",
+      "chainIds": [
+        42793
+      ],
+      "accountSignatures": "ECDSA secp256k1 (EVM).",
+      "consensusSignatures": "Tezos L1 attestations (tz4 BLS12-381); rollup sequencer ECDSA.",
+      "hashes": "Keccak-256 (EVM), Blake2b-256 on Tezos side.",
+      "transport": "Tezos P2P (see Tezos).",
+      "zkProofs": "none (optimistic refutation)",
+      "pqcStatus": "not_supported per /pqc",
+      "sources": [
+        {
+          "url": "https://docs.etherlink.com/",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": []
+    },
+    {
+      "network": "Substrate EVM parachains (Moonbeam/Moonriver, Astar, Acala/Karura, Darwinia, Bifrost, Unique, Centrifuge)",
+      "family": "Substrate / Frontier",
+      "chainIds": [
+        1284,
+        592
+      ],
+      "accountSignatures": "EVM accounts: ECDSA secp256k1 (AccountId20 = Keccak-256 truncated). Native Substrate accounts: Sr25519 / Ed25519 / ECDSA.",
+      "consensusSignatures": "Relay-chain GRANDPA (Ed25519) / BABE (Sr25519 VRF) finality; collators Sr25519/Ed25519 (Nimbus).",
+      "hashes": "Blake2b-256 (blocks, trie), Twox128 (storage keys), Keccak-256 (EVM).",
+      "transport": "libp2p Noise XX (X25519, ChaCha20-Poly1305).",
+      "zkProofs": "none native",
+      "pqcStatus": "not listed per /pqc (Polkadot planned)",
+      "sources": [
+        {
+          "url": "https://wiki.polkadot.network/learn/learn-cryptography/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://spec.polkadot.network/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/paritytech/polkadot-sdk/master/substrate/client/network/README.md",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://wiki.polkadot.com/learn/learn-cryptography/",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": [
+        {
+          "claim": "Substrate networking negotiates Noise on top of the base transport",
+          "url": "https://raw.githubusercontent.com/paritytech/polkadot-sdk/master/substrate/client/network/README.md",
+          "result": "confirmed"
+        },
+        {
+          "claim": "sr25519 / ed25519 account keys, Schnorr-based",
+          "url": "https://wiki.polkadot.com/learn/learn-cryptography/",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Collator Nimbus keys, Twox128 storage keys, GRANDPA/BABE key types (not re-checked)",
+          "url": "https://spec.polkadot.network/",
+          "result": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "network": "Polkadot Hub / Kusama Hub (EVM via pallet-revive)",
+      "family": "Polkadot",
+      "chainIds": [
+        420420419,
+        420420418
+      ],
+      "accountSignatures": "Sr25519 (Schnorrkel/Ristretto255), Ed25519, ECDSA secp256k1; 20-byte Ethereum addresses mapped to AccountId32.",
+      "consensusSignatures": "BABE: Sr25519 VRF; GRANDPA: Ed25519; BEEFY: ECDSA (BLS variant for bridging); parachain validator keys Sr25519.",
+      "hashes": "Blake2b-256/512, Twox, Keccak-256 (EVM).",
+      "transport": "libp2p Noise XX + yamux.",
+      "zkProofs": "none native (JAM/Elves proofs planned).",
+      "pqcStatus": "planned (Falcon accounts, ML-DSA consensus) per /pqc",
+      "sources": [
+        {
+          "url": "https://wiki.polkadot.network/learn/learn-cryptography/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://spec.polkadot.network/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://wiki.polkadot.com/learn/learn-cryptography/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/paritytech/polkadot-sdk/master/substrate/frame/revive/README.md",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": [
+        {
+          "claim": "Polkadot account keys sr25519/ed25519 (ECDSA also supported)",
+          "url": "https://wiki.polkadot.com/learn/learn-cryptography/",
+          "result": "confirmed"
+        },
+        {
+          "claim": "pallet-revive exists in polkadot-sdk and processes Ethereum transactions (README describes PolkaVM + Ethereum block construction)",
+          "url": "https://raw.githubusercontent.com/paritytech/polkadot-sdk/master/substrate/frame/revive/README.md",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Hub specifics: AccountId32 address mapping, BEEFY ECDSA/BLS, JAM/Elves plans",
+          "url": "https://spec.polkadot.network/",
+          "result": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "network": "SKALE",
+      "family": "SKALE",
+      "chainIds": [
+        37084624,
+        324705682
+      ],
+      "accountSignatures": "ECDSA secp256k1 (EVM).",
+      "consensusSignatures": "Asynchronous BFT with BLS threshold signatures (alt_bn128/BN254) via libBLS; keys held in Intel SGX (sgxwallet); threshold encryption for MEV protection.",
+      "hashes": "Keccak-256; SHA-256.",
+      "transport": "TLS (skaled node-cli); libp2p-style gossip unconfirmed.",
+      "zkProofs": "none native (BN254 pairing for BLS verification on Ethereum).",
+      "pqcStatus": "planned (ML-DSA) per /pqc",
+      "sources": [
+        {
+          "url": "https://docs.skale.space/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/skalenetwork/libBLS",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": []
+    },
+    {
+      "network": "Harmony",
+      "family": "Harmony",
+      "chainIds": [
+        1666600000
+      ],
+      "accountSignatures": "ECDSA secp256k1; Bech32 one1... addresses.",
+      "consensusSignatures": "FBFT with BLS12-381 aggregate multisignatures (shard validators).",
+      "hashes": "Keccak-256; SHA-256.",
+      "transport": "libp2p (go-libp2p v0.36) with both Noise and TLS security transports and yamux muxer enabled in p2p/host.go.",
+      "zkProofs": "none",
+      "pqcStatus": "not listed in /pqc",
+      "sources": [
+        {
+          "url": "https://github.com/harmony-one/harmony",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://docs.harmony.one/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/harmony-one/harmony/main/p2p/host.go",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/harmony-one/harmony/main/crypto/bls/bls.go",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": [
+        {
+          "claim": "OLD: 'libp2p (secio/TLS unconfirmed)'. NEW: libp2p with noise and tls security transports",
+          "url": "https://raw.githubusercontent.com/harmony-one/harmony/main/p2p/host.go",
+          "result": "corrected"
+        },
+        {
+          "claim": "FBFT uses BLS (harmony-one/bls); curve BLS12-381 not shown in fetched files",
+          "url": "https://raw.githubusercontent.com/harmony-one/harmony/main/crypto/bls/bls.go",
+          "result": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "network": "Zilliqa (and Zilliqa 2.0 EVM)",
+      "family": "Zilliqa",
+      "chainIds": [
+        32769,
+        33101
+      ],
+      "accountSignatures": "Zilliqa 1: EC-Schnorr over secp256k1; Zilliqa 2 EVM: ECDSA secp256k1 (Keccak-256).",
+      "consensusSignatures": "Zilliqa 2 (zq2): validators sign with BLS12-381 (blsful Bls12381G2: signatures in G2, aggregated); the same node secret is also used as a libp2p secp256k1 identity key. HotStuff-style protocol name not verified.",
+      "hashes": "SHA-256 (Zilliqa 1 addresses), Keccak-256 (EVM).",
+      "transport": "libp2p (zq2 Cargo features: noise, yamux, quic, tcp, gossipsub, kad).",
+      "zkProofs": "none",
+      "pqcStatus": "discussed (ML-DSA/Falcon) per /pqc",
+      "sources": [
+        {
+          "url": "https://github.com/Zilliqa/zq2",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://dev.zilliqa.com/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Zilliqa/zq2/main/zilliqa/src/crypto.rs",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Zilliqa/zq2/main/zilliqa/Cargo.toml",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Zilliqa/zq2/main/README.md",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": [
+        {
+          "claim": "OLD: 'exact curve variant unconfirmed'. NEW: BLS12-381 with G2 signatures via blsful",
+          "url": "https://raw.githubusercontent.com/Zilliqa/zq2/main/zilliqa/src/crypto.rs",
+          "result": "corrected"
+        },
+        {
+          "claim": "libp2p with noise/yamux/quic features",
+          "url": "https://raw.githubusercontent.com/Zilliqa/zq2/main/zilliqa/Cargo.toml",
+          "result": "corrected"
+        },
+        {
+          "claim": "Node key interpreted as BLS key and libp2p secp256k1 key",
+          "url": "https://raw.githubusercontent.com/Zilliqa/zq2/main/README.md",
+          "result": "confirmed"
+        },
+        {
+          "claim": "HotStuff-style consensus naming; Zilliqa 1 EC-Schnorr over secp256k1",
+          "url": "https://raw.githubusercontent.com/Zilliqa/zq2/main/README.md",
+          "result": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "network": "NEAR Protocol (+ Aurora EVM)",
+      "family": "NEAR",
+      "chainIds": [
+        397
+      ],
+      "accountSignatures": "Ed25519 (default) and secp256k1 ECDSA access keys; access-key model (full access / function call), meta-transactions; ETH-implicit accounts; chain-signatures MPC for external chains.",
+      "consensusSignatures": "Validators: Ed25519; approvals/VRF over Ristretto255.",
+      "hashes": "SHA-256 (blocks/txs), Keccak-256, RIPEMD-160 host functions; alt_bn128 & BLS12-381 host functions.",
+      "transport": "TCP + signed handshake; stream encryption unconfirmed.",
+      "zkProofs": "none native (alt_bn128 pairing host fns).",
+      "pqcStatus": "supported (ML-DSA-65 accounts) per /pqc",
+      "sources": [
+        {
+          "url": "https://docs.near.org/protocol/access-keys",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/near/nearcore",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": []
+    },
+    {
+      "network": "Hedera / Hiero (HSCS EVM)",
+      "family": "Hedera",
+      "chainIds": [
+        295,
+        296,
+        297
+      ],
+      "accountSignatures": "Ed25519 or ECDSA secp256k1 account keys; threshold/key-list keys; EVM alias = Keccak-256(ECDSA pk)[12:].",
+      "consensusSignatures": "Hashgraph aBFT: every gossip event carries a signature by its creator (Hedera docs); signature algorithm (RSA 3072 in the draft) unconfirmed; TSS/BLS planned (HIP-1200 not fetchable).",
+      "hashes": "SHA-384 (running hashes/transactions), Keccak-256 (EVM).",
+      "transport": "Node-to-node: TLS 1.2 (DH RSA 3k keys, SHA-384, AES-256 ephemeral, CNSA suite 1 goal) per Hedera node FAQ; gRPC over TLS for clients.",
+      "zkProofs": "none",
+      "pqcStatus": "planned (Falcon accounts) per /pqc",
+      "sources": [
+        {
+          "url": "https://docs.hedera.com/hedera/core-concepts/keys-and-signatures",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/hashgraph/hedera-services",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://docs.hedera.com/hedera/networks/mainnet/mainnet-nodes/node-requirements/faq",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://docs.hedera.com/hedera/core-concepts/hashgraph/gossip-about-gossip",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://hips.hedera.com/hip/hip-1200",
+          "httpStatus": "403"
+        }
+      ],
+      "confidence": "medium",
+      "verified": [
+        {
+          "claim": "OLD: 'Mutual TLS 1.2/1.3'. NEW: node FAQ states TLS 1.2 with RSA 3k keys and SHA-384",
+          "url": "https://docs.hedera.com/hedera/networks/mainnet/mainnet-nodes/node-requirements/faq",
+          "result": "corrected"
+        },
+        {
+          "claim": "Gossip events carry a creator signature",
+          "url": "https://docs.hedera.com/hedera/core-concepts/hashgraph/gossip-about-gossip",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Event signatures use RSA 3072 keys",
+          "url": "https://docs.hedera.com/hedera/core-concepts/hashgraph/gossip-about-gossip",
+          "result": "unconfirmed"
+        },
+        {
+          "claim": "TSS/BLS planned (HIP-1200)",
+          "url": "https://hips.hedera.com/hip/hip-1200",
+          "result": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "network": "Filecoin (FEVM)",
+      "family": "Filecoin",
+      "chainIds": [
+        314,
+        314159
+      ],
+      "accountSignatures": "BLS12-381 (f3) and secp256k1 (f1) wallets; f4 delegated addresses for FEVM (secp256k1, Keccak).",
+      "consensusSignatures": "Block/winning-post signatures: BLS12-381 (worker key) or secp256k1; drand beacon = threshold BLS12-381 (quicknet).",
+      "hashes": "Blake2b-256 (CIDs), Blake2b-160 (f1 addresses), SHA-256 and Poseidon in proofs, Keccak-256 (EVM).",
+      "transport": "libp2p: Noise XX and TLS 1.3.",
+      "zkProofs": "Groth16 on BLS12-381 (PoRep, WindowPoSt, SnapDeals) via bellperson/filecoin-proofs.",
+      "pqcStatus": "not listed in /pqc",
+      "sources": [
+        {
+          "url": "https://spec.filecoin.io/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/filecoin-project/FIPs/blob/master/FIPS/fip-0048.md",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/filecoin-project/lotus",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "high",
+      "verified": []
+    },
+    {
+      "network": "Flow (Cadence + Flow EVM)",
+      "family": "Flow",
+      "chainIds": [
+        747,
+        646
+      ],
+      "accountSignatures": "ECDSA P-256 and secp256k1 account keys with SHA2-256/SHA3-256 hash options, multi-key weighted accounts; Flow EVM: secp256k1 EOAs + Cadence-owned accounts (COA).",
+      "consensusSignatures": "HotStuff/Jolteon; nodes sign with BLS12-381 (staking keys, threshold random beacon via DKG).",
+      "hashes": "SHA3-256, SHA2-256/384, KMAC128, Keccak-256 (EVM).",
+      "transport": "libp2p gossipsub (secure channel unconfirmed).",
+      "zkProofs": "none",
+      "pqcStatus": "not listed in /pqc",
+      "sources": [
+        {
+          "url": "https://developers.flow.com/build/basics/accounts",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/onflow/crypto",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": []
+    },
+    {
+      "network": "Oasis (Sapphire / Emerald)",
+      "family": "Oasis",
+      "chainIds": [
+        23294,
+        42262
+      ],
+      "accountSignatures": "Ed25519, secp256k1, Sr25519 runtime signers; EVM ECDSA secp256k1.",
+      "consensusSignatures": "Consensus layer CometBFT-based: Ed25519.",
+      "hashes": "SHA-512/256, Keccak-256.",
+      "transport": "Sapphire confidentiality: X25519-DeoxysII (TEE); node comms libp2p/TLS (unconfirmed).",
+      "zkProofs": "none",
+      "pqcStatus": "not listed in /pqc",
+      "sources": [
+        {
+          "url": "https://docs.oasis.io/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/oasisprotocol/oasis-core",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://docs.oasis.io/core/consensus/",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "low",
+      "verified": [
+        {
+          "claim": "Consensus layer is CometBFT (only supported consensus backend)",
+          "url": "https://docs.oasis.io/core/consensus/",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Node-to-node transport libp2p/TLS; Ed25519 consensus keys; Sapphire X25519-DeoxysII",
+          "url": "https://docs.oasis.io/",
+          "result": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "network": "Tron (and EVM-facing TRON ids)",
+      "family": "Tron",
+      "chainIds": [
+        728126428
+      ],
+      "accountSignatures": "ECDSA secp256k1; address = Base58Check(0x41 || Keccak-256(pubkey)[12:]).",
+      "consensusSignatures": "27 Super Representatives sign blocks with secp256k1 (DPoS).",
+      "hashes": "SHA-256 (txid/block), Keccak-256 (addresses), TVM precompiles.",
+      "transport": "TCP/UDP Kademlia; transport encryption unconfirmed.",
+      "zkProofs": "none (bn128 pairing precompiles).",
+      "pqcStatus": "partial (Falcon-512 / ML-DSA-44 testnet) per /pqc",
+      "sources": [
+        {
+          "url": "https://developers.tron.network/docs/account",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/tronprotocol/java-tron",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": []
+    },
+    {
+      "network": "Algorand",
+      "family": "Algorand",
+      "chainIds": [
+        4160
+      ],
+      "accountSignatures": "Ed25519; multisig, logic-sigs, rekeying (AA-like); AVM verifies ECDSA secp256k1/secp256r1 and Falcon.",
+      "consensusSignatures": "Pure PoS: ephemeral Ed25519 participation keys (forward-secure tree), VRF (ECVRF-Ed25519); state proofs signed with Falcon-1024.",
+      "hashes": "SHA-512/256 (addresses/txids), SHA-256, Keccak-256, sumhash512 (state proofs).",
+      "transport": "WebSocket gossip; libp2p P2P mode (security layer unconfirmed).",
+      "zkProofs": "Groth16/PLONK verifier ops over BN254/BLS12-381 (AVM EC opcodes).",
+      "pqcStatus": "supported (Falcon-1024) per /pqc",
+      "sources": [
+        {
+          "url": "https://developer.algorand.org/docs/get-details/accounts/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/algorand/go-algorand",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": []
+    },
+    {
+      "network": "XRP Ledger (+ XRPL EVM sidechain)",
+      "family": "XRP Ledger",
+      "chainIds": [
+        1440000
+      ],
+      "accountSignatures": "ECDSA secp256k1 or Ed25519; account = RIPEMD-160(SHA-256(pubkey)) Base58 (r...). XRPL EVM sidechain: Ethereum secp256k1.",
+      "consensusSignatures": "UNL validators sign validations with secp256k1 or Ed25519 (master/ephemeral manifest keys). EVM sidechain: CometBFT Ed25519.",
+      "hashes": "SHA-512Half (first 256 bits of SHA-512), SHA-256, RIPEMD-160.",
+      "transport": "TLS (peer protocol) with node key secp256k1 session signature.",
+      "zkProofs": "none",
+      "pqcStatus": "partial (ML-DSA testnet) per /pqc",
+      "sources": [
+        {
+          "url": "https://xrpl.org/docs/concepts/accounts/cryptographic-keys",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://xrpl.org/docs/concepts/consensus-protocol",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://xrpl.org/docs/concepts/networks-and-servers/peer-protocol",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": []
+    },
+    {
+      "network": "EOS / Antelope (Telos EVM, EOS EVM)",
+      "family": "Antelope",
+      "chainIds": [
+        40,
+        17777,
+        59
+      ],
+      "accountSignatures": "K1 (secp256k1), R1 (secp256r1/P-256), WebAuthn (WA) keys; EVM layer secp256k1.",
+      "consensusSignatures": "Block producers sign with K1/R1; Savanna instant finality: BLS12-381 finalizer keys.",
+      "hashes": "SHA-256, RIPEMD-160 (checksums), Keccak-256 (EVM), BLAKE2 and alt_bn128 intrinsics.",
+      "transport": "Plain TCP p2p (net_plugin); optional TLS unconfirmed.",
+      "zkProofs": "none",
+      "pqcStatus": "partial/discussed (Telos unspecified) per /pqc",
+      "sources": [
+        {
+          "url": "https://antelope.io",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/AntelopeIO/spring",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/AntelopeIO/spring/main/plugins/net_plugin/net_plugin.cpp",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": [
+        {
+          "claim": "net_plugin builds on plain boost::asio tcp::socket and contains no ssl/tls references",
+          "url": "https://raw.githubusercontent.com/AntelopeIO/spring/main/plugins/net_plugin/net_plugin.cpp",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Savanna BLS12-381 finalizer keys; K1/R1/WA keys",
+          "url": "https://antelope.io",
+          "result": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "network": "Bitcoin (BTC)",
+      "family": "Bitcoin",
+      "chainIds": [],
+      "accountSignatures": "ECDSA secp256k1 (legacy/SegWit v0); Schnorr BIP-340 (Taproot, SegWit v1) with x-only keys; Hash160 addresses; Bech32/Bech32m.",
+      "consensusSignatures": "PoW; none (miner coinbase only).",
+      "hashes": "SHA-256d (PoW, txid, Merkle), RIPEMD-160(SHA-256) Hash160, tagged SHA-256 (BIP-340/341).",
+      "transport": "BIP-324 v2 transport: ElligatorSwift ECDH over secp256k1, HKDF-SHA256, ChaCha20-Poly1305; experimental and off by default in Bitcoin Core 26.0, enabled by default since Bitcoin Core 27.0 (-v2transport=0 disables); v1 plaintext fallback.",
+      "zkProofs": "none",
+      "pqcStatus": "planned (hash-based/SLH-DSA discussion, BIP-360) per /pqc",
+      "sources": [
+        {
+          "url": "https://github.com/bitcoin/bips/blob/master/bip-0324.mediawiki",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://bitcoin.org/bitcoin.pdf",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/bitcoin/bitcoin/master/doc/release-notes/release-notes-27.0.md",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/bitcoin/bitcoin/master/doc/release-notes/release-notes-26.0.md",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "high",
+      "verified": [
+        {
+          "claim": "OLD: 'default in Bitcoin Core 26+'. NEW: v2 transport was off by default in 26.0, on by default from 27.0",
+          "url": "https://raw.githubusercontent.com/bitcoin/bitcoin/master/doc/release-notes/release-notes-27.0.md",
+          "result": "corrected"
+        },
+        {
+          "claim": "26.0: experimental BIP324 support, off by default",
+          "url": "https://raw.githubusercontent.com/bitcoin/bitcoin/master/doc/release-notes/release-notes-26.0.md",
+          "result": "confirmed"
+        }
+      ]
+    },
+    {
+      "network": "Bitcoin forks: Bitcoin Cash, Litecoin, Dogecoin, Dash",
+      "family": "Bitcoin-derived",
+      "chainIds": [],
+      "accountSignatures": "ECDSA secp256k1 (all). BCH adds Schnorr signatures (2019, OP_CHECKSIG 64-byte) ; Litecoin adds Taproot/BIP-340; Dogecoin ECDSA only.",
+      "consensusSignatures": "PoW (BCH SHA-256d; LTC/DOGE scrypt; Dash X11); Dash LLMQ quorums use BLS12-381 for ChainLocks/InstantSend.",
+      "hashes": "SHA-256d, RIPEMD-160, scrypt (LTC/DOGE), X11 (Dash), BLS12-381 (Dash masternodes).",
+      "transport": "Plaintext P2P (Bitcoin-v1 protocol); Bitcoin Core-derived v2 where merged (unconfirmed).",
+      "zkProofs": "Litecoin MWEB: Pedersen/Bulletproof-style (unconfirmed).",
+      "pqcStatus": "BCH planned (SLH-DSA), DOGE planned (Falcon/ML-DSA), LTC/Dash discussed per /pqc",
+      "sources": [
+        {
+          "url": "https://github.com/bitcoin-cash-node/bitcoin-cash-node",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/litecoin-project/litecoin",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://docs.dash.org/",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": []
+    },
+    {
+      "network": "Cosmos Hub / Cosmos SDK chains (Osmosis, Celestia, Akash, XION, etc.)",
+      "family": "Cosmos SDK",
+      "chainIds": [],
+      "accountSignatures": "ECDSA secp256k1 (Bech32(RIPEMD-160(SHA-256(pubkey)))), secp256r1 (SDK optional), Ed25519 (consensus only; accounts optional), multisig, ADR-036 off-chain signing.",
+      "consensusSignatures": "CometBFT validators: Ed25519 (default), secp256k1, BLS12-381 optional; Celestia same.",
+      "hashes": "SHA-256 (RFC-6962 Merkle), RIPEMD-160, Celestia NMT SHA-256.",
+      "transport": "SecretConnection (X25519 + ChaCha20-Poly1305 + Ed25519 auth).",
+      "zkProofs": "ICS-23 proofs hash-based; zk light clients optional (Groth16 BN254).",
+      "pqcStatus": "partial (Cosmos Hub ML-DSA-65 light client); Celestia/Akash planned per /pqc",
+      "sources": [
+        {
+          "url": "https://github.com/cometbft/cometbft/blob/main/spec/p2p/legacy-docs/peer.md",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/cosmos/cosmos-sdk/blob/main/docs/architecture/adr-028-public-key-addresses.md",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://docs.cometbft.com/v0.38/spec/core/encoding",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/cometbft/cometbft/main/spec/p2p/legacy-docs/peer.md",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/cometbft/cometbft/main/crypto/bls12381/key_bls12381.go",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "high",
+      "verified": [
+        {
+          "claim": "SecretConnection = X25519 + ChaCha20-Poly1305 (Station-to-Station)",
+          "url": "https://raw.githubusercontent.com/cometbft/cometbft/main/spec/p2p/legacy-docs/peer.md",
+          "result": "confirmed"
+        },
+        {
+          "claim": "CometBFT optional BLS12-381 keys behind build tag",
+          "url": "https://raw.githubusercontent.com/cometbft/cometbft/main/crypto/bls12381/key_bls12381.go",
+          "result": "confirmed"
+        }
+      ]
+    },
+    {
+      "network": "Solana",
+      "family": "Solana",
+      "chainIds": [],
+      "accountSignatures": "Ed25519 (base58 32-byte pubkey = address); secp256k1 ecrecover and secp256r1 verify precompiles; no native AA but program-derived accounts.",
+      "consensusSignatures": "Ed25519 vote signatures (Tower BFT) until Alpenglow. Alpenglow (Votor only; Rotor/Turbine change deferred) switched on mainnet on 2026-10-21 (epoch 1064, slot 459,653,000) per Chainstack; votes are BLS and aggregated into BLS12-381 certificates, with BLS pubkeys in vote accounts (SIMD-0387, status Activated). The official solana.com page could not be fetched (HTTP 429), so the earlier 'per official page' attribution is withdrawn; SIMD-0326 itself is still marked status Review in the SIMD repo.",
+      "hashes": "SHA-256 (PoH, blockhash, Merkle shreds), Keccak-256 (precompile), Blake3 (account hashing).",
+      "transport": "QUIC with TLS 1.3 (rustls via quinn) using the node identity keypair for the certificate (Ed25519 identity).",
+      "zkProofs": "Groth16 alt_bn128 and Poseidon syscalls (BN254).",
+      "pqcStatus": "planned (Falcon/ML-DSA/SLH-DSA) per /pqc",
+      "sources": [
+        {
+          "url": "https://solana.com/docs/core/transactions",
+          "httpStatus": "429"
+        },
+        {
+          "url": "https://solana.com/upgrades/alpenglow",
+          "httpStatus": "429"
+        },
+        {
+          "url": "https://github.com/anza-xyz/agave",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://docs.chainstack.com/docs/solana-alpenglow-consensus",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/solana-foundation/solana-improvement-documents/main/proposals/0326-alpenglow.md",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/solana-foundation/solana-improvement-documents/main/proposals/0387-bls-pubkey-management-in-vote-account.md",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/anza-xyz/agave/master/streamer/src/quic.rs",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": [
+        {
+          "claim": "OLD: 'live on mainnet Oct 2026 per official page'. NEW: date/slot per Chainstack; official page unfetchable (429)",
+          "url": "https://docs.chainstack.com/docs/solana-alpenglow-consensus",
+          "result": "corrected"
+        },
+        {
+          "claim": "Votes are BLS, aggregated into BLS12-381 certificates",
+          "url": "https://docs.chainstack.com/docs/solana-alpenglow-consensus",
+          "result": "confirmed"
+        },
+        {
+          "claim": "SIMD-0387 BLS pubkey in vote accounts: status Activated",
+          "url": "https://raw.githubusercontent.com/solana-foundation/solana-improvement-documents/main/proposals/0387-bls-pubkey-management-in-vote-account.md",
+          "result": "confirmed"
+        },
+        {
+          "claim": "SIMD-0326 Alpenglow (Votor, BLS aggregate votes, SHA-256/BLS12-381) status field is 'Review'",
+          "url": "https://raw.githubusercontent.com/solana-foundation/solana-improvement-documents/main/proposals/0326-alpenglow.md",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Validator TPU/streamer uses QUIC with rustls and the identity keypair",
+          "url": "https://raw.githubusercontent.com/anza-xyz/agave/master/streamer/src/quic.rs",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Mainnet activation confirmed by an official Solana source",
+          "url": "https://solana.com/upgrades/alpenglow",
+          "result": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "network": "Aptos",
+      "family": "Aptos / Move",
+      "chainIds": [],
+      "accountSignatures": "Ed25519 (+ MultiEd25519), secp256k1 ECDSA, secp256r1/WebAuthn passkeys, keyless (OIDC + Groth16 BN254), multikey; address = SHA3-256(pubkey || scheme).",
+      "consensusSignatures": "AptosBFT (Jolteon): BLS12-381 aggregated validator signatures.",
+      "hashes": "SHA3-256, SHA2-256, Keccak-256 (Move stdlib).",
+      "transport": "Noise IK (X25519, ChaCha20-Poly1305).",
+      "zkProofs": "Groth16 over BN254 (keyless), BLS12-381/BN254 algebra in Move.",
+      "pqcStatus": "partial (SLH-DSA testnet) per /pqc",
+      "sources": [
+        {
+          "url": "https://aptos.dev/network/blockchain/accounts",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/aptos-foundation/AIPs",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/aptos-labs/aptos-core",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": [
+        {
+          "claim": "SLH-DSA testnet; keyless/passkey scheme list; AIP changes",
+          "url": "https://aptos.dev/network/blockchain/accounts",
+          "result": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "network": "Sui",
+      "family": "Sui / Move",
+      "chainIds": [],
+      "accountSignatures": "Ed25519, secp256k1, secp256r1, ML-DSA-65 (listed by Sui docs among supported transaction signature schemes), multisig, zkLogin (Groth16 BN254, Poseidon), passkeys; address = Blake2b-256(flag || pubkey).",
+      "consensusSignatures": "Mysticeti consensus: validator BLS12-381 (min-sig) aggregate signatures; Ed25519 network keys.",
+      "hashes": "Blake2b-256 (digests/addresses), SHA-256, Poseidon BN254 in zkLogin.",
+      "transport": "Anemo: QUIC + TLS 1.3 with Ed25519 keys.",
+      "zkProofs": "Groth16 BN254/BLS12-381 verifier in Move.",
+      "pqcStatus": "partial (ML-DSA-65 testnet) per /pqc",
+      "sources": [
+        {
+          "url": "https://docs.sui.io/concepts/cryptography",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/MystenLabs/fastcrypto",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://docs.sui.io/concepts/cryptography/system/validator-signatures",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/MystenLabs/sui/main/crates/sui-network/src/lib.rs",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": [
+        {
+          "claim": "Validator signatures: BLS12-381 minSig, aggregated",
+          "url": "https://docs.sui.io/concepts/cryptography/system/validator-signatures",
+          "result": "confirmed"
+        },
+        {
+          "claim": "OLD: account schemes omitted ML-DSA-65. NEW: Sui docs list ML-DSA-65 among supported signature schemes (conflicts with 'testnet-only' PQC framing)",
+          "url": "https://docs.sui.io/concepts/cryptography/system/validator-signatures",
+          "result": "corrected"
+        },
+        {
+          "claim": "Anemo QUIC + TLS 1.3 with Ed25519 keys (not re-checked)",
+          "url": "https://raw.githubusercontent.com/MystenLabs/sui/main/crates/sui-network/src/lib.rs",
+          "result": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "network": "Cardano",
+      "family": "Cardano",
+      "chainIds": [],
+      "accountSignatures": "Ed25519 (BIP32-Ed25519 HD); Plutus builtins: secp256k1 ECDSA & Schnorr, BLS12-381; address = Blake2b-224 key hash.",
+      "consensusSignatures": "Ouroboros Praos: VRF (ECVRF Ed25519), forward-secure KES (sum composition over Ed25519 with Blake2b), operational certs Ed25519; Mithril aggregate sigs (BLS12-381).",
+      "hashes": "Blake2b-224/256, SHA-256/SHA3-256/Keccak builtins.",
+      "transport": "Ouroboros mux over TCP, handshake without encryption (unconfirmed).",
+      "zkProofs": "Plutus BLS12-381 builtins; Mithril STM; Midnight separate.",
+      "pqcStatus": "planned (ML-DSA precompile) per /pqc",
+      "sources": [
+        {
+          "url": "https://cips.cardano.org/cip/CIP-0381",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/IntersectMBO/ouroboros-consensus",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://developers.cardano.org/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/IntersectMBO/ouroboros-network/main/docs/network-spec/mux.tex",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/IntersectMBO/ouroboros-network/main/docs/network-spec/miniprotocols.tex",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": [
+        {
+          "claim": "Node-to-node network spec: mini-protocols multiplexed over a TCP bearer with a CBOR version handshake; no encryption/authentication layer is specified",
+          "url": "https://raw.githubusercontent.com/IntersectMBO/ouroboros-network/main/docs/network-spec/mux.tex",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Handshake protocol negotiates versions in the clear",
+          "url": "https://raw.githubusercontent.com/IntersectMBO/ouroboros-network/main/docs/network-spec/miniprotocols.tex",
+          "result": "confirmed"
+        }
+      ]
+    },
+    {
+      "network": "Tezos",
+      "family": "Tezos",
+      "chainIds": [],
+      "accountSignatures": "tz1 Ed25519, tz2 secp256k1, tz3 P-256, tz4 BLS12-381; address = Blake2b-160.",
+      "consensusSignatures": "Tenderbake: BLS12-381 tz4 consensus-key aggregate attestations (opt-in).",
+      "hashes": "Blake2b-256/160, SHA-256, Keccak.",
+      "transport": "P2P with NaCl crypto_box (X25519 + XSalsa20-Poly1305), proof-of-work identity.",
+      "zkProofs": "Sapling (Groth16 BLS12-381), Plonk rollup proofs (unconfirmed).",
+      "pqcStatus": "partial (ML-DSA-44, XMSS testnet) per /pqc",
+      "sources": [
+        {
+          "url": "https://docs.tezos.com/architecture/accounts",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://tezos.gitlab.io/",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": []
+    },
+    {
+      "network": "Stellar",
+      "family": "Stellar",
+      "chainIds": [],
+      "accountSignatures": "Ed25519 (StrKey G...); hash(x), pre-auth signers; Soroban host fns for secp256k1/secp256r1, BLS12-381, BN254.",
+      "consensusSignatures": "SCP federated BFT: Ed25519 node signatures.",
+      "hashes": "SHA-256.",
+      "transport": "Authenticated overlay: ephemeral Curve25519 ECDH + HMAC-SHA256 per message; payload encryption unconfirmed.",
+      "zkProofs": "BLS12-381/BN254 host fns, Poseidon (verification).",
+      "pqcStatus": "partial (ML-DSA precompile) per /pqc",
+      "sources": [
+        {
+          "url": "https://developers.stellar.org/docs/learn/fundamentals/stellar-data-structures/accounts",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/stellar/stellar-core",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": []
+    },
+    {
+      "network": "TON",
+      "family": "TON",
+      "chainIds": [],
+      "accountSignatures": "Ed25519; wallet contracts verify signatures; address = SHA-256(StateInit); TVM adds BLS12-381 ops.",
+      "consensusSignatures": "Validators sign blocks with Ed25519 (catchain).",
+      "hashes": "SHA-256 (cell hashes), CRC16/CRC32c.",
+      "transport": "ADNL: Ed25519->X25519 ECDH, AES-256-CTR with SHA-256 checksum.",
+      "zkProofs": "BLS12-381 (Groth16 verification in TVM).",
+      "pqcStatus": "planned (unspecified) per /pqc",
+      "sources": [
+        {
+          "url": "https://docs.ton.org/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/ton-blockchain/ton",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": []
+    },
+    {
+      "network": "Internet Computer (ICP)",
+      "family": "Internet Computer",
+      "chainIds": [],
+      "accountSignatures": "Ed25519, ECDSA P-256 (WebAuthn/Internet Identity), secp256k1, RSA PKCS1 (legacy); principal = SHA-224(DER pk)||0x02; chain-key threshold ECDSA & Schnorr (BIP-340/Ed25519).",
+      "consensusSignatures": "Threshold BLS12-381 (NI-DKG) for random beacon/chain keys; BLS multi-signature notarization.",
+      "hashes": "SHA-256, SHA-224 (principals).",
+      "transport": "TLS 1.3 (mutual, Ed25519 node certs).",
+      "zkProofs": "vetKeys (BLS12-381 IBE).",
+      "pqcStatus": "planned (ML-KEM p2p) per /pqc",
+      "sources": [
+        {
+          "url": "https://internetcomputer.org/docs/references/ic-interface-spec",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/dfinity/ic",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": []
+    },
+    {
+      "network": "Mina",
+      "family": "Mina",
+      "chainIds": [],
+      "accountSignatures": "Schnorr over Pallas curve with Poseidon hash (Base58Check B62... address).",
+      "consensusSignatures": "Ouroboros Samasika with VRF (Poseidon over Pallas).",
+      "hashes": "Poseidon (Pasta fields), Blake2b.",
+      "transport": "libp2p (Noise; unconfirmed).",
+      "zkProofs": "Pickles/Kimchi: Halo-style IPA SNARKs over Pallas/Vesta cycle (no trusted setup).",
+      "pqcStatus": "not listed in /pqc",
+      "sources": [
+        {
+          "url": "https://docs.minaprotocol.com/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/MinaProtocol/mina",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/MinaProtocol/mina/compatible/src/app/libp2p_helper/src/codanet.go",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "low",
+      "verified": [
+        {
+          "claim": "libp2p Noise security (libp2p_helper codanet.go has no noise/pnet/secio reference in the fetched file)",
+          "url": "https://raw.githubusercontent.com/MinaProtocol/mina/compatible/src/app/libp2p_helper/src/codanet.go",
+          "result": "unconfirmed"
+        },
+        {
+          "claim": "Schnorr over Pallas with Poseidon; Ouroboros Samasika VRF",
+          "url": "https://docs.minaprotocol.com/",
+          "result": "unconfirmed"
+        }
+      ]
+    },
+    {
+      "network": "Monero",
+      "family": "Monero",
+      "chainIds": [],
+      "accountSignatures": "Ed25519-curve one-time (stealth) keys, CLSAG ring signatures, Pedersen commitments, Bulletproofs+ range proofs.",
+      "consensusSignatures": "PoW RandomX (no validator sigs).",
+      "hashes": "Keccak-256 (cn_fast_hash), Blake2b/AES/Argon2d in RandomX.",
+      "transport": "Plaintext Levin P2P (optional Tor/I2P); Dandelion++.",
+      "zkProofs": "FCMP++ (Curve Trees on Helios/Selene) is in development and not live: mainnet hardforks.cpp ends at hard fork v16 (2022), blockchain.cpp still carries 'once we're past the FCMP++ fork' TODOs, and the FCMP++ PR (#9436) is unmerged. Current mainnet: CLSAG rings + Bulletproofs+.",
+      "pqcStatus": "discussed (hash-based) per /pqc",
+      "sources": [
+        {
+          "url": "https://web.getmonero.org/resources/research-lab/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/monero-project/monero",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/monero-project/monero/master/src/hardforks/hardforks.cpp",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/monero-project/monero/pull/9436",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": [
+        {
+          "claim": "OLD: 'planned, unconfirmed'. NEW: not activated; last mainnet hard fork in master is v16",
+          "url": "https://raw.githubusercontent.com/monero-project/monero/master/src/hardforks/hardforks.cpp",
+          "result": "corrected"
+        },
+        {
+          "claim": "FCMP++ code still pending: TODO in blockchain.cpp; PR #9436 open",
+          "url": "https://github.com/monero-project/monero/pull/9436",
+          "result": "confirmed"
+        }
+      ]
+    },
+    {
+      "network": "Zcash",
+      "family": "Zcash",
+      "chainIds": [],
+      "accountSignatures": "Transparent: ECDSA secp256k1; Sapling: RedJubjub (Jubjub), Orchard: RedPallas.",
+      "consensusSignatures": "PoW Equihash (BLAKE2b); no validator sigs.",
+      "hashes": "BLAKE2b-256/512, SHA-256d (transparent), Sinsemilla, Poseidon.",
+      "transport": "Plaintext Bitcoin-like P2P.",
+      "zkProofs": "Groth16 on BLS12-381 (Sapling); Halo 2 over Pasta (Orchard).",
+      "pqcStatus": "planned (hash-based) per /pqc",
+      "sources": [
+        {
+          "url": "https://zips.z.cash/protocol/protocol.pdf",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://zcash.github.io/halo2/",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "medium",
+      "verified": []
+    },
+    {
+      "network": "Stacks / Nervos CKB / Kaspa / IOTA / Hyperliquid (other non-EVM L1s in /pqc)",
+      "family": "Misc non-EVM",
+      "chainIds": [],
+      "accountSignatures": "Stacks secp256k1; CKB secp256k1 (and others via lock scripts); Kaspa Schnorr BIP-340 secp256k1 (unconfirmed); IOTA Ed25519, ECDSA secp256k1 and secp256r1 (IOTA docs flag table); Hyperliquid secp256k1 (EIP-712, unconfirmed).",
+      "consensusSignatures": "Stacks Nakamoto: stackers (signers) sign blocks; SIP-021 specified a FROST Schnorr threshold signature, but stacks-core block headers carry signer_signature: Vec<MessageSignature> (per-signer secp256k1 ECDSA signatures). Hyperliquid: HyperBFT, a HotStuff variant (signature scheme unconfirmed). IOTA validator scheme unconfirmed.",
+      "hashes": "CKB: Blake2b (ckbhash); Kaspa: blake2b/blake3/sha2 crates in kaspa-hashes (kHeavyHash PoW not re-checked); Stacks: SHA-512/256 and others (unconfirmed).",
+      "transport": "unconfirmed",
+      "zkProofs": "unconfirmed",
+      "pqcStatus": "Nervos supported (SLH-DSA); Stacks planned; Kaspa/IOTA discussed per /pqc",
+      "sources": [
+        {
+          "url": "https://docs.nervos.org/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://docs.stacks.co/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://docs.iota.org/",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/stacks-network/stacks-core/master/stackslib/src/chainstate/nakamoto/mod.rs",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/stacksgov/sips/main/sips/sip-021/sip-021-nakamoto.md",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://docs.iota.org/developer/cryptography/transaction-auth/signatures",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/overview",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/nervosnetwork/rfcs/master/rfcs/0022-transaction-structure/0022-transaction-structure.md",
+          "httpStatus": "200"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/kaspanet/rusty-kaspa/master/crypto/hashes/src/lib.rs",
+          "httpStatus": "200"
+        }
+      ],
+      "confidence": "low",
+      "verified": [
+        {
+          "claim": "OLD: 'Stacks Nakamoto Schnorr-like multi-sig'. NEW: block header carries a Vec of per-signer MessageSignature (secp256k1); FROST Schnorr was the SIP-021 design",
+          "url": "https://raw.githubusercontent.com/stacks-network/stacks-core/master/stackslib/src/chainstate/nakamoto/mod.rs",
+          "result": "corrected"
+        },
+        {
+          "claim": "SIP-021 describes a weighted FROST Schnorr threshold signature",
+          "url": "https://raw.githubusercontent.com/stacksgov/sips/main/sips/sip-021/sip-021-nakamoto.md",
+          "result": "confirmed"
+        },
+        {
+          "claim": "OLD: 'IOTA Ed25519'. NEW: IOTA signing schemes are Ed25519, ECDSA secp256k1, ECDSA secp256r1, multisig",
+          "url": "https://docs.iota.org/developer/cryptography/transaction-auth/signatures",
+          "result": "corrected"
+        },
+        {
+          "claim": "Hyperliquid HyperBFT is a HotStuff variant",
+          "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/overview",
+          "result": "confirmed"
+        },
+        {
+          "claim": "CKB default hash is blake2b (ckbhash)",
+          "url": "https://raw.githubusercontent.com/nervosnetwork/rfcs/master/rfcs/0022-transaction-structure/0022-transaction-structure.md",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Kaspa hashing crates include blake2b_simd, blake3, sha2",
+          "url": "https://raw.githubusercontent.com/kaspanet/rusty-kaspa/master/crypto/hashes/src/lib.rs",
+          "result": "confirmed"
+        },
+        {
+          "claim": "Kaspa Schnorr secp256k1; Hyperliquid EIP-712 secp256k1; IOTA validator BLS; transport and zk proofs for all five",
+          "url": "https://docs.iota.org/",
+          "result": "unconfirmed"
+        }
+      ]
+    }
+  ]
+}
