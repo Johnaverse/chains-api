@@ -127,18 +127,17 @@
       "verified": []
     },
     {
-      "network": "BNB Smart Chain / opBNB",
+      "network": "BNB Smart Chain",
       "family": "BNB Chain",
       "chainIds": [
         56,
-        97,
-        204
+        97
       ],
       "accountSignatures": "ECDSA secp256k1 (Ethereum-identical); secp256r1 precompile (RIP-7212 style) added in the Haber hard fork (BSC v1.4.8, released 2024-05-21); EIP-7951 P256VERIFY implemented in BSC v1.7.0-alpha (2026-01-26).",
       "consensusSignatures": "Parlia PoSA: block seal = ECDSA secp256k1 by validator; fast finality votes (BEP-126) = BLS12-381 aggregate signatures.",
       "hashes": "Keccak-256 (EVM). Legacy Beacon Chain (Tendermint) used SHA-256/Ed25519-type keys; deprecated.",
       "transport": "devp2p RLPx (go-ethereum fork): ECIES secp256k1 + AES-CTR.",
-      "zkProofs": "opBNB is OP Stack (see OP Stack row). Greenfield is a Cosmos SDK chain (see Cosmos row).",
+      "zkProofs": "none. opBNB has its own row; Greenfield is a Cosmos SDK chain (see Cosmos row).",
       "pqcStatus": "planned (ML-DSA-44 accounts, hash-based consensus) per /pqc",
       "sources": [
         {
@@ -177,6 +176,33 @@
         {
           "claim": "Fast finality votes are BLS signatures aggregated by the proposer (BEP-126)",
           "url": "https://raw.githubusercontent.com/bnb-chain/BEPs/master/BEPs/BEP126.md",
+          "result": "confirmed"
+        }
+      ]
+    },
+    {
+      "network": "opBNB",
+      "family": "OP Stack (settles on BNB Smart Chain)",
+      "chainIds": [
+        204,
+        5611
+      ],
+      "accountSignatures": "ECDSA secp256k1 (EVM); Keccak-256 addresses.",
+      "consensusSignatures": "Sequencer signs unsafe blocks with ECDSA secp256k1 (gossiped); batcher/proposer post to BNB Smart Chain with ECDSA. Settlement security is BSC's Parlia (ECDSA seals, BLS12-381 fast-finality votes), not Ethereum's beacon chain.",
+      "hashes": "Keccak-256.",
+      "transport": "op-node libp2p (Noise, secp256k1 identity, gossipsub); execution client is an op-geth fork.",
+      "zkProofs": "none (optimistic rollup).",
+      "pqcStatus": "not listed in /pqc",
+      "sources": [
+        {
+          "url": "https://github.com/bnb-chain/opbnb/blob/5886d22b3c62d96af0ce7f2b8682244032d07a77/README.md"
+        }
+      ],
+      "confidence": "medium",
+      "verified": [
+        {
+          "claim": "opBNB is an OP Stack rollup",
+          "url": "https://github.com/bnb-chain/opbnb/blob/5886d22b3c62d96af0ce7f2b8682244032d07a77/README.md",
           "result": "confirmed"
         }
       ]
@@ -303,7 +329,7 @@
         42220
       ],
       "accountSignatures": "ECDSA secp256k1; secp256r1 precompile (RIP-7212) available.",
-      "consensusSignatures": "L2: sequencer ECDSA (OP Stack). Legacy L1 (IBFT) used BLS12-381 aggregated validator signatures.",
+      "consensusSignatures": "L2: sequencer ECDSA (OP Stack). Legacy L1 (IBFT) used BLS12-377 aggregated validator signatures.",
       "hashes": "Keccak-256.",
       "transport": "OP Stack op-node libp2p + execution devp2p.",
       "zkProofs": "none (OP Stack optimistic)",
@@ -316,10 +342,19 @@
         {
           "url": "https://docs.celo.org/",
           "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/celo-org/celo-proposals/blob/8df2fc814b771b25e86024001529b03718cec619/CIPs/cip-0022.md"
         }
       ],
       "confidence": "medium",
-      "verified": []
+      "verified": [
+        {
+          "claim": "Legacy validator BLS keys: BLS12-381 -> BLS12-377 (CIP-22)",
+          "url": "https://github.com/celo-org/celo-proposals/blob/8df2fc814b771b25e86024001529b03718cec619/CIPs/cip-0022.md",
+          "result": "corrected"
+        }
+      ]
     },
     {
       "network": "Fantom Opera / Sonic",
@@ -566,7 +601,7 @@
       "accountSignatures": "ECDSA secp256k1; secp256r1 precompile (ArbOS 30); Stylus WASM contracts.",
       "consensusSignatures": "Sequencer/batch poster ECDSA to L1; BOLD fault proofs (Keccak). AnyTrust (Nova/Orbit): Data Availability Committee certificates = aggregated BLS signatures.",
       "hashes": "Keccak-256; WAVM state hashing Keccak/Merkle.",
-      "transport": "Nitro nodes: devp2p RLPx execution; sequencer feed over WebSocket (TLS optional).",
+      "transport": "Execution devp2p is disabled in Nitro (no listener, no dial, no discovery); nodes follow the sequencer feed over WebSocket (TLS optional) and read batches from L1.",
       "zkProofs": "none (optimistic); BOLD fault proofs.",
       "pqcStatus": "Arbitrum One partial (ML-DSA/Falcon testnet) per /pqc",
       "sources": [
@@ -581,6 +616,9 @@
         {
           "url": "https://github.com/OffchainLabs/nitro",
           "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/OffchainLabs/nitro/blob/b72783f5a8cccaf59884d78a1b1c1c0a073fa631/cmd/nitro/nitro.go#L174-L179"
         }
       ],
       "confidence": "medium",
@@ -589,6 +627,11 @@
           "claim": "AnyTrust (Nova/Orbit) Keysets hold BLS public keys of DAC members; DACerts need K signatures",
           "url": "https://docs.arbitrum.io/how-arbitrum-works/inside-anytrust",
           "result": "confirmed"
+        },
+        {
+          "claim": "Execution transport: devp2p RLPx -> disabled; sequencer feed only",
+          "url": "https://github.com/OffchainLabs/nitro/blob/b72783f5a8cccaf59884d78a1b1c1c0a073fa631/cmd/nitro/nitro.go#L174-L179",
+          "result": "corrected"
         }
       ]
     },
@@ -604,7 +647,7 @@
       ],
       "accountSignatures": "ECDSA secp256k1 (EIP-712 tx type 113 / legacy). Native account abstraction: any account contract can define its own validation (passkeys secp256r1, multisig); paymasters. secp256r1 precompile.",
       "consensusSignatures": "Single sequencer, no validator consensus signatures.",
-      "hashes": "Keccak-256 (EVM), BLAKE2s-256 (bytecode hash), Poseidon-family in proofs.",
+      "hashes": "Keccak-256 (EVM); versioned SHA-256 bytecode hash; Poseidon-family hashes inside proofs.",
       "transport": "Standard devp2p/EN gossip is not used; external nodes sync over JSON-RPC/TLS (unconfirmed).",
       "zkProofs": "Boojum STARK (FRI over Goldilocks) wrapped in PLONK/FFLONK over BN254 for L1 verification; Airbender RISC-V prover (newer).",
       "pqcStatus": "not listed in /pqc (hash-based inner proof is PQ-friendly; BN254 wrapper is not)",
@@ -616,10 +659,19 @@
         {
           "url": "https://github.com/matter-labs/era-boojum",
           "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/core/lib/basic_types/src/bytecode.rs#L94-L100"
         }
       ],
       "confidence": "medium",
-      "verified": []
+      "verified": [
+        {
+          "claim": "Bytecode hash: BLAKE2s-256 -> versioned SHA-256",
+          "url": "https://github.com/matter-labs/zksync-era/blob/438a5e2fda4e53b2c7fb3809e6a88b4b6aef86c8/core/lib/basic_types/src/bytecode.rs#L94-L100",
+          "result": "corrected"
+        }
+      ]
     },
     {
       "network": "Starknet (+ Kakarot, Madara appchains)",
@@ -1164,7 +1216,7 @@
       "chainIds": [
         397
       ],
-      "accountSignatures": "Ed25519 (default) and secp256k1 ECDSA access keys; access-key model (full access / function call), meta-transactions; ETH-implicit accounts; chain-signatures MPC for external chains.",
+      "accountSignatures": "Ed25519 (default), secp256k1 ECDSA and ML-DSA-65 (FIPS 204, since protocol 85) access keys; access-key model (full access / function call), meta-transactions; ETH-implicit accounts; chain-signatures MPC for external chains. Contracts verify ML-DSA-65 via the ml_dsa_verify host function (protocol 87).",
       "consensusSignatures": "Validators: Ed25519; approvals/VRF over Ristretto255.",
       "hashes": "SHA-256 (blocks/txs), Keccak-256, RIPEMD-160 host functions; alt_bn128 & BLS12-381 host functions.",
       "transport": "TCP + signed handshake; stream encryption unconfirmed.",
@@ -1178,10 +1230,19 @@
         {
           "url": "https://github.com/near/nearcore",
           "httpStatus": "200"
+        },
+        {
+          "url": "https://github.com/near/nearcore/blob/14499307d4b82168691e52b65f9f5569175934ab/docs/architecture/how/post_quantum_signatures.md"
         }
       ],
       "confidence": "medium",
-      "verified": []
+      "verified": [
+        {
+          "claim": "ML-DSA-65 transactions and access keys since protocol 85",
+          "url": "https://github.com/near/nearcore/blob/14499307d4b82168691e52b65f9f5569175934ab/docs/architecture/how/post_quantum_signatures.md",
+          "result": "confirmed"
+        }
+      ]
     },
     {
       "network": "Hedera / Hiero (HSCS EVM)",
