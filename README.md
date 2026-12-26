@@ -444,6 +444,8 @@ Health check and data status.
 }
 ```
 
+`status` is `degraded` when a supplementary source is missing, a refresher is stuck, or the L2BEAT data served is older than `L2BEAT_DATA_MAX_AGE_MS` (14 days): `sources.l2beat` has its `source` (`live` or `fallback`) and `ageSeconds`. It is `down` when a core registry is missing. The answer is `200` in every case.
+
 ### `GET /assistant`
 Assistant availability probe: `{"enabled": true, "model": "qwen3"}` (`enabled: false` when no LLM is configured).
 

@@ -25,6 +25,7 @@ import {
   DATA_CACHE_ENABLED,
   DATA_CACHE_FILE,
   L2BEAT_STALE_AFTER_MS,
+  L2BEAT_DATA_MAX_AGE_MS,
   ASSISTANT_ENABLED,
   ASSISTANT_MODEL
 } from '../../../config.js';
@@ -81,10 +82,10 @@ function deriveOverallStatus(sources, refreshers) {
   const coreLoaded = coreSources.every(s => sources[s].loaded);
   if (!coreLoaded) return 'down';
 
-  // Supplementary data is "degraded" only when it's entirely absent. L2BEAT
-  // serving its static fallback (source: 'fallback') is graceful degradation,
-  // not a failure — the data is present and usable — so it does NOT degrade
-  // overall status; the per-source `source` field still surfaces it.
+  // Supplementary data is "degraded" when it's entirely absent. L2BEAT serving
+  // a recent static fallback (source: 'fallback') is graceful degradation, not
+  // a failure, so on its own it does NOT degrade overall status; the per-source
+  // `source` field still surfaces it. Data past L2BEAT_DATA_MAX_AGE_MS does.
   const supplementaryDegraded = !sources.slip44.loaded || !sources.l2beat.loaded;
   const rpcStale = refreshers.rpc.lastRunAt &&
     ageSeconds(refreshers.rpc.lastRunAt) > 30 * 60; // > 30 min
@@ -94,7 +95,9 @@ function deriveOverallStatus(sources, refreshers) {
   const l2beatStale = refreshers.l2beat.lastRefreshAt &&
     ageSeconds(refreshers.l2beat.lastRefreshAt) > L2BEAT_STALE_AFTER_MS / 1000;
 
-  if (supplementaryDegraded || rpcStale || l2beatStale) return 'degraded';
+  const l2beatDataOld = sources.l2beat.ageSeconds > L2BEAT_DATA_MAX_AGE_MS / 1000;
+
+  if (supplementaryDegraded || rpcStale || l2beatStale || l2beatDataOld) return 'degraded';
   return 'ok';
 }
 
