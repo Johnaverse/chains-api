@@ -51,7 +51,8 @@ vi.mock('../../../config.js', async (importOriginal) => ({
   RATE_LIMIT_WINDOW_MS: 60000,
   DATA_CACHE_ENABLED: false,
   DATA_CACHE_FILE: '.cache/test-data.json',
-  L2BEAT_STALE_AFTER_MS: 6 * 60 * 60 * 1000
+  L2BEAT_STALE_AFTER_MS: 6 * 60 * 60 * 1000,
+  L2BEAT_DATA_MAX_AGE_MS: 14 * 24 * 60 * 60 * 1000
 }));
 
 import Fastify from 'fastify';
@@ -163,7 +164,35 @@ describe('GET /health (deepened)', () => {
     expect(res.json().status).toBe('down');
   });
 
-  it('stays status=ok when L2BEAT is on its static fallback (graceful, not degraded)', async () => {
+  it('returns status=degraded when the L2BEAT data served is old, however recent the refresh', async () => {
+    const now = new Date().toISOString();
+    const daysAgo = days => new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
+    dataService.getRpcMonitoringStatus.mockReturnValue({ isMonitoring: false, lastUpdated: now });
+    getL2BeatRefreshStatus.mockReturnValue({
+      isRefreshing: false,
+      lastRefreshAt: now,
+      lastRefreshSource: 'fallback',
+      lastRefreshError: null,
+      lastRefreshProjectCount: 1,
+      intervalMs: 300000
+    });
+
+    for (const [days, status] of [[182, 'degraded'], [15, 'degraded'], [13, 'ok']]) {
+      dataService.getCachedData.mockReturnValue({
+        theGraph: {},
+        chainlist: [],
+        chains: [],
+        slip44: { 60: {} },
+        l2beat: { source: 'fallback', fetchedAt: daysAgo(days), projects: [{ slug: 'arbitrum', chainId: 42161 }] },
+        indexed: { all: [{ chainId: 1 }] },
+        lastUpdated: now
+      });
+      const res = await app.inject({ method: 'GET', url: '/health' });
+      expect(res.json().status).toBe(status);
+    }
+  });
+
+  it('stays status=ok when L2BEAT is on a recent static fallback (graceful, not degraded)', async () => {
     const now = new Date().toISOString();
     dataService.getCachedData.mockReturnValue({
       theGraph: {},

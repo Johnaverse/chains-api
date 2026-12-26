@@ -103,7 +103,7 @@ export const DATA_SOURCE_SLIP44 = parseStringEnv(
 );
 export const DATA_SOURCE_L2BEAT_API = parseStringEnv(
   'DATA_SOURCE_L2BEAT_API',
-  'https://l2beat.com/api/scaling/summary'
+  'https://api.ethbeat.org/v1/projects?isArchived=false'
 );
 export const L2BEAT_FETCH_TIMEOUT_MS = parseIntEnv('L2BEAT_FETCH_TIMEOUT_MS', 10000);
 
@@ -145,6 +145,11 @@ export const SUPERCHAIN_REGISTRY_REFRESH_MS = parseIntEnv('SUPERCHAIN_REGISTRY_R
 // interval) reads as permanently "degraded" even though the refresher is
 // healthy. Default 6h catches a genuinely stuck refresher without false alarms.
 export const L2BEAT_STALE_AFTER_MS = parseIntEnv('L2BEAT_STALE_AFTER_MS', 6 * 60 * 60 * 1000);
+
+// How old the L2BEAT data being served may be before /health reports "degraded". A refresh that
+// falls back to the checked-in snapshot still counts as a refresh, so the bound above cannot see
+// that months-old data is served. Default 14 days: a recent snapshot is a fine stand-in.
+export const L2BEAT_DATA_MAX_AGE_MS = parseIntEnv('L2BEAT_DATA_MAX_AGE_MS', 14 * 24 * 60 * 60 * 1000);
 
 // Source fetch resilience. A source fetch is retried with exponential backoff
 // before being treated as failed, so a transient blip at startup doesn't leave

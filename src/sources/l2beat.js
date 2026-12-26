@@ -12,9 +12,10 @@ const FALLBACK_PATH = join(__dir, '..', '..', 'data', 'l2beat-fallback.json');
 const CHAIN_MAP_PATH = join(__dir, '..', '..', 'data', 'l2beat-chain-map.json');
 
 /**
- * Curated L2BEAT slug -> chainId map. L2BEAT's scaling/summary endpoint keys
- * projects by slug and no longer carries a chainId per project, so we supply
- * the join key here. Loaded once at module init.
+ * Curated L2BEAT project id -> chainId map. It wins over the chainId L2BEAT
+ * states, and null means "attach to no chain": two networks can use the same
+ * chain ID, and L2BEAT's project is then not the one in our registry.
+ * Loaded once at module init.
  */
 const SLUG_TO_CHAIN_ID = loadChainMap();
 
@@ -22,14 +23,13 @@ function loadChainMap() {
   const parsed = readStaticJson(CHAIN_MAP_PATH, 'L2BEAT chain map (live projects will lack chainId)');
   const map = new Map();
   for (const [slug, chainId] of Object.entries(parsed?.map ?? {})) {
-    const id = Number(chainId);
-    if (slug && Number.isSafeInteger(id)) map.set(slug, id);
+    if (slug && (chainId === null || Number.isSafeInteger(chainId))) map.set(slug, chainId);
   }
   return map;
 }
 
 /**
- * Fetch L2BEAT scaling-summary data, with graceful fallback to a checked-in
+ * Fetch L2BEAT's project list, with graceful fallback to a checked-in
  * static snapshot when the live API is unreachable (404, timeout, network).
  *
  * Returns: { source: 'live'|'fallback'|'unavailable', fetchedAt, projects: [] }
@@ -80,10 +80,9 @@ async function loadFallback() {
 }
 
 /**
- * Normalize L2BEAT's scaling-summary payload to a stable internal shape.
- * Defensive about field names because L2BEAT's site contract is undocumented
- * and has changed shape (projects went from an array to a slug-keyed object,
- * and chainId was dropped — see SLUG_TO_CHAIN_ID).
+ * Normalize L2BEAT's project list to a stable internal shape. The current API
+ * (https://api.ethbeat.org/docs, GET /v1/projects) answers a bare array; the
+ * shapes of the undocumented one it replaced on 2026-12-15 are still read.
  */
 export function normalizeL2BeatResponse(json) {
   const projects = extractProjectsArray(json);
@@ -101,8 +100,8 @@ export function normalizeL2BeatResponse(json) {
 /**
  * Coerce the various shapes L2BEAT has shipped into a flat array of project
  * objects that each carry their own `slug`:
- *   - current:  { projects: { "<slug>": {…} } }  (slug-keyed object)
- *   - legacy:   { projects: [ {…} ] } / { data: { projects: [...] } } / [ ... ]
+ *   - current:  [ {…} ], every project L2BEAT tracks (bridges, DA layers, archived ones too)
+ *   - legacy:   { projects: { "<slug>": {…} } } / { projects: [ {…} ] } / { data: { projects: [...] } }
  */
 function extractProjectsArray(json) {
   const p = json?.projects;
@@ -116,19 +115,26 @@ function extractProjectsArray(json) {
   if (Array.isArray(p)) return p;
   if (Array.isArray(json?.data?.projects)) return json.data.projects;
   if (Array.isArray(json?.data)) return json.data;
-  if (Array.isArray(json)) return json;
+  if (Array.isArray(json)) return json.filter(isActiveScalingProject);
   return [];
 }
 
+// Only layer 2s and layer 3s carry `layer`; the old summary listed exactly the active ones.
+function isActiveScalingProject(p) {
+  return p?.isArchived === undefined || (p.isArchived === false && Boolean(p.layer));
+}
+
 function normalizeProject(p) {
-  const slug = p.slug ?? p.id ?? p.display?.slug ?? null;
+  // The id ("optimism") is what the chain map and our consumers know a project by; L2BEAT's
+  // `slug` ("op-mainnet") is its page address.
+  const slug = p.id ?? p.slug ?? p.display?.slug ?? null;
   return {
     slug,
     displayName: p.name ?? p.display?.name ?? p.displayName ?? null,
     chainId: extractChainId(p, slug),
     category: p.category ?? p.type ?? null,
     stage: extractStage(p),
-    stack: p.stack ?? p.providerName ?? p.display?.stack ?? p.providers?.[0] ?? null,
+    stack: p.stack ?? p.providerName ?? p.display?.stack ?? p.stacks?.[0] ?? p.providers?.[0] ?? null,
     daLayer: extractDaLayer(p),
     hostChainId: p.hostChain?.chainId ?? p.hostChainId ?? null,
     purposes: Array.isArray(p.purposes) ? p.purposes : [],
@@ -142,14 +148,12 @@ function normalizeProject(p) {
 }
 
 function extractChainId(p, slug) {
+  if (slug && SLUG_TO_CHAIN_ID.has(slug)) return SLUG_TO_CHAIN_ID.get(slug);
   const candidate = p.chainId
     ?? p.chainConfig?.chainId
     ?? p.chains?.[0]?.chainId
     ?? p.eip155Id;
-  const direct = coerceChainId(candidate);
-  if (direct !== null) return direct;
-  // New API carries no chainId — resolve via the curated slug map.
-  return slug && SLUG_TO_CHAIN_ID.has(slug) ? SLUG_TO_CHAIN_ID.get(slug) : null;
+  return coerceChainId(candidate);
 }
 
 /**
@@ -179,14 +183,19 @@ function extractStage(p) {
   return null;
 }
 
+// The current API lists badges by name only, so the data-availability ones are known by name.
+const DA_BADGES = new Set([
+  'Ethereum with blobs', 'Ethereum with calldata', 'Data Availability Committee', 'Custom DA solution',
+  'Celestia', 'EigenDA', 'EigenDA with DA Verifier', 'Avail', 'Avail with Vector'
+]);
+
 function extractDaLayer(p) {
   if (typeof p.daLayer === 'string') return p.daLayer;
   if (typeof p.daLayer?.name === 'string') return p.daLayer.name;
   if (typeof p.dataAvailability?.layer === 'string') return p.dataAvailability.layer;
-  // Current API encodes DA as a badge (type: "DA").
   if (Array.isArray(p.badges)) {
-    const da = p.badges.find(b => b?.type === 'DA' && typeof b?.name === 'string');
-    if (da) return da.name;
+    const da = p.badges.find(b => DA_BADGES.has(b) || (b?.type === 'DA' && typeof b?.name === 'string'));
+    if (da) return da.name ?? da;
   }
   return null;
 }

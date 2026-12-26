@@ -1,8 +1,181 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-06-27T04:00:00.000Z",
-  "note": "Static L2BEAT snapshot used when the live scaling/summary API is unreachable. Regenerated from https://l2beat.com/api/scaling/summary via normalizeL2BeatResponse(). Includes all projects across rollups/validiums/optimiums/others; chainId resolved via data/l2beat-chain-map.json where known (null otherwise).",
+  "fetchedAt": "2026-12-26T04:11:08.658Z",
+  "note": "Static L2BEAT snapshot used when the live API is unreachable. Active layer 2s and layer 3s. Regenerate with scripts/refresh-l2beat-fallback.mjs.",
+  "source": "https://api.ethbeat.org/v1/projects?isArchived=false",
   "projects": [
+    {
+      "slug": "abstract",
+      "displayName": "Abstract",
+      "chainId": 2741,
+      "category": "ZK Rollup",
+      "stage": "Stage 0",
+      "stack": "ZK Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 7165772.380859375,
+      "tvsBreakdown": {
+        "total": 7165772.380859375,
+        "ether": 5133975,
+        "stablecoin": 1391805.5,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "adi",
+      "displayName": "ADI Chain",
+      "chainId": 36900,
+      "category": "ZK Rollup",
+      "stage": "Stage 0",
+      "stack": "ZK Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 10188054,
+      "tvsBreakdown": {
+        "total": 10188054,
+        "ether": 0,
+        "stablecoin": 5091541.5,
+        "associated": 5096512.5
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "aevo",
+      "displayName": "Aevo",
+      "chainId": null,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "EigenDA",
+      "hostChainId": null,
+      "purposes": [
+        "Universal",
+        "Exchange"
+      ],
+      "tvs": 14567148.0625,
+      "tvsBreakdown": {
+        "total": 14567148.0625,
+        "ether": 1123402.171875,
+        "stablecoin": 13301705.0625,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "alienx",
+      "displayName": "AlienX",
+      "chainId": 10241024,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "Arbitrum",
+      "daLayer": "Data Availability Committee",
+      "hostChainId": null,
+      "purposes": [
+        "Universal",
+        "Gaming",
+        "AI",
+        "NFT"
+      ],
+      "tvs": 202020.90228271484,
+      "tvsBreakdown": {
+        "total": 202020.90228271484,
+        "ether": 179823.8125,
+        "stablecoin": 21594.7998046875,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "apechain",
+      "displayName": "ApeChain",
+      "chainId": 33139,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "Arbitrum",
+      "daLayer": "Data Availability Committee",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 0,
+      "tvsBreakdown": {
+        "total": 0,
+        "ether": 0,
+        "stablecoin": 0,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "apex-omni",
+      "displayName": "ApeX Omni",
+      "chainId": null,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": null,
+      "daLayer": null,
+      "hostChainId": null,
+      "purposes": [
+        "Exchange"
+      ],
+      "tvs": 19743249.87311524,
+      "tvsBreakdown": {
+        "total": 19743249.87311524,
+        "ether": 2766203.8461914062,
+        "stablecoin": 16328039.721923828,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "appchain",
+      "displayName": "Appchain",
+      "chainId": 466,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "Arbitrum",
+      "daLayer": "Data Availability Committee",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 27929.76953125,
+      "tvsBreakdown": {
+        "total": 27929.76953125,
+        "ether": 27929.76953125,
+        "stablecoin": 0,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
     {
       "slug": "arbitrum",
       "displayName": "Arbitrum One",
@@ -15,19 +188,37 @@
       "purposes": [
         "Universal"
       ],
-      "tvs": 17716983808,
+      "tvs": 7197069239.693306,
       "tvsBreakdown": {
-        "total": 17716983808,
-        "native": 11079274519.464844,
-        "canonical": 2495553761.801037,
-        "external": 4142167516.4196806,
-        "ether": 1616394771.8589885,
-        "stablecoin": 3830691486.448594,
-        "btc": 515277560.03125,
-        "other": 11670719077.75658,
-        "rwaRestricted": 0,
-        "rwaPublic": 83912901.59014893,
-        "associated": 472325184
+        "total": 7197069239.693306,
+        "ether": 1503655378.4984915,
+        "stablecoin": 3679202165.059466,
+        "associated": 777311360
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "aztecnetworkv6",
+      "displayName": "Aztec Network v6",
+      "chainId": 677868,
+      "category": "ZK Rollup",
+      "stage": "Stage 2",
+      "stack": null,
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal",
+        "Privacy"
+      ],
+      "tvs": 125825.51721191406,
+      "tvsBreakdown": {
+        "total": 125825.51721191406,
+        "ether": 12324.6201171875,
+        "stablecoin": 112939.11706542969,
+        "associated": 561.780029296875
       },
       "activity": null,
       "links": null,
@@ -46,703 +237,11 @@
       "purposes": [
         "Universal"
       ],
-      "tvs": 10989607936,
+      "tvs": 13150190861.53428,
       "tvsBreakdown": {
-        "total": 10989607936,
-        "native": 4425611155.390625,
-        "canonical": 1963323106.0583482,
-        "external": 4600673366.009766,
-        "ether": 1630254173.2200003,
-        "stablecoin": 4501394207.7403145,
-        "btc": 2630440494.280033,
-        "other": 2227518752.2183905,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "polygon-pos",
-      "displayName": "Polygon PoS",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Not applicable",
-      "stack": null,
-      "daLayer": "Custom DA solution",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 4022314496,
-      "tvsBreakdown": {
-        "total": 4022314496,
-        "native": 11085891.625,
-        "canonical": 2441599215.5437026,
-        "external": 1569629664,
-        "ether": 159479255.31054688,
-        "stablecoin": 3370953272.6879673,
-        "btc": 119362112.41998291,
-        "other": 371713201.4377059,
-        "rwaRestricted": 0,
-        "rwaPublic": 806929.3125,
-        "associated": 221084590.13000107
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "optimism",
-      "displayName": "OP Mainnet",
-      "chainId": 10,
-      "category": "Optimistic Rollup",
-      "stage": "Stage 1",
-      "stack": "OP Stack",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 1424737152,
-      "tvsBreakdown": {
-        "total": 1424737152,
-        "native": 256453115.875,
-        "canonical": 914174474.9876022,
-        "external": 254109097.37356567,
-        "ether": 391395133.67559814,
-        "stablecoin": 435814038.99642706,
-        "btc": 64983857.5,
-        "other": 532543658.0641427,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 223709136
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "mantle",
-      "displayName": "Mantle",
-      "chainId": 5000,
-      "category": "ZK Rollup",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 1266206464,
-      "tvsBreakdown": {
-        "total": 1266206464,
-        "native": 56705946.48046875,
-        "canonical": 536923984.13288,
-        "external": 672576612,
-        "ether": 316636005.3699951,
-        "stablecoin": 672404131.1601562,
-        "btc": 18713092.5,
-        "other": 209556989.58319736,
-        "rwaRestricted": 0,
-        "rwaPublic": 48896324,
-        "associated": 153559792
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "hyperliquid",
-      "displayName": "Hyperliquid",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Not applicable",
-      "stack": null,
-      "daLayer": "Custom DA solution",
-      "hostChainId": null,
-      "purposes": [
-        "Exchange"
-      ],
-      "tvs": 864975168,
-      "tvsBreakdown": {
-        "total": 864975168,
-        "native": 0,
-        "canonical": 864975168,
-        "external": 0,
-        "ether": 0,
-        "stablecoin": 864975168,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "lighter",
-      "displayName": "Lighter",
-      "chainId": null,
-      "category": "ZK Rollup",
-      "stage": "Stage 0",
-      "stack": null,
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Exchange"
-      ],
-      "tvs": 854225024,
-      "tvsBreakdown": {
-        "total": 854225024,
-        "native": 0,
-        "canonical": 854225012.234375,
-        "external": 0,
-        "ether": 4251042,
-        "stablecoin": 503785440,
-        "btc": 0,
-        "other": 346188530.234375,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 345910496
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "worldchain",
-      "displayName": "World Chain",
-      "chainId": 480,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Identity"
-      ],
-      "tvs": 458501824,
-      "tvsBreakdown": {
-        "total": 458501824,
-        "native": 0,
-        "canonical": 433346095.2249999,
-        "external": 25155732,
-        "ether": 11071687,
-        "stablecoin": 26925195.375,
-        "btc": 6671977.5,
-        "other": 413832967.3499999,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 413832960
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "starknet",
-      "displayName": "Starknet",
-      "chainId": null,
-      "category": "ZK Rollup",
-      "stage": "Stage 1",
-      "stack": "SN Stack",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 388618816,
-      "tvsBreakdown": {
-        "total": 388618816,
-        "native": 163723569.8125,
-        "canonical": 155087640.4451759,
-        "external": 69807570.02001953,
-        "ether": 36138116.42781258,
-        "stablecoin": 176969327.6298828,
-        "btc": 65416071.5,
-        "other": 109083950.90750003,
-        "rwaRestricted": 0,
-        "rwaPublic": 1011313.8125,
-        "associated": 104195816
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "linea",
-      "displayName": "Linea",
-      "chainId": 59144,
-      "category": "ZK Rollup",
-      "stage": "Stage 0",
-      "stack": null,
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 314575776,
-      "tvsBreakdown": {
-        "total": 314575776,
-        "native": 1203028.55859375,
-        "canonical": 156945587.27085316,
-        "external": 156427130.65286255,
-        "ether": 221245455.45972657,
-        "stablecoin": 32993593.96810913,
-        "btc": 3174233.5234375,
-        "other": 57162463.53103626,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 55666204
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "celo",
-      "displayName": "Celo",
-      "chainId": null,
-      "category": "Optimium",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "EigenDA with DA Verifier",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 256477696,
-      "tvsBreakdown": {
-        "total": 256477696,
-        "native": 226989404.65234375,
-        "canonical": 4423221.42930725,
-        "external": 25065074.21875,
-        "ether": 3061880.25,
-        "stablecoin": 211725590.96875,
-        "btc": 1336853.5,
-        "other": 40353375.581651,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 39178376
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "megaeth",
-      "displayName": "MegaETH",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "EigenDA",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 241089520,
-      "tvsBreakdown": {
-        "total": 241089520,
-        "native": 0,
-        "canonical": 8898233.35000063,
-        "external": 232191291.15625,
-        "ether": 8898220.420000553,
-        "stablecoin": 232191304.07625008,
-        "btc": 0,
-        "other": 0.009999999776482582,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "gnosis",
-      "displayName": "Gnosis Chain",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Not applicable",
-      "stack": null,
-      "daLayer": "Custom DA solution",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 238633856,
-      "tvsBreakdown": {
-        "total": 238633856,
-        "native": 0,
-        "canonical": 238633912.41734624,
-        "external": 0,
-        "ether": 49364207.17925644,
-        "stablecoin": 19316367.318172265,
-        "btc": 1762547.2799987793,
-        "other": 168185646.72976252,
-        "rwaRestricted": 0,
-        "rwaPublic": 5143.91015625,
-        "associated": 146405232
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "zksync2",
-      "displayName": "ZKsync Era",
-      "chainId": 324,
-      "category": "ZK Rollup",
-      "stage": "Stage 0",
-      "stack": "ZK Stack",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 217239840,
-      "tvsBreakdown": {
-        "total": 217239840,
-        "native": 103235293.9296875,
-        "canonical": 102187799.11578326,
-        "external": 11816743.555175781,
-        "ether": 75932737.14161682,
-        "stablecoin": 35990258.699774854,
-        "btc": 1414666.4599609375,
-        "other": 103902174.29929392,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 102867344
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "ink",
-      "displayName": "Ink",
-      "chainId": 57073,
-      "category": "Optimistic Rollup",
-      "stage": "Stage 1",
-      "stack": "OP Stack",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 206087984,
-      "tvsBreakdown": {
-        "total": 206087984,
-        "native": 0,
-        "canonical": 41438311.63000053,
-        "external": 164649672,
-        "ether": 41438310.440000534,
-        "stablecoin": 67442401,
-        "btc": 97207272,
-        "other": 0.1899999976158142,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "roninnetwork",
-      "displayName": "Ronin",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "EigenDA",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 202012112,
-      "tvsBreakdown": {
-        "total": 202012112,
-        "native": 61071332.40625,
-        "canonical": 0,
-        "external": 140940777.61277342,
-        "ether": 24377614.25,
-        "stablecoin": 13989125.02,
-        "btc": 311462.9052734375,
-        "other": 163333907.84375,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "fraxtal",
-      "displayName": "Fraxtal",
-      "chainId": 252,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Custom DA solution",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 151014368,
-      "tvsBreakdown": {
-        "total": 151014368,
-        "native": 0,
-        "canonical": 150471506.3171363,
-        "external": 542898.998046875,
-        "ether": 3810698.131914139,
-        "stablecoin": 124914772.44212532,
-        "btc": 3379.0799412727356,
-        "other": 22285555.66120243,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 15643373.75
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "katana",
-      "displayName": "Katana",
-      "chainId": null,
-      "category": "ZK Rollup",
-      "stage": "Stage 0",
-      "stack": "Agglayer CDK",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 99461080,
-      "tvsBreakdown": {
-        "total": 99461080,
-        "native": 2948905.887656212,
-        "canonical": 95287782.40129963,
-        "external": 1224395.3901367188,
-        "ether": 33689129.08812523,
-        "stablecoin": 32520546.511405945,
-        "btc": 2037397.7875000238,
-        "other": 31213978.672060512,
-        "rwaRestricted": 0,
-        "rwaPublic": 31.6200008392334,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "mantapacific",
-      "displayName": "Manta Pacific",
-      "chainId": 169,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Celestia",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 93766896,
-      "tvsBreakdown": {
-        "total": 93766896,
-        "native": 37564344,
-        "canonical": 20220170.259223938,
-        "external": 35982384.94214249,
-        "ether": 15790037.981933594,
-        "stablecoin": 34715137.76697159,
-        "btc": 1271787.3724975586,
-        "other": 41989936.079963684,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 37564344
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "edgex",
-      "displayName": "EdgeX",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Not applicable",
-      "stack": "SN Stack",
-      "daLayer": "Data Availability Committee",
-      "hostChainId": null,
-      "purposes": [
-        "Exchange"
-      ],
-      "tvs": 88305480,
-      "tvsBreakdown": {
-        "total": 88305480,
-        "native": 0,
-        "canonical": 88305480,
-        "external": 0,
-        "ether": 0,
-        "stablecoin": 88305480,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "unichain",
-      "displayName": "Unichain",
-      "chainId": 130,
-      "category": "Optimistic Rollup",
-      "stage": "Stage 1",
-      "stack": "OP Stack",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Exchange"
-      ],
-      "tvs": 76771824,
-      "tvsBreakdown": {
-        "total": 76771824,
-        "native": 0,
-        "canonical": 32215259.17504607,
-        "external": 44556571.95067406,
-        "ether": 26737656.417233467,
-        "stablecoin": 34145340.24599624,
-        "btc": 7042708.640000343,
-        "other": 8846092.322490081,
-        "rwaRestricted": 0,
-        "rwaPublic": 33.5,
-        "associated": 1071646.75
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "blast",
-      "displayName": "Blast",
-      "chainId": 81457,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 63599840,
-      "tvsBreakdown": {
-        "total": 63599840,
-        "native": 17664052.798828125,
-        "canonical": 31709870.128095984,
-        "external": 14225920.052246094,
-        "ether": 31850527.785758972,
-        "stablecoin": 13554114.325256348,
-        "btc": 70304.3984375,
-        "other": 18124896.469717383,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 17511492
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "lyra",
-      "displayName": "Derive",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Celestia",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Exchange"
-      ],
-      "tvs": 63111548,
-      "tvsBreakdown": {
-        "total": 63111548,
-        "native": 0,
-        "canonical": 97555.26749801636,
-        "external": 63013995.541680604,
-        "ether": 18021218.1640625,
-        "stablecoin": 31863105.33262375,
-        "btc": 13227181.672492981,
-        "other": 45.63999938964844,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "morph",
-      "displayName": "Morph",
-      "chainId": 2818,
-      "category": "Optimistic Rollup",
-      "stage": "Stage 0",
-      "stack": null,
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 61531960,
-      "tvsBreakdown": {
-        "total": 61531960,
-        "native": 0,
-        "canonical": 12738663.09511602,
-        "external": 48793295.646933556,
-        "ether": 6986735.060058594,
-        "stablecoin": 13953091.366873741,
-        "btc": 9891.3701171875,
-        "other": 40582240.94500005,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
+        "total": 13150190861.53428,
+        "ether": 1636396574.5386124,
+        "stablecoin": 4913817519.04797,
         "associated": 0
       },
       "activity": null,
@@ -754,8 +253,8 @@
       "slug": "bob",
       "displayName": "BOB",
       "chainId": 60808,
-      "category": "Optimistic Rollup",
-      "stage": "Stage 0",
+      "category": "Other",
+      "stage": "Not applicable",
       "stack": "OP Stack",
       "daLayer": "Ethereum with blobs",
       "hostChainId": null,
@@ -763,1025 +262,12 @@
         "Universal",
         "Bitcoin DApps"
       ],
-      "tvs": 61293632,
+      "tvs": 8378704.794432297,
       "tvsBreakdown": {
-        "total": 61293632,
-        "native": 14984193,
-        "canonical": 3296513.6172412336,
-        "external": 43012921.26849365,
-        "ether": 1161046.7685546875,
-        "stablecoin": 443957.8917236328,
-        "btc": 44370612.36883545,
-        "other": 15318010.856621116,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 14984193
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "plumenetwork",
-      "displayName": "Plume Network",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "Arbitrum",
-      "daLayer": "Data Availability Committee",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "RWA"
-      ],
-      "tvs": 52609176,
-      "tvsBreakdown": {
-        "total": 52609176,
-        "native": 31436.94921875,
-        "canonical": 46661462.98994827,
-        "external": 5916276.375,
-        "ether": 31478.039218902588,
-        "stablecoin": 5043161.335006714,
-        "btc": 0,
-        "other": 46661270.439941406,
-        "rwaRestricted": 0,
-        "rwaPublic": 873266.5,
-        "associated": 46660008
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "abstract",
-      "displayName": "Abstract",
-      "chainId": null,
-      "category": "ZK Rollup",
-      "stage": "Stage 0",
-      "stack": "ZK Stack",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 52242088,
-      "tvsBreakdown": {
-        "total": 52242088,
-        "native": 1883396.1328125,
-        "canonical": 24496198.625,
-        "external": 25862491.25,
-        "ether": 23200782,
-        "stablecoin": 8441404.375,
-        "btc": 0,
-        "other": 20599899.6328125,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "scroll",
-      "displayName": "Scroll",
-      "chainId": 534352,
-      "category": "ZK Rollup",
-      "stage": "Stage 0",
-      "stack": null,
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 40635596,
-      "tvsBreakdown": {
-        "total": 40635596,
-        "native": 5333547,
-        "canonical": 33039300.235134125,
-        "external": 2262749.993347168,
-        "ether": 22531425.54940796,
-        "stablecoin": 12408558.338806152,
-        "btc": 325423.01953125,
-        "other": 5370190.320735931,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 5333547
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "lisk",
-      "displayName": "Lisk",
-      "chainId": 1135,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 31183240,
-      "tvsBreakdown": {
-        "total": 31183240,
-        "native": 0,
-        "canonical": 30783495.14190674,
-        "external": 399745.625,
-        "ether": 9268339.5,
-        "stablecoin": 1520380.25390625,
-        "btc": 142864.3330078125,
-        "other": 20251656.679992676,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 20251388
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "metis",
-      "displayName": "Metis Andromeda",
-      "chainId": 1088,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OVM",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 25329982,
-      "tvsBreakdown": {
-        "total": 25329982,
-        "native": 0,
-        "canonical": 25329982.147139966,
-        "external": 0,
-        "ether": 1061991.125,
-        "stablecoin": 6124958.4423828125,
-        "btc": 29488.08984375,
-        "other": 18113544.489913404,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 18110130
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "paradex",
-      "displayName": "Paradex",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Not applicable",
-      "stack": "SN Stack",
-      "daLayer": "Data Availability Committee",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Exchange"
-      ],
-      "tvs": 24237858,
-      "tvsBreakdown": {
-        "total": 24237858,
-        "native": 0,
-        "canonical": 24237858,
-        "external": 0,
-        "ether": 0,
-        "stablecoin": 24237858,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "ethereal",
-      "displayName": "Ethereal",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "Arbitrum",
-      "daLayer": "Data Availability Committee",
-      "hostChainId": null,
-      "purposes": [
-        "Exchange"
-      ],
-      "tvs": 24179118,
-      "tvsBreakdown": {
-        "total": 24179118,
-        "native": 0,
-        "canonical": 20.549999237060547,
-        "external": 24179098,
-        "ether": 0,
-        "stablecoin": 24179118.549999237,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "sxnetwork",
-      "displayName": "SX Network",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "Arbitrum",
-      "daLayer": "Ethereum with calldata",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Betting"
-      ],
-      "tvs": 23128448,
-      "tvsBreakdown": {
-        "total": 23128448,
-        "native": 0,
-        "canonical": 23128447.179992676,
-        "external": 0,
-        "ether": 237.17999267578125,
-        "stablecoin": 10174197,
-        "btc": 0,
-        "other": 12954013,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 12954013
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "cronoszkevm",
-      "displayName": "Cronos zkEVM",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "ZK Stack",
-      "daLayer": "Custom DA solution",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 23073194,
-      "tvsBreakdown": {
-        "total": 23073194,
-        "native": 0,
-        "canonical": 19871350.809570312,
-        "external": 3201843.4375,
-        "ether": 4923311.4375,
-        "stablecoin": 4921977.75,
-        "btc": 298558.9375,
-        "other": 12929346.122070312,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 7107398.5
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "capx",
-      "displayName": "Capx",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "Arbitrum",
-      "daLayer": "Data Availability Committee",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 20960466,
-      "tvsBreakdown": {
-        "total": 20960466,
-        "native": 0,
-        "canonical": 20960466,
-        "external": 0,
-        "ether": 0,
-        "stablecoin": 0,
-        "btc": 0,
-        "other": 20960466,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "galxegravity",
-      "displayName": "Gravity",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "Arbitrum",
-      "daLayer": "Data Availability Committee",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 20739152,
-      "tvsBreakdown": {
-        "total": 20739152,
-        "native": 0,
-        "canonical": 19687436,
-        "external": 1051715.4765625,
-        "ether": 267831.3515625,
-        "stablecoin": 783884.125,
-        "btc": 0,
-        "other": 19687436,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 19687436
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "immutablezkevm",
-      "displayName": "Immutable zkEVM",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Not applicable",
-      "stack": null,
-      "daLayer": "Custom DA solution",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 20531638,
-      "tvsBreakdown": {
-        "total": 20531638,
-        "native": 30327.44921875,
-        "canonical": 20501308.16796875,
-        "external": 0,
-        "ether": 7204220.5,
-        "stablecoin": 2840567.26171875,
-        "btc": 0,
-        "other": 10486847.85546875,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 9438466
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "sophon",
-      "displayName": "Sophon",
-      "chainId": null,
-      "category": "Validium",
-      "stage": "Stage 0",
-      "stack": "ZK Stack",
-      "daLayer": "Avail with Vector",
-      "hostChainId": null,
-      "purposes": [
-        "Gaming",
-        "Social",
-        "AI"
-      ],
-      "tvs": 19920884,
-      "tvsBreakdown": {
-        "total": 19920884,
-        "native": 0,
-        "canonical": 19920881.68320322,
-        "external": 0,
-        "ether": 278742.77734375,
-        "stablecoin": 2963394.4000000954,
-        "btc": 9961.6201171875,
-        "other": 16668782.885742188,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 13960730
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "corn",
-      "displayName": "Corn",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "Arbitrum",
-      "daLayer": "Data Availability Committee",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Bitcoin DApps"
-      ],
-      "tvs": 19890016,
-      "tvsBreakdown": {
-        "total": 19890016,
-        "native": 0,
-        "canonical": 0,
-        "external": 19890015.290738463,
-        "ether": 2240.9200439453125,
-        "stablecoin": 35844.85009765625,
-        "btc": 132999.52059686184,
-        "other": 19718930,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 19718930
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "lumia",
-      "displayName": "Lumia Prism",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Not applicable",
-      "stack": "Agglayer CDK",
-      "daLayer": "Custom DA solution",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Restaking",
-        "RWA"
-      ],
-      "tvs": 18786932,
-      "tvsBreakdown": {
-        "total": 18786932,
-        "native": 0,
-        "canonical": 18786930.460004948,
-        "external": 0,
-        "ether": 353.95001220703125,
-        "stablecoin": 755.5399926751852,
-        "btc": 0,
-        "other": 18785820.970000066,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 18785818
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "soneium",
-      "displayName": "Soneium",
-      "chainId": 1868,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 18590968,
-      "tvsBreakdown": {
-        "total": 18590968,
-        "native": 872823.6225585938,
-        "canonical": 6788886.686933517,
-        "external": 10929258.896155119,
-        "ether": 4654815.026430607,
-        "stablecoin": 8105307.314142227,
-        "btc": 1734089.9206237793,
-        "other": 4096756.944450617,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "apechain",
-      "displayName": "ApeChain",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "Arbitrum",
-      "daLayer": "Data Availability Committee",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 17979818,
-      "tvsBreakdown": {
-        "total": 17979818,
-        "native": 0,
-        "canonical": 0,
-        "external": 17979818,
-        "ether": 0,
-        "stablecoin": 0,
-        "btc": 0,
-        "other": 17979818,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 17979818
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "fuel",
-      "displayName": "Fuel Ignition",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Not applicable",
-      "stack": null,
-      "daLayer": "EigenDA",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 16198751,
-      "tvsBreakdown": {
-        "total": 16198751,
-        "native": 0,
-        "canonical": 16198752.70918274,
-        "external": 0,
-        "ether": 3395006.569458008,
-        "stablecoin": 10539818.80078125,
-        "btc": 36348.088943481445,
-        "other": 2227579.25,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 1893068.25
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "aevo",
-      "displayName": "Aevo",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "EigenDA",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Exchange"
-      ],
-      "tvs": 15209809,
-      "tvsBreakdown": {
-        "total": 15209809,
-        "native": 0,
-        "canonical": 12570856.75390625,
-        "external": 2638951.9375,
-        "ether": 1348738.80078125,
-        "stablecoin": 13677967.25,
-        "btc": 183102.640625,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "haust",
-      "displayName": "Haust Network",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Not applicable",
-      "stack": "Agglayer CDK",
-      "daLayer": "Custom DA solution",
-      "hostChainId": null,
-      "purposes": [
-        "Exchange"
-      ],
-      "tvs": 11794199,
-      "tvsBreakdown": {
-        "total": 11794199,
-        "native": 0,
-        "canonical": 11794198.411260962,
-        "external": 0,
-        "ether": 121.22000122070312,
-        "stablecoin": 40055.791259765625,
-        "btc": 2.7699999809265137,
-        "other": 11754018.629999995,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 11754017
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "xlayer",
-      "displayName": "X Layer",
-      "chainId": 196,
-      "category": "Other",
-      "stage": "Not applicable",
-      "stack": "Agglayer CDK",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 10045211,
-      "tvsBreakdown": {
-        "total": 10045211,
-        "native": 0,
-        "canonical": 10045210.074874284,
-        "external": 0,
-        "ether": 1299185.0249996185,
-        "stablecoin": 8724410.05960083,
-        "btc": 10633.98046875,
-        "other": 10981.009805085137,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 10965.7998046875
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "nova",
-      "displayName": "Arbitrum Nova",
-      "chainId": null,
-      "category": "Optimium",
-      "stage": "Stage 0",
-      "stack": "Arbitrum",
-      "daLayer": "Data Availability Committee",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 9838736,
-      "tvsBreakdown": {
-        "total": 9838736,
-        "native": 0,
-        "canonical": 9838736.806435252,
-        "external": 0,
-        "ether": 9349194.179999996,
-        "stablecoin": 453534.49545431137,
-        "btc": 14655.400390625,
-        "other": 21352.73059031926,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 14579.4404296875
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "zklinknova",
-      "displayName": "zkLink Nova",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Not applicable",
-      "stack": null,
-      "daLayer": "Data Availability Committee",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Interoperability"
-      ],
-      "tvs": 9394552,
-      "tvsBreakdown": {
-        "total": 9394552,
-        "native": 0,
-        "canonical": 8579256.30334118,
-        "external": 815296.0387913361,
-        "ether": 8668563.853435516,
-        "stablecoin": 352096.41329814866,
-        "btc": 147579.64126586914,
-        "other": 226312.43413298205,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 71427.1796875
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "taiko",
-      "displayName": "Taiko Alethia",
-      "chainId": 167000,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "Taiko",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 9042890,
-      "tvsBreakdown": {
-        "total": 9042890,
-        "native": 0,
-        "canonical": 8832355.645001769,
-        "external": 210535.6492919922,
-        "ether": 1568347.5950012207,
-        "stablecoin": 216950.9093170166,
-        "btc": 592.6899756193161,
-        "other": 7257000.099999905,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 7256878
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "zircuit",
-      "displayName": "Zircuit",
-      "chainId": 48900,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 8748301,
-      "tvsBreakdown": {
-        "total": 8748301,
-        "native": 0,
-        "canonical": 5985982.412721634,
-        "external": 2762318.8543359637,
-        "ether": 5757249.808008194,
-        "stablecoin": 493374.9012515545,
-        "btc": 124568.86779785156,
-        "other": 2373107.6899999976,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 2373107.25
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "silicon",
-      "displayName": "Silicon",
-      "chainId": null,
-      "category": "Validium",
-      "stage": "Stage 0",
-      "stack": "Agglayer CDK",
-      "daLayer": "Data Availability Committee",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 8599984,
-      "tvsBreakdown": {
-        "total": 8599984,
-        "native": 0,
-        "canonical": 8599983.810683554,
-        "external": 0,
-        "ether": 1387231.375,
-        "stablecoin": 5149425.479980469,
-        "btc": 2006920.625,
-        "other": 56406.33070308529,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "loopring",
-      "displayName": "Loopring",
-      "chainId": null,
-      "category": "ZK Rollup",
-      "stage": "Stage 0",
-      "stack": "Loopring",
-      "daLayer": "Ethereum with calldata",
-      "hostChainId": null,
-      "purposes": [
-        "NFT",
-        "Exchange"
-      ],
-      "tvs": 8204332,
-      "tvsBreakdown": {
-        "total": 8204332,
-        "native": 0,
-        "canonical": 8204331.382105276,
-        "external": 0,
-        "ether": 5174791.656677246,
-        "stablecoin": 1478247.7511959076,
-        "btc": 590019.7774658203,
-        "other": 961268.1167663783,
-        "rwaRestricted": 0,
-        "rwaPublic": 4.079999923706055,
-        "associated": 665982.5625
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "polygonzkevm",
-      "displayName": "Polygon zkEVM",
-      "chainId": 1101,
-      "category": "Other",
-      "stage": "Not applicable",
-      "stack": "Agglayer CDK",
-      "daLayer": "Custom DA solution",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 7492086,
-      "tvsBreakdown": {
-        "total": 7492086,
-        "native": 0,
-        "canonical": 6209167.618697273,
-        "external": 1282920.3452148438,
-        "ether": 3643952.2497062683,
-        "stablecoin": 2733156.686016295,
-        "btc": 555293,
-        "other": 548162.0477970969,
-        "rwaRestricted": 0,
-        "rwaPublic": 11523.980392456055,
-        "associated": 210324.71484375
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "swell",
-      "displayName": "Swellchain",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Restaking"
-      ],
-      "tvs": 6738386.5,
-      "tvsBreakdown": {
-        "total": 6738386.5,
-        "native": 0,
-        "canonical": 275566.0703125,
-        "external": 6462820.9054021835,
-        "ether": 595490.7258605957,
-        "stablecoin": 6076842.579627991,
-        "btc": 506.67999172210693,
-        "other": 65546.990234375,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "mode",
-      "displayName": "Mode Network",
-      "chainId": 34443,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 6471666.5,
-      "tvsBreakdown": {
-        "total": 6471666.5,
-        "native": 377289.65625,
-        "canonical": 4735811.4882391095,
-        "external": 1358565.482635498,
-        "ether": 4619091.028076172,
-        "stablecoin": 1086601.1935806274,
-        "btc": 358928.6287536621,
-        "other": 407045.77671414614,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 377289.65625
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "hashkey",
-      "displayName": "HashKey Chain",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Exchange"
-      ],
-      "tvs": 5732438,
-      "tvsBreakdown": {
-        "total": 5732438,
-        "native": 0,
-        "canonical": 5732437.71484375,
-        "external": 0,
-        "ether": 56756.44921875,
-        "stablecoin": 574808.375,
-        "btc": 47123.890625,
-        "other": 5053749,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 5053749
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "orderly",
-      "displayName": "Orderly Network",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Celestia",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Exchange"
-      ],
-      "tvs": 5029184.5,
-      "tvsBreakdown": {
-        "total": 5029184.5,
-        "native": 0,
-        "canonical": 206888.90625,
-        "external": 4822295.3046875,
-        "ether": 206888.90625,
-        "stablecoin": 4822295.3046875,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
+        "total": 8378704.794432297,
+        "ether": 800397.9443359375,
+        "stablecoin": 212786.75756835938,
+        "associated": 5920272
       },
       "activity": null,
       "links": null,
@@ -1793,26 +279,237 @@
       "displayName": "Boba Network",
       "chainId": 288,
       "category": "Other",
-      "stage": "Stage 0",
+      "stage": "Not applicable",
       "stack": "OP Stack",
       "daLayer": "Ethereum with blobs",
       "hostChainId": null,
       "purposes": [
         "Universal"
       ],
-      "tvs": 4871215,
+      "tvs": 3503509.1100633144,
       "tvsBreakdown": {
-        "total": 4871215,
-        "native": 0,
-        "canonical": 4800902.05331707,
-        "external": 70312.4765625,
-        "ether": 2313426.5,
-        "stablecoin": 1441313.4335021973,
-        "btc": 400668.90625,
-        "other": 715805.6901273727,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 647297.5
+        "total": 3503509.1100633144,
+        "ether": 1821560.875,
+        "stablecoin": 1076263.594116211,
+        "associated": 178265.203125
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "cartesi-prt-honeypot-v2",
+      "displayName": "Cartesi PRT Honeypot v2",
+      "chainId": null,
+      "category": "Optimistic Rollup",
+      "stage": "Stage 2",
+      "stack": "Cartesi Rollups",
+      "daLayer": "Ethereum with calldata",
+      "hostChainId": null,
+      "purposes": [
+        "Bug bounty"
+      ],
+      "tvs": 844.3300170898438,
+      "tvsBreakdown": {
+        "total": 844.3300170898438,
+        "ether": 0,
+        "stablecoin": 0,
+        "associated": 844.3300170898438
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "celo",
+      "displayName": "Celo",
+      "chainId": 42220,
+      "category": "Optimium",
+      "stage": "Stage 0",
+      "stack": "OP Stack",
+      "daLayer": "EigenDA with DA Verifier",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 285675449.3592003,
+      "tvsBreakdown": {
+        "total": 285675449.3592003,
+        "ether": 1260341.625,
+        "stablecoin": 251827155.6875,
+        "associated": 31485846
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "codex",
+      "displayName": "Codex",
+      "chainId": 81224,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal",
+        "Payments"
+      ],
+      "tvs": 2582601.3209375143,
+      "tvsBreakdown": {
+        "total": 2582601.3209375143,
+        "ether": 23907.9609375,
+        "stablecoin": 2558693.3600000143,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "cronoszkevm",
+      "displayName": "Cronos zkEVM",
+      "chainId": 388,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "ZK Stack",
+      "daLayer": "Custom DA solution",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 4730481.883300781,
+      "tvsBreakdown": {
+        "total": 4730481.883300781,
+        "ether": 717469.296875,
+        "stablecoin": 1155849.1875,
+        "associated": 2219374.75
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "cyber",
+      "displayName": "Cyber",
+      "chainId": 7560,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "Custom DA solution",
+      "hostChainId": null,
+      "purposes": [
+        "Universal",
+        "Social"
+      ],
+      "tvs": 1499016.419921875,
+      "tvsBreakdown": {
+        "total": 1499016.419921875,
+        "ether": 262961.25,
+        "stablecoin": 6261.419921875,
+        "associated": 1228226.25
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "dbk",
+      "displayName": "DeBank Chain",
+      "chainId": 20240603,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 342790.03125,
+      "tvsBreakdown": {
+        "total": 342790.03125,
+        "ether": 342790.03125,
+        "stablecoin": 0,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "deri",
+      "displayName": "Deri",
+      "chainId": null,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "Arbitrum",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 7999.93017578125,
+      "tvsBreakdown": {
+        "total": 7999.93017578125,
+        "ether": 7999.93017578125,
+        "stablecoin": 0,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "derivev3",
+      "displayName": "Derive V3",
+      "chainId": null,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": null,
+      "daLayer": "Celestia",
+      "hostChainId": null,
+      "purposes": [
+        "Exchange"
+      ],
+      "tvs": 102052235.89999962,
+      "tvsBreakdown": {
+        "total": 102052235.89999962,
+        "ether": 32900923,
+        "stablecoin": 46905305.33749962,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "doma",
+      "displayName": "Doma",
+      "chainId": 97477,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "Celestia",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 1947744.8125,
+      "tvsBreakdown": {
+        "total": 1947744.8125,
+        "ether": 819119.6875,
+        "stablecoin": 1128625.125,
+        "associated": 0
       },
       "activity": null,
       "links": null,
@@ -1831,176 +528,12 @@
       "purposes": [
         "Universal"
       ],
-      "tvs": 4725059,
+      "tvs": 3184961.5,
       "tvsBreakdown": {
-        "total": 4725059,
-        "native": 0,
-        "canonical": 4725059,
-        "external": 0,
-        "ether": 4725059,
+        "total": 3184961.5,
+        "ether": 3184961.5,
         "stablecoin": 0,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
         "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "reya",
-      "displayName": "Reya",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "Arbitrum",
-      "daLayer": "Data Availability Committee",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 4237854,
-      "tvsBreakdown": {
-        "total": 4237854,
-        "native": 0,
-        "canonical": 85631.859375,
-        "external": 4152221.9499998093,
-        "ether": 85631.859375,
-        "stablecoin": 4152221.9499998093,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "zora",
-      "displayName": "Zora",
-      "chainId": 7777777,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "NFT"
-      ],
-      "tvs": 3958413.25,
-      "tvsBreakdown": {
-        "total": 3958413.25,
-        "native": 0,
-        "canonical": 3958413.1796875,
-        "external": 0,
-        "ether": 3855545,
-        "stablecoin": 102868.1796875,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "karak",
-      "displayName": "K2",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Celestia",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 3585081.5,
-      "tvsBreakdown": {
-        "total": 3585081.5,
-        "native": 0,
-        "canonical": 3585081.6875,
-        "external": 0,
-        "ether": 3363922.0625,
-        "stablecoin": 221159.625,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "adi",
-      "displayName": "ADI Chain",
-      "chainId": null,
-      "category": "ZK Rollup",
-      "stage": "Stage 0",
-      "stack": "ZK Stack",
-      "daLayer": "Ethereum with calldata",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 3149919,
-      "tvsBreakdown": {
-        "total": 3149919,
-        "native": 0,
-        "canonical": 3149919,
-        "external": 0,
-        "ether": 0,
-        "stablecoin": 0,
-        "btc": 0,
-        "other": 3149919,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 3149919
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "cyber",
-      "displayName": "Cyber",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Custom DA solution",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Social"
-      ],
-      "tvs": 2947517.75,
-      "tvsBreakdown": {
-        "total": 2947517.75,
-        "native": 0,
-        "canonical": 364556.6364746094,
-        "external": 2582961,
-        "ether": 353557.90625,
-        "stablecoin": 8535.690185546875,
-        "btc": 0,
-        "other": 2585424.0400390625,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 2582961
       },
       "activity": null,
       "links": null,
@@ -2010,91 +543,21 @@
     {
       "slug": "edgechain",
       "displayName": "Edge Chain",
-      "chainId": null,
+      "chainId": 3343,
       "category": "Other",
-      "stage": "Stage 0",
+      "stage": "Not applicable",
       "stack": "Arbitrum",
       "daLayer": "Data Availability Committee",
       "hostChainId": null,
       "purposes": [
         "Exchange"
       ],
-      "tvs": 2715972.75,
+      "tvs": 507438.6005859375,
       "tvsBreakdown": {
-        "total": 2715972.75,
-        "native": 0,
-        "canonical": 2715972.6298828125,
-        "external": 0,
-        "ether": 2702278.25,
-        "stablecoin": 13694.3798828125,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
+        "total": 507438.6005859375,
+        "ether": 30739.4609375,
+        "stablecoin": 476699.1396484375,
         "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "penchain",
-      "displayName": "Pentagon Chain",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Not applicable",
-      "stack": "Agglayer CDK",
-      "daLayer": "Custom DA solution",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Gaming"
-      ],
-      "tvs": 2078463.5,
-      "tvsBreakdown": {
-        "total": 2078463.5,
-        "native": 0,
-        "canonical": 2078463.4499969482,
-        "external": 0,
-        "ether": 117.69999694824219,
-        "stablecoin": 0,
-        "btc": 0,
-        "other": 2078345.75,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 2078345.75
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "fluent",
-      "displayName": "Fluent",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Not applicable",
-      "stack": null,
-      "daLayer": null,
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 1460277.125,
-      "tvsBreakdown": {
-        "total": 1460277.125,
-        "native": 0,
-        "canonical": 1460277.1071872711,
-        "external": 0,
-        "ether": 111130.71718788147,
-        "stablecoin": 131.97000122070312,
-        "btc": 95.66999816894531,
-        "other": 1348918.75,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 1348918.75
       },
       "activity": null,
       "links": null,
@@ -2104,375 +567,22 @@
     {
       "slug": "educhain",
       "displayName": "EDU Chain",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "Arbitrum",
-      "daLayer": "Data Availability Committee",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Social"
-      ],
-      "tvs": 1433221.125,
-      "tvsBreakdown": {
-        "total": 1433221.125,
-        "native": 26645.869140625,
-        "canonical": 1406575.2856284976,
-        "external": 0,
-        "ether": 33.189998626708984,
-        "stablecoin": 1205990.949999988,
-        "btc": 988.1300048828125,
-        "other": 226208.884765625,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 199563.015625
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "degen",
-      "displayName": "Degen Chain",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "Arbitrum",
-      "daLayer": "Data Availability Committee",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Social"
-      ],
-      "tvs": 1053863.625,
-      "tvsBreakdown": {
-        "total": 1053863.625,
-        "native": 0,
-        "canonical": 1039467.125,
-        "external": 14396.529968261719,
-        "ether": 13643.9599609375,
-        "stablecoin": 752.5700073242188,
-        "btc": 0,
-        "other": 1039467.125,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 1039467.125
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "lens",
-      "displayName": "Lens",
-      "chainId": null,
-      "category": "Validium",
-      "stage": "Stage 0",
-      "stack": "ZK Stack",
-      "daLayer": "Avail with Vector",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Social"
-      ],
-      "tvs": 991907.8125,
-      "tvsBreakdown": {
-        "total": 991907.8125,
-        "native": 0,
-        "canonical": 991907.84375,
-        "external": 0,
-        "ether": 401732.75,
-        "stablecoin": 590175.09375,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "lightlink",
-      "displayName": "LightLink",
-      "chainId": null,
+      "chainId": 41923,
       "category": "Other",
       "stage": "Not applicable",
-      "stack": null,
-      "daLayer": "Celestia",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 771027.5,
-      "tvsBreakdown": {
-        "total": 771027.5,
-        "native": 0,
-        "canonical": 771027.5035483912,
-        "external": 0,
-        "ether": 233097.375,
-        "stablecoin": 38715.92854499817,
-        "btc": 88.2300033569336,
-        "other": 499125.97000003606,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 499122.75
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "shape",
-      "displayName": "Shape",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 730188.4375,
-      "tvsBreakdown": {
-        "total": 730188.4375,
-        "native": 0,
-        "canonical": 730188.4375,
-        "external": 0,
-        "ether": 730188.4375,
-        "stablecoin": 0,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "zeronetwork",
-      "displayName": "ZERO Network",
-      "chainId": null,
-      "category": "ZK Rollup",
-      "stage": "Stage 0",
-      "stack": "ZK Stack",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 687153.3125,
-      "tvsBreakdown": {
-        "total": 687153.3125,
-        "native": 0,
-        "canonical": 687153.287109375,
-        "external": 0,
-        "ether": 483549.5,
-        "stablecoin": 194481.6875,
-        "btc": 9122.099609375,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "lasernet",
-      "displayName": "Lasernet",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "Arbitrum",
-      "daLayer": "Data Availability Committee",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 606861.875,
-      "tvsBreakdown": {
-        "total": 606861.875,
-        "native": 0,
-        "canonical": 606861.875,
-        "external": 0,
-        "ether": 0,
-        "stablecoin": 0,
-        "btc": 0,
-        "other": 606861.875,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 606861.875
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "xai",
-      "displayName": "Xai",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
       "stack": "Arbitrum",
       "daLayer": "Data Availability Committee",
       "hostChainId": null,
       "purposes": [
         "Universal",
-        "Gaming"
+        "Social"
       ],
-      "tvs": 552088.3125,
+      "tvs": 74390.98847693205,
       "tvsBreakdown": {
-        "total": 552088.3125,
-        "native": 0,
-        "canonical": 552088.3332745805,
-        "external": 0,
-        "ether": 23023.01953125,
-        "stablecoin": 46240.32124328613,
-        "btc": 0,
-        "other": 482824.9925000444,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 482818.8125
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "shibarium",
-      "displayName": "Shibarium",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Not applicable",
-      "stack": null,
-      "daLayer": "Custom DA solution",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 528384.1875,
-      "tvsBreakdown": {
-        "total": 528384.1875,
-        "native": 0,
-        "canonical": 528384.2275033556,
-        "external": 0,
-        "ether": 3172.3199902772903,
-        "stablecoin": 38.909999668598175,
-        "btc": 0.05999999865889549,
-        "other": 525172.937513411,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 524847.487501204
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "hemi",
-      "displayName": "Hemi",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Bitcoin DApps"
-      ],
-      "tvs": 519429.0625,
-      "tvsBreakdown": {
-        "total": 519429.0625,
-        "native": 0,
-        "canonical": 519429.0635703206,
-        "external": 0,
-        "ether": 471071.8625024557,
-        "stablecoin": 1162.8200178146362,
-        "btc": 46278.54105472565,
-        "other": 10.220000207424164,
-        "rwaRestricted": 0,
-        "rwaPublic": 905.6199951171875,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "nillion",
-      "displayName": "Nillion",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Celestia",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 500647.8125,
-      "tvsBreakdown": {
-        "total": 500647.8125,
-        "native": 0,
-        "canonical": 500647.80615234375,
-        "external": 0,
-        "ether": 3048.39990234375,
-        "stablecoin": 0,
-        "btc": 0,
-        "other": 497599.40625,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 497599.40625
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "rari",
-      "displayName": "RARI Chain",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "Arbitrum",
-      "daLayer": "Celestia",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "NFT"
-      ],
-      "tvs": 498987.34375,
-      "tvsBreakdown": {
-        "total": 498987.34375,
-        "native": 0,
-        "canonical": 467579.27622852474,
-        "external": 31408.08056640625,
-        "ether": 467024.10625076294,
-        "stablecoin": 31946.090544700623,
-        "btc": 0,
-        "other": 17.1599994674325,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
+        "total": 74390.98847693205,
+        "ether": 26.81999969482422,
+        "stablecoin": 7177.730273425579,
+        "associated": 40516.2890625
       },
       "activity": null,
       "links": null,
@@ -2482,7 +592,7 @@
     {
       "slug": "facet",
       "displayName": "Facet",
-      "chainId": null,
+      "chainId": 1027303,
       "category": "Optimistic Rollup",
       "stage": "Stage 2",
       "stack": null,
@@ -2491,18 +601,11 @@
       "purposes": [
         "Universal"
       ],
-      "tvs": 422752.1875,
+      "tvs": 81.91999816894531,
       "tvsBreakdown": {
-        "total": 422752.1875,
-        "native": 0,
-        "canonical": 0,
-        "external": 422752.1893749237,
-        "ether": 422752.1893749237,
+        "total": 81.91999816894531,
+        "ether": 81.91999816894531,
         "stablecoin": 0,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
         "associated": 0
       },
       "activity": null,
@@ -2511,30 +614,23 @@
       "milestones": null
     },
     {
-      "slug": "metal",
-      "displayName": "Metal",
-      "chainId": null,
+      "slug": "fluent",
+      "displayName": "Fluent",
+      "chainId": 25363,
       "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Ethereum with blobs",
+      "stage": "Not applicable",
+      "stack": null,
+      "daLayer": null,
       "hostChainId": null,
       "purposes": [
         "Universal"
       ],
-      "tvs": 420997.5625,
+      "tvs": 1046773.743593216,
       "tvsBreakdown": {
-        "total": 420997.5625,
-        "native": 0,
-        "canonical": 420997.5799755752,
-        "external": 0,
-        "ether": 420433.75,
-        "stablecoin": 563.3499755859375,
-        "btc": 0,
-        "other": 0.47999998927116394,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0.47999998927116394
+        "total": 1046773.743593216,
+        "ether": 36250.791093826294,
+        "stablecoin": 131.97000122070312,
+        "associated": 1010301.0625
       },
       "activity": null,
       "links": null,
@@ -2542,30 +638,23 @@
       "milestones": null
     },
     {
-      "slug": "superseed",
-      "displayName": "Superseed",
-      "chainId": null,
+      "slug": "fraxtal",
+      "displayName": "Fraxtal",
+      "chainId": 252,
       "category": "Other",
-      "stage": "Stage 0",
+      "stage": "Not applicable",
       "stack": "OP Stack",
-      "daLayer": "Ethereum with blobs",
+      "daLayer": "Custom DA solution",
       "hostChainId": null,
       "purposes": [
         "Universal"
       ],
-      "tvs": 403666.65625,
+      "tvs": 157655376.83155888,
       "tvsBreakdown": {
-        "total": 403666.65625,
-        "native": 172473.046875,
-        "canonical": 170351.359375,
-        "external": 60842.25,
-        "ether": 170351.359375,
-        "stablecoin": 60842.25,
-        "btc": 0,
-        "other": 172473.046875,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 172473.046875
+        "total": 157655376.83155888,
+        "ether": 3698932.606269598,
+        "stablecoin": 124199201.9127698,
+        "associated": 23195073.75
       },
       "activity": null,
       "links": null,
@@ -2573,285 +662,23 @@
       "milestones": null
     },
     {
-      "slug": "soon",
-      "displayName": "Soon Alpha Mainnet",
+      "slug": "fuel",
+      "displayName": "Fuel Ignition",
       "chainId": null,
-      "category": "Optimium",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": null,
       "daLayer": "EigenDA",
       "hostChainId": null,
       "purposes": [
         "Universal"
       ],
-      "tvs": 336132.25,
+      "tvs": 13054841.945877075,
       "tvsBreakdown": {
-        "total": 336132.25,
-        "native": 0,
-        "canonical": 336132.21702456474,
-        "external": 0,
-        "ether": 296914.58625125885,
-        "stablecoin": 39070.970776319504,
-        "btc": 13.239999771118164,
-        "other": 133.419997215271,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "superposition",
-      "displayName": "Superposition",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "Arbitrum",
-      "daLayer": "Data Availability Committee",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Gaming",
-        "Social"
-      ],
-      "tvs": 335334.78125,
-      "tvsBreakdown": {
-        "total": 335334.78125,
-        "native": 0,
-        "canonical": 229395.6156425476,
-        "external": 105939.1484375,
-        "ether": 208395.40625,
-        "stablecoin": 105974.16843795776,
-        "btc": 17614.689453125,
-        "other": 3350.4999389648438,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "pepeunchained2",
-      "displayName": "Pepe Unchained",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "Arbitrum",
-      "daLayer": "Data Availability Committee",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 318089.25,
-      "tvsBreakdown": {
-        "total": 318089.25,
-        "native": 0,
-        "canonical": 318089.25,
-        "external": 0,
-        "ether": 0,
-        "stablecoin": 0,
-        "btc": 0,
-        "other": 318089.25,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 318089.25
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "dbk",
-      "displayName": "DeBank Chain",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 310306.5,
-      "tvsBreakdown": {
-        "total": 310306.5,
-        "native": 0,
-        "canonical": 310306.5,
-        "external": 0,
-        "ether": 310306.5,
-        "stablecoin": 0,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "phala",
-      "displayName": "Phala",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 258552.890625,
-      "tvsBreakdown": {
-        "total": 258552.890625,
-        "native": 0,
-        "canonical": 258552.89135742188,
-        "external": 0,
-        "ether": 2398.25,
-        "stablecoin": 0,
-        "btc": 0,
-        "other": 256154.64135742188,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 256154.64135742188
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "b3",
-      "displayName": "B3",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Celestia",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Gaming"
-      ],
-      "tvs": 234255.4375,
-      "tvsBreakdown": {
-        "total": 234255.4375,
-        "native": 0,
-        "canonical": 234255.439453125,
-        "external": 0,
-        "ether": 220936.109375,
-        "stablecoin": 13319.330078125,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "alienx",
-      "displayName": "AlienX",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "Arbitrum",
-      "daLayer": "Data Availability Committee",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Gaming",
-        "AI",
-        "NFT"
-      ],
-      "tvs": 210110.75,
-      "tvsBreakdown": {
-        "total": 210110.75,
-        "native": 0,
-        "canonical": 210110.7348022461,
-        "external": 0,
-        "ether": 187835.625,
-        "stablecoin": 21737.2998046875,
-        "btc": 0,
-        "other": 537.8099975585938,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "river",
-      "displayName": "Towns",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Celestia",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 190342.9375,
-      "tvsBreakdown": {
-        "total": 190342.9375,
-        "native": 0,
-        "canonical": 190342.9375,
-        "external": 0,
-        "ether": 190342.9375,
-        "stablecoin": 0,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "ancient",
-      "displayName": "Ancient8",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Celestia",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Gaming"
-      ],
-      "tvs": 169399.5,
-      "tvsBreakdown": {
-        "total": 169399.5,
-        "native": 0,
-        "canonical": 169399.5078125,
-        "external": 0,
-        "ether": 152084.9375,
-        "stablecoin": 0,
-        "btc": 0,
-        "other": 17314.5703125,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 17314.5703125
+        "total": 13054841.945877075,
+        "ether": 2353536.899536133,
+        "stablecoin": 9048842.023742676,
+        "associated": 1434310.5
       },
       "activity": null,
       "links": null,
@@ -2861,27 +688,209 @@
     {
       "slug": "funki",
       "displayName": "Funki",
-      "chainId": null,
+      "chainId": 33979,
       "category": "Other",
-      "stage": "Stage 0",
+      "stage": "Not applicable",
       "stack": "OP Stack",
       "daLayer": "Custom DA solution",
       "hostChainId": null,
       "purposes": [
         "Universal"
       ],
-      "tvs": 115072.2265625,
+      "tvs": 36948.300703048706,
       "tvsBreakdown": {
-        "total": 115072.2265625,
-        "native": 0,
-        "canonical": 115072.22749900818,
-        "external": 0,
-        "ether": 45867.3984375,
-        "stablecoin": 66.53999900817871,
-        "btc": 0,
-        "other": 69138.2890625,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
+        "total": 36948.300703048706,
+        "ether": 19699.08984375,
+        "stablecoin": 66.57999992370605,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "gnosis",
+      "displayName": "Gnosis Chain",
+      "chainId": 100,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": null,
+      "daLayer": "Custom DA solution",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 211149318.11325902,
+      "tvsBreakdown": {
+        "total": 211149318.11325902,
+        "ether": 25376176.94113159,
+        "stablecoin": 67430230.51986961,
+        "associated": 98452904
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "grvt",
+      "displayName": "GRVT",
+      "chainId": null,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "ZK Stack",
+      "daLayer": "Custom DA solution",
+      "hostChainId": null,
+      "purposes": [
+        "Exchange"
+      ],
+      "tvs": null,
+      "tvsBreakdown": null,
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "hashkey",
+      "displayName": "HashKey Chain",
+      "chainId": 177,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal",
+        "Exchange"
+      ],
+      "tvs": 5842201.0703125,
+      "tvsBreakdown": {
+        "total": 5842201.0703125,
+        "ether": 57613.96875,
+        "stablecoin": 1182002,
+        "associated": 4554732.5
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "haust",
+      "displayName": "Haust Network",
+      "chainId": 3864,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "Agglayer CDK",
+      "daLayer": "Custom DA solution",
+      "hostChainId": null,
+      "purposes": [
+        "Exchange"
+      ],
+      "tvs": 10377680.66005063,
+      "tvsBreakdown": {
+        "total": 10377680.66005063,
+        "ether": 131.50999450683594,
+        "stablecoin": 2038.1200561523438,
+        "associated": 10375507
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "hemi",
+      "displayName": "Hemi",
+      "chainId": 43111,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal",
+        "Bitcoin DApps"
+      ],
+      "tvs": 427182.780446887,
+      "tvsBreakdown": {
+        "total": 427182.780446887,
+        "ether": 374509.99124634266,
+        "stablecoin": 1162.8600573539734,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "hyperliquid",
+      "displayName": "Hyperliquid",
+      "chainId": null,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": null,
+      "daLayer": "Custom DA solution",
+      "hostChainId": null,
+      "purposes": [
+        "Exchange"
+      ],
+      "tvs": 5483730432,
+      "tvsBreakdown": {
+        "total": 5483730432,
+        "ether": 0,
+        "stablecoin": 5483730432,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "immutablezkevm",
+      "displayName": "Immutable zkEVM",
+      "chainId": 13371,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": null,
+      "daLayer": "Custom DA solution",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 14908249.310546875,
+      "tvsBreakdown": {
+        "total": 14908249.310546875,
+        "ether": 6846614.5,
+        "stablecoin": 2254483.099609375,
+        "associated": 5512170.5
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "ink",
+      "displayName": "Ink",
+      "chainId": 57073,
+      "category": "Optimistic Rollup",
+      "stage": "Stage 1",
+      "stack": "OP Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 839089870.3481165,
+      "tvsBreakdown": {
+        "total": 839089870.3481165,
+        "ether": 36804590.42000008,
+        "stablecoin": 720417601.7881165,
         "associated": 0
       },
       "activity": null,
@@ -2901,18 +910,11 @@
       "purposes": [
         "Payments"
       ],
-      "tvs": 90966.96875,
+      "tvs": 68485.69876039028,
       "tvsBreakdown": {
-        "total": 90966.96875,
-        "native": 0,
-        "canonical": 90966.97156643867,
-        "external": 0,
-        "ether": 90478.68156433105,
-        "stablecoin": 487.51000213623047,
-        "btc": 0.7799999713897705,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
+        "total": 68485.69876039028,
+        "ether": 67997.43875002861,
+        "stablecoin": 487.62001037597656,
         "associated": 0
       },
       "activity": null,
@@ -2921,95 +923,23 @@
       "milestones": null
     },
     {
-      "slug": "ternoa",
-      "displayName": "Ternoa",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Not applicable",
-      "stack": "Agglayer CDK",
-      "daLayer": "Data Availability Committee",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Payments"
-      ],
-      "tvs": 87568.9921875,
-      "tvsBreakdown": {
-        "total": 87568.9921875,
-        "native": 0,
-        "canonical": 60151.018230482936,
-        "external": 27417.979858398438,
-        "ether": 1536.3600463867188,
-        "stablecoin": 31248.519918441772,
-        "btc": 95.6299991607666,
-        "other": 54688.488124892116,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 54669.578125
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "swan",
-      "displayName": "Swan Chain",
-      "chainId": null,
-      "category": "Other",
+      "slug": "katana",
+      "displayName": "Katana",
+      "chainId": 747474,
+      "category": "ZK Rollup",
       "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "AI",
-        "Storage"
-      ],
-      "tvs": 66801.3125,
-      "tvsBreakdown": {
-        "total": 66801.3125,
-        "native": 0,
-        "canonical": 66801.3125,
-        "external": 0,
-        "ether": 66801.3125,
-        "stablecoin": 0,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "zkfair",
-      "displayName": "ZKFair",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Not applicable",
       "stack": "Agglayer CDK",
-      "daLayer": "Data Availability Committee",
+      "daLayer": "Ethereum with blobs",
       "hostChainId": null,
       "purposes": [
         "Universal"
       ],
-      "tvs": 58842.328125,
+      "tvs": 31010698.51324059,
       "tvsBreakdown": {
-        "total": 58842.328125,
-        "native": 46929.5,
-        "canonical": 11912.83000421524,
-        "external": 0,
-        "ether": 3658.590087890625,
-        "stablecoin": 6976.729965209961,
-        "btc": 1275.199951171875,
-        "other": 46931.80999994278,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 46929.5
+        "total": 31010698.51324059,
+        "ether": 5500314.130390644,
+        "stablecoin": 12390034.154218674,
+        "associated": 0
       },
       "activity": null,
       "links": null,
@@ -3017,30 +947,23 @@
       "milestones": null
     },
     {
-      "slug": "appchain",
-      "displayName": "Appchain",
-      "chainId": null,
+      "slug": "lasernet",
+      "displayName": "Lasernet",
+      "chainId": 1050,
       "category": "Other",
-      "stage": "Stage 0",
+      "stage": "Not applicable",
       "stack": "Arbitrum",
       "daLayer": "Data Availability Committee",
       "hostChainId": null,
       "purposes": [
         "Universal"
       ],
-      "tvs": 32708.66015625,
+      "tvs": 775492.5,
       "tvsBreakdown": {
-        "total": 32708.66015625,
-        "native": 0,
-        "canonical": 32708.66015625,
-        "external": 0,
-        "ether": 32708.66015625,
+        "total": 775492.5,
+        "ether": 0,
         "stablecoin": 0,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
+        "associated": 775492.5
       },
       "activity": null,
       "links": null,
@@ -3048,29 +971,23 @@
       "milestones": null
     },
     {
-      "slug": "r0ar",
-      "displayName": "R0ar",
-      "chainId": null,
-      "category": "Other",
+      "slug": "lens",
+      "displayName": "Lens",
+      "chainId": 232,
+      "category": "ZK Rollup",
       "stage": "Stage 0",
-      "stack": "OP Stack",
+      "stack": "ZK Stack",
       "daLayer": "Ethereum with blobs",
       "hostChainId": null,
       "purposes": [
-        "Universal"
+        "Universal",
+        "Social"
       ],
-      "tvs": 32146.859375,
+      "tvs": 293781.294921875,
       "tvsBreakdown": {
-        "total": 32146.859375,
-        "native": 0,
-        "canonical": 32146.859375,
-        "external": 0,
-        "ether": 15950.0498046875,
-        "stablecoin": 16196.8095703125,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
+        "total": 293781.294921875,
+        "ether": 26115.169921875,
+        "stablecoin": 267666.125,
         "associated": 0
       },
       "activity": null,
@@ -3079,30 +996,46 @@
       "milestones": null
     },
     {
-      "slug": "wirex",
-      "displayName": "Wirex Pay Chain",
+      "slug": "lighter",
+      "displayName": "Lighter",
+      "chainId": null,
+      "category": "ZK Rollup",
+      "stage": "Stage 0",
+      "stack": null,
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Exchange"
+      ],
+      "tvs": 881492049.9726562,
+      "tvsBreakdown": {
+        "total": 881492049.9726562,
+        "ether": 30462936,
+        "stablecoin": 491342048,
+        "associated": 352272032
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "lighter-robinhood",
+      "displayName": "Lighter on Robinhood",
       "chainId": null,
       "category": "Other",
       "stage": "Not applicable",
-      "stack": "Agglayer CDK",
-      "daLayer": "Data Availability Committee",
+      "stack": null,
+      "daLayer": "Ethereum with blobs",
       "hostChainId": null,
       "purposes": [
-        "Universal",
-        "Payments"
+        "Exchange"
       ],
-      "tvs": 27914.0390625,
+      "tvs": 70821571.14001465,
       "tvsBreakdown": {
-        "total": 27914.0390625,
-        "native": 0,
-        "canonical": 27914.039184570312,
-        "external": 0,
-        "ether": 1531.5799560546875,
-        "stablecoin": 26382.459228515625,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
+        "total": 70821571.14001465,
+        "ether": 1267.1400146484375,
+        "stablecoin": 70820304,
         "associated": 0
       },
       "activity": null,
@@ -3111,30 +1044,23 @@
       "milestones": null
     },
     {
-      "slug": "onyx",
-      "displayName": "Onyx",
-      "chainId": null,
+      "slug": "lightlink",
+      "displayName": "LightLink",
+      "chainId": 1890,
       "category": "Other",
-      "stage": "Stage 0",
-      "stack": "Arbitrum",
-      "daLayer": "Data Availability Committee",
+      "stage": "Not applicable",
+      "stack": null,
+      "daLayer": "Celestia",
       "hostChainId": null,
       "purposes": [
         "Universal"
       ],
-      "tvs": 22654.380859375,
+      "tvs": 329902.93395367265,
       "tvsBreakdown": {
-        "total": 22654.380859375,
-        "native": 0,
-        "canonical": 22654.38040959835,
-        "external": 0,
-        "ether": 163.90000188350677,
-        "stablecoin": 0,
-        "btc": 660.3300170898438,
-        "other": 21830.150390625,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 21830.150390625
+        "total": 329902.93395367265,
+        "ether": 137524.515625,
+        "stablecoin": 37516.98958015442,
+        "associated": 154784.71875
       },
       "activity": null,
       "links": null,
@@ -3142,31 +1068,49 @@
       "milestones": null
     },
     {
-      "slug": "race",
-      "displayName": "Race Network",
-      "chainId": null,
-      "category": "Other",
+      "slug": "linea",
+      "displayName": "Linea",
+      "chainId": 59144,
+      "category": "ZK Rollup",
       "stage": "Stage 0",
-      "stack": "OP Stack",
+      "stack": null,
       "daLayer": "Ethereum with blobs",
       "hostChainId": null,
       "purposes": [
+        "Universal"
+      ],
+      "tvs": 228145263.38584518,
+      "tvsBreakdown": {
+        "total": 228145263.38584518,
+        "ether": 159854140.1904297,
+        "stablecoin": 25357011.978739023,
+        "associated": 40537736
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "lumia",
+      "displayName": "Lumia Prism",
+      "chainId": 994873017,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "Agglayer CDK",
+      "daLayer": "Custom DA solution",
+      "hostChainId": null,
+      "purposes": [
         "Universal",
+        "Restaking",
         "RWA"
       ],
-      "tvs": 13726.0595703125,
+      "tvs": 5690758.459998751,
       "tvsBreakdown": {
-        "total": 13726.0595703125,
-        "native": 0,
-        "canonical": 13726.060048818588,
-        "external": 0,
-        "ether": 10715.7900390625,
-        "stablecoin": 3007.260009765625,
-        "btc": 3.009999990463257,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
+        "total": 5690758.459998751,
+        "ether": 345.2099914550781,
+        "stablecoin": 261.4300073236227,
+        "associated": 5690150
       },
       "activity": null,
       "links": null,
@@ -3174,185 +1118,70 @@
       "milestones": null
     },
     {
-      "slug": "deri",
-      "displayName": "Deri",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "Arbitrum",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 9120.8603515625,
-      "tvsBreakdown": {
-        "total": 9120.8603515625,
-        "native": 0,
-        "canonical": 9120.8603515625,
-        "external": 0,
-        "ether": 9120.8603515625,
-        "stablecoin": 0,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "syndicate",
-      "displayName": "Syndicate Chain",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "Arbitrum",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 7277.97998046875,
-      "tvsBreakdown": {
-        "total": 7277.97998046875,
-        "native": 0,
-        "canonical": 7277.97998046875,
-        "external": 0,
-        "ether": 0,
-        "stablecoin": 0,
-        "btc": 0,
-        "other": 7277.97998046875,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 7277.97998046875
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "powerloom",
-      "displayName": "Powerloom",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
-      "stack": "Arbitrum",
-      "daLayer": "Data Availability Committee",
-      "hostChainId": null,
-      "purposes": [
-        "Universal",
-        "Information"
-      ],
-      "tvs": 1866.030029296875,
-      "tvsBreakdown": {
-        "total": 1866.030029296875,
-        "native": 0,
-        "canonical": 1866.0300537124276,
-        "external": 0,
-        "ether": 0,
-        "stablecoin": 0.10000000149011612,
-        "btc": 0,
-        "other": 1865.9300537109375,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 1865.9300537109375
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "cartesi-prt-honeypot-v2",
-      "displayName": "Cartesi PRT Honeypot v2",
-      "chainId": null,
-      "category": "Optimistic Rollup",
-      "stage": "Stage 2",
-      "stack": "Cartesi Rollups",
-      "daLayer": "Ethereum with calldata",
-      "hostChainId": null,
-      "purposes": [
-        "Bug bounty"
-      ],
-      "tvs": 1104.449951171875,
-      "tvsBreakdown": {
-        "total": 1104.449951171875,
-        "native": 0,
-        "canonical": 1104.449951171875,
-        "external": 0,
-        "ether": 0,
-        "stablecoin": 0,
-        "btc": 0,
-        "other": 1104.449951171875,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 1104.449951171875
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "forknet",
-      "displayName": "Forknet",
-      "chainId": null,
+      "slug": "mantapacific",
+      "displayName": "Manta Pacific",
+      "chainId": 169,
       "category": "Other",
       "stage": "Not applicable",
-      "stack": "Agglayer CDK",
-      "daLayer": "Ethereum with blobs",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 946.9599609375,
-      "tvsBreakdown": {
-        "total": 946.9599609375,
-        "native": 0,
-        "canonical": 946.9599751830101,
-        "external": 0,
-        "ether": 733.1999759674072,
-        "stablecoin": 127.97000122070312,
-        "btc": 27.399999618530273,
-        "other": 7.630000054836273,
-        "rwaRestricted": 0,
-        "rwaPublic": 50.7599983215332,
-        "associated": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "settlus",
-      "displayName": "Settlus",
-      "chainId": null,
-      "category": "Other",
-      "stage": "Stage 0",
       "stack": "OP Stack",
       "daLayer": "Celestia",
       "hostChainId": null,
       "purposes": [
         "Universal"
       ],
-      "tvs": 631.9199829101562,
+      "tvs": 68114851.27560902,
       "tvsBreakdown": {
-        "total": 631.9199829101562,
-        "native": 0,
-        "canonical": 631.9199829101562,
-        "external": 0,
-        "ether": 631.9199829101562,
-        "stablecoin": 0,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
+        "total": 68114851.27560902,
+        "ether": 14112689.151428223,
+        "stablecoin": 33327990.153865814,
+        "associated": 16205869
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "mantle",
+      "displayName": "Mantle",
+      "chainId": 5000,
+      "category": "ZK Rollup",
+      "stage": "Stage 0",
+      "stack": "OP Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 884243945.0162305,
+      "tvsBreakdown": {
+        "total": 884243945.0162305,
+        "ether": 264657840.76999664,
+        "stablecoin": 484012097.042511,
+        "associated": 68684736
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "megaeth",
+      "displayName": "MegaETH",
+      "chainId": 4326,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "EigenDA",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 66664483.86969162,
+      "tvsBreakdown": {
+        "total": 66664483.86969162,
+        "ether": 2746813.0900001526,
+        "stablecoin": 21905030.769691467,
         "associated": 0
       },
       "activity": null,
@@ -3361,31 +1190,95 @@
       "milestones": null
     },
     {
-      "slug": "aztecnetwork",
-      "displayName": "Aztec Network",
-      "chainId": null,
-      "category": "ZK Rollup",
-      "stage": "Stage 2",
+      "slug": "metal",
+      "displayName": "Metal",
+      "chainId": 1750,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 153862.90625488758,
+      "tvsBreakdown": {
+        "total": 153862.90625488758,
+        "ether": 153326.40625,
+        "stablecoin": 536.1300048828125,
+        "associated": 0.3700000047683716
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "metis",
+      "displayName": "Metis Andromeda",
+      "chainId": 1088,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OVM",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 17113111.088310376,
+      "tvsBreakdown": {
+        "total": 17113111.088310376,
+        "ether": 644236.5,
+        "stablecoin": 5401679.5576171875,
+        "associated": 11040789
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "mode",
+      "displayName": "Mode Network",
+      "chainId": 34443,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 4274726.438741684,
+      "tvsBreakdown": {
+        "total": 4274726.438741684,
+        "ether": 2913037.025024414,
+        "stablecoin": 592775.9948959351,
+        "associated": 564480
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "morph",
+      "displayName": "Morph",
+      "chainId": 2818,
+      "category": "Optimistic Rollup",
+      "stage": "Stage 0",
       "stack": null,
       "daLayer": "Ethereum with blobs",
       "hostChainId": null,
       "purposes": [
-        "Universal",
-        "Privacy"
+        "Universal"
       ],
-      "tvs": 327.510009765625,
+      "tvs": 112045395.2400806,
       "tvsBreakdown": {
-        "total": 327.510009765625,
-        "native": 0,
-        "canonical": 327.510009765625,
-        "external": 0,
-        "ether": 0,
-        "stablecoin": 0,
-        "btc": 0,
-        "other": 327.510009765625,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 327.510009765625
+        "total": 112045395.2400806,
+        "ether": 6746800.319946289,
+        "stablecoin": 33995500.35999775,
+        "associated": 0
       },
       "activity": null,
       "links": null,
@@ -3393,30 +1286,23 @@
       "milestones": null
     },
     {
-      "slug": "automata",
-      "displayName": "Automata",
-      "chainId": null,
-      "category": "Other",
+      "slug": "nova",
+      "displayName": "Arbitrum Nova",
+      "chainId": 42170,
+      "category": "Optimistic Rollup",
       "stage": "Stage 0",
-      "stack": "OP Stack",
-      "daLayer": "Custom DA solution",
+      "stack": "Arbitrum",
+      "daLayer": "Ethereum with blobs",
       "hostChainId": null,
       "purposes": [
         "Universal"
       ],
-      "tvs": 57.189998626708984,
+      "tvs": 5730611.443842638,
       "tvsBreakdown": {
-        "total": 57.189998626708984,
-        "native": 0,
-        "canonical": 57.189998626708984,
-        "external": 0,
-        "ether": 0,
-        "stablecoin": 0,
-        "btc": 0,
-        "other": 57.189998626708984,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 57.189998626708984
+        "total": 5730611.443842638,
+        "ether": 5390436.679999996,
+        "stablecoin": 312003.4239845276,
+        "associated": 15988.580078125
       },
       "activity": null,
       "links": null,
@@ -3424,23 +1310,23 @@
       "milestones": null
     },
     {
-      "slug": "ethscriptions",
-      "displayName": "Ethscriptions",
-      "chainId": null,
+      "slug": "optimism",
+      "displayName": "OP Mainnet",
+      "chainId": 10,
       "category": "Optimistic Rollup",
-      "stage": "Stage 2",
-      "stack": null,
-      "daLayer": "Ethereum with calldata",
+      "stage": "Stage 1",
+      "stack": "OP Stack",
+      "daLayer": "Ethereum with blobs",
       "hostChainId": null,
       "purposes": [
-        "NFT"
+        "Universal"
       ],
-      "tvs": 0,
+      "tvs": 1391633301.7076383,
       "tvsBreakdown": {
-        "total": 0,
-        "associated": 0,
-        "ether": 0,
-        "stablecoin": 0
+        "total": 1391633301.7076383,
+        "ether": 405670940.8786335,
+        "stablecoin": 568271991.3870313,
+        "associated": 148675216
       },
       "activity": null,
       "links": null,
@@ -3448,23 +1334,24 @@
       "milestones": null
     },
     {
-      "slug": "grvt",
-      "displayName": "GRVT",
-      "chainId": null,
+      "slug": "orderly",
+      "displayName": "Orderly Network",
+      "chainId": 291,
       "category": "Other",
-      "stage": "Stage 0",
-      "stack": "ZK Stack",
-      "daLayer": "Custom DA solution",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "Celestia",
       "hostChainId": null,
       "purposes": [
+        "Universal",
         "Exchange"
       ],
-      "tvs": 0,
+      "tvs": 4696050.265625,
       "tvsBreakdown": {
-        "total": 0,
-        "associated": 0,
-        "ether": 0,
-        "stablecoin": 0
+        "total": 4696050.265625,
+        "ether": 177508.96875,
+        "stablecoin": 4518541.296875,
+        "associated": 0
       },
       "activity": null,
       "links": null,
@@ -3472,48 +1359,49 @@
       "milestones": null
     },
     {
-      "slug": "sxt",
-      "displayName": "Space and Time",
-      "chainId": null,
-      "category": "Validium",
-      "stage": "Stage 0",
-      "stack": "ZK Stack",
-      "daLayer": "Avail with Vector",
-      "hostChainId": null,
-      "purposes": [
-        "Universal"
-      ],
-      "tvs": 0,
-      "tvsBreakdown": {
-        "total": 0,
-        "associated": 0,
-        "ether": 0,
-        "stablecoin": 0
-      },
-      "activity": null,
-      "links": null,
-      "riskView": null,
-      "milestones": null
-    },
-    {
-      "slug": "zkcandy",
-      "displayName": "zkCandy",
+      "slug": "paradex",
+      "displayName": "Paradex",
       "chainId": null,
       "category": "Other",
-      "stage": "Stage 0",
-      "stack": "ZK Stack",
+      "stage": "Not applicable",
+      "stack": "SN Stack",
+      "daLayer": "Data Availability Committee",
+      "hostChainId": null,
+      "purposes": [
+        "Universal",
+        "Exchange"
+      ],
+      "tvs": 17099820,
+      "tvsBreakdown": {
+        "total": 17099820,
+        "ether": 0,
+        "stablecoin": 17099820,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "penchain",
+      "displayName": "Pentagon Chain",
+      "chainId": 3344,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "Agglayer CDK",
       "daLayer": "Custom DA solution",
       "hostChainId": null,
       "purposes": [
         "Universal",
         "Gaming"
       ],
-      "tvs": 0,
+      "tvs": 1998612.625,
       "tvsBreakdown": {
-        "total": 0,
-        "associated": 0,
-        "ether": 0,
-        "stablecoin": 0
+        "total": 1998612.625,
+        "ether": 117.5,
+        "stablecoin": 0,
+        "associated": 1998495.125
       },
       "activity": null,
       "links": null,
@@ -3521,31 +1409,47 @@
       "milestones": null
     },
     {
-      "slug": "earnm",
-      "displayName": "Earnm",
-      "chainId": null,
+      "slug": "pepeunchained2",
+      "displayName": "Pepe Unchained",
+      "chainId": 97741,
       "category": "Other",
-      "stage": "Stage 0",
+      "stage": "Not applicable",
       "stack": "Arbitrum",
       "daLayer": "Data Availability Committee",
       "hostChainId": null,
       "purposes": [
-        "Universal",
-        "Social"
+        "Universal"
       ],
-      "tvs": 0,
+      "tvs": 169735.421875,
       "tvsBreakdown": {
-        "total": 0,
-        "native": 0,
-        "canonical": 0,
-        "external": 0,
+        "total": 169735.421875,
         "ether": 0,
         "stablecoin": 0,
-        "btc": 0,
-        "other": 0,
-        "rwaRestricted": 0,
-        "rwaPublic": 0,
-        "associated": 0
+        "associated": 169735.421875
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "phala",
+      "displayName": "Phala",
+      "chainId": 2035,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 307025.8488769531,
+      "tvsBreakdown": {
+        "total": 307025.8488769531,
+        "ether": 2551.530029296875,
+        "stablecoin": 0,
+        "associated": 304474.31884765625
       },
       "activity": null,
       "links": null,
@@ -3555,9 +1459,9 @@
     {
       "slug": "playblock",
       "displayName": "PlayBlock",
-      "chainId": null,
+      "chainId": 1829,
       "category": "Other",
-      "stage": "Stage 0",
+      "stage": "Not applicable",
       "stack": "Arbitrum",
       "daLayer": "Data Availability Committee",
       "hostChainId": null,
@@ -3565,12 +1469,665 @@
         "Universal",
         "Gaming"
       ],
-      "tvs": 0,
+      "tvs": null,
+      "tvsBreakdown": null,
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "plumenetwork",
+      "displayName": "Plume Network",
+      "chainId": 98866,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "Arbitrum",
+      "daLayer": "Data Availability Committee",
+      "hostChainId": null,
+      "purposes": [
+        "Universal",
+        "RWA"
+      ],
+      "tvs": 41038255.32634735,
       "tvsBreakdown": {
-        "total": 0,
-        "associated": 0,
+        "total": 41038255.32634735,
+        "ether": 18945.27968597412,
+        "stablecoin": 983645.1262512207,
+        "associated": 40012264
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "polygon-pos",
+      "displayName": "Polygon PoS",
+      "chainId": 137,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": null,
+      "daLayer": "Custom DA solution",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 3381892341.1468425,
+      "tvsBreakdown": {
+        "total": 3381892341.1468425,
+        "ether": 139750037.25732422,
+        "stablecoin": 2693758828.993449,
+        "associated": 171586892.11999893
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "reya",
+      "displayName": "Reya",
+      "chainId": 1729,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "Arbitrum",
+      "daLayer": "Data Availability Committee",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 3484738.54156249,
+      "tvsBreakdown": {
+        "total": 3484738.54156249,
+        "ether": 80233.8515625,
+        "stablecoin": 3404504.68999999,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "rise",
+      "displayName": "RISE",
+      "chainId": 4153,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "EigenDA with DA Verifier",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 24050332.62374878,
+      "tvsBreakdown": {
+        "total": 24050332.62374878,
+        "ether": 141292.84375,
+        "stablecoin": 23909039.77999878,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "river",
+      "displayName": "Towns",
+      "chainId": 550,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "Celestia",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 12320.9599609375,
+      "tvsBreakdown": {
+        "total": 12320.9599609375,
+        "ether": 12320.9599609375,
+        "stablecoin": 0,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "robinhood",
+      "displayName": "Robinhood Chain",
+      "chainId": 4663,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "Arbitrum",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal",
+        "RWA"
+      ],
+      "tvs": 1973704569.9353826,
+      "tvsBreakdown": {
+        "total": 1973704569.9353826,
+        "ether": 369979110.710001,
+        "stablecoin": 1096709845.0599198,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "roninnetwork",
+      "displayName": "Ronin",
+      "chainId": 2020,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "EigenDA",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 129485889.68503906,
+      "tvsBreakdown": {
+        "total": 129485889.68503906,
+        "ether": 23178239.1875,
+        "stablecoin": 11065997.02,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "scroll",
+      "displayName": "Scroll",
+      "chainId": 534352,
+      "category": "ZK Rollup",
+      "stage": "Stage 0",
+      "stack": null,
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 22785173.351294637,
+      "tvsBreakdown": {
+        "total": 22785173.351294637,
+        "ether": 13139463.873504639,
+        "stablecoin": 6203933.981933594,
+        "associated": 3228860
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "settlus",
+      "displayName": "Settlus",
+      "chainId": 5371,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 628.280029296875,
+      "tvsBreakdown": {
+        "total": 628.280029296875,
+        "ether": 628.280029296875,
+        "stablecoin": 0,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "shape",
+      "displayName": "Shape",
+      "chainId": null,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 695601,
+      "tvsBreakdown": {
+        "total": 695601,
+        "ether": 695601,
+        "stablecoin": 0,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "shibarium",
+      "displayName": "Shibarium",
+      "chainId": 109,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": null,
+      "daLayer": "Custom DA solution",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 433430.77249710634,
+      "tvsBreakdown": {
+        "total": 433430.77249710634,
+        "ether": 1.5700000524520874,
+        "stablecoin": 38.93000012636185,
+        "associated": 433261.39249509573
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "soneium",
+      "displayName": "Soneium",
+      "chainId": 1868,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 11310871.462994754,
+      "tvsBreakdown": {
+        "total": 11310871.462994754,
+        "ether": 3096753.976099968,
+        "stablecoin": 6276404.133735657,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "soon",
+      "displayName": "Soon Alpha Mainnet",
+      "chainId": null,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "EigenDA",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 288410.53469872475,
+      "tvsBreakdown": {
+        "total": 288410.53469872475,
+        "ether": 262288.52499842644,
+        "stablecoin": 26066.319702148438,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "starknet",
+      "displayName": "Starknet",
+      "chainId": null,
+      "category": "ZK Rollup",
+      "stage": "Stage 1",
+      "stack": "SN Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 397261815.5744133,
+      "tvsBreakdown": {
+        "total": 397261815.5744133,
+        "ether": 28439339.407499313,
+        "stablecoin": 33973212.30371094,
+        "associated": 274007424
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "swan",
+      "displayName": "Swan Chain",
+      "chainId": 254,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal",
+        "AI",
+        "Storage"
+      ],
+      "tvs": 52295.44140625,
+      "tvsBreakdown": {
+        "total": 52295.44140625,
+        "ether": 52295.44140625,
+        "stablecoin": 0,
+        "associated": 0
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "sxnetwork",
+      "displayName": "SX Network",
+      "chainId": 4162,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "Arbitrum",
+      "daLayer": "Data Availability Committee",
+      "hostChainId": null,
+      "purposes": [
+        "Universal",
+        "Betting"
+      ],
+      "tvs": 26885384.210006714,
+      "tvsBreakdown": {
+        "total": 26885384.210006714,
+        "ether": 211.2100067138672,
+        "stablecoin": 14844915,
+        "associated": 12040258
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "tacit-starfish",
+      "displayName": "Tacit Starfish",
+      "chainId": null,
+      "category": "ZK Rollup",
+      "stage": "Stage 2",
+      "stack": null,
+      "daLayer": "Ethereum with calldata",
+      "hostChainId": null,
+      "purposes": [
+        "Payments",
+        "Privacy"
+      ],
+      "tvs": 1085045.140625,
+      "tvsBreakdown": {
+        "total": 1085045.140625,
+        "ether": 314927.890625,
+        "stablecoin": 129947.75,
+        "associated": 640169.5
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "taiko",
+      "displayName": "Taiko Alethia",
+      "chainId": 167000,
+      "category": "ZK Rollup",
+      "stage": "Stage 0",
+      "stack": "Taiko",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 7914131.934856653,
+      "tvsBreakdown": {
+        "total": 7914131.934856653,
+        "ether": 1326819.5252075195,
+        "stablecoin": 446457.14940452576,
+        "associated": 6135193
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "unichain",
+      "displayName": "Unichain",
+      "chainId": 130,
+      "category": "Optimistic Rollup",
+      "stage": "Stage 1",
+      "stack": "OP Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal",
+        "Exchange"
+      ],
+      "tvs": 137653697.37343395,
+      "tvsBreakdown": {
+        "total": 137653697.37343395,
+        "ether": 31139992.575773,
+        "stablecoin": 91115713.11978436,
+        "associated": 1095704.375
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "whitechain",
+      "displayName": "Whitechain",
+      "chainId": 1875,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 314360011.453125,
+      "tvsBreakdown": {
+        "total": 314360011.453125,
         "ether": 0,
-        "stablecoin": 0
+        "stablecoin": 69963.453125,
+        "associated": 314290048
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "worldchain",
+      "displayName": "World Chain",
+      "chainId": 480,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal",
+        "Identity"
+      ],
+      "tvs": 245454785.0250001,
+      "tvsBreakdown": {
+        "total": 245454785.0250001,
+        "ether": 7136362.5,
+        "stablecoin": 15885715.125,
+        "associated": 214719920
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "xai",
+      "displayName": "Xai",
+      "chainId": 660279,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "Arbitrum",
+      "daLayer": "Data Availability Committee",
+      "hostChainId": null,
+      "purposes": [
+        "Universal",
+        "Gaming"
+      ],
+      "tvs": 342626.6681270376,
+      "tvsBreakdown": {
+        "total": 342626.6681270376,
+        "ether": 19476.140625,
+        "stablecoin": 23224.420001983643,
+        "associated": 299921.6875
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "xlayer",
+      "displayName": "X Layer",
+      "chainId": 196,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 186337080.24962136,
+      "tvsBreakdown": {
+        "total": 186337080.24962136,
+        "ether": 475443.860001564,
+        "stablecoin": 185849408.02983475,
+        "associated": 3986.77001953125
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "zircuit",
+      "displayName": "Zircuit",
+      "chainId": 48900,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 7670624.190066338,
+      "tvsBreakdown": {
+        "total": 7670624.190066338,
+        "ether": 4801747.4120121,
+        "stablecoin": 456591.4565625191,
+        "associated": 2304738
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "zkfair",
+      "displayName": "ZKFair",
+      "chainId": 42766,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "Agglayer CDK",
+      "daLayer": "Data Availability Committee",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 60638.79881286621,
+      "tvsBreakdown": {
+        "total": 60638.79881286621,
+        "ether": 3637.510009765625,
+        "stablecoin": 6982.809921264648,
+        "associated": 48969.12890625
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "zksync2",
+      "displayName": "ZKsync Era",
+      "chainId": 324,
+      "category": "ZK Rollup",
+      "stage": "Stage 0",
+      "stack": "ZK Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal"
+      ],
+      "tvs": 160680061.55247098,
+      "tvsBreakdown": {
+        "total": 160680061.55247098,
+        "ether": 56569117.89961243,
+        "stablecoin": 30845515.78450302,
+        "associated": 71882120
+      },
+      "activity": null,
+      "links": null,
+      "riskView": null,
+      "milestones": null
+    },
+    {
+      "slug": "zora",
+      "displayName": "Zora",
+      "chainId": 7777777,
+      "category": "Other",
+      "stage": "Not applicable",
+      "stack": "OP Stack",
+      "daLayer": "Ethereum with blobs",
+      "hostChainId": null,
+      "purposes": [
+        "Universal",
+        "NFT"
+      ],
+      "tvs": 3078988.46875,
+      "tvsBreakdown": {
+        "total": 3078988.46875,
+        "ether": 3015164,
+        "stablecoin": 63824.46875,
+        "associated": 0
       },
       "activity": null,
       "links": null,

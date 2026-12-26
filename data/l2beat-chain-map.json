@@ -1,6 +1,7 @@
 {
-  "note": "Curated L2BEAT project-slug -> EVM chainId map. L2BEAT's scaling/summary API no longer returns chainId per project (it is keyed by slug only), so this table supplies the join key used to attach L2BEAT enrichment (stage, category, TVS, DA layer) to chains. Entries are verified against L2BEAT's prior chainId-bearing API. Extend with care: a wrong chainId attaches another chain's risk/TVS data to the wrong network. Slugs match the keys under `projects` in https://l2beat.com/api/scaling/summary.",
+  "note": "Curated L2BEAT project id -> EVM chainId map. It wins over the chainId L2BEAT's API states (which it carries again since the move to https://api.ethbeat.org/v1/projects), and null attaches the project to no chain: Aevo runs on 2999, which our registry knows as BitYuan. Extend with care: a wrong chainId attaches another chain's risk/TVS data to the wrong network. Keys match the `id` of a project in that API.",
   "map": {
+    "aevo": null,
     "arbitrum": 42161,
     "base": 8453,
     "blast": 81457,
