@@ -9,16 +9,11 @@
 //   • Colors come from CSS custom properties, never from literals here, so
 //     light/dark theming happens in one place and the validated palette
 //     can't drift between CSS and JS.
-//   • Time series live OUTSIDE this module, and that is a boundary rather than
-//     a claim about the data. This header used to assert the API stores only
-//     current snapshots and therefore has no series to draw. That is no longer
-//     true: /providers/stats returns 24h/7d/30d availability windows plus a
-//     per-day chainHoursLost series, and /upgrades supports a real density
-//     chart over a time axis. What remains true is the RULE — anything shipped
-//     from here carries axes, a tooltip and a table twin, so a reader can get
-//     the numbers without a mouse.
+//   • One series over time is lineChart. The RULE holds for it as for the rest:
+//     anything shipped from here carries axes, a tooltip and a table twin, so a
+//     reader can get the numbers without a mouse.
 //
-//     The two series-shaped things in the dashboard are deliberately not Viz
+//     Two other series-shaped things in the dashboard are deliberately not Viz
 //     charts, for opposite reasons. The provider sparkline (app.js) is a 96×26
 //     glyph in a table cell whose values are all present in the columns beside
 //     it; it is marked aria-hidden and is decoration. The timeline density
@@ -106,6 +101,8 @@
     }
     function fmtAxisNum(n) {
         if (n === 0) return '0';
+        if (Math.abs(n) >= 1e12) return `${trimZero(n / 1e12)}T`;
+        if (Math.abs(n) >= 1e9) return `${trimZero(n / 1e9)}B`;
         if (Math.abs(n) >= 1e6) return `${trimZero(n / 1e6)}M`;
         if (Math.abs(n) >= 1e3) return `${trimZero(n / 1e3)}K`;
         return String(n);
@@ -576,6 +573,118 @@
         container.appendChild(table);
         return { table };
     }
+    // ═════════════════════════════════════════════════════════════════════
+    // Line chart — one measure over time, one hue, y from zero.
+    //
+    // A missing point is missing, not zero: the line breaks where the gap is
+    // well past the usual spacing. The pointer moves a crosshair to the nearest
+    // point; the arrow keys do the same once the plot has focus.
+    // opts: { points:[{ t (ms), value }], valueFmt, axisFmt, unit, tableCaption,
+    //         height?, withTime? (the points are closer than a day) }
+    // ═════════════════════════════════════════════════════════════════════
+    const LINE_TABLE_ROWS = 120;
+    function lineChart(container, opts) {
+        const { valueFmt = fmtNum, axisFmt = fmtAxisNum, unit = '', tableCaption = '', height = 180, withTime = false } = opts;
+        const points = (opts.points || []).filter(p => Number.isFinite(p.t) && Number.isFinite(p.value));
+        container.textContent = '';
+        if (points.length < 2) {
+            container.appendChild(h('div', { class: 'chart-empty', text: 'Not enough data to draw.' }));
+            return;
+        }
+        const PAD_L = 46, PAD_R = 10, PAD_T = 6, AXIS_H = 20;
+        const W = Math.max(container.clientWidth || 600, 260);
+        const plotH = height - AXIS_H - PAD_T, base = PAD_T + plotH;
+        const plotW = W - PAD_L - PAD_R;
+        const t0 = points[0].t, t1 = points.at(-1).t;
+        const scale = niceScale(Math.max(...points.map(p => p.value)), 3);
+        const x = t => PAD_L + ((t - t0) / (t1 - t0)) * plotW;
+        const y = v => base - (v / scale.max) * plotH;
+        const long = t1 - t0 > 300 * 86400000;
+        const day = t => new Date(t).toLocaleDateString(undefined, long
+            ? { month: 'short', year: 'numeric', timeZone: 'UTC' } : { month: 'short', day: 'numeric', timeZone: 'UTC' });
+        const full = t => new Date(t).toLocaleString(undefined, withTime
+            ? { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' } : { dateStyle: 'medium', timeZone: 'UTC' }) + (withTime ? ' UTC' : '');
+
+        const svg = svgEl('svg', {
+            class: 'chart-svg', viewBox: `0 0 ${W} ${height}`, height, role: 'img', tabindex: '0',
+            'aria-label': `${tableCaption || unit || 'Line chart'}: ${valueFmt(points[0].value)} on ${full(t0)}, ${valueFmt(points.at(-1).value)} on ${full(t1)}. Arrow keys read each point.`
+        });
+        const grid = svgEl('g', { class: 'chart-grid' });
+        const axis = svgEl('g', { class: 'chart-axis' });
+        for (const t of scale.ticks) {
+            grid.appendChild(svgEl('line', { x1: PAD_L, y1: y(t), x2: W - PAD_R, y2: y(t) }));
+            axis.appendChild(svgEl('text', { x: PAD_L - 6, y: y(t) + 4, 'text-anchor': 'end', class: 'chart-tick', text: axisFmt(t) }));
+        }
+        axis.appendChild(svgEl('line', { x1: PAD_L, y1: base, x2: W - PAD_R, y2: base }));
+        const labels = W < 420 ? 3 : 5;
+        for (let i = 0; i < labels; i++) {
+            const t = t0 + ((t1 - t0) * i) / (labels - 1);
+            axis.appendChild(svgEl('text', {
+                x: x(t), y: base + 15, class: 'chart-tick', text: day(t),
+                'text-anchor': i === 0 ? 'start' : i === labels - 1 ? 'end' : 'middle'
+            }));
+        }
+        svg.appendChild(grid); svg.appendChild(axis);
+
+        const steps = points.slice(1).map((p, i) => p.t - points[i].t).sort((a, b) => a - b);
+        const gap = steps[Math.floor(steps.length / 2)] * 2.5;
+        const d = points.map((p, i) => `${i === 0 || p.t - points[i - 1].t > gap ? 'M' : 'L'}${x(p.t).toFixed(1)},${y(p.value).toFixed(1)}`).join('');
+        svg.appendChild(svgEl('path', { class: 'chart-line', d }));
+
+        const cross = svgEl('g', { class: 'chart-cross', visibility: 'hidden' }, [
+            svgEl('line', { y1: PAD_T, y2: base }), svgEl('circle', { r: 4 })
+        ]);
+        svg.appendChild(cross);
+        const hit = svgEl('rect', { class: 'chart-hit', x: PAD_L, y: 0, width: plotW, height });
+        svg.appendChild(hit);
+
+        let at = points.length - 1;
+        const show = (i, evt) => {
+            at = Math.min(points.length - 1, Math.max(0, i));
+            const p = points[at];
+            const cx = x(p.t), cy = y(p.value);
+            const [line, dot] = cross.children;
+            line.setAttribute('x1', cx); line.setAttribute('x2', cx);
+            dot.setAttribute('cx', cx); dot.setAttribute('cy', cy);
+            cross.setAttribute('visibility', 'visible');
+            // From the keyboard the tooltip stands at the point itself.
+            const box = svg.getBoundingClientRect();
+            const where = evt ?? { clientX: box.left + (cx / W) * box.width, clientY: box.top + (cy / height) * box.height };
+            showTip(where, { value: valueFmt(p.value), title: full(p.t), note: unit || null });
+        };
+        const hide = () => { cross.setAttribute('visibility', 'hidden'); hideTip(); };
+        const nearest = evt => {
+            const box = svg.getBoundingClientRect();
+            const t = t0 + ((((evt.clientX - box.left) / box.width) * W - PAD_L) / plotW) * (t1 - t0);
+            let lo = 0, hi = points.length - 1;
+            while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (points[mid].t <= t) lo = mid; else hi = mid; }
+            return t - points[lo].t <= points[hi].t - t ? lo : hi;
+        };
+        hit.addEventListener('pointermove', e => show(nearest(e), e));
+        hit.addEventListener('pointerdown', e => show(nearest(e), e));
+        hit.addEventListener('pointerleave', hide);
+        svg.addEventListener('focus', () => { if (svg.matches(':focus-visible')) show(at); });
+        svg.addEventListener('blur', hide);
+        svg.addEventListener('keydown', e => {
+            const move = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: points.length - 1 }[e.key];
+            if (move === undefined) return;
+            e.preventDefault();
+            show(move);
+        });
+
+        container.appendChild(h('div', { class: 'chart' }, [svg]));
+        // The table thins a long series evenly, first and last point kept, and says so.
+        const every = Math.ceil(points.length / LINE_TABLE_ROWS);
+        const rows = points.filter((_, i) => (points.length - 1 - i) % every === 0 || i === 0);
+        const table = tableTwin({
+            caption: every > 1 ? `${tableCaption} (every ${every} points)` : tableCaption,
+            columns: [{ key: 'when', label: withTime ? 'Time (UTC)' : 'Day' }, { key: 'value', label: unit || 'Value', num: true }],
+            rows: rows.reverse().map(p => ({ when: full(p.t), value: valueFmt(p.value) }))
+        });
+        container.appendChild(table);
+        return { table };
+    }
+
     function roundedColumnPath(x, y, w, hgt, r) {
         const rr = Math.min(r, w / 2, hgt);
         if (hgt <= rr) return `M${x},${y + hgt} v${-hgt} h${w} v${hgt} Z`;
@@ -794,7 +903,7 @@
 
     // ═════════════════════════════════════════════════════════════════════
     globalThis.Viz = {
-        barChart, compositionBar, dayHistogram, calendarHeatmap, scaleLegend, treemap,
+        barChart, compositionBar, lineChart, dayHistogram, calendarHeatmap, scaleLegend, treemap,
         tableTwin, attachTableToggle,
         fmtUsd, fmtNum, fmtPct, fmtAxisUsd, fmtAxisNum, niceScale,
         cssVar, mix, sequentialRamp, truncate,

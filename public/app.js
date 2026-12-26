@@ -1543,6 +1543,8 @@ function renderOverview({ force = false } = {}) {
     renderImpact();
     renderTvsCharts({ force });
     renderConcentration({ force });
+    // l2beat.js may be missing (a cached page from before it).
+    if (typeof renderL2BeatOverview === 'function') renderL2BeatOverview({ force });
     renderDataQuality();
     renderFreshness();
     renderPqcOverview();
@@ -4297,8 +4299,8 @@ function openChainDetail(chainId, opts = {}) {
         const sec = drawerSection('L2BEAT classification');
         sec.appendChild(detailRow('Value secured', el('span', { class: 'strong', text: fmtUsd(l2b.tvs) })));
         sec.appendChild(detailRow('Stage', l2b.stage
-            ? el('span', { class: 'pill pill-stage', text: l2b.stage })
-            : el('span', { class: 'dim', text: '—' })));
+            ? [el('span', { class: 'pill pill-stage', text: l2b.stage }), l2b.isUnderReview ? el('span', { class: 'dim', text: 'under review' }) : null]
+            : el('span', { class: 'dim', text: l2b.isUnderReview ? 'under review' : '—' })));
         if (l2b.category) sec.appendChild(detailRow('Category', el('span', { text: l2b.category })));
         if (l2b.stack) sec.appendChild(detailRow('Stack', el('span', { text: l2b.stack })));
         if (l2b.daLayer) sec.appendChild(detailRow('Data availability', el('span', { text: l2b.daLayer })));

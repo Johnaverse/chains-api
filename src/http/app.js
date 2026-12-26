@@ -56,6 +56,7 @@ import { rpcMonitorRoutes } from './routes/rpcMonitor.js';
 import { clientsRoutes } from './routes/clients.js';
 import { scalingRoutes } from './routes/scaling.js';
 import { l2MetricsRoutes } from './routes/l2Metrics.js';
+import { l2beatRoutes } from './routes/l2beat.js';
 import { statusPagesRoutes } from './routes/statusPages.js';
 import { upgradesRoutes } from './routes/upgrades.js';
 import { forksRoutes } from './routes/forks.js';
@@ -128,6 +129,7 @@ const TAG_BY_SEGMENT = {
   repositories: 'Clients',
   'client-releases': 'Clients',
   scaling: 'Scaling',
+  l2beat: 'Scaling',
   pqc: 'Chains',
   'status-pages': 'Status Pages',
   keywords: 'Keywords',
@@ -375,6 +377,7 @@ export async function buildApp(options = {}) {
   await fastify.register(clientsRoutes);
   await fastify.register(scalingRoutes);
   await fastify.register(l2MetricsRoutes);
+  await fastify.register(l2beatRoutes);
   await fastify.register(statusPagesRoutes);
   await fastify.register(upgradesRoutes);
   await fastify.register(forksRoutes);

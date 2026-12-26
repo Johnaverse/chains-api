@@ -106,6 +106,15 @@ export const DATA_SOURCE_L2BEAT_API = parseStringEnv(
   'https://api.ethbeat.org/v1/projects?isArchived=false'
 );
 export const L2BEAT_FETCH_TIMEOUT_MS = parseIntEnv('L2BEAT_FETCH_TIMEOUT_MS', 10000);
+// The rest of L2BEAT's API (now named ETHBEAT): value and activity history, tokens, contracts,
+// interop, DeFi and CROPS reviews (src/sources/l2beatApi.js, served at /l2beat/*). Read when asked
+// for and kept in memory. Their API answers 429 over a limit they do not publish, so this process
+// sends at most L2BEAT_API_MAX_PER_MINUTE requests a minute, whatever visitors ask for.
+export const L2BEAT_API_ENABLED = parseBooleanEnv('L2BEAT_API_ENABLED', true);
+export const L2BEAT_API_URL = parseStringEnv('L2BEAT_API_URL', 'https://api.ethbeat.org/v1');
+export const L2BEAT_API_TIMEOUT_MS = parseIntEnv('L2BEAT_API_TIMEOUT_MS', 20000);
+export const L2BEAT_API_MAX_PER_MINUTE = parseIntEnv('L2BEAT_API_MAX_PER_MINUTE', 60);
+export const L2BEAT_API_CACHE_MAX_BYTES = parseIntEnv('L2BEAT_API_CACHE_MAX_BYTES', 16 * 1024 * 1024);
 
 // DefiLlama's public config (no API key). Only its chain map is kept; the
 // payload is ~8MB because it also carries every protocol, hence the longer timeout.

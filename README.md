@@ -309,6 +309,7 @@ The MCP server provides the following tools for querying blockchain chain data:
 - **get_client_releases**: Recent node/client software releases from chains-client-feed (via `CLIENT_FEED_URL`), newest first — version/tag, `prerelease`, `mandatory`, the AI summary and any hard fork the notes announce (`fork`: name, network, activationAt/Block/Epoch/Slot, state). Filters: `client` (resolved to its registry repositories), `repo` (`owner/repo` or `github:` / `gitlab:` prefixed), `chainId`, `fork`, `since` / `until` (inclusive ISO dates; a bare `until` covers that day); capped (default 15, max 50) with `totalMatched` / `truncated`
 - **get_network_clients**: Client repositories known to serve a chain, each with the kinds it plays there, `networkCount`, latest release, latest fork and a compact development `activity` (chains-client-feed's client → networks index)
 - **get_client_activity**: How actively a client is developed (default-branch commits and merged PRs in 30/90 days), its open issues and PRs, open issues labeled bug or critical/security, published GitHub security advisories, and an activity and attention level with reasons — by `repo` or by `client` name (refreshed daily by chains-client-feed; GitHub needs the feed's `GITHUB_TOKEN`)
+- **get_l2beat_data**: everything else [L2BEAT](https://ethbeat.org) (now named ETHBEAT) publishes, by `view`: `project`, `projects` (ranked by value secured), `tvs` and `activity` (history of one project or of all layer 2s and 3s), `tokens`, `token_history`, `contracts`, `interop_chains` / `interop_protocols` (transfers of the last 24 hours), `defi` and `crops` (reviews), `crops_address`. Name a project by `chainId` or `project`. Long lists and histories are cut with honest counts. Every answer carries `attribution`
 - **get_l2_metrics**: Ethereum L2 data from [growthepie](https://www.growthepie.com) (~26 chains): rank chains by any metric (`daa`, `txcount`, `tvl`, `stables_mcap`, `fees_paid_usd`, `profit_usd`, `rent_paid_usd`, `costs_blobs_usd`, `txcosts_median_usd`, …) with 7-day change and the all-L2 total; one chain in full (`chainId`: profile, every metric with 7d/30d change, current fees, users, revenue/costs/profit, blockspace by category, DA layers used, optional daily history via `metric` + `days`); `view: "da"` for data-availability layers; `view: "eth_supply"`. Every answer carries `attribution`
 - **get_relations**: Get chain relationships (testnet/mainnet, L2/L1, etc.) for a specific chain or all chains
 - **get_slip44**: Get SLIP-0044 coin type information by coin type ID or all coin types
@@ -818,6 +819,22 @@ Get a specific SLIP-0044 coin type by its coin type ID.
   "coin": "Ether"
 }
 ```
+
+### `GET /l2beat/*`
+Everything the public API of [L2BEAT](https://ethbeat.org) (now named ETHBEAT) provides. What is attached to our own chains (`l2Beat` on `/chains/:id`, `/scaling`) stays as it is; these routes add the rest, for every project L2BEAT tracks, with a chain ID or without. Every response carries `attribution`, `dataSource` and `fetchedAt`.
+
+- `GET /l2beat/projects?archived=&layer=&type=` — all projects (layer 2s and 3s, bridges, DeFi and privacy projects, archived ones): stage, whether it is under review, the five risks with sentiment and reasoning, badges, host chain, ecosystem, gas tokens, value secured with its 7-day change.
+- `GET /l2beat/projects/:project` — one project, by L2BEAT id (`arbitrum`), page slug (`op-mainnet`) or chain ID (`42161`).
+- `GET /l2beat/projects/:project/tokens`, `/contracts` — the tokens behind its value secured (largest first, with how each was bridged) and its contracts.
+- `GET /l2beat/projects/:project/tvs?range=` — value secured over time by source and asset type (`7d`, `30d`, `90d`, `180d`, `1y`, `max`; `excludeAssociatedTokens`, `excludeRwaRestrictedTokens`); `/activity?range=` — transactions and user operations per day (`30d` and up).
+- `GET /l2beat/tvs?range=&category=`, `GET /l2beat/activity?range=` — the same for all active layer 2s and 3s together.
+- `GET /l2beat/tokens/:tokenId?range=` — amount and value of one token over time.
+- `GET /l2beat/interop/chains`, `/interop/chains/:chain`, `/interop/protocols` — transfers between chains over the last 24 hours, per chain (in, out) and per bridging protocol. `chainId` is added where the chain has one in this registry.
+- `GET /l2beat/defi`, `/defi/:project` — risks and metrics of the DeFi protocols they assessed.
+- `GET /l2beat/crops`, `/crops/:project`, `/crops/address/:chainId/:address` — CROPS reviews (censorship resistance, open source, privacy, security).
+- `GET /l2beat/status` — answers kept, requests in the last minute, last error.
+
+Read when asked for and kept in memory: an answer is fresh for 15 minutes (activity and CROPS an hour, contracts six), then still served while a new copy is read behind it. `dataSource` is `stale` when L2BEAT has not answered for a long time. There is no checked-in snapshot. 404 means L2BEAT does not cover it; 502 that L2BEAT failed; 503 that its rate limit, or ours towards it, was reached and there is no earlier copy. Configuration: `L2BEAT_API_ENABLED` (default `true`), `L2BEAT_API_URL`, `L2BEAT_API_TIMEOUT_MS` (20000), `L2BEAT_API_MAX_PER_MINUTE` (60), `L2BEAT_API_CACHE_MAX_BYTES` (16 MB).
 
 ### `GET /l2-metrics`
 Ethereum L2 data from [growthepie](https://www.growthepie.com) (chain-level, public "Basic" tier). **growthepie must be credited wherever this data is shown**; every response carries `attribution`. Covers ~26 chains (Base, Arbitrum One, OP Mainnet, zkSync Era, Scroll, Linea, Unichain, Mantle, Celo, MegaETH, Robinhood Chain, Polygon PoS, Starknet, Ethereum, …), joined by EVM chain ID; a chain it does not track is absent, not zero.

@@ -160,6 +160,18 @@ describe('normalizeL2BeatResponse', () => {
       })]);
     });
 
+    it('keeps the rest of what L2BEAT says about it: risks, review state, host chain, badges', () => {
+      const risks = [{ name: 'Exit Window', value: 'None', sentiment: 'bad', description: 'No window.' }];
+      const [project] = normalizeL2BeatResponse([{
+        ...optimism, shortName: 'OP', ecosystem: 'superchain', gasTokens: ['ETH'], associatedTokens: ['OP'], isUnderReview: true, risks
+      }]);
+      expect(project).toMatchObject({
+        shortName: 'OP', layer: 'layer2', hostChain: 'Ethereum', ecosystem: 'superchain', stacks: ['OP Stack'], gasTokens: ['ETH'],
+        associatedTokens: ['OP'], badges: optimism.badges, isUnderReview: true, risks, tvsChange7d: 0.03,
+        tvsAsOf: new Date(1798254000000).toISOString(), url: 'https://ethbeat.org/layer2s/projects/op-mainnet'
+      });
+    });
+
     it('takes the chainId L2BEAT states for a project the curated map does not have', () => {
       const [project] = normalizeL2BeatResponse([{ ...optimism, id: 'megaeth', slug: 'megaeth', chainId: 4326 }]);
       expect(project.chainId).toBe(4326);

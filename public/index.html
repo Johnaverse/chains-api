@@ -31,6 +31,8 @@
     <script src="app.js" defer></script>
     <!-- The chain profile page (<base>chains/<id>); built from app.js helpers, so loaded after it. -->
     <script src="profile.js" defer></script>
+    <!-- L2BEAT's risks, history, tokens, transfers and reviews, on the overview and the profile. -->
+    <script src="l2beat.js" defer></script>
 </head>
 
 <body>
@@ -110,7 +112,7 @@
         <div class="view-inner">
             <div class="view-head">
                 <h2 class="view-title">Operational overview</h2>
-                <p class="view-lead">Point-in-time snapshot — no history is stored.</p>
+                <p class="view-lead">Point-in-time snapshot. The charts over time are L2BEAT's.</p>
             </div>
 
             <!-- Skeleton tiles reserve the row's exact height before app.js runs.
@@ -201,6 +203,33 @@
                     <div class="card-actions" id="concentrationActions"></div>
                 </div>
                 <div id="chartConcentration"></div>
+            </div>
+
+            <!-- Read from /l2beat/* once near the screen; hidden while the API does not answer. -->
+            <div class="card u-mt-4 hidden" id="l2bHistoryCard">
+                <div class="card-head">
+                    <h3 class="card-title">All layer 2s and 3s over time</h3>
+                    <div class="card-actions"><div class="chip-row" id="l2bHistoryRange" role="group" aria-label="Period"></div></div>
+                </div>
+                <div id="l2bHistory"></div>
+            </div>
+            <div class="card u-mt-4 hidden" id="l2bInteropCard">
+                <div class="card-head">
+                    <h3 class="card-title">Transfers between chains, last 24 hours</h3>
+                    <div class="card-actions"><div class="chip-row" id="l2bInteropView" role="group" aria-label="Group transfers by"></div></div>
+                </div>
+                <div id="l2bInterop"></div>
+            </div>
+            <div class="grid grid-2 u-mt-4 hidden" id="l2bReviews">
+                <div class="card">
+                    <div class="card-head"><h3 class="card-title">DeFi risk assessments</h3><span class="pill-meta" id="l2bDefiMeta"></span></div>
+                    <div id="l2bDefi"></div>
+                </div>
+                <div class="card">
+                    <div class="card-head"><h3 class="card-title">CROPS reviews</h3><span class="pill-meta" id="l2bCropsMeta"></span></div>
+                    <p class="dim">How a protocol does on resisting censorship, open source, privacy and security.</p>
+                    <div id="l2bCrops"></div>
+                </div>
             </div>
 
             <div class="grid grid-2 u-mt-4">
