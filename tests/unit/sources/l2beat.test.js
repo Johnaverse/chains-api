@@ -7,7 +7,7 @@ vi.mock('../../../fetchUtil.js', () => ({
 }));
 
 vi.mock('../../../config.js', () => ({
-  DATA_SOURCE_L2BEAT_API: 'https://l2beat.test/api/scaling-summary',
+  DATA_SOURCE_L2BEAT_API: 'https://l2beat.test/v1/projects',
   L2BEAT_FETCH_TIMEOUT_MS: 1000
 }));
 
@@ -89,7 +89,7 @@ describe('normalizeL2BeatResponse', () => {
     expect(result[0].chainId).toBe(42161);
   });
 
-  // Current L2BEAT API: projects is a slug-keyed object with NO chainId field;
+  // The API L2BEAT shut down on 2026-12-15: projects is a slug-keyed object with NO chainId field;
   // chainId is resolved through data/l2beat-chain-map.json.
   it('extracts projects from the slug-keyed object shape and resolves chainId via the map', () => {
     const result = normalizeL2BeatResponse({
@@ -126,7 +126,7 @@ describe('normalizeL2BeatResponse', () => {
     expect(result[0]).toMatchObject({ slug: 'totally-unknown-l2', displayName: 'Nope', chainId: null, tvs: 5 });
   });
 
-  it('reads DA layer from the badges array (current API shape)', () => {
+  it('reads DA layer from badge objects (the API shut down on 2026-12-15)', () => {
     const result = normalizeL2BeatResponse({
       projects: {
         arbitrum: {
@@ -140,6 +140,50 @@ describe('normalizeL2BeatResponse', () => {
       }
     });
     expect(result[0].daLayer).toBe('Ethereum with blobs');
+  });
+
+  describe('GET /v1/projects (current API)', () => {
+    // Trimmed from a live answer, 2026-12-26.
+    const optimism = {
+      id: 'optimism', slug: 'op-mainnet', name: 'OP Mainnet', chainId: 10, layer: 'layer2',
+      type: 'Optimistic Rollup', isArchived: false, hostChain: 'Ethereum', stacks: ['OP Stack'],
+      stage: 'Stage 1', purposes: ['Universal'],
+      badges: ['EVM', 'Ethereum with blobs', 'Built on OP Stack', 'Part of the Superchain'],
+      tvs: { timestamp: 1798254000, breakdown: { total: 1391633301.7, ether: 405670940.8, stablecoin: 568271991.3, associated: 148675216 }, change7d: 0.03 }
+    };
+
+    it('reads a project', () => {
+      expect(normalizeL2BeatResponse([optimism])).toEqual([expect.objectContaining({
+        slug: 'optimism', displayName: 'OP Mainnet', chainId: 10, category: 'Optimistic Rollup',
+        stage: 'Stage 1', stack: 'OP Stack', daLayer: 'Ethereum with blobs', purposes: ['Universal'],
+        tvs: 1391633301.7, tvsBreakdown: optimism.tvs.breakdown
+      })]);
+    });
+
+    it('takes the chainId L2BEAT states for a project the curated map does not have', () => {
+      const [project] = normalizeL2BeatResponse([{ ...optimism, id: 'megaeth', slug: 'megaeth', chainId: 4326 }]);
+      expect(project.chainId).toBe(4326);
+    });
+
+    it('attaches Aevo to no chain: our registry knows its chain ID as another network', () => {
+      const [project] = normalizeL2BeatResponse([{ ...optimism, id: 'aevo', slug: 'aevo', name: 'Aevo', chainId: 2999 }]);
+      expect(project).toMatchObject({ slug: 'aevo', chainId: null });
+    });
+
+    it('keeps active layer 2s and layer 3s only', () => {
+      const result = normalizeL2BeatResponse([
+        optimism,
+        { ...optimism, id: 'xai', layer: 'layer3', chainId: 660279 },
+        { ...optimism, id: 'blast', chainId: 81457, isArchived: true },
+        { id: 'a-bridge', slug: 'a-bridge', name: 'A bridge', isArchived: false }
+      ]);
+      expect(result.map(p => p.slug)).toEqual(['optimism', 'xai']);
+    });
+
+    it('leaves unknown values null: no TVS, no data-availability badge, no chainId', () => {
+      const [project] = normalizeL2BeatResponse([{ ...optimism, id: 'fuel', chainId: undefined, tvs: null, badges: ['EVM', 'Governance'] }]);
+      expect(project).toMatchObject({ chainId: null, tvs: null, tvsBreakdown: null, daLayer: null });
+    });
   });
 });
 
