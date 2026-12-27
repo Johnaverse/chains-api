@@ -774,7 +774,6 @@ button, input, textarea, select { font: inherit; color: inherit; }
    filter makes them meaningful — renderChainsTable() sets these classes.
    Works in the stacked phone layout too: the cells simply don't render as
    labelled lines. */
-#chainsTable.cols-l2b-off .col-l2b { display: none; }
 #chainsTable.cols-incident-off .col-incident { display: none; }
 #chainsTable.cols-pqc-off .col-pqc { display: none; }
 .data-table tbody tr { transition: background var(--dur-fast) var(--ease); }
@@ -2158,14 +2157,6 @@ a.tlx-row-title:hover { color: var(--accent-hover); }
 .l2b-table th { color: var(--ink-3); font-weight: 500; font-size: var(--fs-100); white-space: nowrap; }
 .l2b-table th.num, .l2b-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .l2b-table th:last-child, .l2b-table td:last-child { padding-right: 0; }
-.l2b-link { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
-.l2b-link:hover { text-decoration: underline; }
-.l2b-review { border-bottom: 1px solid var(--rule); }
-.l2b-review > summary { cursor: pointer; padding: var(--sp-2) 0; font-size: var(--fs-200); }
-.l2b-review > summary > * { vertical-align: baseline; }
-.l2b-review-name { font-weight: 600; margin-right: var(--sp-2); }
-.l2b-review-marks { display: inline-flex; flex-wrap: wrap; gap: 2px var(--sp-3); }
-.l2b-review ul { margin: 2px 0 var(--sp-1); padding-left: var(--sp-5); }
 .l2b-credit { font-size: var(--fs-100); color: var(--ink-3); margin-top: var(--sp-2); }
 @media (max-width: 560px) {
     .l2b-risk { grid-template-columns: minmax(0, 1fr); }

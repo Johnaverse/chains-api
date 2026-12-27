@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chains — Blockchain Network Analytics</title>
-    <meta name="description" content="Analytics for blockchain networks: live operator and RPC-provider incidents joined to the chains they affect, L2 scaling value by stage, stack and data-availability layer, chain relationships, RPC endpoint health and cross-source data quality.">
+    <meta name="description" content="Analytics for blockchain networks: live operator and RPC-provider incidents joined to the chains they affect, chain relationships, RPC endpoint health and cross-source data quality.">
 
     <!-- Warm up the API origin (which also serves the live feeds) before the first fetch -->
     <link rel="preconnect" href="https://chains-api.johnaverse.cc" crossorigin>
@@ -31,7 +31,7 @@
     <script src="app.js" defer></script>
     <!-- The chain profile page (<base>chains/<id>); built from app.js helpers, so loaded after it. -->
     <script src="profile.js" defer></script>
-    <!-- L2BEAT's risks, history, tokens, transfers and reviews, on the overview and the profile. -->
+    <!-- L2BEAT's risks, history, tokens, transfers and contracts of a network, on its profile only. -->
     <script src="l2beat.js" defer></script>
 </head>
 
@@ -59,7 +59,7 @@
         <div class="appbar-spacer"></div>
 
         <!-- Data currency is a first-class signal for an analytics audience:
-             say when the registry was last built and when L2BEAT was fetched. -->
+             say when the registry was last built. -->
         <div class="appbar-meta" id="appbarMeta">
             <span class="meta-primary" id="metaChains">—</span>
             <span class="meta-secondary" id="metaAsOf">loading…</span>
@@ -112,7 +112,7 @@
         <div class="view-inner">
             <div class="view-head">
                 <h2 class="view-title">Operational overview</h2>
-                <p class="view-lead">Point-in-time snapshot. The charts over time are L2BEAT's.</p>
+                <p class="view-lead">Point-in-time snapshot.</p>
             </div>
 
             <!-- Skeleton tiles reserve the row's exact height before app.js runs.
@@ -139,9 +139,6 @@
                 <div class="stat-tile is-skeleton" aria-hidden="true">
                     <div class="stat-label">&nbsp;</div><div class="stat-value">&nbsp;</div><div class="stat-sub">&nbsp;</div>
                 </div>
-                <div class="stat-tile is-skeleton" aria-hidden="true">
-                    <div class="stat-label">&nbsp;</div><div class="stat-value">&nbsp;</div><div class="stat-sub">&nbsp;</div>
-                </div>
             </div>
 
             <!-- The join that does not exist anywhere else in the product:
@@ -161,75 +158,6 @@
                     <span class="pill-meta" title="One provider incident fans out to every chain it names, so a single outage can appear against many networks.">joined by chain ID</span>
                 </div>
                 <div id="impactBody" class="live-panel"></div>
-            </div>
-
-            <div class="grid grid-2 u-mt-4">
-                <div class="card">
-                    <div class="card-head">
-                        <h3 class="card-title">Value secured by rollup stage</h3>
-                        <div class="card-actions" id="tvsStageActions"></div>
-                    </div>
-                    <div id="chartTvsStage"></div>
-                </div>
-
-                <div class="card">
-                    <div class="card-head">
-                        <h3 class="card-title">Value secured by data-availability layer</h3>
-                        <div class="card-actions" id="tvsDaActions"></div>
-                    </div>
-                    <div id="chartTvsDa"></div>
-                </div>
-
-                <div class="card">
-                    <div class="card-head">
-                        <h3 class="card-title">Value secured by stack</h3>
-                        <div class="card-actions" id="tvsStackActions"></div>
-                    </div>
-                    <div id="chartTvsStack"></div>
-                </div>
-
-                <div class="card">
-                    <div class="card-head">
-                        <h3 class="card-title">Largest networks by value secured</h3>
-                        <div class="card-actions" id="tvsTopActions"></div>
-                    </div>
-                    <div id="chartTvsTop"></div>
-                </div>
-            </div>
-
-            <div class="card u-mt-4">
-                <div class="card-head">
-                    <h3 class="card-title">How concentrated is L2 value?</h3>
-                    <div class="card-actions" id="concentrationActions"></div>
-                </div>
-                <div id="chartConcentration"></div>
-            </div>
-
-            <!-- Read from the API's own copy of L2BEAT's data once near the screen; hidden while there is none. -->
-            <div class="card u-mt-4 hidden" id="l2bHistoryCard">
-                <div class="card-head">
-                    <h3 class="card-title">All layer 2s and 3s over time</h3>
-                    <div class="card-actions"><div class="chip-row" id="l2bHistoryRange" role="group" aria-label="Period"></div></div>
-                </div>
-                <div id="l2bHistory"></div>
-            </div>
-            <div class="card u-mt-4 hidden" id="l2bInteropCard">
-                <div class="card-head">
-                    <h3 class="card-title">Transfers between chains, last 24 hours</h3>
-                    <div class="card-actions"><div class="chip-row" id="l2bInteropView" role="group" aria-label="Group transfers by"></div></div>
-                </div>
-                <div id="l2bInterop"></div>
-            </div>
-            <div class="grid grid-2 u-mt-4 hidden" id="l2bReviews">
-                <div class="card">
-                    <div class="card-head"><h3 class="card-title">DeFi risk assessments</h3><span class="pill-meta" id="l2bDefiMeta"></span></div>
-                    <div id="l2bDefi"></div>
-                </div>
-                <div class="card">
-                    <div class="card-head"><h3 class="card-title">CROPS reviews</h3><span class="pill-meta" id="l2bCropsMeta"></span></div>
-                    <p class="dim">How a protocol does on resisting censorship, open source, privacy and security.</p>
-                    <div id="l2bCrops"></div>
-                </div>
             </div>
 
             <div class="grid grid-2 u-mt-4">
@@ -298,9 +226,6 @@
                             <span class="chip-dot chip-dot--critical"></span>Open incident only
                             <span class="chip-count" id="chipIncidentCount"></span>
                         </button>
-                        <button class="chip" type="button" id="chipTvsOnly" aria-pressed="false">
-                            Has L2BEAT value
-                        </button>
                     </div>
                 </div>
                 <span class="toolbar-count" id="chainsCount"></span>
@@ -308,15 +233,13 @@
 
             <div class="table-wrap">
                 <table class="data-table data-table--stack" id="chainsTable">
-                    <caption class="sr-only">Blockchain networks with type, rollup stage, value secured, RPC endpoint
+                    <caption class="sr-only">Blockchain networks with type, RPC endpoint
                         count, lifecycle status, post-quantum readiness and open incidents</caption>
                     <thead>
                         <tr>
                             <th class="num" data-sort="chainId" aria-sort="ascending" scope="col">ID<span class="sort-caret">▲</span></th>
                             <th data-sort="name" aria-sort="none" scope="col">Network<span class="sort-caret">▲</span></th>
                             <th data-sort="type" aria-sort="none" scope="col" title="A single taxonomy with four exclusive groups: an L2 running on a testnet counts as Testnet, not L2 / rollup. That is why this count is smaller than the registry's total L2 tag count.">Type<span class="sort-caret">▲</span></th>
-                            <th class="col-l2b" data-sort="stage" aria-sort="none" scope="col">Stage<span class="sort-caret">▲</span></th>
-                            <th class="num col-l2b" data-sort="tvs" aria-sort="none" scope="col" title="From L2BEAT, and only for classified rollups — L2BEAT could match a minority of its projects to a chain ID, so most rows are blank by design.">Value secured<span class="sort-caret">▲</span></th>
                             <th class="num" data-sort="rpcs" aria-sort="none" scope="col" title="Usable endpoint URLs listed in the registry. Larger than the up-to-5 sample the health monitor actually probes per chain.">RPCs<span class="sort-caret">▲</span></th>
                             <th data-sort="status" aria-sort="none" scope="col">Status<span class="sort-caret">▲</span></th>
                             <th class="col-pqc" data-sort="pqc" aria-sort="none" scope="col" title="Post-quantum cryptography readiness. Unknown means not reviewed, never not supported.">Post-quantum<span class="sort-caret">▲</span></th>
@@ -345,8 +268,7 @@
 
                 <div class="graph-controls-title u-mt-3">Size nodes by</div>
                 <div class="chip-row" id="graphSizeChips" role="group" aria-label="Node size encoding">
-                    <button class="chip" type="button" data-size="tvs" aria-pressed="true">Value secured</button>
-                    <button class="chip" type="button" data-size="rpc" aria-pressed="false">RPC count</button>
+                    <button class="chip" type="button" data-size="rpc" aria-pressed="true">RPC count</button>
                     <button class="chip" type="button" data-size="flat" aria-pressed="false">Uniform</button>
                 </div>
 
@@ -709,7 +631,7 @@
             <div id="assistantChips" class="chip-row chat-chips">
                 <button class="chip chat-chip" type="button">Which chains have an open incident right now?</button>
                 <button class="chip chat-chip" type="button">Is Base mainnet healthy?</button>
-                <button class="chip chat-chip" type="button">What L2BEAT stage is Arbitrum One?</button>
+                <button class="chip chat-chip" type="button">Which networks support post-quantum signatures?</button>
                 <button class="chip chat-chip" type="button">Which chain ID is Sepolia?</button>
             </div>
 
