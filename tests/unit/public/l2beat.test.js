@@ -1,15 +1,17 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 // How the dashboard words L2BEAT's figures, run from public/l2beat.js itself.
 const code = readFileSync(new URL('../../../public/l2beat.js', import.meta.url), 'utf8');
 const context = vm.createContext({
+  // Through the test's own clock, so waits can be stepped over.
+  setTimeout: (fn, ms) => setTimeout(fn, ms),
   fmtUsd: v => `$${v}`,
   Viz: { fmtPct: (v, dp) => `${v.toFixed(dp)}%` }
 });
-vm.runInContext(`${code}; this.api = { l2bChange, l2bSeconds, l2bTransferTime, l2bMetric };`, context);
-const { l2bChange, l2bSeconds, l2bTransferTime, l2bMetric } = context.api;
+vm.runInContext(`${code}; this.api = { l2bChange, l2bSeconds, l2bTransferTime, l2bMetric, l2bUntilShown, L2B_RETRY_MS };`, context);
+const { l2bChange, l2bSeconds, l2bTransferTime, l2bMetric, l2bUntilShown, L2B_RETRY_MS } = context.api;
 
 describe('L2BEAT figures', () => {
   it('a change carries its sign; an unknown one is left out', () => {
@@ -30,4 +32,46 @@ describe('L2BEAT figures', () => {
     expect(l2bMetric({ unit: 'eth', value: null })).toBe('—');
   });
 
+});
+
+describe('data the API has not collected yet', () => {
+  afterEach(() => vi.useRealTimers());
+  const total = () => L2B_RETRY_MS.reduce((sum, ms) => sum + ms, 0);
+
+  it('is looked for again after each wait, until it is shown', async () => {
+    vi.useFakeTimers();
+    const look = vi.fn().mockResolvedValueOnce(false).mockResolvedValueOnce(false).mockResolvedValue(true);
+    expect(await l2bUntilShown(look)).toBe(false);
+    await vi.advanceTimersByTimeAsync(L2B_RETRY_MS[0] - 1);
+    expect(look).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(look).toHaveBeenCalledTimes(2);
+    await vi.advanceTimersByTimeAsync(L2B_RETRY_MS[1]);
+    expect(look).toHaveBeenCalledTimes(3);
+    await vi.advanceTimersByTimeAsync(10 * total());
+    expect(look).toHaveBeenCalledTimes(3);
+  });
+
+  it('is given up after the last wait, and at once when the page has moved on', async () => {
+    vi.useFakeTimers();
+    const never = vi.fn().mockResolvedValue(false);
+    await l2bUntilShown(never);
+    await vi.advanceTimersByTimeAsync(10 * total());
+    expect(never).toHaveBeenCalledTimes(L2B_RETRY_MS.length + 1);
+
+    let open = true;
+    const left = vi.fn().mockResolvedValue(false);
+    await l2bUntilShown(left, () => open);
+    open = false;
+    await vi.advanceTimersByTimeAsync(10 * total());
+    expect(left).toHaveBeenCalledTimes(1);
+  });
+
+  it('is not looked for again once shown', async () => {
+    vi.useFakeTimers();
+    const look = vi.fn().mockResolvedValue(true);
+    expect(await l2bUntilShown(look)).toBe(true);
+    await vi.advanceTimersByTimeAsync(10 * total());
+    expect(look).toHaveBeenCalledTimes(1);
+  });
 });

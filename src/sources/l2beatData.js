@@ -41,6 +41,8 @@ const DAY_SECONDS = 86400;
 // in between only the last 30 days are read and merged in.
 const FULL_HISTORY_EVERY_MS = 7 * DAY;
 const FORMAT = 1;
+// A wait L2BEAT asks for is kept in full; this only guards against a header that makes no sense.
+const MAX_WAIT_MS = DAY;
 
 /** A read that cannot be answered from the copy. `statusCode` is what a route should answer with. */
 export class L2BeatDataUnavailable extends Error {
@@ -388,13 +390,22 @@ async function loadSaved() {
 
 // ─── the collector ──────────────────────────────────────────────────────────
 
+/**
+ * How long a 429 asks us to wait: `Retry-After` in seconds or as an HTTP date, in full.
+ * A minute when it does not say, or names a time that has passed.
+ */
+export function retryAfterMs(value, now = Date.now()) {
+  const stated = String(value ?? '').trim();
+  const ms = /^\d+$/.test(stated) ? Number(stated) * 1000 : Date.parse(stated) - now;
+  return Number.isFinite(ms) && ms > MINUTE ? Math.min(ms, MAX_WAIT_MS) : MINUTE;
+}
+
 async function fetchDataset(path) {
   const res = await getFeed(`${L2BEAT_API_URL.replace(/\/+$/, '')}${path}`, L2BEAT_COLLECT_TIMEOUT_MS);
   if (res.status === 404) return { missing: true };
   if (res.status === 429) {
-    const seconds = Number(res.headers?.get?.('retry-after'));
     const err = new Error('L2BEAT asked us to slow down');
-    err.waitMs = seconds > 0 ? Math.min(seconds * 1000, 15 * MINUTE) : MINUTE;
+    err.waitMs = retryAfterMs(res.headers?.get?.('retry-after'));
     throw err;
   }
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -542,10 +553,9 @@ export function getL2BeatHistory(ref, { range = '30d' } = {}) {
     keys = [`value:${project.id}`, `activity:${project.id}`];
   }
   const [value, activity] = keys.map(key => state.slots.get(key));
-  if (!value?.data && !activity?.data) {
-    if (!value || !activity) throw pending();
-    return null;
-  }
+  // A null block says "L2BEAT has none", so nothing is answered before both have been read once.
+  if (!value || !activity) throw pending();
+  if (!value.data && !activity.data) return null;
   return {
     attribution: ATTRIBUTION,
     ...(project ? { project: brief(project) } : {}),

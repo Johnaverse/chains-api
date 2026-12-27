@@ -13,6 +13,11 @@
 // collected the data yet, leaves no empty cards.
 // All text from L2BEAT is set as text, never as markup.
 // ═════════════════════════════════════════════════════════════════════════
+// The API collects this data on a schedule and starts empty: what is not there yet (503) is
+// looked for again after these waits, then left until the next visit.
+const L2B_RETRY_MS = [15000, 45000, 120000];
+// Transfers and totals are collected hourly: a visit this long after the last look reads again.
+const L2B_REFRESH_MS = 10 * 60 * 1000;
 const L2B_RANGES = [['30d', '30 days'], ['90d', '90 days'], ['1y', '1 year'], ['max', 'All']];
 const L2B_SENTIMENT = {
     good: ['is-good', 'good'], warning: ['is-warning', 'warning'], bad: ['is-bad', 'bad'],
@@ -126,28 +131,41 @@ async function l2bHistory(path, range) {
 }
 
 // The charts with a period choice above them; a newer choice drops the answer to an older one.
+// `load(range)` resolves to whether there is something to show. With `keep`, charts already
+// drawn stay when the new read brings nothing (a refresh, not a choice of the reader).
 function l2bHistoryPanel({ path, card, chips, host, live = () => true }) {
     let turn = 0;
-    const load = async range => {
+    const load = async (range, { keep = false } = {}) => {
         const mine = ++turn;
         l2bChoice(chips, L2B_RANGES, range, load);
         host.setAttribute('aria-busy', 'true');
         const groups = await l2bHistory(path, range);
-        if (mine !== turn || !live()) return;
+        if (mine !== turn || !live()) return true;
         host.removeAttribute('aria-busy');
         if (!groups.length) {
-            if (!host.childElementCount) return;
+            if (!host.childElementCount) return false;
+            if (keep) return true;
             clear(host);
             host.appendChild(emptyNote('Not available right now. Try again in a few minutes.'));
-            return;
+            return true;
         }
         clear(host);
         card.classList.remove('hidden');
         for (const group of groups) host.appendChild(el('div', { class: 'l2b-charts' }, group.map(c => c.box)));
         for (const c of groups.flat()) c.paint();
         host.appendChild(l2bCredit());
+        return true;
     };
     return load;
+}
+
+// Run `look()` (resolves to "shown"), and again after each wait until it has shown or the waits are used up.
+function l2bUntilShown(look, live = () => true, attempt = 0) {
+    return Promise.resolve(look()).then(shown => {
+        const wait = shown ? null : L2B_RETRY_MS[attempt];
+        if (wait && live()) setTimeout(() => { if (live()) l2bUntilShown(look, live, attempt + 1); }, wait);
+        return shown;
+    });
 }
 
 // ── profile ──────────────────────────────────────────────────────────────
@@ -164,13 +182,16 @@ function l2beatProfileCards() {
 }
 
 function fillL2BeatProfile(cards, chainId, { live }) {
-    const fill = (path, card, render) => profileFetch(path).then(d => {
-        if (!live()) return;
+    // Resolves to false only for "not collected yet": that is worth another look, a 404 is not.
+    const read = (path, card, render) => profileFetch(path).then(d => {
+        if (!live()) return true;
         const body = render(d);
-        if (!body) return;
+        if (!body) return true;
         cardBody(card).append(...[].concat(body));
         card.classList.remove('hidden');
-    }).catch(() => { /* not covered, or not answering: the card stays hidden */ });
+        return true;
+    }).catch(err => err?.status !== 503);
+    const fill = (path, card, render) => l2bUntilShown(() => read(path, card, render), live);
 
     fill('/interop/chains', cards.transfers, d => {
         const c = d.chains.find(x => x.chainId === chainId);
@@ -193,7 +214,8 @@ function fillL2BeatProfile(cards, chainId, { live }) {
     const chips = el('div', { class: 'chip-row', role: 'group', 'aria-label': 'Period' });
     cards.history.querySelector('.card-head').appendChild(el('div', { class: 'card-actions' }, [chips]));
     const host = cardBody(cards.history);
-    l2bHistoryPanel({ path: `${base}/history`, card: cards.history, chips, host, live })('30d');
+    const load = l2bHistoryPanel({ path: `${base}/history`, card: cards.history, chips, host, live });
+    l2bUntilShown(() => load('30d'), live);
 }
 
 function l2bRisks(p) {
@@ -243,13 +265,20 @@ function l2bTransfersOf(c) {
 }
 
 // ── overview ─────────────────────────────────────────────────────────────
-const l2bOverview = { started: false, range: '30d', width: 0, load: null, interop: 'chains' };
+const l2bOverview = { started: false, range: '30d', width: 0, load: null, interop: 'chains', loadedAt: 0, timer: null, interopKey: '', reviewsKey: '' };
 
 function renderL2BeatOverview({ force = false } = {}) {
     const width = byId('view-overview')?.clientWidth || 0;
     if (l2bOverview.started) {
-        // A chart is laid out against its width; new data arrives with the next period or visit.
-        if (force && width !== l2bOverview.width && l2bOverview.load) { l2bOverview.width = width; l2bOverview.load(l2bOverview.range); }
+        if (!l2bOverview.load) return;
+        if (Date.now() - l2bOverview.loadedAt > L2B_REFRESH_MS) {
+            l2bOverview.width = width;
+            loadL2BeatOverview({ keep: true });
+        } else if (force && width !== l2bOverview.width) {
+            // A chart is laid out against its width.
+            l2bOverview.width = width;
+            l2bOverview.load(l2bOverview.range, { keep: true });
+        }
         return;
     }
     const anchor = byId('chartConcentration');
@@ -259,23 +288,39 @@ function renderL2BeatOverview({ force = false } = {}) {
     // The cards are hidden and have no place on the page yet, so the one above them says when.
     renderWhenVisible(anchor.closest('.card'), () => {
         const load = l2bHistoryPanel({ path: '/scaling/history', card: byId('l2bHistoryCard'), chips: byId('l2bHistoryRange'), host: byId('l2bHistory') });
-        l2bOverview.load = range => { l2bOverview.range = range; return load(range); };
-        l2bOverview.load(l2bOverview.range);
-        renderL2BeatInterop();
-        renderL2BeatReviews();
+        l2bOverview.load = (range, options) => { l2bOverview.range = range; return load(range, options); };
+        loadL2BeatOverview();
     });
+}
+
+// All three parts, and again after a wait for those the API has not collected yet.
+async function loadL2BeatOverview({ keep = false, attempt = 0 } = {}) {
+    clearTimeout(l2bOverview.timer);
+    l2bOverview.loadedAt = Date.now();
+    const shown = await Promise.all([l2bOverview.load(l2bOverview.range, { keep }), renderL2BeatInterop(), renderL2BeatReviews()]);
+    const wait = shown.every(Boolean) ? null : L2B_RETRY_MS[attempt];
+    if (wait) l2bOverview.timer = setTimeout(() => loadL2BeatOverview({ keep: true, attempt: attempt + 1 }), wait);
 }
 
 async function renderL2BeatInterop() {
     const view = l2bOverview.interop;
     const host = byId('l2bInterop');
     const d = await profileFetch(`/interop/${view}`).catch(() => null);
-    if (view !== l2bOverview.interop) return;
+    if (view !== l2bOverview.interop) return true;
     const items = d?.[view];
     if (!items?.length) {
-        if (host.childElementCount) { clear(host); host.appendChild(emptyNote('Not available right now. Try again in a few minutes.')); }
-        return;
+        // What is shown of this grouping stays when a later read brings nothing.
+        if (l2bOverview.interopKey.startsWith(`${view}|`)) return true;
+        if (host.childElementCount) {
+            l2bOverview.interopKey = '';
+            clear(host);
+            host.appendChild(emptyNote('Not available right now. Try again in a few minutes.'));
+        }
+        return false;
     }
+    const key = `${view}|${d.collectedAt}`;
+    if (key === l2bOverview.interopKey) return true;
+    l2bOverview.interopKey = key;
     l2bChoice(byId('l2bInteropView'), [['chains', 'By chain'], ['bridges', 'By bridge']], view, key => { l2bOverview.interop = key; renderL2BeatInterop(); });
     const top = list => (list || []).slice(0, 3).map(x => x.name).join(', ');
     const usd = (label, key) => ({ label, num: true, cell: x => fmtUsd(x[key]) });
@@ -295,6 +340,7 @@ async function renderL2BeatInterop() {
     clear(host);
     host.append(l2bMoreTable(columns, items, 'Transfers between chains in the last 24 hours', 10), l2bCredit('https://ethbeat.org/interop/summary'));
     byId('l2bInteropCard').classList.remove('hidden');
+    return true;
 }
 // One duration for a bridge, or one per direction; either can be unknown.
 function l2bTransferTime(b) {
@@ -305,12 +351,17 @@ function l2bTransferTime(b) {
 
 async function renderL2BeatReviews() {
     const [defi, crops] = await Promise.all([profileFetch('/reviews/defi').catch(() => null), profileFetch('/reviews/crops').catch(() => null)]);
-    if (!defi && !crops) return;
+    if (!defi && !crops) return false;
+    // Drawn again only when one of them is newer, so a review somebody has open is not closed under them.
+    const key = `${defi?.collectedAt}|${crops?.collectedAt}`;
+    if (key === l2bOverview.reviewsKey) return Boolean(defi && crops);
+    l2bOverview.reviewsKey = key;
     byId('l2bReviews').classList.remove('hidden');
     const review = (name, marks, body) => el('details', { class: 'l2b-review' }, [
         el('summary', {}, [el('span', { class: 'l2b-review-name', text: name }), el('span', { class: 'l2b-review-marks' }, marks)]), ...body
     ]);
     const fill = (id, meta, count, rows, url) => {
+        clear(byId(id));
         byId(id).append(...(rows.length ? [moreList(rows, { shown: 6 })] : [emptyNote('Not available right now.')]), l2bCredit(url));
         if (count) byId(meta).textContent = fmtNum(count);
     };
@@ -352,6 +403,7 @@ async function renderL2BeatReviews() {
             p.url ? extLink(p.url, 'Full review') : null
         ]
     )), 'https://ethbeat.org');
+    return Boolean(defi && crops);
 }
 function l2bMetric(m) {
     if (!Number.isFinite(m.value)) return '—';

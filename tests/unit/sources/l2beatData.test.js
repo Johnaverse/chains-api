@@ -94,6 +94,26 @@ describe('the collector', () => {
     expect(L.getL2BeatDataStatus().lastError.message).toMatch(/unknown shape/);
   });
 
+  it('reads how long a 429 asks it to wait, in seconds or as a date, and keeps to all of it', () => {
+    const now = NOW * 1000;
+    expect(L.retryAfterMs('3600', now)).toBe(3600 * 1000);
+    expect(L.retryAfterMs(new Date(now + 2 * HOUR).toUTCString(), now)).toBe(2 * HOUR);
+    // Nothing stated, nonsense, or a time that has passed: a minute. Never less.
+    expect([null, '', 'soon', '0', '5', new Date(now - HOUR).toUTCString()].map(v => L.retryAfterMs(v, now))).toEqual(Array(6).fill(60 * 1000));
+    // Only a header that makes no sense is cut: to a day.
+    expect(L.retryAfterMs('99999999', now)).toBe(24 * HOUR);
+  });
+
+  it('waits the full hour a 429 asks for, also when it names a date', async () => {
+    getFeed.mockResolvedValueOnce(answer('', { status: 429, headers: { 'retry-after': new Date(NOW * 1000 + HOUR).toUTCString() } }));
+    expect(await collect()).toEqual(['projects']);
+    later(59 * 60 * 1000);
+    expect(await L.collectNext()).toBeNull();
+    expect(getFeed).toHaveBeenCalledTimes(1);
+    later(61 * 1000);
+    expect(await L.collectNext()).toBe('projects');
+  });
+
   it('stops asking for as long as L2BEAT says when it answers 429', async () => {
     getFeed.mockResolvedValueOnce(answer('', { status: 429, headers: { 'retry-after': '90' } }));
     expect(await collect()).toEqual(['projects']);
@@ -153,6 +173,23 @@ describe('history', () => {
     await collect();
     expect(asked()).toContain('/tvs/arbitrum?range=max');
     expect(asked()).not.toContain('/tvs/arbitrum?range=30d');
+  });
+
+  it('is not answered before both value and activity have been read once, however often one of them fails', async () => {
+    getFeed.mockImplementation(async url => (url.includes('/activity/arbitrum') ? answer('', { status: 500 }) : serve(url)));
+    await collect();
+    expect(L._slotForTests('value:arbitrum').data.timestamps).toHaveLength(401);
+    // Value is there, activity is not known yet: "pending", not a history without activity.
+    expect(() => L.getL2BeatHistory('arbitrum')).toThrow(expect.objectContaining({ statusCode: 503 }));
+    later(60 * 1000);
+    await collect();
+    expect(() => L.getL2BeatHistory('arbitrum')).toThrow(/not been collected yet/);
+    getFeed.mockImplementation(serve);
+    later(5 * 60 * 1000);
+    await collect();
+    expect(L.getL2BeatHistory('arbitrum')).toMatchObject({ valueSecured: { count: 31 }, activity: { count: 31 } });
+    // Read and found empty is an answer: Aevo has value and no activity.
+    expect(L.getL2BeatHistory('aevo')).toMatchObject({ valueSecured: { count: 31 }, activity: null });
   });
 
   it('cuts to the period asked for, counted back from the newest reading', async () => {
