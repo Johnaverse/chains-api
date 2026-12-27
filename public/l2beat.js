@@ -39,6 +39,13 @@ function l2bChange(v) {
     const pct = v * 100;
     return `${pct > 0 ? '+' : ''}${pct.toFixed(Math.abs(pct) < 10 ? 1 : 0)}%`;
 }
+// A token amount: whole above a thousand, and never a holding below one shown as nothing.
+function l2bAmount(v) {
+    if (!Number.isFinite(v)) return '—';
+    const size = Math.abs(v);
+    if (size >= 1000) return Math.round(v).toLocaleString('en-US');
+    return v.toLocaleString('en-US', size >= 1 ? { maximumFractionDigits: 2 } : { maximumSignificantDigits: 3 });
+}
 function l2bSeconds(s) {
     if (!Number.isFinite(s)) return '—';
     if (s < 90) return `${Math.round(s)} s`;
@@ -243,7 +250,7 @@ function l2bTokens(d, card) {
         { label: 'Token', cell: t => el('span', { title: t.name || t.symbol, text: t.symbol }) },
         { label: 'Value', num: true, cell: t => fmtUsd(t.valueUsd) },
         { label: 'Share', num: true, cell: t => (total ? Viz.fmtPct(((t.valueUsd || 0) / total) * 100) : '—') },
-        { label: 'Amount', num: true, cell: t => (Number.isFinite(t.amount) ? Math.round(t.amount).toLocaleString() : '—') },
+        { label: 'Amount', num: true, cell: t => l2bAmount(t.amount) },
         { label: 'How it got there', cell: t => [L2B_SOURCES[t.source] || t.source, (t.bridges || []).join(', ')].filter(Boolean).join(' · ') },
         { label: 'Note', cell: t => [t.isGasToken && 'gas token', t.isAssociated && "the project's own", t.warning].filter(Boolean).join(' · ') || '' }
     ];
@@ -265,7 +272,7 @@ function l2bTransfersOf(c) {
 }
 
 // ── overview ─────────────────────────────────────────────────────────────
-const l2bOverview = { started: false, range: '30d', width: 0, load: null, interop: 'chains', loadedAt: 0, timer: null, interopKey: '', reviewsKey: '' };
+const l2bOverview = { started: false, range: '30d', width: 0, load: null, interop: 'chains', loadedAt: 0, timer: null, interopKey: '', reviewKeys: {} };
 
 function renderL2BeatOverview({ force = false } = {}) {
     const width = byId('view-overview')?.clientWidth || 0;
@@ -305,6 +312,9 @@ async function loadL2BeatOverview({ keep = false, attempt = 0 } = {}) {
 async function renderL2BeatInterop() {
     const view = l2bOverview.interop;
     const host = byId('l2bInterop');
+    const choice = () => l2bChoice(byId('l2bInteropView'), [['chains', 'By chain'], ['bridges', 'By bridge']], view, key => { l2bOverview.interop = key; renderL2BeatInterop(); });
+    // Before the read: when it fails, the way back to the other grouping must still work.
+    choice();
     const d = await profileFetch(`/interop/${view}`).catch(() => null);
     if (view !== l2bOverview.interop) return true;
     const items = d?.[view];
@@ -321,7 +331,6 @@ async function renderL2BeatInterop() {
     const key = `${view}|${d.collectedAt}`;
     if (key === l2bOverview.interopKey) return true;
     l2bOverview.interopKey = key;
-    l2bChoice(byId('l2bInteropView'), [['chains', 'By chain'], ['bridges', 'By bridge']], view, key => { l2bOverview.interop = key; renderL2BeatInterop(); });
     const top = list => (list || []).slice(0, 3).map(x => x.name).join(', ');
     const usd = (label, key) => ({ label, num: true, cell: x => fmtUsd(x[key]) });
     const columns = view === 'chains' ? [
@@ -352,20 +361,26 @@ function l2bTransferTime(b) {
 async function renderL2BeatReviews() {
     const [defi, crops] = await Promise.all([profileFetch('/reviews/defi').catch(() => null), profileFetch('/reviews/crops').catch(() => null)]);
     if (!defi && !crops) return false;
-    // Drawn again only when one of them is newer, so a review somebody has open is not closed under them.
-    const key = `${defi?.collectedAt}|${crops?.collectedAt}`;
-    if (key === l2bOverview.reviewsKey) return Boolean(defi && crops);
-    l2bOverview.reviewsKey = key;
     byId('l2bReviews').classList.remove('hidden');
     const review = (name, marks, body) => el('details', { class: 'l2b-review' }, [
         el('summary', {}, [el('span', { class: 'l2b-review-name', text: name }), el('span', { class: 'l2b-review-marks' }, marks)]), ...body
     ]);
-    const fill = (id, meta, count, rows, url) => {
-        clear(byId(id));
-        byId(id).append(...(rows.length ? [moreList(rows, { shown: 6 })] : [emptyNote('Not available right now.')]), l2bCredit(url));
-        if (count) byId(meta).textContent = fmtNum(count);
+    // Each list on its own: one whose read failed keeps what it shows, and one is drawn again only
+    // when it is newer, so a review somebody has open is not closed under them.
+    const fill = (id, meta, d, rowOf, url) => {
+        const host = byId(id);
+        if (!d) {
+            if (!host.childElementCount) host.appendChild(emptyNote('Not available right now.'));
+            return;
+        }
+        if (l2bOverview.reviewKeys[id] === d.collectedAt) return;
+        l2bOverview.reviewKeys[id] = d.collectedAt;
+        const rows = (d.projects || []).map(rowOf);
+        clear(host);
+        host.append(...(rows.length ? [moreList(rows, { shown: 6 })] : [emptyNote('L2BEAT lists none.')]), l2bCredit(url));
+        byId(meta).textContent = d.count ? fmtNum(d.count) : '';
     };
-    fill('l2bDefi', 'l2bDefiMeta', defi?.count, (defi?.projects || []).map(p => {
+    fill('l2bDefi', 'l2bDefiMeta', defi, p => {
         const tally = {};
         for (const r of p.risks || []) tally[r.sentiment] = (tally[r.sentiment] || 0) + 1;
         const marks = ['bad', 'warning', 'neutral', 'good'].filter(s => tally[s]).map(s => {
@@ -383,8 +398,8 @@ async function renderL2BeatReviews() {
             ])),
             ...(p.metrics || []).map(m => detailRow(m.name, el('span', { text: `${l2bMetric(m)}${m.isEstimated ? ' (estimate)' : ''}` })))
         ]);
-    }), 'https://ethbeat.org/defi/liquid-staking');
-    fill('l2bCrops', 'l2bCropsMeta', crops?.count, (crops?.projects || []).map(p => review(p.name,
+    }, 'https://ethbeat.org/defi/liquid-staking');
+    fill('l2bCrops', 'l2bCropsMeta', crops, p => review(p.name,
         L2B_CROPS.map(([key, label]) => {
             const mark = l2bMark(p.review?.[key]?.sentiment);
             mark.textContent = `${label}: ${mark.textContent}`;
@@ -402,7 +417,7 @@ async function renderL2BeatReviews() {
             }),
             p.url ? extLink(p.url, 'Full review') : null
         ]
-    )), 'https://ethbeat.org');
+    ), 'https://ethbeat.org');
     return Boolean(defi && crops);
 }
 function l2bMetric(m) {

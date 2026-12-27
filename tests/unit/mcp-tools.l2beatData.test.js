@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { getFeed } from '../../src/sources/feedHttp.js';
 import { NOW, collectAll, serve } from '../fixtures/l2beatData.js';
+import { ASSISTANT_TOOL_RESULT_MAX_CHARS } from '../../config.js';
 
 vi.mock('../../src/sources/feedHttp.js', () => ({ getFeed: vi.fn() }));
 
@@ -84,6 +85,53 @@ describe('get_l2beat_data', () => {
     for (const args of [{ view: 'tokens' }, { view: 'contracts' }, { view: 'nope' }, { view: 'toString' }, { view: 'tvs' }, { range: '7d' }, { chainId: 'abc' }]) {
       expect([args, (await raw(args)).isError]).toEqual([args, true]);
     }
+  });
+
+  it('cuts a long list to what the assistant can take in: whole rows, and counts that say so', async () => {
+    const projects = Array.from({ length: 120 }, (_, i) => ({
+      id: `network-${i}`, slug: `network-${i}`, name: `Network number ${i}`, chainId: 100000 + i, url: null, layer: 'layer2', type: 'Optimistic Rollup',
+      stage: 'Stage 1', hostChain: 'Ethereum', isArchived: false, isUnderReview: false, valueSecuredUsd: 1e9 - i, change7d: 0.0123
+    }));
+    const tokens = Array.from({ length: 300 }, (_, i) => ({
+      id: `t-${i}`, symbol: `TOK${i}`, name: `Token number ${i}`, source: 'canonical', category: 'other', valueUsd: 1e6 - i, amount: 12345.678, priceUsd: 1.2345,
+      isGasToken: false, isAssociated: false, bridges: ['Some Bridge'], warning: null, addresses: []
+    }));
+    L._setL2BeatDataForTests({ projects: { projects }, 'tokens:network-0': { asOf: AT, tokens } });
+    for (const [args, key] of [[{ view: 'projects', limit: 100 }, 'projects'], [{ view: 'tokens', chainId: 100000, limit: 100 }, 'tokens']]) {
+      const { text } = (await raw(args)).content[0];
+      expect(text.length).toBeLessThanOrEqual(ASSISTANT_TOOL_RESULT_MAX_CHARS);
+      const out = JSON.parse(text);
+      expect(out).toMatchObject({ view: key, truncated: true, total: key === 'projects' ? 120 : 300 });
+      expect(out.count).toBe(out[key].length);
+      expect(out.count).toBeGreaterThan(20);
+      expect(out.count).toBeLessThan(100);
+      // The largest first, each one whole.
+      expect(Object.keys(out[key].at(-1))).toEqual(Object.keys(out[key][0]));
+    }
+    // A short one is not touched.
+    expect(await call({ view: 'projects', limit: 5 })).toMatchObject({ total: 120, count: 5, truncated: true });
+  });
+
+  it('says how many bridges or chains a row has when it lists only the largest', async () => {
+    const bridge = i => ({ id: `b${i}`, name: `Bridge ${i}`, volumeUsd: 100 - i, transfers: 10 });
+    const chain = i => ({ id: `c${i}`, name: `Chain ${i}`, volumeUsd: 100 - i, transfers: 10, avgTransferSeconds: 60 });
+    L._setL2BeatDataForTests({
+      'interop:chains': { periodEnd: AT, chains: [
+        { id: 'big', name: 'Big', volumeUsd: 9, transfers: 9, inflowsUsd: 5, outflowsUsd: 4, avgTransferSeconds: 60, bridges: [0, 1, 2, 3, 4].map(bridge) },
+        { id: 'small', name: 'Small', volumeUsd: 1, transfers: 1, inflowsUsd: 1, outflowsUsd: 0, avgTransferSeconds: null, bridges: [bridge(0)] }
+      ] },
+      'interop:bridges': { periodEnd: AT, bridges: [{ id: 'wide', name: 'Wide', group: null, volumeUsd: 9, transfers: 9, avgTransferSeconds: 60, avgTransferSecondsByDirection: null, chains: [0, 1, 2, 3].map(chain) }] }
+    });
+    const { chains } = await call({ view: 'transfers' });
+    expect(chains[0]).toMatchObject({ bridgesTotal: 5, bridgesTruncated: true });
+    expect(chains[0].bridges.map(b => b.name)).toEqual(['Bridge 0', 'Bridge 1', 'Bridge 2']);
+    expect(chains[1]).toMatchObject({ bridgesTotal: 1 });
+    expect(chains[1]).not.toHaveProperty('bridgesTruncated');
+    // One chain named: all of its bridges, up to the limit.
+    expect((await call({ view: 'transfers', project: 'big' })).chain).toMatchObject({ bridgesTotal: 5, bridges: { length: 5 } });
+    expect((await call({ view: 'transfers', project: 'big', limit: 2 })).chain).toMatchObject({ bridgesTotal: 5, bridgesTruncated: true, bridges: { length: 2 } });
+    expect((await call({ view: 'bridges' })).bridges[0]).toMatchObject({ chainsTotal: 4, chainsTruncated: true, chains: { length: 3 } });
+    expect((await call({ view: 'bridges', project: 'wide' })).bridges[0]).toMatchObject({ chainsTotal: 4, chains: { length: 4 } });
   });
 
   it('answers from the copy alone: no call reaches L2BEAT', async () => {

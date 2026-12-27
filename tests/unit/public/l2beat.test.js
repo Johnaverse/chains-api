@@ -10,8 +10,8 @@ const context = vm.createContext({
   fmtUsd: v => `$${v}`,
   Viz: { fmtPct: (v, dp) => `${v.toFixed(dp)}%` }
 });
-vm.runInContext(`${code}; this.api = { l2bChange, l2bSeconds, l2bTransferTime, l2bMetric, l2bUntilShown, L2B_RETRY_MS };`, context);
-const { l2bChange, l2bSeconds, l2bTransferTime, l2bMetric, l2bUntilShown, L2B_RETRY_MS } = context.api;
+vm.runInContext(`${code}; this.api = { l2bChange, l2bSeconds, l2bTransferTime, l2bMetric, l2bAmount, l2bUntilShown, L2B_RETRY_MS };`, context);
+const { l2bChange, l2bSeconds, l2bTransferTime, l2bMetric, l2bAmount, l2bUntilShown, L2B_RETRY_MS } = context.api;
 
 describe('L2BEAT figures', () => {
   it('a change carries its sign; an unknown one is left out', () => {
@@ -23,6 +23,11 @@ describe('L2BEAT figures', () => {
     expect(l2bTransferTime({ avgTransferSeconds: 282, avgTransferSecondsByDirection: null })).toBe('5 min');
     expect(l2bTransferTime({ avgTransferSeconds: null, avgTransferSecondsByDirection: [{ direction: 'Deposit', seconds: null }, { direction: 'Withdrawal', seconds: 25 }] })).toBe('Deposit — / Withdrawal 25 s');
     expect([l2bTransferTime({ avgTransferSeconds: null }), l2bTransferTime(undefined)]).toEqual(['—', '—']);
+  });
+
+  it('a token amount below one is not shown as nothing', () => {
+    expect([0.25, 0.00000123, 12.345, 999.999, 7650.4, 1914246500, 0, null].map(l2bAmount))
+      .toEqual(['0.25', '0.00000123', '12.35', '1,000', '7,650', '1,914,246,500', '0', '—']);
   });
 
   it('DeFi metrics by unit', () => {
