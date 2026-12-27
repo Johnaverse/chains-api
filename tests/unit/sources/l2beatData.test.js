@@ -299,7 +299,11 @@ describe('readers', () => {
 describe('the copy on disk', () => {
   let dir;
   beforeEach(async () => { dir = await mkdtemp(join(tmpdir(), 'l2beat-copy-')); });
-  afterEach(async () => { await rm(dir, { recursive: true, force: true }); });
+  // The writes are not awaited by the collector: wait for them, or one lands in the directory while it is removed.
+  afterEach(async () => {
+    await L._savedForTests();
+    await rm(dir, { recursive: true, force: true, maxRetries: 3 });
+  });
 
   it('lets a restart go on from what was collected, reading only what is due', async () => {
     L._resetL2BeatDataForTests({ dir });
