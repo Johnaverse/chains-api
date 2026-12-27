@@ -234,6 +234,11 @@ describe('readers', () => {
     expect(L.getL2BeatContracts('op-mainnet')).toBeNull();
     expect(L.getL2BeatTokens('10')).toBeNull();
     for (const ref of ['nothing', 'oldchain', '424242', 'lido', '2999']) expect([ref, L.getL2BeatTokens(ref), L.getL2BeatHistory(ref)]).toEqual([ref, null, null]);
+    // Not chain IDs: a leading zero, zero, and a number too large to be exact.
+    for (const ref of ['042161', '0', '00', '42161000000000000001', '9007199254740993']) {
+      expect([ref, L.getL2BeatTokens(ref), L.getL2BeatInteropChain(ref)]).toEqual([ref, null, null]);
+    }
+    expect(L.getL2BeatInteropChain(42161).chain.id).toBe('arbitrum');
   });
 
   it('give tokens largest first and contracts, in our fields', async () => {

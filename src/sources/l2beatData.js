@@ -489,12 +489,22 @@ const collectedAt = slot => new Date(slot.at).toISOString();
 const envelope = slot => ({ attribution: ATTRIBUTION, collectedAt: collectedAt(slot) });
 const brief = p => ({ id: p.id, name: p.name, chainId: p.chainId, url: p.url });
 
+/**
+ * The chain ID a reference names: digits with no leading zero that are exact as a number.
+ * Anything else ("042161", a number too large to hold) is no chain ID, and is looked up as an id.
+ */
+function asChainId(ref) {
+  const stated = String(ref);
+  return /^[1-9]\d{0,15}$/.test(stated) && Number.isSafeInteger(Number(stated)) ? Number(stated) : null;
+}
+
 /** A project by L2BEAT id, page slug or EVM chain ID (a current project before an archived one). */
 function findProject(ref) {
   const { projects } = slotOf('projects').data;
   const wanted = String(ref).toLowerCase();
-  if (/^\d+$/.test(wanted)) {
-    return projects.filter(p => p.chainId === Number(wanted)).sort((a, b) => Number(a.isArchived) - Number(b.isArchived))[0] ?? null;
+  const chainId = asChainId(wanted);
+  if (chainId != null) {
+    return projects.filter(p => p.chainId === chainId).sort((a, b) => Number(a.isArchived) - Number(b.isArchived))[0] ?? null;
   }
   return projects.find(p => p.id === wanted) ?? projects.find(p => p.slug === wanted) ?? null;
 }
@@ -609,7 +619,8 @@ export function getL2BeatInteropChains() {
 export function getL2BeatInteropChain(ref) {
   const { chains, count: _count, ...rest } = getL2BeatInteropChains();
   const wanted = String(ref).toLowerCase();
-  const chain = chains.find(c => (/^\d+$/.test(wanted) ? c.chainId === Number(wanted) : c.id === wanted));
+  const chainId = asChainId(wanted);
+  const chain = chains.find(c => (chainId != null ? c.chainId === chainId : c.id === wanted));
   return chain ? { ...rest, chain } : null;
 }
 

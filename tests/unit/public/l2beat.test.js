@@ -4,14 +4,19 @@ import vm from 'node:vm';
 
 // How the dashboard words L2BEAT's figures, run from public/l2beat.js itself.
 const code = readFileSync(new URL('../../../public/l2beat.js', import.meta.url), 'utf8');
+const asked = [];
 const context = vm.createContext({
+  // Enough of the page for the history panel: what it asks the API, and somewhere to draw nothing.
+  profileFetch: path => { asked.push(path); return Promise.reject(new Error('not collected yet')); },
+  clear: () => {},
+  el: () => ({}),
   // Through the test's own clock, so waits can be stepped over.
   setTimeout: (fn, ms) => setTimeout(fn, ms),
   fmtUsd: v => `$${v}`,
   Viz: { fmtPct: (v, dp) => `${v.toFixed(dp)}%` }
 });
-vm.runInContext(`${code}; this.api = { l2bChange, l2bSeconds, l2bTransferTime, l2bMetric, l2bAmount, l2bUntilShown, L2B_RETRY_MS };`, context);
-const { l2bChange, l2bSeconds, l2bTransferTime, l2bMetric, l2bAmount, l2bUntilShown, L2B_RETRY_MS } = context.api;
+vm.runInContext(`${code}; this.api = { l2bChange, l2bSeconds, l2bTransferTime, l2bMetric, l2bAmount, l2bUntilShown, l2bHistoryPanel, L2B_RETRY_MS };`, context);
+const { l2bChange, l2bSeconds, l2bTransferTime, l2bMetric, l2bAmount, l2bUntilShown, l2bHistoryPanel, L2B_RETRY_MS } = context.api;
 
 describe('L2BEAT figures', () => {
   it('a change carries its sign; an unknown one is left out', () => {
@@ -37,6 +42,20 @@ describe('L2BEAT figures', () => {
     expect(l2bMetric({ unit: 'eth', value: null })).toBe('—');
   });
 
+});
+
+describe('the period of a history', () => {
+  it('stays the one the reader chose when the charts are read again', async () => {
+    asked.length = 0;
+    const host = { childElementCount: 0, setAttribute() {}, removeAttribute() {} };
+    const load = l2bHistoryPanel({ path: '/scaling/history', card: {}, chips: { appendChild() {} }, host });
+    await load();
+    await load('1y');
+    // A refresh and a redraw name no period.
+    await load(undefined, { keep: true });
+    await load();
+    expect(asked).toEqual(['/scaling/history?range=30d', '/scaling/history?range=1y', '/scaling/history?range=1y', '/scaling/history?range=1y']);
+  });
 });
 
 describe('data the API has not collected yet', () => {

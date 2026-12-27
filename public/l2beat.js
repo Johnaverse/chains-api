@@ -138,11 +138,14 @@ async function l2bHistory(path, range) {
 }
 
 // The charts with a period choice above them; a newer choice drops the answer to an older one.
-// `load(range)` resolves to whether there is something to show. With `keep`, charts already
-// drawn stay when the new read brings nothing (a refresh, not a choice of the reader).
+// `load(range)` resolves to whether there is something to show; without a range it reads the
+// period the reader chose last again. With `keep`, charts already drawn stay when the new read
+// brings nothing (a refresh, not a choice of the reader).
 function l2bHistoryPanel({ path, card, chips, host, live = () => true }) {
     let turn = 0;
-    const load = async (range, { keep = false } = {}) => {
+    let range = '30d';
+    const load = async (next = range, { keep = false } = {}) => {
+        range = next;
         const mine = ++turn;
         l2bChoice(chips, L2B_RANGES, range, load);
         host.setAttribute('aria-busy', 'true');
@@ -204,7 +207,9 @@ function fillL2BeatProfile(cards, chainId, { live }) {
         const c = d.chains.find(x => x.chainId === chainId);
         return c ? l2bTransfersOf(c) : null;
     });
-    if (!state.l2beat.has(chainId)) return;
+    // The rest is asked for only where L2BEAT lists the network; when that list itself did not
+    // load, the API is left to say so (404), so one failure does not take these cards with it.
+    if (state.l2beatProjects.length && !state.l2beat.has(chainId)) return;
     const base = `/scaling/${chainId}`;
     fill(base, cards.risks, d => l2bRisks(d.l2Beat || {}));
     fill(`${base}/tokens`, cards.tokens, d => l2bTokens(d, cards.tokens));
@@ -222,7 +227,7 @@ function fillL2BeatProfile(cards, chainId, { live }) {
     cards.history.querySelector('.card-head').appendChild(el('div', { class: 'card-actions' }, [chips]));
     const host = cardBody(cards.history);
     const load = l2bHistoryPanel({ path: `${base}/history`, card: cards.history, chips, host, live });
-    l2bUntilShown(() => load('30d'), live);
+    l2bUntilShown(() => load(), live);
 }
 
 function l2bRisks(p) {
@@ -272,7 +277,7 @@ function l2bTransfersOf(c) {
 }
 
 // ── overview ─────────────────────────────────────────────────────────────
-const l2bOverview = { started: false, range: '30d', width: 0, load: null, interop: 'chains', loadedAt: 0, timer: null, interopKey: '', reviewKeys: {} };
+const l2bOverview = { started: false, width: 0, load: null, interop: 'chains', loadedAt: 0, timer: null, interopKey: '', reviewKeys: {} };
 
 function renderL2BeatOverview({ force = false } = {}) {
     const width = byId('view-overview')?.clientWidth || 0;
@@ -284,7 +289,7 @@ function renderL2BeatOverview({ force = false } = {}) {
         } else if (force && width !== l2bOverview.width) {
             // A chart is laid out against its width.
             l2bOverview.width = width;
-            l2bOverview.load(l2bOverview.range, { keep: true });
+            l2bOverview.load({ keep: true });
         }
         return;
     }
@@ -295,7 +300,8 @@ function renderL2BeatOverview({ force = false } = {}) {
     // The cards are hidden and have no place on the page yet, so the one above them says when.
     renderWhenVisible(anchor.closest('.card'), () => {
         const load = l2bHistoryPanel({ path: '/scaling/history', card: byId('l2bHistoryCard'), chips: byId('l2bHistoryRange'), host: byId('l2bHistory') });
-        l2bOverview.load = (range, options) => { l2bOverview.range = range; return load(range, options); };
+        // The period stays the panel's: a redraw or a refresh reads the one the reader chose.
+        l2bOverview.load = options => load(undefined, options);
         loadL2BeatOverview();
     });
 }
@@ -304,7 +310,7 @@ function renderL2BeatOverview({ force = false } = {}) {
 async function loadL2BeatOverview({ keep = false, attempt = 0 } = {}) {
     clearTimeout(l2bOverview.timer);
     l2bOverview.loadedAt = Date.now();
-    const shown = await Promise.all([l2bOverview.load(l2bOverview.range, { keep }), renderL2BeatInterop(), renderL2BeatReviews()]);
+    const shown = await Promise.all([l2bOverview.load({ keep }), renderL2BeatInterop(), renderL2BeatReviews()]);
     const wait = shown.every(Boolean) ? null : L2B_RETRY_MS[attempt];
     if (wait) l2bOverview.timer = setTimeout(() => loadL2BeatOverview({ keep: true, attempt: attempt + 1 }), wait);
 }
