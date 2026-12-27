@@ -1,12 +1,11 @@
 // ═════════════════════════════════════════════════════════════════════════
-// L2BEAT data beyond the headline figures, from the API's own copy of it (the API collects it
-// on a schedule; nothing here makes it ask L2BEAT): /scaling/history, /scaling/:id/history,
-// /tokens and /contracts, /interop/* and /reviews/*.
+// L2BEAT data on a network's profile, from the API's own copy of it (the API collects it on a
+// schedule; nothing here makes it ask L2BEAT): /scaling/:id, /scaling/:id/history, /tokens and
+// /contracts, and /interop/chains.
 //
-// On a network's profile: the risks and the reasoning behind them, value secured and
-// transactions over time, the tokens and contracts, and the transfers in and out of the chain.
-// On the overview: the same history for all layer 2s and 3s, transfers per chain and per
-// bridge, and the DeFi and CROPS reviews.
+// The risks and the reasoning behind them, value secured and transactions over time, the tokens
+// and contracts, and the transfers in and out of the chain. The profile is the only place the
+// dashboard shows L2BEAT's data.
 //
 // Loaded after profile.js and built from the helpers of app.js and profile.js. Every part is
 // hidden until it has something to show, so an API without these routes, or one that has not
@@ -16,14 +15,11 @@
 // The API collects this data on a schedule and starts empty: what is not there yet (503) is
 // looked for again after these waits, then left until the next visit.
 const L2B_RETRY_MS = [15000, 45000, 120000];
-// Transfers and totals are collected hourly: a visit this long after the last look reads again.
-const L2B_REFRESH_MS = 10 * 60 * 1000;
 const L2B_RANGES = [['30d', '30 days'], ['90d', '90 days'], ['1y', '1 year'], ['max', 'All']];
 const L2B_SENTIMENT = {
     good: ['is-good', 'good'], warning: ['is-warning', 'warning'], bad: ['is-bad', 'bad'],
     neutral: ['', 'neutral'], UnderReview: ['', 'under review']
 };
-const L2B_CROPS = [['censorshipResistance', 'Censorship'], ['openSource', 'Open source'], ['privacy', 'Privacy'], ['security', 'Security']];
 const L2B_SOURCES = { native: 'Minted here', canonical: 'Canonical bridge', external: 'Other bridges' };
 const L2B_ASSETS = { stablecoins: 'Stablecoins', eth: 'ETH', btc: 'Bitcoin', publicRwa: 'Real-world assets', restrictedRwa: 'Restricted real-world assets', other: 'Other tokens' };
 
@@ -280,161 +276,4 @@ function l2bTransfersOf(c) {
         ], c.bridges || [], 'Bridges used'),
         l2bCredit('https://ethbeat.org/interop/summary')
     ];
-}
-
-// ── overview ─────────────────────────────────────────────────────────────
-const l2bOverview = { started: false, width: 0, load: null, interop: 'chains', loadedAt: 0, timer: null, interopKey: '', reviewKeys: {} };
-
-function renderL2BeatOverview({ force = false } = {}) {
-    const width = byId('view-overview')?.clientWidth || 0;
-    if (l2bOverview.started) {
-        if (!l2bOverview.load) return;
-        if (Date.now() - l2bOverview.loadedAt > L2B_REFRESH_MS) {
-            l2bOverview.width = width;
-            loadL2BeatOverview({ keep: true });
-        } else if (force && width !== l2bOverview.width) {
-            // A chart is laid out against its width.
-            l2bOverview.width = width;
-            l2bOverview.load({ keep: true });
-        }
-        return;
-    }
-    const anchor = byId('chartConcentration');
-    if (!anchor || !byId('l2bHistoryCard')) return;
-    l2bOverview.started = true;
-    l2bOverview.width = width;
-    // The cards are hidden and have no place on the page yet, so the one above them says when.
-    renderWhenVisible(anchor.closest('.card'), () => {
-        const load = l2bHistoryPanel({ path: '/scaling/history', card: byId('l2bHistoryCard'), chips: byId('l2bHistoryRange'), host: byId('l2bHistory') });
-        // The period stays the panel's: a redraw or a refresh reads the one the reader chose.
-        l2bOverview.load = options => load(undefined, options);
-        loadL2BeatOverview();
-    });
-}
-
-// All three parts, and again after a wait for those the API has not collected yet.
-async function loadL2BeatOverview({ keep = false, attempt = 0 } = {}) {
-    clearTimeout(l2bOverview.timer);
-    l2bOverview.loadedAt = Date.now();
-    const shown = await Promise.all([l2bOverview.load({ keep }), renderL2BeatInterop(), renderL2BeatReviews()]);
-    const wait = shown.every(Boolean) ? null : L2B_RETRY_MS[attempt];
-    if (wait) l2bOverview.timer = setTimeout(() => loadL2BeatOverview({ keep: true, attempt: attempt + 1 }), wait);
-}
-
-async function renderL2BeatInterop() {
-    const view = l2bOverview.interop;
-    const host = byId('l2bInterop');
-    const choice = () => l2bChoice(byId('l2bInteropView'), [['chains', 'By chain'], ['bridges', 'By bridge']], view, key => { l2bOverview.interop = key; renderL2BeatInterop(); });
-    // Before the read: when it fails, the way back to the other grouping must still work.
-    choice();
-    const d = await profileFetch(`/interop/${view}`).catch(() => null);
-    if (view !== l2bOverview.interop) return true;
-    const items = d?.[view];
-    if (!items?.length) {
-        // What is shown of this grouping stays when a later read brings nothing.
-        if (l2bOverview.interopKey.startsWith(`${view}|`)) return true;
-        if (host.childElementCount) {
-            l2bOverview.interopKey = '';
-            clear(host);
-            host.appendChild(emptyNote('Not available right now. Try again in a few minutes.'));
-        }
-        return false;
-    }
-    const key = `${view}|${d.collectedAt}`;
-    if (key === l2bOverview.interopKey) return true;
-    l2bOverview.interopKey = key;
-    const top = list => (list || []).slice(0, 3).map(x => x.name).join(', ');
-    const usd = (label, key) => ({ label, num: true, cell: x => fmtUsd(x[key]) });
-    const columns = view === 'chains' ? [
-        { label: 'Chain', cell: c => (c.chainId != null && state.byId.has(c.chainId) ? profileLink(c.chainId, c.name, 'l2b-link') : c.name) },
-        usd('Moved', 'volumeUsd'), usd('In', 'inflowsUsd'), usd('Out', 'outflowsUsd'),
-        { label: 'Transfers', num: true, cell: c => fmtNum(c.transfers) },
-        { label: 'Average time', num: true, cell: c => l2bSeconds(c.avgTransferSeconds) },
-        { label: 'Main bridges', cell: c => top(c.bridges) }
-    ] : [
-        { label: 'Bridge', cell: b => b.name },
-        usd('Moved', 'volumeUsd'),
-        { label: 'Transfers', num: true, cell: b => fmtNum(b.transfers) },
-        { label: 'Average time', num: true, cell: b => l2bTransferTime(b) },
-        { label: 'Main chains', cell: b => top(b.chains) }
-    ];
-    clear(host);
-    host.append(l2bMoreTable(columns, items, 'Transfers between chains in the last 24 hours', 10), l2bCredit('https://ethbeat.org/interop/summary'));
-    byId('l2bInteropCard').classList.remove('hidden');
-    return true;
-}
-// One duration for a bridge, or one per direction; either can be unknown.
-function l2bTransferTime(b) {
-    const directions = b?.avgTransferSecondsByDirection;
-    if (Array.isArray(directions)) return directions.map(d => `${d.direction ? `${d.direction} ` : ''}${l2bSeconds(d.seconds)}`).join(' / ');
-    return l2bSeconds(b?.avgTransferSeconds);
-}
-
-async function renderL2BeatReviews() {
-    const [defi, crops] = await Promise.all([profileFetch('/reviews/defi').catch(() => null), profileFetch('/reviews/crops').catch(() => null)]);
-    if (!defi && !crops) return false;
-    byId('l2bReviews').classList.remove('hidden');
-    const review = (name, marks, body) => el('details', { class: 'l2b-review' }, [
-        el('summary', {}, [el('span', { class: 'l2b-review-name', text: name }), el('span', { class: 'l2b-review-marks' }, marks)]), ...body
-    ]);
-    // Each list on its own: one whose read failed keeps what it shows, and one is drawn again only
-    // when it is newer, so a review somebody has open is not closed under them.
-    const fill = (id, meta, d, rowOf, url) => {
-        const host = byId(id);
-        if (!d) {
-            if (!host.childElementCount) host.appendChild(emptyNote('Not available right now.'));
-            return;
-        }
-        if (l2bOverview.reviewKeys[id] === d.collectedAt) return;
-        l2bOverview.reviewKeys[id] = d.collectedAt;
-        const rows = (d.projects || []).map(rowOf);
-        clear(host);
-        host.append(...(rows.length ? [moreList(rows, { shown: 6 })] : [emptyNote('L2BEAT lists none.')]), l2bCredit(url));
-        byId(meta).textContent = d.count ? fmtNum(d.count) : '';
-    };
-    fill('l2bDefi', 'l2bDefiMeta', defi, p => {
-        const tally = {};
-        for (const r of p.risks || []) tally[r.sentiment] = (tally[r.sentiment] || 0) + 1;
-        const marks = ['bad', 'warning', 'neutral', 'good'].filter(s => tally[s]).map(s => {
-            const mark = l2bMark(s);
-            mark.textContent = `${tally[s]} ${mark.textContent}`;
-            return mark;
-        });
-        if (p.isUnderReview) marks.push(l2bMark('UnderReview'));
-        else if (!marks.length) marks.push(el('span', { class: 'dim', text: 'no risks published' }));
-        return review(p.name, marks, [
-            ...(p.risks || []).map(r => el('div', { class: 'l2b-risk' }, [
-                el('span', { class: 'l2b-risk-name', text: r.name }),
-                el('span', { class: 'l2b-risk-head' }, [el('span', { class: 'l2b-risk-value', text: r.value || '—' }), r.detail ? el('span', { class: 'dim', text: r.detail }) : null, l2bMark(r.sentiment)]),
-                r.description ? el('div', { class: 'l2b-risk-text', text: r.description }) : null
-            ])),
-            ...(p.metrics || []).map(m => detailRow(m.name, el('span', { text: `${l2bMetric(m)}${m.isEstimated ? ' (estimate)' : ''}` })))
-        ]);
-    }, 'https://ethbeat.org/defi/liquid-staking');
-    fill('l2bCrops', 'l2bCropsMeta', crops, p => review(p.name,
-        L2B_CROPS.map(([key, label]) => {
-            const mark = l2bMark(p.review?.[key]?.sentiment);
-            mark.textContent = `${label}: ${mark.textContent}`;
-            return mark;
-        }),
-        [
-            ...L2B_CROPS.filter(([key]) => p.review?.[key]).map(([key, label]) => {
-                const c = p.review[key];
-                const part = (title, list) => (list?.length ? [el('div', { class: 'dim', text: title }), el('ul', {}, list.map(t => el('li', { text: t })))] : []);
-                return el('div', { class: 'l2b-risk' }, [
-                    el('span', { class: 'l2b-risk-name', text: label }),
-                    el('span', { class: 'l2b-risk-head' }, [l2bMark(c.sentiment), c.license?.name ? extLink(c.license.url, c.license.name) : null]),
-                    el('div', { class: 'l2b-risk-text' }, [...part('Found', c.found), ...part('Missing', c.missing), ...part('Also', c.alsoConsidered), ...part('Not reviewed', c.notReviewed)])
-                ]);
-            }),
-            p.url ? extLink(p.url, 'Full review') : null
-        ]
-    ), 'https://ethbeat.org');
-    return Boolean(defi && crops);
-}
-function l2bMetric(m) {
-    if (!Number.isFinite(m.value)) return '—';
-    if (m.unit === 'usd') return fmtUsd(m.value);
-    if (m.unit === 'fraction' || m.unit === 'percent') return Viz.fmtPct(m.unit === 'fraction' ? m.value * 100 : m.value, 2);
-    return `${m.value.toLocaleString(undefined, { maximumFractionDigits: m.value < 100 ? 4 : 0 })} ${m.unit === 'eth' ? 'ETH' : m.unit || ''}`.trim();
 }

@@ -15,8 +15,8 @@ const context = vm.createContext({
   fmtUsd: v => `$${v}`,
   Viz: { fmtPct: (v, dp) => `${v.toFixed(dp)}%` }
 });
-vm.runInContext(`${code}; this.api = { l2bChange, l2bSeconds, l2bTransferTime, l2bMetric, l2bAmount, l2bUntilShown, l2bHistoryPanel, L2B_RETRY_MS };`, context);
-const { l2bChange, l2bSeconds, l2bTransferTime, l2bMetric, l2bAmount, l2bUntilShown, l2bHistoryPanel, L2B_RETRY_MS } = context.api;
+vm.runInContext(`${code}; this.api = { l2bChange, l2bSeconds, l2bAmount, l2bUntilShown, l2bHistoryPanel, L2B_RETRY_MS };`, context);
+const { l2bChange, l2bSeconds, l2bAmount, l2bUntilShown, l2bHistoryPanel, L2B_RETRY_MS } = context.api;
 
 describe('L2BEAT figures', () => {
   it('a change carries its sign; an unknown one is left out', () => {
@@ -25,9 +25,6 @@ describe('L2BEAT figures', () => {
 
   it('transfer times in the unit a reader would use', () => {
     expect([13, 282, 8516, 1072138, null].map(l2bSeconds)).toEqual(['13 s', '5 min', '2.4 h', '12.4 days', '—']);
-    expect(l2bTransferTime({ avgTransferSeconds: 282, avgTransferSecondsByDirection: null })).toBe('5 min');
-    expect(l2bTransferTime({ avgTransferSeconds: null, avgTransferSecondsByDirection: [{ direction: 'Deposit', seconds: null }, { direction: 'Withdrawal', seconds: 25 }] })).toBe('Deposit — / Withdrawal 25 s');
-    expect([l2bTransferTime({ avgTransferSeconds: null }), l2bTransferTime(undefined)]).toEqual(['—', '—']);
   });
 
   it('a token amount below one is not shown as nothing', () => {
@@ -35,13 +32,24 @@ describe('L2BEAT figures', () => {
       .toEqual(['0.25', '0.00000123', '12.35', '1,000', '7,650', '1,914,246,500', '0', '—']);
   });
 
-  it('DeFi metrics by unit', () => {
-    expect(l2bMetric({ unit: 'usd', value: 5 })).toBe('$5');
-    expect(l2bMetric({ unit: 'fraction', value: 0.2169 })).toBe('21.69%');
-    expect(l2bMetric({ unit: 'days', value: 40 })).toBe('40 days');
-    expect(l2bMetric({ unit: 'eth', value: null })).toBe('—');
+});
+
+describe('where the dashboard shows L2BEAT', () => {
+  const page = readFileSync(new URL('../../../public/index.html', import.meta.url), 'utf8');
+  const app = readFileSync(new URL('../../../public/app.js', import.meta.url), 'utf8');
+
+  it('is the profile only: no chart, filter, column or drawer section elsewhere', () => {
+    expect(page).not.toMatch(/id="(l2b|chartTvs|chartConcentration|chipTvsOnly)/);
+    expect(page).not.toMatch(/data-sort="(stage|tvs)"|data-size="tvs"/);
+    expect(app).not.toMatch(/renderL2BeatOverview|renderTvsCharts|chainTvsOnly|L2BEAT classification/);
+    expect(code).not.toMatch(/\/reviews\/|\/interop\/bridges|'\/scaling\/history'/);
   });
 
+  it('still fills the profile from the API\'s own copy', () => {
+    expect(code).toMatch(/function l2beatProfileCards\(/);
+    expect(code).toMatch(/function fillL2BeatProfile\(/);
+    expect(page).toMatch(/<script src="l2beat\.js" defer><\/script>/);
+  });
 });
 
 describe('the period of a history', () => {

@@ -14,7 +14,7 @@
 //
 // A NOTE ON HONESTY, because it constrains the whole render layer:
 // this backend persists NO time series. Every store is replace-in-place —
-// there is no TVS history, no price history, no uptime window, and
+// there is no price history, no uptime window, and
 // RpcEndpointResult.latencyMs is permanently null. So this dashboard shows
 // current state and cross-sectional structure only. There are no sparklines,
 // no deltas and no trend lines anywhere, and the event histograms are
@@ -39,7 +39,8 @@ const FORUM_NEWS_BASE = `${FEED_ORIGIN}/feeds/forum-news`;
 // chains-news: the third feed (ecosystem news).
 const NEWS_BASE = `${FEED_ORIGIN}/feeds/news`;
 
-const ALL_SOURCES = ['chains', 'chainlist', 'theGraph', 'slip44', 'l2beat'];
+// The registries a network can be listed by (the Relationships view filters on them).
+const ALL_SOURCES = ['chains', 'chainlist', 'theGraph', 'slip44'];
 const SOURCE_LABELS = {
     chains: 'Chain ID Network', chainlist: 'Chainlist', theGraph: 'The Graph',
     slip44: 'SLIP-0044', l2beat: 'L2BEAT', defillama: 'DefiLlama', web3icons: 'web3icons', research: 'Network research'
@@ -270,7 +271,7 @@ function typeTag(cls) {
 
 // A table cell that also works in the stacked mobile card layout: `data-label`
 // becomes the field name shown beside the value, and cells with no value are
-// dropped there rather than rendering "TVS —" on every card.
+// dropped there rather than rendering "RPCs —" on every card.
 function td(label, children, { num = false, primary = false, empty = false, cls = '' } = {}) {
     const classes = [num ? 'num' : '', primary ? 'cell-primary' : '', empty ? 'is-empty' : '', cls]
         .filter(Boolean).join(' ');
@@ -381,7 +382,7 @@ function initResizeHandling() {
 // container width and read theme colours at render time, so resize and theme
 // changes both just need this.
 function rerenderCharts() {
-    if (activeView === 'overview') renderOverview({ force: true });
+    if (activeView === 'overview') renderOverview();
     else if (activeView === 'incidents') renderIncidents();
     else if (activeView === 'providers') renderProviders();
     else if (activeView === 'news') renderNewsSources();
@@ -462,7 +463,6 @@ function renderAppbarMeta() {
     if (asOfEl) {
         const parts = [];
         if (state.lastUpdated) parts.push(`registry ${relTime(state.lastUpdated)}`);
-        if (state.l2beatMeta?.fetchedAt) parts.push(`L2BEAT ${relTime(state.l2beatMeta.fetchedAt)}`);
         asOfEl.textContent = parts.length ? parts.join(' · ') : 'loading…';
         asOfEl.title = state.lastUpdated
             ? `Registry built ${fmtDateTime(Date.parse(state.lastUpdated))}`
@@ -1287,9 +1287,8 @@ function repaintIncidentSurfaces() {
     if (activeView === 'providers') {
         try { renderProviders(); } catch (err) { console.error('provider render failed', err); }
     }
-    // Only the incident-dependent parts of Overview. Re-rendering the TVS
-    // charts on every feed message would repaint charts whose data did not
-    // change, which reads as a flash on refetch.
+    // Only the incident-dependent parts of Overview: the rest did not change
+    // with a feed message, and repainting it reads as a flash.
     if (activeView === 'overview') {
         try { renderOverviewStats(); renderImpact(); } catch (err) { console.error('overview render failed', err); }
     }
@@ -1538,13 +1537,9 @@ function initOverviewControls() {
     });
 }
 
-function renderOverview({ force = false } = {}) {
+function renderOverview() {
     renderOverviewStats();
     renderImpact();
-    renderTvsCharts({ force });
-    renderConcentration({ force });
-    // l2beat.js may be missing (a cached page from before it).
-    if (typeof renderL2BeatOverview === 'function') renderL2BeatOverview({ force });
     renderDataQuality();
     renderFreshness();
     renderPqcOverview();
@@ -1581,7 +1576,6 @@ function renderOverviewStats() {
     const openProviderSide = open.filter(it => it.isProvider).length;
     const affected = state.openByChain.size;
     const rpcPct = s.rpc && s.rpc.healthPercent != null ? Number(s.rpc.healthPercent) : null;
-    const tvs = totalTvs();
 
     // RPC health thresholds describe endpoint reachability from the monitor's
     // vantage point, which is genuinely low for public endpoint lists.
@@ -1616,13 +1610,6 @@ function renderOverviewStats() {
             hint: 'Share of probed public RPC endpoints that answered. Public endpoint lists contain many dead URLs, so a low figure is normal and is a data-quality signal, not an outage.'
         }),
         statTile({
-            label: 'L2 value secured', value: tvs ? fmtUsd(tvs) : '—',
-            sub: state.l2beatProjects.length
-                ? `${fmtNum(state.l2beatProjects.length)} L2BEAT projects`
-                : '',
-            hint: 'Total value secured across all L2BEAT-classified projects, as of the last L2BEAT fetch. Point-in-time only — no history is stored.'
-        }),
-        statTile({
             label: 'Data conflicts', value: state.validate ? fmtNum(state.validate.totalErrors) : '—',
             sub: state.validate ? `across ${Object.keys(RULE_LABELS).length} validation rules` : '',
             tone: !state.validate ? '' : state.validate.totalErrors > 500 ? 'warn' : '',
@@ -1633,10 +1620,6 @@ function renderOverviewStats() {
     for (const t of tiles) wrap.appendChild(t);
     // The HTML skeleton has been replaced by real values.
     wrap.removeAttribute('aria-busy');
-}
-
-function totalTvs() {
-    return state.l2beatProjects.reduce((s, p) => s + (p.tvs || 0), 0);
 }
 
 // ── Live incident impact ────────────────────────────────────────────────
@@ -1769,169 +1752,6 @@ function renderImpact() {
         ' Severity is an AI classification from the feed; unclassified events are shown as such.';
     host.appendChild(summary);
 
-}
-
-// ── TVS distribution charts ─────────────────────────────────────────────
-// These are the genuinely new analytics: /summary already ships category,
-// stage, stack and daLayer per project and the old dashboard surfaced none of
-// it. Each is one series, so one hue and no legend — bar length is the
-// encoding and colouring bars by their own value would waste the hue channel.
-
-// Stage is an ordinal ladder, so keep it in ladder order rather than sorting by
-// value; the reader is comparing rungs, not ranking them.
-const STAGE_ORDER = ['Stage 0', 'Stage 1', 'Stage 2', 'Not applicable'];
-
-function aggregateTvs(field, { order = null, topN = null } = {}) {
-    const agg = new Map();
-    for (const p of state.l2beatProjects) {
-        const key = p[field] || 'Unspecified';
-        const cur = agg.get(key) || { value: 0, count: 0 };
-        cur.value += p.tvs || 0;
-        cur.count += 1;
-        agg.set(key, cur);
-    }
-    let entries = [...agg.entries()].map(([label, v]) => ({
-        label, value: v.value,
-        sub: { label: 'Projects', value: fmtNum(v.count) }
-    }));
-    if (order) {
-        entries.sort((a, b) => {
-            const ai = order.indexOf(a.label), bi = order.indexOf(b.label);
-            return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
-        });
-    } else {
-        entries.sort((a, b) => b.value - a.value);
-    }
-    if (topN) entries = entries.slice(0, topN);
-    return entries;
-}
-
-function mountChart(containerId, actionsId, render) {
-    const container = byId(containerId);
-    if (!container) return;
-    const result = render(container);
-    const actions = byId(actionsId);
-    if (actions && result?.table) {
-        clear(actions);
-        container.appendChild(result.table);
-        Viz.attachTableToggle(container, result.table, actions);
-    }
-}
-
-// Build a chart only once it is near the viewport. Four bar charts plus the
-// composition bar cost ~77 ms in one task on a throttled phone, and on a narrow
-// screen they all start below the fold — so that work was blocking the main
-// thread for something the reader could not see yet. Anything already at or
-// near the top renders synchronously, so the fold is never empty.
-const chartObservers = new WeakMap();
-function renderWhenVisible(container, fn) {
-    if (!container) return;
-    if (!('IntersectionObserver' in window)) { fn(); return; }
-    const rect = container.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 1.25) { fn(); return; }
-
-    const existing = chartObservers.get(container);
-    if (existing) existing.disconnect();
-    const io = new IntersectionObserver(entries => {
-        if (!entries.some(e => e.isIntersecting)) return;
-        io.disconnect();
-        chartObservers.delete(container);
-        fn();
-    }, { rootMargin: '240px 0px' });
-    chartObservers.set(container, io);
-    io.observe(container);
-}
-
-// Signature of the data these charts are derived from. Cheap to compute and
-// exact enough: L2BEAT replaces its payload wholesale on each refresh.
-function tvsDataSignature() {
-    return `${state.l2beatMeta?.fetchedAt ?? ''}|${state.l2beatMeta?.source ?? ''}|${state.l2beatProjects.length}`;
-}
-let tvsRenderedSignature = null;
-let tvsRenderedWidth = 0;
-
-function renderTvsCharts({ force = false } = {}) {
-    if (!state.l2beatProjects.length) return;
-    // Re-render on a real data change or a width change (the charts are laid out
-    // against container width), never just because something else repainted.
-    const sig = tvsDataSignature();
-    const width = byId('chartTvsStage')?.clientWidth || 0;
-    if (!force && sig === tvsRenderedSignature && width === tvsRenderedWidth) return;
-    tvsRenderedSignature = sig;
-    tvsRenderedWidth = width;
-
-    const usd = { valueFmt: fmtUsd, axisFmt: Viz.fmtAxisUsd, unit: 'Value secured (USD)' };
-
-    renderWhenVisible(byId('chartTvsStage'), () => mountChart('chartTvsStage', 'tvsStageActions', c =>
-        Viz.barChart(c, { ...usd, data: aggregateTvs('stage', { order: STAGE_ORDER }), tableCaption: 'Value secured by rollup stage' })));
-
-    renderWhenVisible(byId('chartTvsDa'), () => mountChart('chartTvsDa', 'tvsDaActions', c =>
-        Viz.barChart(c, { ...usd, data: aggregateTvs('daLayer'), tableCaption: 'Value secured by data-availability layer' })));
-
-    renderWhenVisible(byId('chartTvsStack'), () => mountChart('chartTvsStack', 'tvsStackActions', c =>
-        Viz.barChart(c, { ...usd, data: aggregateTvs('stack'), tableCaption: 'Value secured by stack' })));
-
-    // Top projects. Only the ~25 projects the registry could match to a chain
-    // ID are clickable; the rest have no chain to open.
-    const top = state.l2beatProjects
-        .filter(p => (p.tvs || 0) > 0)
-        .sort((a, b) => b.tvs - a.tvs)
-        .slice(0, 12)
-        .map(p => ({
-            label: p.displayName || p.slug,
-            value: p.tvs,
-            id: p.chainId ?? null,
-            sub: { label: 'Stage', value: p.stage || 'n/a' }
-        }));
-    renderWhenVisible(byId('chartTvsTop'), () => mountChart('chartTvsTop', 'tvsTopActions', c =>
-        Viz.barChart(c, {
-            ...usd, data: top, tableCaption: 'Largest networks by value secured',
-            onSelect: id => { if (id != null) openChainDetail(id); }
-        })));
-}
-
-let concRenderedSignature = null;
-let concRenderedWidth = 0;
-function renderConcentration({ force = false } = {}) {
-    const host = byId('chartConcentration');
-    if (!host || !state.l2beatProjects.length) return;
-    const sig = tvsDataSignature();
-    if (!force && sig === concRenderedSignature && host.clientWidth === concRenderedWidth) return;
-    concRenderedSignature = sig;
-    concRenderedWidth = host.clientWidth;
-    const sorted = state.l2beatProjects
-        .filter(p => (p.tvs || 0) > 0)
-        .sort((a, b) => b.tvs - a.tvs);
-    if (!sorted.length) return;
-
-    // Three named segments plus a neutral remainder: three is the validated all-pairs colour cap,
-    // so a fourth named segment would have to reuse a hue already on screen.
-    const TOP_N = 3;
-    const parts = sorted.slice(0, TOP_N).map(p => ({ label: p.displayName || p.slug, value: p.tvs }));
-    const restVal = sorted.slice(TOP_N).reduce((sum, p) => sum + p.tvs, 0);
-    if (restVal > 0) parts.push({ label: `Other (${sorted.length - TOP_N})`, value: restVal });
-
-    renderWhenVisible(host, () => paintConcentration(host, sorted, parts));
-}
-
-function paintConcentration(host, sorted, parts) {
-    const res = Viz.compositionBar(host, {
-        parts, valueFmt: fmtUsd, maxSlots: 3,
-        tableCaption: 'Share of total value secured'
-    });
-    const actions = byId('concentrationActions');
-    if (actions && res?.table) {
-        clear(actions);
-        host.appendChild(res.table);
-        Viz.attachTableToggle(host, res.table, actions);
-    }
-    const total = totalTvs();
-    const topN = 3;
-    const topShare = sorted.slice(0, topN).reduce((sum, p) => sum + p.tvs, 0);
-    host.appendChild(el('p', {
-        class: 'note',
-        text: `The ${topN} largest projects hold ${Viz.fmtPct((topShare / total) * 100)} of ${fmtUsd(total)} total value secured across ${fmtNum(sorted.length)} projects reporting a non-zero figure.`
-    }));
 }
 
 // ── Data quality ────────────────────────────────────────────────────────
@@ -2147,7 +1967,6 @@ let chainTypeFilter = 'all';
 let chainStatusFilter = 'all';
 let chainPqcFilter = 'all';
 let chainIncidentOnly = false;
-let chainTvsOnly = false;
 // Once the Incident column has appeared it stays for the session: its
 // visibility rides on live WebSocket state, and letting the last upstream
 // resolution yank the column (and the reader's sort) out from under a
@@ -2193,12 +2012,6 @@ function initChainsTable() {
     byId('chipIncidentOnly')?.addEventListener('click', e => {
         chainIncidentOnly = !chainIncidentOnly;
         e.currentTarget.setAttribute('aria-pressed', String(chainIncidentOnly));
-        chainShown = null;
-        renderChainsTable();
-    });
-    byId('chipTvsOnly')?.addEventListener('click', e => {
-        chainTvsOnly = !chainTvsOnly;
-        e.currentTarget.setAttribute('aria-pressed', String(chainTvsOnly));
         chainShown = null;
         renderChainsTable();
     });
@@ -2312,7 +2125,6 @@ function pqcPill(status) {
 }
 
 function chainRow(c) {
-    const l2b = state.l2beat.get(c.chainId);
     const open = state.openByChain.get(c.chainId) || [];
     const worst = open.length ? severityOf(open[0]) : null;
     return {
@@ -2321,8 +2133,6 @@ function chainRow(c) {
         cls: netClass(c),
         type: netClass(c).label,
         tags: classTags(c),
-        stage: l2b?.stage || '',
-        tvs: l2b?.tvs ?? null,
         rpcs: c.rpcCount ?? 0,
         status: statusOf(c),
         pqcStatus: pqcOf(c),
@@ -2342,13 +2152,9 @@ function renderChainsTable() {
 
     // Columns that are absence on ~95% of rows stay hidden until the reader
     // signals intent toward them — a grid of em-dashes reads as broken data
-    // even when it is correct. Intent for the L2BEAT pair is any of: the
-    // L2BEAT filter, the L2/rollup type filter (every visible row has the
-    // data then), or a sort on one of the two columns. Deliberately NOT
-    // data-driven from the row set: search results changing per keystroke
-    // must not make columns pop in and out.
-    const showL2b = chainTvsOnly || chainTypeFilter === 'l2'
-        || chainSort.key === 'tvs' || chainSort.key === 'stage';
+    // even when it is correct. Intent is a filter or a sort on the column.
+    // Deliberately NOT data-driven from the row set: search results changing
+    // per keystroke must not make columns pop in and out.
     const showIncident = chainIncidentOnly || incidentColLatched || state.openByChain.size > 0;
     const showPqc = chainPqcFilter !== 'all' || chainSort.key === 'pqc';
     if (showIncident) incidentColLatched = true;
@@ -2359,17 +2165,15 @@ function renderChainsTable() {
         syncChainSortHeaders();
     }
     const table = byId('chainsTable');
-    table?.classList.toggle('cols-l2b-off', !showL2b);
     table?.classList.toggle('cols-incident-off', !showIncident);
     table?.classList.toggle('cols-pqc-off', !showPqc);
-    const visibleCols = 9 - (showL2b ? 0 : 2) - (showIncident ? 0 : 1) - (showPqc ? 0 : 1);
+    const visibleCols = 7 - (showIncident ? 0 : 1) - (showPqc ? 0 : 1);
 
     let rows = state.chains.filter(c => {
         if (chainTypeFilter !== 'all' && netClass(c).key !== chainTypeFilter) return false;
         if (chainStatusFilter !== 'all' && statusOf(c) !== chainStatusFilter) return false;
         if (chainPqcFilter !== 'all' && pqcOf(c) !== chainPqcFilter) return false;
         if (chainIncidentOnly && !state.openByChain.has(c.chainId)) return false;
-        if (chainTvsOnly && !(state.l2beat.get(c.chainId)?.tvs > 0)) return false;
         if (q && !chainMatchesQuery(c, q)) return false;
         return true;
     }).map(chainRow);
@@ -2377,7 +2181,6 @@ function renderChainsTable() {
     const { key, dir } = chainSort;
     rows.sort((a, b) => {
         let av = a[key], bv = b[key];
-        if (key === 'tvs') { av = av ?? -1; bv = bv ?? -1; }
         if (typeof av === 'number' && typeof bv === 'number') return (av - bv) * dir;
         return String(av).localeCompare(String(bv)) * dir;
     });
@@ -2436,10 +2239,6 @@ function renderChainsTable() {
             td('ID', [String(r.chainId)], { num: true, cls: 'mono col-id' }),
             nameCell,
             td('Type', [typeTag(r.cls)]),
-            td('Stage', [r.stage
-                ? el('span', { class: 'pill pill-stage', text: r.stage })
-                : el('span', { class: 'dim', text: '—' })], { empty: !r.stage, cls: 'col-l2b' }),
-            td('Value secured', [r.tvs != null ? fmtUsd(r.tvs) : '—'], { num: true, empty: r.tvs == null, cls: 'col-l2b' }),
             td('RPCs', [r.rpcs ? fmtNum(r.rpcs) : '—'], { num: true, empty: !r.rpcs }),
             td('Status', [el('span', { class: `pill pill-${r.status}`, text: r.status })]),
             td('Post-quantum', [pqcPill(r.pqcStatus)], { cls: 'col-pqc' }),
@@ -2468,7 +2267,7 @@ function renderChainsTable() {
 //
 // The old graph encoded almost nothing: node size was a constant per type and
 // only two of the four relation kinds were drawn. Now size carries a real
-// measure (value secured or RPC count), all four relation kinds are drawn with
+// measure (RPC count), all four relation kinds are drawn with
 // distinct colours, and an emphasis mode dims networks with no open incident.
 //
 // There is no per-node ring: the bundled 3d-force-graph build reads
@@ -2478,7 +2277,7 @@ function renderChainsTable() {
 let graphData = { nodes: [], links: [] };
 let filteredData = { nodes: [], links: [] };
 let graphTypeFilter = 'all';
-let graphSizeMode = 'tvs';
+let graphSizeMode = 'rpc';
 let graphEmphasizeIncidents = false;
 let enabledSources = new Set(ALL_SOURCES);
 let myGraph = null;
@@ -2598,37 +2397,21 @@ function visibleChains() {
 // to volume, so take a root to keep large values from swamping the scene.
 function nodeVal(c) {
     if (graphSizeMode === 'flat') return 2;
-    if (graphSizeMode === 'rpc') {
-        const n = c.rpcCount || 0;
-        return 1 + 5 * Math.sqrt(n / 40);
-    }
-    const tvs = state.l2beat.get(c.chainId)?.tvs || 0;
-    if (!tvs) return 1;
-    const maxTvs = graphMaxTvs();
-    return 2 + 12 * Math.sqrt(tvs / maxTvs);
-}
-let _maxTvsCache = null;
-function graphMaxTvs() {
-    if (_maxTvsCache == null) {
-        _maxTvsCache = Math.max(1, ...state.l2beatProjects.map(p => p.tvs || 0));
-    }
-    return _maxTvsCache;
+    const n = c.rpcCount || 0;
+    return 1 + 5 * Math.sqrt(n / 40);
 }
 
 function buildGraph() {
     if (!globalThis.ForceGraph3D) { graphDirty = true; return; }
-    _maxTvsCache = null;
     const chains = visibleChains();
     const ids = new Set(chains.map(c => c.chainId));
     const nodes = [];
     for (const c of chains) {
         const cls = netClass(c);
         let name = c.name || `Chain ${c.chainId}`;
-        const l2b = state.l2beat.get(c.chainId);
         nodes.push({
             id: c.chainId, name, classKey: cls.key,
             val: nodeVal(c),
-            tvs: l2b?.tvs ?? null,
             rpcCount: c.rpcCount || 0
         });
     }
@@ -2692,7 +2475,6 @@ function renderGraph() {
         .graphData(filteredData)
         .nodeLabel(n => {
             const bits = [n.name, `ID ${n.id}`, NET_CLASSES[n.classKey]?.label];
-            if (n.tvs) bits.push(`Value secured ${fmtUsd(n.tvs)}`);
             if (n.rpcCount) bits.push(`${n.rpcCount} RPC endpoints`);
             const open = state.openByChain.get(n.id);
             if (open?.length) bits.push(`${open.length} open incident${open.length === 1 ? '' : 's'}`);
@@ -2735,8 +2517,7 @@ function renderGraphLegend() {
     const sizeWrap = byId('graphLegendSize');
     if (sizeWrap) {
         clear(sizeWrap);
-        const label = graphSizeMode === 'tvs' ? 'Value secured'
-            : graphSizeMode === 'rpc' ? 'RPC endpoint count' : 'Uniform (no measure)';
+        const label = graphSizeMode === 'rpc' ? 'RPC endpoint count' : 'Uniform (no measure)';
         const ramp = el('span', { class: 'legend-size' });
         for (const d of [4, 7, 11]) {
             const i = el('i');
@@ -2745,12 +2526,6 @@ function renderGraphLegend() {
             ramp.appendChild(i);
         }
         sizeWrap.appendChild(el('span', { class: 'legend-item' }, [ramp, label]));
-        if (graphSizeMode === 'tvs') {
-            sizeWrap.appendChild(el('span', {
-                class: 'legend-item legend-count',
-                text: 'Unclassified chains take the minimum size'
-            }));
-        }
     }
     const linkWrap = byId('graphLegendLinks');
     if (linkWrap) {
@@ -4225,7 +4000,6 @@ function openChainDetail(chainId, opts = {}) {
     const body = byId('drawerBody');
     const cls = netClass(c);
     const e = state.rel.get(chainId) || {};
-    const l2b = state.l2beat.get(chainId);
     const sp = state.statusPagesByChain.get(chainId);
     const open = state.openByChain.get(chainId) || [];
     clear(body);
@@ -4293,19 +4067,6 @@ function openChainDetail(chainId, opts = {}) {
     }
     if (!hasRel) relSec.appendChild(detailRow('Related chains', el('span', { class: 'dim', text: 'None recorded' })));
     body.appendChild(relSec);
-
-    // ── L2BEAT ──
-    if (l2b) {
-        const sec = drawerSection('L2BEAT classification');
-        sec.appendChild(detailRow('Value secured', el('span', { class: 'strong', text: fmtUsd(l2b.tvs) })));
-        sec.appendChild(detailRow('Stage', l2b.stage
-            ? [el('span', { class: 'pill pill-stage', text: l2b.stage }), l2b.isUnderReview ? el('span', { class: 'dim', text: 'under review' }) : null]
-            : el('span', { class: 'dim', text: l2b.isUnderReview ? 'under review' : '—' })));
-        if (l2b.category) sec.appendChild(detailRow('Category', el('span', { text: l2b.category })));
-        if (l2b.stack) sec.appendChild(detailRow('Stack', el('span', { text: l2b.stack })));
-        if (l2b.daLayer) sec.appendChild(detailRow('Data availability', el('span', { text: l2b.daLayer })));
-        body.appendChild(sec);
-    }
 
     // ── registry detail (fetched) ──
     const infoSec = drawerSection('Network detail');
