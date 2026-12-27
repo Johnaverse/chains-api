@@ -48,7 +48,7 @@ describe('the period of a history', () => {
   it('stays the one the reader chose when the charts are read again', async () => {
     asked.length = 0;
     const host = { childElementCount: 0, setAttribute() {}, removeAttribute() {} };
-    const load = l2bHistoryPanel({ path: '/scaling/history', card: {}, chips: { appendChild() {} }, host });
+    const load = l2bHistoryPanel({ path: '/scaling/history', card: {}, chips: { childElementCount: 0, children: [], appendChild() {} }, host });
     await load();
     await load('1y');
     // A refresh and a redraw name no period.

@@ -82,7 +82,7 @@ describe('get_l2beat_data', () => {
   it('says plainly when L2BEAT does not cover something, and names a missing or wrong argument', async () => {
     expect(await call({ chainId: 424243 })).toMatchObject({ view: 'history', covered: false, attribution: { source: 'L2BEAT' } });
     expect(await call({ view: 'tokens', project: 'optimism' })).toMatchObject({ covered: false });
-    for (const args of [{ view: 'tokens' }, { view: 'contracts' }, { view: 'nope' }, { view: 'toString' }, { view: 'tvs' }, { range: '7d' }, { chainId: 'abc' }]) {
+    for (const args of [{ view: 'tokens' }, { view: 'contracts' }, { view: 'nope' }, { view: 'toString' }, { view: 'tvs' }, { range: '7d' }, { chainId: 'abc' }, { project: 42161 }, { project: ['arbitrum'] }]) {
       expect([args, (await raw(args)).isError]).toEqual([args, true]);
     }
   });

@@ -895,6 +895,7 @@ const L2BEAT_NEEDS_PROJECT = new Set(['tokens', 'contracts']);
 
 async function handleGetL2BeatData(args = {}) {
   if (args.chainId != null && !isValidChainId(args.chainId)) return errorResponse('Invalid chainId', 'chainId must be a positive integer');
+  if (args.project != null && typeof args.project !== 'string') return errorResponse('Invalid project', 'project must be a string: an L2BEAT id or page slug');
   const ref = args.project?.trim() || args.chainId;
   const view = args.view ?? (ref == null ? 'projects' : 'history');
   if (!Object.hasOwn(L2BEAT_VIEWS, view)) return errorResponse(`Unknown view: ${view}`);

@@ -436,7 +436,8 @@ export async function collectNext() {
     state.slots.set(job.key, slot);
     attempt.failures = 0;
     state.lastCollectedAt = slot.at;
-    state.saving = save(job.key, slot);
+    // One write after the other: two of the same dataset never cross, and the last one stands.
+    state.saving = (state.saving ?? Promise.resolve()).then(() => save(job.key, slot));
   } catch (err) {
     const message = err?.name === 'TimeoutError' ? 'timeout' : String(err?.message ?? err).slice(0, 200);
     if (err?.waitMs) state.waitUntil = Date.now() + err.waitMs;
@@ -702,7 +703,7 @@ export function _resetL2BeatDataForTests({ dir = null } = {}) {
   state.dir = dir;
 }
 
-/** Test hooks: read the copy on disk, and wait for the last write to it. */
+/** Test hooks: read the copy on disk, and wait until every write to it has finished. */
 export const _loadSavedForTests = () => loadSaved();
 export const _savedForTests = () => state.saving;
 

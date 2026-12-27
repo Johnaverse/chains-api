@@ -74,13 +74,18 @@ function l2bMoreTable(columns, items, caption, shown = 8) {
     draw(false);
     return box;
 }
-// One choice out of a few, as the dashboard's chips.
+// One choice out of a few, as the dashboard's chips. The buttons are made once and then only
+// updated, so the one just pressed stays where the keyboard focus is.
 function l2bChoice(host, options, current, onPick) {
-    clear(host);
-    for (const [key, label] of options) host.appendChild(el('button', {
-        class: 'chip', type: 'button', 'aria-pressed': String(key === current), text: label,
-        onclick: () => { if (key !== current) onPick(key); }
-    }));
+    if (host.childElementCount !== options.length) {
+        clear(host);
+        for (const [, label] of options) host.appendChild(el('button', { class: 'chip', type: 'button', text: label }));
+    }
+    [...host.children].forEach((button, i) => {
+        const [key] = options[i];
+        button.setAttribute('aria-pressed', String(key === current));
+        button.onclick = () => { if (key !== current) onPick(key); };
+    });
 }
 // A titled chart with its table button; `draw(host)` returns what Viz returns.
 function l2bChart(title, draw) {
@@ -252,7 +257,8 @@ function l2bTokens(d, card) {
     setCardMeta(card, `${fmtNum(d.count)} tokens`);
     const total = d.tokens.reduce((sum, t) => sum + (t.valueUsd || 0), 0);
     const columns = [
-        { label: 'Token', cell: t => el('span', { title: t.name || t.symbol, text: t.symbol }) },
+        // The name beside the symbol, in the text: a tooltip is out of reach of a keyboard or a screen reader.
+        { label: 'Token', cell: t => (t.name && t.name !== t.symbol ? el('span', {}, [t.symbol, el('span', { class: 'dim', text: ` ${t.name}` })]) : t.symbol) },
         { label: 'Value', num: true, cell: t => fmtUsd(t.valueUsd) },
         { label: 'Share', num: true, cell: t => (total ? Viz.fmtPct(((t.valueUsd || 0) / total) * 100) : '—') },
         { label: 'Amount', num: true, cell: t => l2bAmount(t.amount) },
