@@ -19,6 +19,7 @@ import { mcpAccessLog, directFromCluster } from './src/http/accessLog.js';
 import { traceMcp } from './src/util/telemetry.js';
 import { startTracing } from './src/util/startTracing.js';
 import { stopChainRefresher } from './src/services/chainRefresher.js';
+import { startL2BeatCollector } from './src/sources/l2beatData.js';
 import { mcpBearer, resourceMetadataUrl } from './src/auth/oauth.js';
 import { x402Paywall, paymentToken } from './src/auth/x402.js';
 import { RATE_LIMIT_WINDOW_MS, MCP_RATE_LIMIT_MAX, MCP_MAX_SESSIONS, MCP_SESSION_IDLE_MS, DASHBOARD_ORIGINS, TERMS_URL, LICENSING_CONTACT, PUBLIC_ORIGIN, X402_ENABLED, X402 } from './config.js';
@@ -395,6 +396,8 @@ export async function startMcpHttpServer({ loadData = true } = {}) {
       },
     });
     startRpcHealthCheck();
+    // What get_l2beat_data answers from. In the combined server the REST side collects it.
+    startL2BeatCollector();
   }
 
   const app = createMcpHttpApp();

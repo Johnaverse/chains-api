@@ -1,13 +1,16 @@
 // ═════════════════════════════════════════════════════════════════════════
-// L2BEAT data (GET /l2beat/*): what L2BEAT's API provides beyond the headline figures.
+// L2BEAT data beyond the headline figures, from the API's own copy of it (the API collects it
+// on a schedule; nothing here makes it ask L2BEAT): /scaling/history, /scaling/:id/history,
+// /tokens and /contracts, /interop/* and /reviews/*.
 //
 // On a network's profile: the risks and the reasoning behind them, value secured and
 // transactions over time, the tokens and contracts, and the transfers in and out of the chain.
 // On the overview: the same history for all layer 2s and 3s, transfers per chain and per
-// protocol, and the DeFi and CROPS reviews.
+// bridge, and the DeFi and CROPS reviews.
 //
 // Loaded after profile.js and built from the helpers of app.js and profile.js. Every part is
-// hidden until it has something to show, so an API without these routes leaves no empty cards.
+// hidden until it has something to show, so an API without these routes, or one that has not
+// collected the data yet, leaves no empty cards.
 // All text from L2BEAT is set as text, never as markup.
 // ═════════════════════════════════════════════════════════════════════════
 const L2B_RANGES = [['30d', '30 days'], ['90d', '90 days'], ['1y', '1 year'], ['max', 'All']];
@@ -85,58 +88,57 @@ function l2bChart(title, draw) {
     };
 }
 
-// Value secured and transactions, for one project (`base` = /l2beat/projects/<id>) or for all of
-// them (/l2beat). Resolves to the charts there is data for: the series, then the split of today.
-async function l2bHistory(base, range) {
-    const [tvs, act] = await Promise.all([
-        profileFetch(`${base}/tvs?range=${range}`).catch(() => null),
-        profileFetch(`${base}/activity?range=${range}`).catch(() => null)
-    ]);
+// Value secured and transactions of one network (`path` = /scaling/<id>/history) or of all of
+// them (/scaling/history): one point per day. Resolves to the charts there is data for: the
+// series, then how the value splits now.
+async function l2bHistory(path, range) {
+    const d = await profileFetch(`${path}?range=${range}`).catch(() => null);
+    const value = d?.valueSecured, act = d?.activity;
+    const series = (times, values) => times.map((t, i) => ({ t: t * 1000, value: values[i] })).filter(p => Number.isFinite(p.value));
     const charts = [], split = [];
-    const last = tvs?.points?.at(-1);
-    if (last) {
+    if (value?.count) {
         charts.push(l2bChart('Value secured', host => Viz.lineChart(host, {
-            points: tvs.points.map(p => ({ t: p.timestamp * 1000, value: p.totalTvs })), withTime: range === '30d' || range === '90d',
+            points: series(value.timestamps, value.totalUsd),
             valueFmt: fmtUsd, axisFmt: Viz.fmtAxisUsd, unit: 'Value secured (USD)', tableCaption: 'Value secured over time'
         })));
     }
-    if (act?.points?.length) {
+    if (act?.count) {
         charts.push(l2bChart('Transactions per day', host => Viz.lineChart(host, {
-            points: act.points.map(p => ({ t: p.timestamp * 1000, value: p.txCount })),
+            points: series(act.timestamps, act.transactions),
             valueFmt: fmtNum, unit: 'Transactions', tableCaption: 'Transactions per day'
         })));
         // Only where user operations tell something else than transactions.
-        if (act.points.some(p => p.uopsCount > p.txCount * 1.01)) {
+        if (act.userOperations.some((u, i) => u > act.transactions[i] * 1.01)) {
             charts.push(l2bChart('User operations per day', host => Viz.lineChart(host, {
-                points: act.points.map(p => ({ t: p.timestamp * 1000, value: p.uopsCount })),
+                points: series(act.timestamps, act.userOperations),
                 valueFmt: fmtNum, unit: 'User operations', tableCaption: 'User operations per day'
             })));
         }
     }
-    if (last) {
-        const bars = (title, names, values) => l2bChart(title, host => Viz.barChart(host, {
-            data: Object.entries(values || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: names[k] || k, value: v })),
+    if (value?.count) {
+        const bars = (title, names, columns) => l2bChart(title, host => Viz.barChart(host, {
+            data: Object.entries(columns || {}).map(([k, v]) => [k, v.at(-1)]).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: names[k] || k, value: v })),
             valueFmt: fmtUsd, axisFmt: Viz.fmtAxisUsd, unit: 'Value secured (USD)', tableCaption: title
         }));
-        split.push(bars('How the value got there', L2B_SOURCES, last.bySource), bars('What the value is', L2B_ASSETS, last.byCategory));
+        split.push(bars('How the value got there', L2B_SOURCES, value.bySource), bars('What the value is', L2B_ASSETS, value.byAsset));
     }
     return [charts, split].filter(group => group.length);
 }
 
 // The charts with a period choice above them; a newer choice drops the answer to an older one.
-function l2bHistoryPanel({ base, card, chips, host, live = () => true }) {
+function l2bHistoryPanel({ path, card, chips, host, live = () => true }) {
     let turn = 0;
     const load = async range => {
         const mine = ++turn;
         l2bChoice(chips, L2B_RANGES, range, load);
         host.setAttribute('aria-busy', 'true');
-        const groups = await l2bHistory(base, range);
+        const groups = await l2bHistory(path, range);
         if (mine !== turn || !live()) return;
         host.removeAttribute('aria-busy');
         if (!groups.length) {
             if (!host.childElementCount) return;
             clear(host);
-            host.appendChild(emptyNote('L2BEAT has not answered for this period. Try again in a minute.'));
+            host.appendChild(emptyNote('Not available right now. Try again in a few minutes.'));
             return;
         }
         clear(host);
@@ -170,13 +172,13 @@ function fillL2BeatProfile(cards, chainId, { live }) {
         card.classList.remove('hidden');
     }).catch(() => { /* not covered, or not answering: the card stays hidden */ });
 
-    fill('/l2beat/interop/chains', cards.transfers, d => {
+    fill('/interop/chains', cards.transfers, d => {
         const c = d.chains.find(x => x.chainId === chainId);
         return c ? l2bTransfersOf(c) : null;
     });
     if (!state.l2beat.has(chainId)) return;
-    const base = `/l2beat/projects/${chainId}`;
-    fill(base, cards.risks, d => l2bRisks(d.project));
+    const base = `/scaling/${chainId}`;
+    fill(base, cards.risks, d => l2bRisks(d.l2Beat || {}));
     fill(`${base}/tokens`, cards.tokens, d => l2bTokens(d, cards.tokens));
     fill(`${base}/contracts`, cards.contracts, d => {
         if (!d.count) return null;
@@ -184,14 +186,14 @@ function fillL2BeatProfile(cards, chainId, { live }) {
         return [l2bMoreTable([
             { label: 'Name', cell: c => c.name },
             { label: 'Chain', cell: c => c.chain },
-            { label: 'Address', cell: c => el('span', { class: 'mono', text: c.contractAddress }) }
+            { label: 'Address', cell: c => el('span', { class: 'mono', text: c.address }) }
         ], d.contracts, 'Contracts of the project'), l2bCredit(d.project.url)];
     });
 
     const chips = el('div', { class: 'chip-row', role: 'group', 'aria-label': 'Period' });
     cards.history.querySelector('.card-head').appendChild(el('div', { class: 'card-actions' }, [chips]));
     const host = cardBody(cards.history);
-    l2bHistoryPanel({ base, card: cards.history, chips, host, live })('30d');
+    l2bHistoryPanel({ path: `${base}/history`, card: cards.history, chips, host, live })('30d');
 }
 
 function l2bRisks(p) {
@@ -215,45 +217,27 @@ function l2bTokens(d, card) {
     if (!d.count) return null;
     setCardMeta(card, `${fmtNum(d.count)} tokens`);
     const total = d.tokens.reduce((sum, t) => sum + (t.valueUsd || 0), 0);
-    const history = el('div');
-    const open = async t => {
-        clear(history);
-        history.appendChild(el('p', { class: 'dim', text: `Loading ${t.symbol}…` }));
-        const mine = history.firstChild;
-        const h = await profileFetch(`/l2beat/tokens/${encodeURIComponent(t.tokenId)}?range=90d`).catch(() => null);
-        if (history.firstChild !== mine) return;
-        clear(history);
-        if (!h?.points?.length) { history.appendChild(emptyNote(`No history for ${t.symbol}.`)); return; }
-        const line = (title, key, valueFmt, axisFmt) => l2bChart(title, host => Viz.lineChart(host, {
-            points: h.points.map(p => ({ t: p.timestamp * 1000, value: p[key] })), withTime: true, valueFmt, axisFmt, unit: title, tableCaption: title
-        }));
-        const charts = [line(`${t.symbol}: value, 90 days`, 'valueUsd', fmtUsd, Viz.fmtAxisUsd), line(`${t.symbol}: amount, 90 days`, 'amount', fmtNum, Viz.fmtAxisNum)];
-        history.appendChild(el('div', { class: 'l2b-charts' }, charts.map(c => c.box)));
-        for (const c of charts) c.paint();
-        history.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-    };
     const columns = [
-        { label: 'Token', cell: t => el('button', { class: 'l2b-link', type: 'button', title: `${t.name || t.symbol}: show its history`, text: t.symbol, onclick: () => open(t) }) },
+        { label: 'Token', cell: t => el('span', { title: t.name || t.symbol, text: t.symbol }) },
         { label: 'Value', num: true, cell: t => fmtUsd(t.valueUsd) },
         { label: 'Share', num: true, cell: t => (total ? Viz.fmtPct(((t.valueUsd || 0) / total) * 100) : '—') },
         { label: 'Amount', num: true, cell: t => (Number.isFinite(t.amount) ? Math.round(t.amount).toLocaleString() : '—') },
-        { label: 'How it got there', cell: t => [L2B_SOURCES[t.source] || t.source, (t.bridgedUsing?.bridges || []).map(b => b.name).join(', ')].filter(Boolean).join(' · ') },
-        { label: 'Note', cell: t => [t.isGasToken && 'gas token', t.isAssociated && "the project's own", l2bWarning(t.bridgedUsing?.warning)].filter(Boolean).join(' · ') || '' }
+        { label: 'How it got there', cell: t => [L2B_SOURCES[t.source] || t.source, (t.bridges || []).join(', ')].filter(Boolean).join(' · ') },
+        { label: 'Note', cell: t => [t.isGasToken && 'gas token', t.isAssociated && "the project's own", t.warning].filter(Boolean).join(' · ') || '' }
     ];
-    return [l2bMoreTable(columns, d.tokens, 'Tokens behind the value secured'), history, l2bCredit(d.project.url)];
+    return [l2bMoreTable(columns, d.tokens, 'Tokens behind the value secured'), l2bCredit(d.project.url)];
 }
-function l2bWarning(w) { return typeof w === 'string' ? w : w?.value || null; }
 
 function l2bTransfersOf(c) {
-    const facts = [['Moved', fmtUsd(c.totalVolume)], ['In', fmtUsd(c.inflowsUsd)], ['Out', fmtUsd(c.outflowsUsd)],
-        ['Transfers', fmtNum(c.totalTransferCount)], ['Average time', l2bSeconds(c.avgTransferTimeSeconds)]];
+    const facts = [['Moved', fmtUsd(c.volumeUsd)], ['In', fmtUsd(c.inflowsUsd)], ['Out', fmtUsd(c.outflowsUsd)],
+        ['Transfers', fmtNum(c.transfers)], ['Average time', l2bSeconds(c.avgTransferSeconds)]];
     return [
         el('div', {}, facts.map(([label, value]) => detailRow(label, el('span', { text: value })))),
         l2bMoreTable([
             { label: 'Bridge', cell: p => p.name },
-            { label: 'Volume', num: true, cell: p => fmtUsd(p.volume) },
-            { label: 'Transfers', num: true, cell: p => fmtNum(p.transferCount) }
-        ], c.protocolsBreakdown || [], 'Bridges used'),
+            { label: 'Volume', num: true, cell: p => fmtUsd(p.volumeUsd) },
+            { label: 'Transfers', num: true, cell: p => fmtNum(p.transfers) }
+        ], c.bridges || [], 'Bridges used'),
         l2bCredit('https://ethbeat.org/interop/summary')
     ];
 }
@@ -274,7 +258,7 @@ function renderL2BeatOverview({ force = false } = {}) {
     l2bOverview.width = width;
     // The cards are hidden and have no place on the page yet, so the one above them says when.
     renderWhenVisible(anchor.closest('.card'), () => {
-        const load = l2bHistoryPanel({ base: '/l2beat', card: byId('l2bHistoryCard'), chips: byId('l2bHistoryRange'), host: byId('l2bHistory') });
+        const load = l2bHistoryPanel({ path: '/scaling/history', card: byId('l2bHistoryCard'), chips: byId('l2bHistoryRange'), host: byId('l2bHistory') });
         l2bOverview.load = range => { l2bOverview.range = range; return load(range); };
         l2bOverview.load(l2bOverview.range);
         renderL2BeatInterop();
@@ -285,48 +269,49 @@ function renderL2BeatOverview({ force = false } = {}) {
 async function renderL2BeatInterop() {
     const view = l2bOverview.interop;
     const host = byId('l2bInterop');
-    const d = await profileFetch(`/l2beat/interop/${view}`).catch(() => null);
+    const d = await profileFetch(`/interop/${view}`).catch(() => null);
     if (view !== l2bOverview.interop) return;
     const items = d?.[view];
     if (!items?.length) {
-        if (host.childElementCount) { clear(host); host.appendChild(emptyNote('L2BEAT has not answered. Try again in a minute.')); }
+        if (host.childElementCount) { clear(host); host.appendChild(emptyNote('Not available right now. Try again in a few minutes.')); }
         return;
     }
-    l2bChoice(byId('l2bInteropView'), [['chains', 'By chain'], ['protocols', 'By bridge']], view, key => { l2bOverview.interop = key; renderL2BeatInterop(); });
-    const top = (list, key) => (list || []).slice(0, 3).map(x => x[key]).join(', ');
+    l2bChoice(byId('l2bInteropView'), [['chains', 'By chain'], ['bridges', 'By bridge']], view, key => { l2bOverview.interop = key; renderL2BeatInterop(); });
+    const top = list => (list || []).slice(0, 3).map(x => x.name).join(', ');
     const usd = (label, key) => ({ label, num: true, cell: x => fmtUsd(x[key]) });
     const columns = view === 'chains' ? [
         { label: 'Chain', cell: c => (c.chainId != null && state.byId.has(c.chainId) ? profileLink(c.chainId, c.name, 'l2b-link') : c.name) },
-        usd('Moved', 'totalVolume'), usd('In', 'inflowsUsd'), usd('Out', 'outflowsUsd'),
-        { label: 'Transfers', num: true, cell: c => fmtNum(c.totalTransferCount) },
-        { label: 'Average time', num: true, cell: c => l2bSeconds(c.avgTransferTimeSeconds) },
-        { label: 'Main bridges', cell: c => top(c.protocolsBreakdown, 'name') }
+        usd('Moved', 'volumeUsd'), usd('In', 'inflowsUsd'), usd('Out', 'outflowsUsd'),
+        { label: 'Transfers', num: true, cell: c => fmtNum(c.transfers) },
+        { label: 'Average time', num: true, cell: c => l2bSeconds(c.avgTransferSeconds) },
+        { label: 'Main bridges', cell: c => top(c.bridges) }
     ] : [
-        { label: 'Bridge', cell: p => p.name },
-        usd('Moved', 'totalVolume'),
-        { label: 'Transfers', num: true, cell: p => fmtNum(p.totalTransferCount) },
-        { label: 'Average time', num: true, cell: p => l2bTransferTime(p.avgTransferTime) },
-        { label: 'Main chains', cell: p => top(p.chainsBreakdown, 'name') }
+        { label: 'Bridge', cell: b => b.name },
+        usd('Moved', 'volumeUsd'),
+        { label: 'Transfers', num: true, cell: b => fmtNum(b.transfers) },
+        { label: 'Average time', num: true, cell: b => l2bTransferTime(b) },
+        { label: 'Main chains', cell: b => top(b.chains) }
     ];
     clear(host);
     host.append(l2bMoreTable(columns, items, 'Transfers between chains in the last 24 hours', 10), l2bCredit('https://ethbeat.org/interop/summary'));
     byId('l2bInteropCard').classList.remove('hidden');
 }
-// One duration, or one per direction; the API also says when it does not know.
-function l2bTransferTime(t) {
-    if (Array.isArray(t?.splits)) return t.splits.map(s => `${s.label ? `${s.label} ` : ''}${l2bSeconds(s.duration)}`).join(' / ');
-    return l2bSeconds(t?.duration);
+// One duration for a bridge, or one per direction; either can be unknown.
+function l2bTransferTime(b) {
+    const directions = b?.avgTransferSecondsByDirection;
+    if (Array.isArray(directions)) return directions.map(d => `${d.direction ? `${d.direction} ` : ''}${l2bSeconds(d.seconds)}`).join(' / ');
+    return l2bSeconds(b?.avgTransferSeconds);
 }
 
 async function renderL2BeatReviews() {
-    const [defi, crops] = await Promise.all([profileFetch('/l2beat/defi').catch(() => null), profileFetch('/l2beat/crops').catch(() => null)]);
+    const [defi, crops] = await Promise.all([profileFetch('/reviews/defi').catch(() => null), profileFetch('/reviews/crops').catch(() => null)]);
     if (!defi && !crops) return;
     byId('l2bReviews').classList.remove('hidden');
     const review = (name, marks, body) => el('details', { class: 'l2b-review' }, [
         el('summary', {}, [el('span', { class: 'l2b-review-name', text: name }), el('span', { class: 'l2b-review-marks' }, marks)]), ...body
     ]);
     const fill = (id, meta, count, rows, url) => {
-        byId(id).append(...(rows.length ? [moreList(rows, { shown: 6 })] : [emptyNote('L2BEAT has not answered.')]), l2bCredit(url));
+        byId(id).append(...(rows.length ? [moreList(rows, { shown: 6 })] : [emptyNote('Not available right now.')]), l2bCredit(url));
         if (count) byId(meta).textContent = fmtNum(count);
     };
     fill('l2bDefi', 'l2bDefiMeta', defi?.count, (defi?.projects || []).map(p => {
@@ -342,7 +327,7 @@ async function renderL2BeatReviews() {
         return review(p.name, marks, [
             ...(p.risks || []).map(r => el('div', { class: 'l2b-risk' }, [
                 el('span', { class: 'l2b-risk-name', text: r.name }),
-                el('span', { class: 'l2b-risk-head' }, [el('span', { class: 'l2b-risk-value', text: r.value || '—' }), r.secondLine ? el('span', { class: 'dim', text: r.secondLine }) : null, l2bMark(r.sentiment)]),
+                el('span', { class: 'l2b-risk-head' }, [el('span', { class: 'l2b-risk-value', text: r.value || '—' }), r.detail ? el('span', { class: 'dim', text: r.detail }) : null, l2bMark(r.sentiment)]),
                 r.description ? el('div', { class: 'l2b-risk-text', text: r.description }) : null
             ])),
             ...(p.metrics || []).map(m => detailRow(m.name, el('span', { text: `${l2bMetric(m)}${m.isEstimated ? ' (estimate)' : ''}` })))
@@ -350,21 +335,21 @@ async function renderL2BeatReviews() {
     }), 'https://ethbeat.org/defi/liquid-staking');
     fill('l2bCrops', 'l2bCropsMeta', crops?.count, (crops?.projects || []).map(p => review(p.name,
         L2B_CROPS.map(([key, label]) => {
-            const mark = l2bMark(p.crops?.[key]?.sentiment);
+            const mark = l2bMark(p.review?.[key]?.sentiment);
             mark.textContent = `${label}: ${mark.textContent}`;
             return mark;
         }),
         [
-            ...L2B_CROPS.filter(([key]) => p.crops?.[key]).map(([key, label]) => {
-                const c = p.crops[key];
+            ...L2B_CROPS.filter(([key]) => p.review?.[key]).map(([key, label]) => {
+                const c = p.review[key];
                 const part = (title, list) => (list?.length ? [el('div', { class: 'dim', text: title }), el('ul', {}, list.map(t => el('li', { text: t })))] : []);
                 return el('div', { class: 'l2b-risk' }, [
                     el('span', { class: 'l2b-risk-name', text: label }),
                     el('span', { class: 'l2b-risk-head' }, [l2bMark(c.sentiment), c.license?.name ? extLink(c.license.url, c.license.name) : null]),
-                    el('div', { class: 'l2b-risk-text' }, [...part('Found', c.points), ...part('Missing', c.missing), ...part('Also', c.additionalConsiderations), ...part('Not reviewed', c.notReviewed)])
+                    el('div', { class: 'l2b-risk-text' }, [...part('Found', c.found), ...part('Missing', c.missing), ...part('Also', c.alsoConsidered), ...part('Not reviewed', c.notReviewed)])
                 ]);
             }),
-            p.href ? extLink(p.href, 'Full review') : null
+            p.url ? extLink(p.url, 'Full review') : null
         ]
     )), 'https://ethbeat.org');
 }

@@ -2089,25 +2089,12 @@
         }
       }
     },
-    "/l2beat/status": {
+    "/scaling/projects": {
       "get": {
         "tags": [
           "Scaling"
         ],
-        "description": "Reads of the L2BEAT API by this service: answers kept, requests in the last minute and the last error.",
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/l2beat/projects": {
-      "get": {
-        "tags": [
-          "Scaling"
-        ],
-        "description": "Every project L2BEAT (now named ETHBEAT) tracks: layer 2s and 3s with stage, risks, badges and value secured, and the bridges, DeFi and privacy projects.",
+        "description": "Every project L2BEAT (now named ETHBEAT) tracks, current and archived: layer 2s and 3s with type, stage and value secured, and the bridges, DeFi and privacy projects it lists. The full record of a network is on the chain itself (/scaling/:id).",
         "parameters": [
           {
             "schema": {
@@ -2148,99 +2135,19 @@
         }
       }
     },
-    "/l2beat/projects/{project}": {
+    "/scaling/history": {
       "get": {
         "tags": [
           "Scaling"
         ],
-        "description": "One L2BEAT project: stage, the five risks with their reasoning, badges, host chain, gas tokens and value secured.",
-        "parameters": [
-          {
-            "schema": {
-              "type": "string",
-              "pattern": "^[A-Za-z0-9._-]{1,64}$",
-              "errorMessage": "Invalid project: give an L2BEAT id, a page slug or a chain ID"
-            },
-            "in": "path",
-            "name": "project",
-            "required": true,
-            "description": "L2BEAT id (arbitrum), page slug (op-mainnet) or EVM chain ID (42161)."
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/l2beat/projects/{project}/contracts": {
-      "get": {
-        "tags": [
-          "Scaling"
-        ],
-        "description": "The contracts of an L2BEAT project.",
-        "parameters": [
-          {
-            "schema": {
-              "type": "string",
-              "pattern": "^[A-Za-z0-9._-]{1,64}$",
-              "errorMessage": "Invalid project: give an L2BEAT id, a page slug or a chain ID"
-            },
-            "in": "path",
-            "name": "project",
-            "required": true,
-            "description": "L2BEAT id (arbitrum), page slug (op-mainnet) or EVM chain ID (42161)."
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/l2beat/projects/{project}/tokens": {
-      "get": {
-        "tags": [
-          "Scaling"
-        ],
-        "description": "The tokens that make up the value an L2BEAT project secures, largest first: amount, price, value, how each was bridged.",
-        "parameters": [
-          {
-            "schema": {
-              "type": "string",
-              "pattern": "^[A-Za-z0-9._-]{1,64}$",
-              "errorMessage": "Invalid project: give an L2BEAT id, a page slug or a chain ID"
-            },
-            "in": "path",
-            "name": "project",
-            "required": true,
-            "description": "L2BEAT id (arbitrum), page slug (op-mainnet) or EVM chain ID (42161)."
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/l2beat/projects/{project}/tvs": {
-      "get": {
-        "tags": [
-          "Scaling"
-        ],
-        "description": "Value secured by one project over time, by source (native, canonical, external) and asset type.",
+        "description": "Value secured (total, by source and by asset type) and transactions per day of all current layer 2s and layer 3s together, as columns over `timestamps`.",
         "parameters": [
           {
             "schema": {
               "type": "string",
               "enum": [
-                "7d",
                 "30d",
                 "90d",
-                "180d",
                 "1y",
                 "max"
               ],
@@ -2249,36 +2156,49 @@
             "in": "query",
             "name": "range",
             "required": false,
-            "description": "Points are hourly up to 7 days, six-hourly below 180 days, daily otherwise."
-          },
+            "description": "How far back. One point per day, plus the newest reading."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/scaling/{id}/history": {
+      "get": {
+        "tags": [
+          "Scaling"
+        ],
+        "description": "Value secured (total, by source and by asset type) and transactions per day of one network, as columns over `timestamps`.",
+        "parameters": [
           {
             "schema": {
-              "type": "boolean"
+              "type": "string",
+              "enum": [
+                "30d",
+                "90d",
+                "1y",
+                "max"
+              ],
+              "default": "30d"
             },
             "in": "query",
-            "name": "excludeAssociatedTokens",
+            "name": "range",
             "required": false,
-            "description": "Leave out the projects' own tokens."
-          },
-          {
-            "schema": {
-              "type": "boolean"
-            },
-            "in": "query",
-            "name": "excludeRwaRestrictedTokens",
-            "required": false,
-            "description": "Leave out restricted real-world-asset tokens."
+            "description": "How far back. One point per day, plus the newest reading."
           },
           {
             "schema": {
               "type": "string",
               "pattern": "^[A-Za-z0-9._-]{1,64}$",
-              "errorMessage": "Invalid project: give an L2BEAT id, a page slug or a chain ID"
+              "errorMessage": "Invalid id: give a chain ID, an L2BEAT id or a page slug"
             },
             "in": "path",
-            "name": "project",
+            "name": "id",
             "required": true,
-            "description": "L2BEAT id (arbitrum), page slug (op-mainnet) or EVM chain ID (42161)."
+            "description": "EVM chain ID (42161), or the L2BEAT id (arbitrum) or page slug (op-mainnet) of a project."
           }
         ],
         "responses": {
@@ -2288,230 +2208,23 @@
         }
       }
     },
-    "/l2beat/projects/{project}/activity": {
+    "/scaling/{id}/tokens": {
       "get": {
         "tags": [
           "Scaling"
         ],
-        "description": "Transactions and user operations of one project per day.",
-        "parameters": [
-          {
-            "schema": {
-              "type": "string",
-              "enum": [
-                "30d",
-                "90d",
-                "180d",
-                "1y",
-                "max"
-              ],
-              "default": "30d"
-            },
-            "in": "query",
-            "name": "range",
-            "required": false
-          },
-          {
-            "schema": {
-              "type": "string",
-              "pattern": "^[A-Za-z0-9._-]{1,64}$",
-              "errorMessage": "Invalid project: give an L2BEAT id, a page slug or a chain ID"
-            },
-            "in": "path",
-            "name": "project",
-            "required": true,
-            "description": "L2BEAT id (arbitrum), page slug (op-mainnet) or EVM chain ID (42161)."
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/l2beat/tvs": {
-      "get": {
-        "tags": [
-          "Scaling"
-        ],
-        "description": "Value secured by all active layer 2s and layer 3s together over time, by source and asset type.",
-        "parameters": [
-          {
-            "schema": {
-              "type": "string",
-              "enum": [
-                "7d",
-                "30d",
-                "90d",
-                "180d",
-                "1y",
-                "max"
-              ],
-              "default": "30d"
-            },
-            "in": "query",
-            "name": "range",
-            "required": false,
-            "description": "Points are hourly up to 7 days, six-hourly below 180 days, daily otherwise."
-          },
-          {
-            "schema": {
-              "type": "boolean"
-            },
-            "in": "query",
-            "name": "excludeAssociatedTokens",
-            "required": false,
-            "description": "Leave out the projects' own tokens."
-          },
-          {
-            "schema": {
-              "type": "boolean"
-            },
-            "in": "query",
-            "name": "excludeRwaRestrictedTokens",
-            "required": false,
-            "description": "Leave out restricted real-world-asset tokens."
-          },
-          {
-            "schema": {
-              "type": "string",
-              "enum": [
-                "layer2s",
-                "scaling"
-              ]
-            },
-            "in": "query",
-            "name": "category",
-            "required": false
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/l2beat/activity": {
-      "get": {
-        "tags": [
-          "Scaling"
-        ],
-        "description": "Transactions and user operations of all active layer 2s and layer 3s together per day.",
-        "parameters": [
-          {
-            "schema": {
-              "type": "string",
-              "enum": [
-                "30d",
-                "90d",
-                "180d",
-                "1y",
-                "max"
-              ],
-              "default": "30d"
-            },
-            "in": "query",
-            "name": "range",
-            "required": false
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/l2beat/tokens/{tokenId}": {
-      "get": {
-        "tags": [
-          "Scaling"
-        ],
-        "description": "Amount and value of one token on one project over time. The ids are the tokenId values /l2beat/projects/:project/tokens lists.",
-        "parameters": [
-          {
-            "schema": {
-              "type": "string",
-              "enum": [
-                "7d",
-                "30d",
-                "90d",
-                "180d",
-                "1y",
-                "max"
-              ],
-              "default": "30d"
-            },
-            "in": "query",
-            "name": "range",
-            "required": false,
-            "description": "Points are hourly up to 7 days, six-hourly below 180 days, daily otherwise."
-          },
-          {
-            "schema": {
-              "type": "string",
-              "minLength": 3,
-              "maxLength": 80,
-              "pattern": "^[^/?#\\s]+$",
-              "errorMessage": "Invalid token id"
-            },
-            "in": "path",
-            "name": "tokenId",
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/l2beat/interop/protocols": {
-      "get": {
-        "tags": [
-          "Scaling"
-        ],
-        "description": "Transfers between chains over the last 24 hours per bridging protocol: volume, count, average time, and the chains served.",
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/l2beat/interop/chains": {
-      "get": {
-        "tags": [
-          "Scaling"
-        ],
-        "description": "Transfers between chains over the last 24 hours per chain: volume, count, inflows, outflows, average time, and the protocols used.",
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/l2beat/interop/chains/{chain}": {
-      "get": {
-        "tags": [
-          "Scaling"
-        ],
-        "description": "Transfers of the last 24 hours in and out of one chain.",
+        "description": "The tokens that make up the value a network secures, largest first: amount, price, value, how each got there.",
         "parameters": [
           {
             "schema": {
               "type": "string",
               "pattern": "^[A-Za-z0-9._-]{1,64}$",
-              "errorMessage": "Invalid project: give an L2BEAT id, a page slug or a chain ID"
+              "errorMessage": "Invalid id: give a chain ID, an L2BEAT id or a page slug"
             },
             "in": "path",
-            "name": "chain",
+            "name": "id",
             "required": true,
-            "description": "L2BEAT id (arbitrum), page slug (op-mainnet) or EVM chain ID (42161)."
+            "description": "EVM chain ID (42161), or the L2BEAT id (arbitrum) or page slug (op-mainnet) of a project."
           }
         ],
         "responses": {
@@ -2521,7 +2234,85 @@
         }
       }
     },
-    "/l2beat/defi": {
+    "/scaling/{id}/contracts": {
+      "get": {
+        "tags": [
+          "Scaling"
+        ],
+        "description": "The contracts of a network, as L2BEAT lists them.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._-]{1,64}$",
+              "errorMessage": "Invalid id: give a chain ID, an L2BEAT id or a page slug"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "EVM chain ID (42161), or the L2BEAT id (arbitrum) or page slug (op-mainnet) of a project."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/interop/chains": {
+      "get": {
+        "tags": [
+          "Scaling"
+        ],
+        "description": "Transfers between chains over the last 24 hours per chain: volume, count, inflows, outflows, average time, and the bridges used.",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/interop/chains/{id}": {
+      "get": {
+        "tags": [
+          "Scaling"
+        ],
+        "description": "Transfers of the last 24 hours in and out of one chain, by chain ID or L2BEAT id (solana).",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._-]{1,64}$",
+              "errorMessage": "Invalid id: give a chain ID, an L2BEAT id or a page slug"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "EVM chain ID (42161), or the L2BEAT id (arbitrum) or page slug (op-mainnet) of a project."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/interop/bridges": {
+      "get": {
+        "tags": [
+          "Scaling"
+        ],
+        "description": "Transfers between chains over the last 24 hours per bridge: volume, count, average time, and the chains served.",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/reviews/defi": {
       "get": {
         "tags": [
           "Scaling"
@@ -2534,23 +2325,23 @@
         }
       }
     },
-    "/l2beat/defi/{project}": {
+    "/reviews/defi/{id}": {
       "get": {
         "tags": [
           "Scaling"
         ],
-        "description": "One DeFi protocol L2BEAT assessed.",
+        "description": "One DeFi protocol L2BEAT assessed, by its id or slug.",
         "parameters": [
           {
             "schema": {
               "type": "string",
               "pattern": "^[A-Za-z0-9._-]{1,64}$",
-              "errorMessage": "Invalid project: give an L2BEAT id, a page slug or a chain ID"
+              "errorMessage": "Invalid id: give a chain ID, an L2BEAT id or a page slug"
             },
             "in": "path",
-            "name": "project",
+            "name": "id",
             "required": true,
-            "description": "L2BEAT id (arbitrum), page slug (op-mainnet) or EVM chain ID (42161)."
+            "description": "EVM chain ID (42161), or the L2BEAT id (arbitrum) or page slug (op-mainnet) of a project."
           }
         ],
         "responses": {
@@ -2560,12 +2351,12 @@
         }
       }
     },
-    "/l2beat/crops": {
+    "/reviews/crops": {
       "get": {
         "tags": [
           "Scaling"
         ],
-        "description": "CROPS reviews: how a protocol does on censorship resistance, open source, privacy and security, with the reasoning and the onchain attestation of the reviewed set.",
+        "description": "CROPS reviews by L2BEAT: how a protocol does on censorship resistance, open source, privacy and security, with what was found and what is missing.",
         "responses": {
           "200": {
             "description": "Default Response"
@@ -2573,58 +2364,23 @@
         }
       }
     },
-    "/l2beat/crops/{project}": {
+    "/reviews/crops/{id}": {
       "get": {
         "tags": [
           "Scaling"
         ],
-        "description": "The CROPS review of one protocol. 404 means not reviewed.",
+        "description": "The CROPS review of one protocol. 404 means not reviewed, which says nothing about the protocol.",
         "parameters": [
           {
             "schema": {
               "type": "string",
               "pattern": "^[A-Za-z0-9._-]{1,64}$",
-              "errorMessage": "Invalid project: give an L2BEAT id, a page slug or a chain ID"
+              "errorMessage": "Invalid id: give a chain ID, an L2BEAT id or a page slug"
             },
             "in": "path",
-            "name": "project",
+            "name": "id",
             "required": true,
-            "description": "L2BEAT id (arbitrum), page slug (op-mainnet) or EVM chain ID (42161)."
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/l2beat/crops/address/{chainId}/{address}": {
-      "get": {
-        "tags": [
-          "Scaling"
-        ],
-        "description": "The reviewed protocols a contract, proxy implementation or permission holder belongs to. 404 means not reviewed.",
-        "parameters": [
-          {
-            "schema": {
-              "type": "string",
-              "pattern": "^\\d{1,15}$",
-              "errorMessage": "Invalid chain ID"
-            },
-            "in": "path",
-            "name": "chainId",
-            "required": true
-          },
-          {
-            "schema": {
-              "type": "string",
-              "pattern": "^0x[0-9a-fA-F]{40}$",
-              "errorMessage": "Invalid address"
-            },
-            "in": "path",
-            "name": "address",
-            "required": true
+            "description": "EVM chain ID (42161), or the L2BEAT id (arbitrum) or page slug (op-mainnet) of a project."
           }
         ],
         "responses": {
