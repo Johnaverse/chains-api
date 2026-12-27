@@ -215,6 +215,8 @@ async function renderChainProfile(chainId, { keepScroll = false } = {}) {
     const eventCard = profileCard('Upgrades & maintenance');
     const forumCard = profileCard('Recent forum posts');
     const activityCard = profileCard('Scaling & activity', { wide: true });
+    // L2BEAT's own parts (l2beat.js, which may be missing on a page cached from before it).
+    const l2beatCards = typeof l2beatProfileCards === 'function' ? l2beatProfileCards() : null;
     const researchCard = profileCard('Research', { wide: true });
     const pqcCard = profileCard('Post-quantum cryptography');
     const hardwareCard = profileCard('Node hardware', { wide: true });
@@ -222,8 +224,10 @@ async function renderChainProfile(chainId, { keepScroll = false } = {}) {
     const rawCard = profileCard('All data', { wide: true, meta: 'raw API records' });
     root.appendChild(el('div', { class: 'pf-grid' }, [
         graphCard, identityCard, incidentCard, rpcCard, liveClientCard, softwareCard,
-        forkCard, eventCard, forumCard, pqcCard, activityCard, researchCard, hardwareCard, qualityCard, rawCard
+        forkCard, eventCard, forumCard, pqcCard, activityCard,
+        ...(l2beatCards ? Object.values(l2beatCards) : []), researchCard, hardwareCard, qualityCard, rawCard
     ]));
+    if (l2beatCards) fillL2BeatProfile(l2beatCards, chainId, { live });
     for (const card of [softwareCard, forumCard, pqcCard, activityCard, researchCard, hardwareCard]) card.classList.add('hidden');
 
     // Headline figures, filled as their sources answer.
@@ -1163,11 +1167,21 @@ function renderProfileActivity(card, c, l2b, kpi) {
     const body = cardBody(card);
     const row = (label, value, title) => body.appendChild(detailRow(label, el('span', { title, text: value })));
     if (l2b) {
-        if (l2b.tvs != null) row('Value secured', fmtUsd(l2b.tvs), 'L2BEAT total value secured');
-        if (l2b.stage) row('Stage', l2b.stage);
+        // The bulk list carries the headline; the chain's own record the rest.
+        const more = c.l2Beat || {};
+        const change = typeof l2bChange === 'function' ? l2bChange(more.tvsChange7d) : null;
+        if (l2b.tvs != null) row('Value secured', [fmtUsd(l2b.tvs), change && `${change} in 7 days`].filter(Boolean).join(' · '), 'L2BEAT total value secured');
+        const review = l2b.isUnderReview ? 'under review: may be out of date' : null;
+        if (l2b.stage || review) row('Stage', [l2b.stage, review].filter(Boolean).join(' · '), 'L2BEAT rollup stage');
         if (l2b.category) row('Category', l2b.category);
         if (l2b.stack) row('Stack', l2b.stack);
         if (l2b.daLayer) row('Data availability', l2b.daLayer);
+        if (more.hostChain) row('Settles on', more.hostChain);
+        if (more.ecosystem) row('Ecosystem', more.ecosystem.replace(/-/g, ' '));
+        if (more.gasTokens?.length) row('Gas token', more.gasTokens.join(', '));
+        if (more.purposes?.length) row('Purpose', more.purposes.join(', '));
+        if (more.badges?.length) row('Traits', more.badges.join(' · '), 'L2BEAT badges');
+        if (more.url) body.appendChild(detailRow('Source', extLink(more.url, 'L2BEAT')));
     }
     if (m) {
         if (m.chainType) row('Chain type', m.chainType);

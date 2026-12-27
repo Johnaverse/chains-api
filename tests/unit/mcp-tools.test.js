@@ -241,10 +241,10 @@ describe('MCP Tools - Shared Module', () => {
   });
 
   describe('getToolDefinitions', () => {
-    it('should return an array of 35 tools', () => {
+    it('should return an array of 36 tools', () => {
       const tools = getToolDefinitions();
       expect(Array.isArray(tools)).toBe(true);
-      expect(tools.length).toBe(35);
+      expect(tools.length).toBe(36);
     });
 
     it('should include all expected tool names', () => {
@@ -1107,6 +1107,15 @@ describe('MCP Tools - Shared Module', () => {
       expect(data.refresher.lastRefreshSource).toBe('live');
     });
 
+    it('names each risk without the reasoning, which get_l2beat_by_id gives', async () => {
+      const risk = { name: 'Exit Window', value: 'None', sentiment: 'bad', description: 'A long explanation.' };
+      const chain = { chainId: 10, name: 'OP Mainnet', tags: ['L2'], l2Beat: { slug: 'optimism', risks: [risk] } };
+      vi.mocked(dataService.getAllChains).mockReturnValue([chain]);
+      const data = JSON.parse((await handleToolCall('get_scaling_chains', {})).content[0].text);
+      expect(data.chains[0].l2Beat.risks).toEqual([{ name: 'Exit Window', value: 'None', sentiment: 'bad' }]);
+      expect(chain.l2Beat.risks[0].description).toBe('A long explanation.');
+    });
+
     it('returns count=0 when no chains have l2Beat data', async () => {
       vi.mocked(dataService.getAllChains).mockReturnValue([
         { chainId: 1, name: 'Ethereum', tags: [] },
@@ -1526,6 +1535,7 @@ describe('MCP Tools - Shared Module', () => {
       expect(names).toContain('get_scaling_chains');
       expect(names).toContain('get_l2_metrics');
       expect(names).toContain('get_l2beat_by_id');
+      expect(names).toContain('get_l2beat_data');
       expect(names).toContain('get_refresher_status');
     });
 

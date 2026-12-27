@@ -18,6 +18,7 @@ import { registerAccessLog, directFromCluster } from './accessLog.js';
 import { traceRequests, withLogIds } from '../util/telemetry.js';
 import { startL2BeatRefresh } from '../services/l2beatRefresher.js';
 import { startGrowthepieRefresh } from '../sources/growthepie.js';
+import { startL2BeatCollector } from '../sources/l2beatData.js';
 import { startSuperchainRegistryRefresh } from '../sources/superchainRegistry.js';
 import { startSourceRefresher } from '../services/sourceRefresher.js';
 import {
@@ -56,6 +57,7 @@ import { rpcMonitorRoutes } from './routes/rpcMonitor.js';
 import { clientsRoutes } from './routes/clients.js';
 import { scalingRoutes } from './routes/scaling.js';
 import { l2MetricsRoutes } from './routes/l2Metrics.js';
+import { l2beatDataRoutes } from './routes/l2beatData.js';
 import { statusPagesRoutes } from './routes/statusPages.js';
 import { upgradesRoutes } from './routes/upgrades.js';
 import { forksRoutes } from './routes/forks.js';
@@ -128,6 +130,8 @@ const TAG_BY_SEGMENT = {
   repositories: 'Clients',
   'client-releases': 'Clients',
   scaling: 'Scaling',
+  interop: 'Scaling',
+  reviews: 'Scaling',
   pqc: 'Chains',
   'status-pages': 'Status Pages',
   keywords: 'Keywords',
@@ -362,6 +366,8 @@ export async function buildApp(options = {}) {
     startPriceRefresh();
     // growthepie L2 data: each file on its own cadence, snapshot until the first live read.
     startGrowthepieRefresh();
+    // L2BEAT history, tokens, contracts, transfers and reviews: collected on a schedule into our own copy.
+    startL2BeatCollector();
     // The OP superchain-registry's chain list, which GET /repositories links the registry to.
     startSuperchainRegistryRefresh();
   }
@@ -375,6 +381,7 @@ export async function buildApp(options = {}) {
   await fastify.register(clientsRoutes);
   await fastify.register(scalingRoutes);
   await fastify.register(l2MetricsRoutes);
+  await fastify.register(l2beatDataRoutes);
   await fastify.register(statusPagesRoutes);
   await fastify.register(upgradesRoutes);
   await fastify.register(forksRoutes);

@@ -41,6 +41,11 @@ import { getLatestRelease, parseRepo } from './src/services/latestRelease.js';
 import { getProviderStats } from './src/services/providerStats.js';
 import { checkChainHalt } from './src/services/chainHalt.js';
 import { getNodeHardware, getNetworkResearch } from './src/sources/networkResearch.js';
+import {
+  ATTRIBUTION as L2BEAT_ATTRIBUTION, HISTORY_RANGES, L2BeatDataUnavailable,
+  getL2BeatContracts, getL2BeatCropsReviews, getL2BeatDefiReviews, getL2BeatHistory, getL2BeatInteropBridges,
+  getL2BeatInteropChain, getL2BeatInteropChains, getL2BeatProjects, getL2BeatTokens
+} from './src/sources/l2beatData.js';
 import { ASSISTANT_TOOL_RESULT_MAX_CHARS, GROWTHEPIE_ENABLED } from './config.js';
 
 /**
@@ -304,7 +309,7 @@ export function getToolDefinitions() {
     {
       name: 'get_l2beat_by_id',
       annotations: { readOnlyHint: true },
-      description: 'Get L2BEAT scaling data for a single chain by chain ID. Includes stage classification, category, stack, DA layer, host chain, TVS, activity, and per-chain freshness metadata.',
+      description: 'Get L2BEAT scaling data for a single chain by chain ID. Includes stage classification, whether L2BEAT is reviewing it again (`isUnderReview`: stage and risks may be out of date), the five risks with their sentiment and reasoning, category, stack, DA layer, host chain, gas tokens, badges, TVS with its 7-day change, and per-chain freshness metadata. For history, tokens, contracts, bridge transfers, DeFi or CROPS reviews call get_l2beat_data.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -314,6 +319,28 @@ export function getToolDefinitions() {
           },
         },
         required: ['chainId'],
+      },
+    },
+    {
+      name: 'get_l2beat_data',
+      annotations: { readOnlyHint: true },
+      description: 'What L2BEAT (now named ETHBEAT) publishes beyond one project\'s record, answered from this service\'s own copy, which it collects on a schedule (each answer says when: `collectedAt`). Choose a `view`: `history` (value secured and transactions per day: one network, or all layer 2s and 3s together when none is named; `range` 30d, 90d, 1y or max); `tokens` (what makes up the value a network secures, largest first, and how each token got there); `contracts`; `projects` (every project L2BEAT tracks, ranked by value secured; filter by `type`, `layer`, `archived`); `transfers` (transfers between chains in the last 24 hours, in and out per chain; includes non-L2 chains such as Ethereum, Solana, BNB Chain, Avalanche; give `chainId` for one) and `bridges` (the same per bridge: CCTP, LayerZero, Across, CCIP…); `defi` (risks and metrics of the DeFi protocols they assessed, such as Lido or Rocket Pool); `crops` (reviews of censorship resistance, open source, privacy and security, such as Uniswap, Safe or Tornado Cash). Name a network by `chainId` or `project` (L2BEAT id or slug). History, tokens and contracts exist for current layer 2s and 3s only. For a network\'s stage and risks call get_l2beat_by_id. Lists are cut to `limit`, and further to what fits one answer (`truncated: true`, with `total` and `count`: say you show a part, and narrow with a filter or name one network for the rest); a list inside a row carries its own total (`bridgesTotal`, `chainsTotal`). `isUnderReview: true` means the stage and risks may be out of date: say so. A missing network or review means L2BEAT does not cover it, not that it is safe or unsafe. An answer saying the data is not collected yet means try again in a few minutes. Always credit L2BEAT (`attribution`).',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          view: {
+            type: 'string',
+            enum: ['history', 'tokens', 'contracts', 'projects', 'transfers', 'bridges', 'defi', 'crops'],
+            description: 'What to read. Default `history` when chainId or project is given, else `projects`.',
+          },
+          chainId: { type: 'number', description: 'EVM chain ID (42161 for Arbitrum One).' },
+          project: { type: 'string', description: 'L2BEAT id or page slug, for a project with no chain ID (e.g. "lido", "uniswapv3", "starknet").' },
+          range: { type: 'string', enum: HISTORY_RANGES, description: 'Period for history (default 30d).' },
+          type: { type: 'string', description: 'projects view: Optimistic Rollup, ZK Rollup, Validium, Optimium, Plasma or Other.' },
+          layer: { type: 'string', enum: ['layer2', 'layer3'], description: 'projects view.' },
+          archived: { type: 'boolean', description: 'projects view: true for archived projects only (default false: current ones only).' },
+          limit: { type: 'number', description: 'Rows to return in list views (default 15, max 100).' },
+        },
       },
     },
     {
@@ -754,6 +781,138 @@ async function handleGetL2Metrics(args = {}) {
     allL2s: list.aggregate?.metrics?.[metric] ? { value: list.aggregate.metrics[metric].value, date: list.aggregate.metrics[metric].date, change7d: round(list.aggregate.metrics[metric].change7d, 3) } : null,
     chains: withValue.slice(0, limit).map(r => ({ ...r, value: round(r.value, 6) })),
   });
+}
+
+// --- L2BEAT data, from our own copy (src/sources/l2beatData.js) ---
+
+const L2BEAT_HISTORY_POINTS = 45;
+const day = seconds => new Date(seconds * 1000).toISOString().slice(0, 10);
+
+/** Evenly spaced positions in a series of `length` points, the first and the last always among them. */
+function samplePositions(length, max = L2BEAT_HISTORY_POINTS) {
+  if (length <= max) return Array.from({ length }, (_, i) => i);
+  return Array.from({ length: max }, (_, i) => Math.round((i * (length - 1)) / (max - 1)));
+}
+
+const lastOf = columns => Object.fromEntries(Object.entries(columns).map(([k, v]) => [k, round(v.at(-1), 5)]));
+// A list view: every row, which the handler cuts to `limit` and to what the assistant can take in.
+const rowsOf = (head, key, rows) => ({ head, key, rows });
+// A list inside a row, cut to `shown`: how many there are in all is always said beside it.
+const nested = (key, items, shown, row) => ({
+  [key]: items.slice(0, shown).map(row), [`${key}Total`]: items.length, ...(items.length > shown ? { [`${key}Truncated`]: true } : {}),
+});
+const sentiments = review => Object.fromEntries(Object.entries(review ?? {}).map(([k, v]) => [k, v?.sentiment ?? null]));
+
+const L2BEAT_VIEWS = {
+  history(ref, args) {
+    const out = getL2BeatHistory(ref, { range: args.range });
+    if (!out) return null;
+    const { valueSecured: v, activity: a, ...rest } = out;
+    const at = (series, i) => (i === series.count - 1 ? new Date(series.timestamps[i] * 1000).toISOString() : day(series.timestamps[i]));
+    return {
+      ...rest,
+      valueSecured: v && {
+        collectedAt: v.collectedAt, count: v.count, pointsShown: Math.min(v.count, L2BEAT_HISTORY_POINTS),
+        points: samplePositions(v.count).map(i => ({ at: at(v, i), totalUsd: round(v.totalUsd[i], 5) })),
+        // How the value splits as it stands now, to keep the series readable.
+        latest: v.count ? { bySource: lastOf(v.bySource), byAsset: lastOf(v.byAsset) } : null,
+      },
+      activity: a && {
+        collectedAt: a.collectedAt, count: a.count, pointsShown: Math.min(a.count, L2BEAT_HISTORY_POINTS),
+        points: samplePositions(a.count).map(i => ({ day: day(a.timestamps[i]), transactions: a.transactions[i], userOperations: a.userOperations[i] })),
+      },
+    };
+  },
+  tokens(ref) {
+    const out = getL2BeatTokens(ref);
+    if (!out) return null;
+    const { tokens, count: _count, ...rest } = out;
+    return rowsOf(rest, 'tokens', tokens.map(t => ({
+      symbol: t.symbol, name: t.name, source: t.source, category: t.category,
+      valueUsd: round(t.valueUsd, 5), amount: round(t.amount, 5), priceUsd: round(t.priceUsd, 5),
+      ...(t.isAssociated ? { isAssociated: true } : {}), ...(t.isGasToken ? { isGasToken: true } : {}),
+      ...(t.bridges.length ? { bridges: t.bridges } : {}), ...(t.warning ? { warning: t.warning } : {}),
+    })));
+  },
+  contracts(ref) {
+    const out = getL2BeatContracts(ref);
+    if (!out) return null;
+    const { contracts, count: _count, ...rest } = out;
+    return rowsOf(rest, 'contracts', contracts);
+  },
+  projects(_ref, args) {
+    const { projects, count: _count, ...rest } = getL2BeatProjects({ archived: args.archived ?? false, layer: args.layer, type: args.type });
+    const ranked = [...projects].sort((a, b) => (b.valueSecuredUsd ?? -1) - (a.valueSecuredUsd ?? -1));
+    return rowsOf(rest, 'projects', ranked.map(p => ({
+      id: p.id, name: p.name, chainId: p.chainId, layer: p.layer, type: p.type, stage: p.stage,
+      isUnderReview: p.isUnderReview, hostChain: p.hostChain, valueSecuredUsd: round(p.valueSecuredUsd, 5), change7d: round(p.change7d, 3)
+    })));
+  },
+  transfers(ref, _args, limit) {
+    const row = (c, bridges) => ({
+      id: c.id, name: c.name, chainId: c.chainId, volumeUsd: round(c.volumeUsd, 5), transfers: c.transfers,
+      inflowsUsd: round(c.inflowsUsd, 5), outflowsUsd: round(c.outflowsUsd, 5), avgTransferSeconds: c.avgTransferSeconds,
+      ...nested('bridges', c.bridges, bridges, b => ({ name: b.name, volumeUsd: round(b.volumeUsd, 5), transfers: b.transfers })),
+    });
+    if (ref != null) {
+      const out = getL2BeatInteropChain(ref);
+      return out && { ...out, chain: row(out.chain, limit) };
+    }
+    const { chains, count: _count, ...rest } = getL2BeatInteropChains();
+    return rowsOf(rest, 'chains', chains.map(c => row(c, 3)));
+  },
+  bridges(ref, _args, limit) {
+    const { bridges, count: _count, ...rest } = getL2BeatInteropBridges();
+    const wanted = ref == null ? bridges : bridges.filter(b => b.id === String(ref).toLowerCase());
+    if (ref != null && !wanted.length) return null;
+    return rowsOf(rest, 'bridges', wanted.map(b => ({
+      id: b.id, name: b.name, volumeUsd: round(b.volumeUsd, 5), transfers: b.transfers, avgTransferSeconds: b.avgTransferSeconds,
+      ...(b.avgTransferSecondsByDirection ? { avgTransferSecondsByDirection: b.avgTransferSecondsByDirection } : {}),
+      ...nested('chains', b.chains, ref == null ? 3 : limit, c => ({ name: c.name, chainId: c.chainId, volumeUsd: round(c.volumeUsd, 5), transfers: c.transfers })),
+    })));
+  },
+  defi(ref) {
+    if (ref != null) return getL2BeatDefiReviews(ref);
+    const { projects, count: _count, ...rest } = getL2BeatDefiReviews();
+    return rowsOf(rest, 'projects', projects.map(p => ({
+      id: p.id, name: p.name, category: p.category, isUnderReview: p.isUnderReview,
+      risks: Object.fromEntries(p.risks.map(r => [r.name, `${r.value} (${r.sentiment})`])),
+      metrics: Object.fromEntries(p.metrics.map(m => [`${m.name} [${m.unit}]`, round(m.value, 5)])),
+    })));
+  },
+  crops(ref) {
+    if (ref != null) {
+      const out = getL2BeatCropsReviews(ref);
+      // Where the whole reviewed set is attested is the same for every project: left to the list.
+      return out && { attribution: out.attribution, collectedAt: out.collectedAt, reviewedAt: out.reviewedAt, project: out.project };
+    }
+    const { projects, attribution, collectedAt, reviewedAt } = getL2BeatCropsReviews();
+    return rowsOf({ attribution, collectedAt, reviewedAt }, 'projects',
+      projects.map(p => ({ id: p.id, name: p.name, url: p.url, inGarden: p.inGarden, ...sentiments(p.review) })));
+  },
+};
+const L2BEAT_NEEDS_PROJECT = new Set(['tokens', 'contracts']);
+
+async function handleGetL2BeatData(args = {}) {
+  if (args.chainId != null && !isValidChainId(args.chainId)) return errorResponse('Invalid chainId', 'chainId must be a positive integer');
+  if (args.project != null && typeof args.project !== 'string') return errorResponse('Invalid project', 'project must be a string: an L2BEAT id or page slug');
+  const ref = args.project?.trim() || args.chainId;
+  const view = args.view ?? (ref == null ? 'projects' : 'history');
+  if (!Object.hasOwn(L2BEAT_VIEWS, view)) return errorResponse(`Unknown view: ${view}`);
+  if (L2BEAT_NEEDS_PROJECT.has(view) && ref == null) return errorResponse(`The ${view} view needs chainId or project`);
+  if (args.range != null && !HISTORY_RANGES.includes(args.range)) return errorResponse(`Unknown range: ${args.range}`, `history covers ${HISTORY_RANGES.join(', ')}`);
+  const limit = Math.min(100, Math.max(1, Number.isFinite(args.limit) ? Math.floor(args.limit) : 15));
+  try {
+    const out = L2BEAT_VIEWS[view](ref, args, limit);
+    if (!out) return compactResponse({ view, covered: false, message: 'L2BEAT has nothing on this; that says nothing about the project itself.', attribution: L2BEAT_ATTRIBUTION });
+    if (!out.rows) return compactResponse({ view, ...out });
+    // The assistant cuts a longer result mid-record, so a list is cut here: whole rows, and counts that say so.
+    const respond = kept => ({ view, ...out.head, total: out.rows.length, count: kept.length, truncated: out.rows.length > kept.length, [out.key]: kept });
+    return compactResponse(respond(fitWithinBudget(respond, out.rows.slice(0, limit), ASSISTANT_TOOL_RESULT_MAX_CHARS)));
+  } catch (err) {
+    if (err instanceof L2BeatDataUnavailable) return errorResponse('L2BEAT data unavailable', err.message);
+    throw err;
+  }
 }
 
 // --- Response helpers ---
@@ -1410,7 +1569,10 @@ function handleGetClients(args) {
 // --- Dispatch map ---
 
 function handleGetScalingChains() {
-  const chains = getAllChains().filter((c) => c.l2Beat);
+  // The reasoning behind each risk is left to get_l2beat_by_id: for every chain it drowns the list.
+  const chains = getAllChains().filter((c) => c.l2Beat).map((c) => (c.l2Beat.risks?.length
+    ? { ...c, l2Beat: { ...c.l2Beat, risks: c.l2Beat.risks.map(({ name, value, sentiment }) => ({ name, value, sentiment })) } }
+    : c));
   return textResponse({
     count: chains.length,
     refresher: getL2BeatRefreshStatus(),
@@ -1814,6 +1976,7 @@ const toolHandlers = {
   get_scaling_chains: handleGetScalingChains,
   get_l2_metrics: handleGetL2Metrics,
   get_l2beat_by_id: handleGetL2BeatById,
+  get_l2beat_data: handleGetL2BeatData,
   get_refresher_status: handleGetRefresherStatus,
   get_clients: handleGetClients,
   get_status_pages: handleGetStatusPages,

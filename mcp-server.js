@@ -8,6 +8,7 @@ import {
 } from '@modelcontextprotocol/sdk/types.js';
 import { createRequire } from 'node:module';
 import { initializeDataOnStartup, startRpcHealthCheck } from './dataService.js';
+import { startL2BeatCollector } from './src/sources/l2beatData.js';
 import { getToolDefinitions, handleToolCall } from './mcp-tools.js';
 
 const require = createRequire(import.meta.url);
@@ -20,6 +21,8 @@ await initializeDataOnStartup({
   }
 });
 startRpcHealthCheck();
+// What get_l2beat_data answers from; this process has no REST side to collect it.
+startL2BeatCollector();
 
 // Create MCP server instance
 const server = new Server(

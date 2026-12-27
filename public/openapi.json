@@ -583,6 +583,115 @@
                         "milestones": {
                           "description": "L2BEAT project milestones, when available."
                         },
+                        "shortName": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "layer": {
+                          "type": [
+                            "null",
+                            "string"
+                          ],
+                          "description": "layer2 or layer3."
+                        },
+                        "isUnderReview": {
+                          "type": [
+                            "null",
+                            "boolean"
+                          ],
+                          "description": "L2BEAT is reviewing the project again: its stage and risks may be out of date."
+                        },
+                        "hostChain": {
+                          "type": [
+                            "null",
+                            "string"
+                          ],
+                          "description": "Name of the chain the project settles on."
+                        },
+                        "ecosystem": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "stacks": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "gasTokens": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "associatedTokens": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "The project's own tokens that count in its value secured."
+                        },
+                        "badges": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "risks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              },
+                              "value": {
+                                "type": [
+                                  "null",
+                                  "string"
+                                ]
+                              },
+                              "sentiment": {
+                                "type": [
+                                  "null",
+                                  "string"
+                                ],
+                                "description": "good, neutral, warning, bad or UnderReview."
+                              },
+                              "description": {
+                                "type": [
+                                  "null",
+                                  "string"
+                                ]
+                              }
+                            },
+                            "additionalProperties": true
+                          }
+                        },
+                        "tvsChange7d": {
+                          "type": [
+                            "null",
+                            "number"
+                          ],
+                          "description": "Change of the value secured over 7 days, as a fraction (0.05 is +5%)."
+                        },
+                        "tvsAsOf": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "url": {
+                          "type": [
+                            "null",
+                            "string"
+                          ],
+                          "description": "The project on the L2BEAT (ETHBEAT) website."
+                        },
                         "dataFreshness": {
                           "type": "string"
                         },
@@ -1971,6 +2080,307 @@
             "in": "path",
             "name": "chainId",
             "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/scaling/projects": {
+      "get": {
+        "tags": [
+          "Scaling"
+        ],
+        "description": "Every project L2BEAT (now named ETHBEAT) tracks, current and archived: layer 2s and 3s with type, stage and value secured, and the bridges, DeFi and privacy projects it lists. The full record of a network is on the chain itself (/scaling/:id).",
+        "parameters": [
+          {
+            "schema": {
+              "type": "boolean"
+            },
+            "in": "query",
+            "name": "archived",
+            "required": false,
+            "description": "true: only archived projects; false: only current ones."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "layer2",
+                "layer3"
+              ]
+            },
+            "in": "query",
+            "name": "layer",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "description": "Optimistic Rollup, ZK Rollup, Validium, Optimium, Plasma or Other."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/scaling/history": {
+      "get": {
+        "tags": [
+          "Scaling"
+        ],
+        "description": "Value secured (total, by source and by asset type) and transactions per day of all current layer 2s and layer 3s together, as columns over `timestamps`.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "30d",
+                "90d",
+                "1y",
+                "max"
+              ],
+              "default": "30d"
+            },
+            "in": "query",
+            "name": "range",
+            "required": false,
+            "description": "How far back. One point per day, plus the newest reading."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/scaling/{id}/history": {
+      "get": {
+        "tags": [
+          "Scaling"
+        ],
+        "description": "Value secured (total, by source and by asset type) and transactions per day of one network, as columns over `timestamps`.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "30d",
+                "90d",
+                "1y",
+                "max"
+              ],
+              "default": "30d"
+            },
+            "in": "query",
+            "name": "range",
+            "required": false,
+            "description": "How far back. One point per day, plus the newest reading."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._-]{1,64}$",
+              "errorMessage": "Invalid id: give a chain ID, an L2BEAT id or a page slug"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "EVM chain ID (42161), or the L2BEAT id (arbitrum) or page slug (op-mainnet) of a project."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/scaling/{id}/tokens": {
+      "get": {
+        "tags": [
+          "Scaling"
+        ],
+        "description": "The tokens that make up the value a network secures, largest first: amount, price, value, how each got there.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._-]{1,64}$",
+              "errorMessage": "Invalid id: give a chain ID, an L2BEAT id or a page slug"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "EVM chain ID (42161), or the L2BEAT id (arbitrum) or page slug (op-mainnet) of a project."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/scaling/{id}/contracts": {
+      "get": {
+        "tags": [
+          "Scaling"
+        ],
+        "description": "The contracts of a network, as L2BEAT lists them.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._-]{1,64}$",
+              "errorMessage": "Invalid id: give a chain ID, an L2BEAT id or a page slug"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "EVM chain ID (42161), or the L2BEAT id (arbitrum) or page slug (op-mainnet) of a project."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/interop/chains": {
+      "get": {
+        "tags": [
+          "Scaling"
+        ],
+        "description": "Transfers between chains over the last 24 hours per chain: volume, count, inflows, outflows, average time, and the bridges used.",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/interop/chains/{id}": {
+      "get": {
+        "tags": [
+          "Scaling"
+        ],
+        "description": "Transfers of the last 24 hours in and out of one chain, by chain ID or L2BEAT id (solana).",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._-]{1,64}$",
+              "errorMessage": "Invalid id: give a chain ID, an L2BEAT id or a page slug"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "EVM chain ID (42161), or the L2BEAT id (arbitrum) or page slug (op-mainnet) of a project."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/interop/bridges": {
+      "get": {
+        "tags": [
+          "Scaling"
+        ],
+        "description": "Transfers between chains over the last 24 hours per bridge: volume, count, average time, and the chains served.",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/reviews/defi": {
+      "get": {
+        "tags": [
+          "Scaling"
+        ],
+        "description": "DeFi protocols L2BEAT assessed, each with its risks and metrics. The set of risks depends on the category.",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/reviews/defi/{id}": {
+      "get": {
+        "tags": [
+          "Scaling"
+        ],
+        "description": "One DeFi protocol L2BEAT assessed, by its id or slug.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._-]{1,64}$",
+              "errorMessage": "Invalid id: give a chain ID, an L2BEAT id or a page slug"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "EVM chain ID (42161), or the L2BEAT id (arbitrum) or page slug (op-mainnet) of a project."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/reviews/crops": {
+      "get": {
+        "tags": [
+          "Scaling"
+        ],
+        "description": "CROPS reviews by L2BEAT: how a protocol does on censorship resistance, open source, privacy and security, with what was found and what is missing.",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/reviews/crops/{id}": {
+      "get": {
+        "tags": [
+          "Scaling"
+        ],
+        "description": "The CROPS review of one protocol. 404 means not reviewed, which says nothing about the protocol.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._-]{1,64}$",
+              "errorMessage": "Invalid id: give a chain ID, an L2BEAT id or a page slug"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "EVM chain ID (42161), or the L2BEAT id (arbitrum) or page slug (op-mainnet) of a project."
           }
         ],
         "responses": {

@@ -140,11 +140,38 @@ function normalizeProject(p) {
     purposes: Array.isArray(p.purposes) ? p.purposes : [],
     tvs: extractTvs(p),
     tvsBreakdown: p.tvs?.breakdown ?? p.tvsBreakdown ?? null,
+    tvsChange7d: finite(p.tvs?.change7d),
+    tvsAsOf: isoFromSeconds(p.tvs?.timestamp),
     activity: p.activity ?? null,
     links: p.links ?? p.display?.links ?? null,
     riskView: p.riskView ?? null,
-    milestones: Array.isArray(p.milestones) ? p.milestones : null
+    milestones: Array.isArray(p.milestones) ? p.milestones : null,
+    shortName: p.shortName ?? null,
+    layer: p.layer ?? null,
+    isUnderReview: typeof p.isUnderReview === 'boolean' ? p.isUnderReview : null,
+    hostChain: typeof p.hostChain === 'string' ? p.hostChain : p.hostChain?.name ?? null,
+    ecosystem: p.ecosystem ?? null,
+    stacks: list(p.stacks),
+    gasTokens: list(p.gasTokens),
+    associatedTokens: list(p.associatedTokens),
+    badges: list(p.badges).map(b => b?.name ?? b),
+    risks: list(p.risks),
+    url: l2beatProjectUrl(p)
   };
+}
+
+const list = value => (Array.isArray(value) ? value : []);
+const finite = value => (Number.isFinite(value) ? value : null);
+const isoFromSeconds = value => (Number.isFinite(value) ? new Date(value * 1000).toISOString() : null);
+
+/** The page of a layer 2 or layer 3 project on L2BEAT's website; null for any other kind. */
+export function l2beatProjectUrl(p) {
+  return p.slug && p.layer ? `https://ethbeat.org/layer2s/projects/${encodeURIComponent(p.slug)}` : null;
+}
+
+/** The chain ID an L2BEAT project stands for, our curated map first; null when there is none. */
+export function l2beatChainId(p) {
+  return extractChainId(p, p.id ?? p.slug ?? null);
 }
 
 function extractChainId(p, slug) {

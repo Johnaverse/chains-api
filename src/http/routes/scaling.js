@@ -1,5 +1,6 @@
 import { getAllChains, getChainById } from '../../store/queries.js';
 import { getL2BeatRefreshStatus } from '../../services/l2beatRefresher.js';
+import { getL2BeatDataStatus } from '../../sources/l2beatData.js';
 import { parseIntParam } from '../util/parseIntParam.js';
 import { sendError } from '../util/sendError.js';
 
@@ -30,7 +31,8 @@ export async function scalingRoutes(fastify) {
     };
   });
 
-  fastify.get('/scaling/status', async () => getL2BeatRefreshStatus());
+  // `collector`: the schedule that fills /scaling/:id/history, /tokens, /contracts, /interop and /reviews.
+  fastify.get('/scaling/status', async () => ({ ...getL2BeatRefreshStatus(), collector: getL2BeatDataStatus() }));
 
   fastify.get('/scaling/:id', {
     schema: {

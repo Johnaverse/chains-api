@@ -70,7 +70,9 @@ function slimProject(p) {
     stack: p.stack ?? null,
     daLayer: p.daLayer ?? null,
     hostChainId: p.hostChainId ?? null,
-    tvs: typeof p.tvs === 'number' ? p.tvs : null
+    tvs: typeof p.tvs === 'number' ? p.tvs : null,
+    // Its stage may be out of date then, so the dashboard says so beside it.
+    ...(p.isUnderReview ? { isUnderReview: true } : {})
   };
 }
 
