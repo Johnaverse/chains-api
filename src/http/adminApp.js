@@ -2,7 +2,8 @@ import Fastify from 'fastify';
 import compress from '@fastify/compress';
 import rateLimit from '@fastify/rate-limit';
 import pkg from '../../package.json' with { type: 'json' };
-import { withLogIds } from '../util/telemetry.js';
+import { traceRequests, withLogIds } from '../util/telemetry.js';
+import { registerAccessLog } from './accessLog.js';
 import { registerErrorHandler, validationOptions } from './errorHandler.js';
 import { metricsRoute } from './routes/metrics.js';
 import { exportRoute, reloadRoute, NO_QUERY } from './routes/operations.js';
@@ -48,13 +49,13 @@ export async function buildAdminApp(options = {}) {
     }
   }));
 
-  // A reload is rare and changes what every visitor is served: leave a line for each attempt.
+  // Audited, counted and traced as the public port is (accessLog.js, telemetry.js), under an
+  // audit name of its own: a reload changes what every visitor is served and an export hands
+  // out the whole snapshot, so each attempt leaves a line ("admin access") and a count. A
+  // scrape of /metrics does neither, as on the public port. No caller's trace is continued.
   // (Before the routes: a hook covers the routes registered after it.)
-  fastify.addHook('onResponse', async (request, reply) => {
-    if (request.method === 'POST') {
-      request.log.info({ method: request.method, path: request.url.split('?')[0], status: reply.statusCode }, 'admin request');
-    }
-  });
+  registerAccessLog(fastify, { audit: 'admin' });
+  traceRequests(fastify);
 
   await fastify.register(metricsRoute);
   await fastify.register(exportRoute);

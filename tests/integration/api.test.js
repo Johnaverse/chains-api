@@ -1404,6 +1404,32 @@ describe('Admin port', () => {
       await admin.close();
     });
 
+    it('audits and counts a reload and an export, under its own audit name, and not a scrape', async () => {
+      const { logger } = await import('../../src/util/logger.js');
+      const info = vi.spyOn(logger, 'info').mockImplementation(() => {});
+      const admin = await buildAdminApp({ logger: false, adminToken: 's3cret' });
+      await admin.inject({ method: 'POST', url: '/reload', headers: { 'x-admin-token': 's3cret' } });
+      await admin.inject({ method: 'POST', url: '/reload' });
+      await admin.inject({ method: 'GET', url: '/export' });
+      await admin.inject({ method: 'GET', url: '/metrics' });
+
+      const lines = info.mock.calls.filter(([, msg]) => msg === 'admin access').map(([fields]) => fields);
+      expect(lines.map(l => [l.audit, l.method, l.route, l.status])).toEqual([
+        ['admin', 'POST', '/reload', 200],
+        ['admin', 'POST', '/reload', 401],
+        ['admin', 'GET', '/export', 200]
+      ]);
+      // The token is a header: nothing of it is in a line.
+      expect(JSON.stringify(info.mock.calls)).not.toContain('s3cret');
+      info.mockRestore();
+
+      const metrics = (await admin.inject({ method: 'GET', url: '/metrics' })).body;
+      expect(metrics).toMatch(/chains_api_http_requests_total\{[^}]*route="\/reload"[^}]*\} \d+/);
+      expect(metrics).toMatch(/chains_api_http_requests_total\{[^}]*route="\/export"[^}]*\} \d+/);
+      expect(metrics).not.toMatch(/chains_api_http_requests_total\{[^}]*route="\/metrics"/);
+      await admin.close();
+    });
+
     it('has none of the visitor surface', async () => {
       const admin = await buildAdminApp({ logger: false, adminToken: 's3cret' });
       for (const url of ['/chains', '/health', '/ui/', '/docs', '/assistant', '/validate']) {
