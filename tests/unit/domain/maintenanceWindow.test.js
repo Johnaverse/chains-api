@@ -15,6 +15,26 @@ describe('hasWindowBanner', () => {
 describe('windowEndMs', () => {
   const start = (iso) => Date.parse(iso);
 
+  it('reads a banner far into a long body', () => {
+    const s = start('2026-08-03T14:00:00.000Z');
+    expect(windowEndMs(`<p>${'intro '.repeat(5000)}</p>${banner('Aug 3, 14:00 - 18:00 UTC')}`, s))
+      .toBe(start('2026-08-03T18:00:00.000Z'));
+  });
+
+  it('ignores a banner in an attribute or a comment', () => {
+    const s = start('2026-08-03T14:00:00.000Z');
+    const hidden = 'THIS IS A SCHEDULED EVENT Aug 3, 14:00 - 18:00 UTC';
+    expect(windowEndMs(`<p title="${hidden}">${banner('Aug 3, 14:00 - 19:00 UTC')}</p>`, s)).toBe(start('2026-08-03T19:00:00.000Z'));
+    expect(windowEndMs(`<!-- ${hidden} --><p>Investigating.</p>`, s)).toBeNull();
+  });
+
+  it('reads a very long malformed body quickly', () => {
+    // Took seconds when the whole body was stripped: each "<" was searched to the end for its ">".
+    const began = performance.now();
+    expect(windowEndMs(`THIS IS A SCHEDULED EVENT ${'<'.repeat(200_000)}`, start('2026-08-03T14:00:00.000Z'))).toBeNull();
+    expect(performance.now() - began).toBeLessThan(1000);
+  });
+
   it('reads a same-day end time', () => {
     const s = start('2026-08-03T14:00:00.000Z');
     expect(windowEndMs(banner("Aug <var data-var='date'>3</var>, <var data-var='time'>14:00</var> - <var data-var='time'>18:00</var> UTC"), s))

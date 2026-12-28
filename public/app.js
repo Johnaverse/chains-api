@@ -490,11 +490,38 @@ function writeCachedSummary(payload, etag) {
         }));
     } catch { /* quota / private mode — cache is best-effort */ }
 }
+function dropCachedSummary() {
+    try { localStorage.removeItem(SUMMARY_LS_KEY); } catch { /* private mode */ }
+}
+// What applyBulk fills, emptied: a payload it gave up on must not stay half-applied.
+function clearBulk() {
+    state.chains = [];
+    state.lastUpdated = null;
+    state.byId = new Map();
+    state.l2beatMeta = null;
+    state.l2beatProjects = [];
+    state.l2beat = new Map();
+    state.rel = new Map();
+}
+// Back to the cached copy that was on the page, or to nothing. False when nothing is shown.
+function restoreBulk(cached) {
+    clearBulk();
+    if (!cached) return false;
+    try { applyBulk(cached.payload); return true; } catch { clearBulk(); return false; }
+}
 
 async function loadBulk() {
     hideLoadError();
-    const cached = readCachedSummary();
-    if (cached) applyBulk(cached.payload);
+    let cached = readCachedSummary();
+    if (cached) {
+        // A copy that cannot be shown must not stop the load: forget it, its ETag too, and fetch.
+        try { applyBulk(cached.payload); } catch (err) {
+            console.warn('Cached summary dropped:', err);
+            cached = null;
+            clearBulk();
+            dropCachedSummary();
+        }
+    }
 
     for (let attempt = 0; attempt < 2; attempt++) {
         try {
@@ -504,14 +531,16 @@ async function loadBulk() {
             if (res.status === 304) { writeCachedSummary(cached.payload, cached.etag); return; }
             if (!res.ok) throw new Error(String(res.status));
             const payload = await res.json();
-            writeCachedSummary(payload, res.headers.get('etag'));
-            applyBulk(payload);
+            // Restored at once, not at the end: the retry may answer 304 and return.
+            try { applyBulk(payload); } catch (err) { restoreBulk(cached); throw err; }
+            writeCachedSummary(payload, res.headers.get('etag'));   // only what could be shown
             return;
         } catch { if (attempt === 0) await new Promise(r => setTimeout(r, 1200)); }
     }
     try { applyBulk(await api('/export')); return; } catch { /* next fallback */ }
     try { applyBulk(await (await fetch('summary.json')).json()); return; } catch { /* fall through */ }
-    if (!state.chains.length) showLoadError();
+    // Nothing new could be shown, and a fallback that failed may have left part of itself behind.
+    if (!restoreBulk(cached)) showLoadError();
 }
 
 // Accepts both /summary ({chains, l2beat}) and /export ({data:{indexed:{all}}}).

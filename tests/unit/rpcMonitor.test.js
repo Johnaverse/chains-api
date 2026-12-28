@@ -353,9 +353,16 @@ describe('RPC Monitor', () => {
       const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
       vi.mocked(jsonRpcCall).mockRejectedValue(new Error('Network error'));
 
-      startRpcHealthCheck();
+      vi.mocked(getAllEndpoints).mockReturnValue([
+        { chainId: 1, name: 'Test Chain', rpc: ['https://rpc1.example.com', 'https://rpc2.example.com'] }
+      ]);
 
-      await new Promise(resolve => setTimeout(resolve, 200));
+      startRpcHealthCheck();
+      await startMonitoring();   // the run already in progress
+
+      const { results, workingEndpoints, failedEndpoints } = getMonitoringResults();
+      expect({ workingEndpoints, failedEndpoints }).toEqual({ workingEndpoints: 0, failedEndpoints: 2 });
+      expect(results.map(r => r.error)).toEqual(['Network error', 'Network error']);
       consoleSpy.mockRestore();
     });
   });

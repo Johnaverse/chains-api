@@ -1192,12 +1192,12 @@ We welcome contributions to the Chains API project! Whether you're fixing bugs, 
 
 All contributions must meet our quality standards:
 - ✅ All tests must pass (300+ test cases)
-- ✅ Code coverage ≥ 80%
+- ✅ Code coverage ≥ 80% (the target: `npm run test:coverage` shows it, no check enforces it)
 - ✅ Code duplication ≤ 3%
 - ✅ No critical code smells or security vulnerabilities
 - ✅ Cognitive complexity within acceptable limits
 
-These standards are automatically enforced through our CI/CD pipeline and SonarQube analysis.
+Every pull request must pass the lint, the tests and the OpenAPI check. SonarQube reports on the main branch every night; it does not block a merge, and it does not measure coverage.
 
 ### Areas for Contribution
 

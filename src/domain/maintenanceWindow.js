@@ -55,8 +55,10 @@ export function windowEndMs(summary, startMs) {
   if (!hasWindowBanner(summary) || !Number.isFinite(startMs)) return null;
   // Strip the <var data-var='date'>5</var> wrappers Atlassian injects so the
   // banner reads as the plain text the regexes above expect.
-  const text = stripTags(String(summary)).replace(/\s+/g, ' ');
-  const banner = text.slice(text.search(BANNER), text.search(BANNER) + 160);
+  const text = stripTags(summary).replace(/\s+/g, ' ');
+  const from = text.search(BANNER);
+  if (from < 0) return null;   // the banner is only in an attribute or a comment
+  const banner = text.slice(from, from + 160);
   const start = new Date(startMs);
 
   const dated = banner.match(DATED_END);
@@ -85,22 +87,19 @@ function sane(endMs, startMs) {
 }
 
 /**
- * Tags out, repeated until the string stops changing.
- *
- * A single pass over `<[^>]*>` is not enough: removing the inner tag of
- * `<scr<a>ipt>` reassembles the outer one, which is why the one-pass form is a
- * recognised anti-pattern. Nothing here is ever rendered — the only output of
- * this module is an epoch timestamp — but the pattern is wrong to leave in
- * place, and the loop costs nothing on the well-formed bodies feeds actually
- * send. It terminates because every pass either shortens the string or leaves
- * it identical.
+ * Tags out, each replaced by a space: what /<[^>]*>/g matches, in one pass over the text.
+ * The regex searches to the end for every "<" that has no ">", which on a long malformed body
+ * held up the event loop for seconds. One pass is enough: every "<" still there has no ">" after
+ * it. Nothing here is ever rendered; the only output of this module is an epoch timestamp.
  */
 function stripTags(html) {
-  let out = html;
-  let previous;
-  do {
-    previous = out;
-    out = out.replace(/<[^>]*>/g, ' ');
-  } while (out !== previous);
-  return out;
+  let out = '';
+  let at = 0;
+  for (;;) {
+    const open = html.indexOf('<', at);
+    const close = open < 0 ? -1 : html.indexOf('>', open);
+    if (close < 0) return out + html.slice(at);
+    out += `${html.slice(at, open)} `;
+    at = close + 1;
+  }
 }

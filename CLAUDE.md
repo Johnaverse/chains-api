@@ -94,7 +94,7 @@ src/http/                       ← Fastify routes
 - **Validation:** AJV via Fastify's JSON Schema, with `ajv-errors` for friendly messages
 - **Testing:** Vitest v4 with `@vitest/coverage-v8`, `fast-check` for property-based fuzz tests
 - **Linting:** ESLint v10 (`eslint.config.js`, flat config)
-- **CI/CD:** GitHub Actions — test, SonarQube scan, Docker build/push to GHCR
+- **CI/CD:** GitHub Actions — lint, tests and OpenAPI check on pull requests; Argo builds the image; SonarQube scans main every night (https://sonar.johnaverse.cc)
 - **Containerization:** Docker (node:22-alpine, pinned by digest), Docker Compose
 
 ## Data Sources
@@ -142,7 +142,7 @@ tests/
 **Conventions:**
 - New tests live under `tests/unit/<layer>/` matching the source path
 - Test timeout: 30 seconds (configured in `vitest.config.js`)
-- Coverage target: ≥80% line coverage (enforced by CI/SonarQube)
+- Coverage target: ≥80% line coverage (a target: `npm run test:coverage` shows it, no check enforces it)
 - All tests must pass before Docker image is built in CI
 
 **Running a single test file:**
@@ -201,10 +201,10 @@ See `config.js` and `.env.example` for the full list.
 
 GitHub Actions workflows in `.github/workflows/`:
 
-1. **`docker-build.yml`** — On push to main/tags/PRs: runs `npm ci`, `npm run test:coverage`, SonarQube scan, then builds and pushes Docker image to GHCR
+1. **`docker-build.yml`** — On pull requests: runs `npm ci`, `npm run lint`, `npm run test:coverage` and checks that `public/openapi.json` is up to date
 2. **`static.yml`** — Deploys `public/` to GitHub Pages on push to main
 
-**Quality gates:** Coverage ≥80%, duplication ≤3%, no critical security vulnerabilities.
+**Quality targets:** Coverage ≥80%, duplication ≤3%, no critical security vulnerabilities.
 
 ## Releasing / Deploying
 
