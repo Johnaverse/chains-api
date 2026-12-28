@@ -106,15 +106,6 @@ export async function getLiveIncidents({ type = 'all', chainId, provider, ongoin
  * layer. Shares the cache/TTL with getLiveIncidents, so enabling correlation
  * adds zero upstream requests.
  */
-/**
- * When the cached feed data was actually fetched. Exposed because loadIncidents serves the last
- * good cache through an upstream outage, so a consumer that stamps its own "now" would present
- * stale data as fresh.
- */
-export function getLiveEventsFetchedAt() {
-  return cache.fetchedAt ? new Date(cache.fetchedAt).toISOString() : null;
-}
-
 export async function getLiveEvents() {
   await loadIncidents();
   return cache.events ?? [];

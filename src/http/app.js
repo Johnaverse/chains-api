@@ -69,6 +69,9 @@ import { feedbackRoutes } from './routes/feedback.js';
 import { pqcRoutes } from './routes/pqc.js';
 import { adminRoutes } from './routes/admin.js';
 import { metricsRoute } from './routes/metrics.js';
+import { exportRoute, reloadRoute, OPERATOR_PATHS } from './routes/operations.js';
+import { adminPortEnabled } from './adminApp.js';
+import { registerErrorHandler } from './errorHandler.js';
 import { refresherRoute } from './routes/refresher.js';
 import { summaryRoute } from './routes/summary.js';
 import { rootRoute } from './routes/root.js';
@@ -189,7 +192,10 @@ export async function buildApp(options = {}) {
     logger = true,
     bodyLimit = BODY_LIMIT,
     maxParamLength = MAX_PARAM_LENGTH,
-    loadDataOnStartup = true
+    loadDataOnStartup = true,
+    // With an admin port the operator's routes (/reload, /export, /metrics) are served there
+    // alone (adminApp.js) and this app does not have them.
+    adminSplit = adminPortEnabled()
   } = options;
 
   const fastify = Fastify({
@@ -216,20 +222,7 @@ export async function buildApp(options = {}) {
   // A caller's trace is continued only for another service in the cluster (accessLog.js).
   traceRequests(fastify, { trusted: request => directFromCluster(request.headers, request.socket?.remoteAddress, { publicHosts: PUBLIC_ORIGIN ? [new URL(PUBLIC_ORIGIN).hostname] : [] }) });
 
-  fastify.setErrorHandler((error, _request, reply) => {
-    // 4xx: validation errors are safe to surface to clients.
-    if (error.validation || error.statusCode === 400) {
-      return reply.code(400).send({ error: error.message });
-    }
-    // 5xx: log full detail server-side, return generic message to client.
-    // Prevents leaking internal stack/file paths and database queries.
-    const statusCode = error.statusCode || 500;
-    fastify.log.error(error);
-    if (statusCode >= 500) {
-      return reply.code(statusCode).send({ error: 'Internal Server Error' });
-    }
-    return reply.code(statusCode).send({ error: error.message || 'Error' });
-  });
+  registerErrorHandler(fastify);
 
   // OpenAPI: registered before the route plugins so its onRoute hook captures
   // every route's JSON Schema. Routes are auto-tagged by path via the transform.
@@ -373,6 +366,10 @@ export async function buildApp(options = {}) {
   }
 
   await fastify.register(adminRoutes);
+  if (!adminSplit) {
+    await fastify.register(exportRoute);
+    await fastify.register(reloadRoute);
+  }
   await fastify.register(chainsRoutes);
   await fastify.register(relationsRoutes);
   await fastify.register(endpointsRoutes);
@@ -391,14 +388,14 @@ export async function buildApp(options = {}) {
   await fastify.register(providersRoutes);
   await fastify.register(feedbackRoutes);
   await fastify.register(pqcRoutes);
-  await fastify.register(metricsRoute);
+  if (!adminSplit) await fastify.register(metricsRoute);
   await fastify.register(refresherRoute);
   await fastify.register(summaryRoute);
   await fastify.register(assistantRoutes);
   await fastify.register(termsRoutes);
   // OAuth 2.1 for the MCP endpoint (src/auth/oauth.js), when the public origin is configured.
   if (PUBLIC_ORIGIN) registerOAuth(fastify, { origin: PUBLIC_ORIGIN });
-  await fastify.register(rootRoute);
+  await fastify.register(rootRoute, { omit: adminSplit ? OPERATOR_PATHS : [] });
 
   // Interactive docs at /docs and the raw machine-readable spec at /openapi.json.
   await fastify.register(swaggerUi, {

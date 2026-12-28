@@ -322,6 +322,9 @@ Each tool returns JSON data that can be used by AI assistants to answer question
 - `HOST`: REST API server host (default: 0.0.0.0)
 - `MCP_PORT`: MCP HTTP server port (default: 3001)
 - `MCP_HOST`: MCP HTTP server host (default: 0.0.0.0)
+- `ADMIN_PORT`: port of the admin listener (default: none). Set, `POST /reload`, `GET /export` and `GET /metrics` are served on this port alone and `PORT` answers 404 for them; see [Admin port](#admin-port)
+- `ADMIN_HOST`: admin listener host (default: 0.0.0.0)
+- `ADMIN_TOKEN`: what `POST /reload` asks for in the `x-admin-token` header (default: none)
 
 ### Proxy Configuration (Optional)
 - `PROXY_URL`: HTTP/HTTPS proxy URL for all outbound requests (default: empty/disabled)
@@ -757,7 +760,7 @@ Get status of data sources.
 ```
 
 ### `GET /export`
-Export the disk cache snapshot file (`DATA_CACHE_FILE`) as JSON.
+Export the disk cache snapshot file (`DATA_CACHE_FILE`) as JSON. With `ADMIN_PORT` set it is served on that port only ([Admin port](#admin-port)).
 
 Returns:
 - `200` with JSON snapshot content when the file exists
@@ -900,7 +903,7 @@ Errors: **400** for a repo that is not `owner/repo` or a GitHub/GitLab URL; **40
 **Dashboard:** Activity → **Releases** lists `/client-releases?limit=200` (the *Forks only* toggle re-reads with `fork=true`) with chain and client filters; each card shows the repo linked to its release, version/tag, `pre-release` / `mandatory` badges, published time, the AI summary, a fork line (name, network, activation — a time only when one was stated, plus block/epoch/slot/timestamp — and state) and its chains (labelled *Repository networks* when the notes named none). The chain drawer gains a **Clients** section from `/client-releases/networks/:chainId`, where *Supports N networks* expands the client's other networks (each opens that chain). Both stay hidden when the API answers 503.
 
 ### `POST /reload`
-Reload data from all sources.
+Reload data from all sources. With `ADMIN_PORT` set it is served on that port only and needs `ADMIN_TOKEN` in the `x-admin-token` header ([Admin port](#admin-port)).
 
 **Response:**
 ```json
@@ -910,6 +913,21 @@ Reload data from all sources.
   "totalChains": 1234
 }
 ```
+
+### Admin port
+
+The service answers visitors on `PORT` (REST) and `MCP_PORT` (MCP). The routes meant for the people who run it can be moved to a third port, so that a network rule on a port decides who reaches them, not a path rule in front of the service:
+
+| | Without `ADMIN_PORT` (default) | With `ADMIN_PORT` |
+|---|---|---|
+| `POST /reload` | on `PORT`, rate-limited; asks for `ADMIN_TOKEN` if one is set | admin port only; needs `ADMIN_TOKEN` in `x-admin-token`, and is 404 while none is set |
+| `GET /export` | on `PORT` | admin port only |
+| `GET /metrics` | on `PORT` | admin port only (point the Prometheus scrape here) |
+| everything else | on `PORT` | on `PORT`, unchanged |
+
+With the admin port on, `PORT` answers 404 for the three routes and `GET /` no longer lists them. The admin listener has no visitor surface (no dashboard, docs, CORS or chain data) and `GET /` on it lists its routes. It runs in the same process and reads the same data. If the port cannot be bound the service does not start. Keep the port off any public route: do not publish it from the container or route it at the edge. The MCP tools are all reads, so MCP has no admin port.
+
+The dashboard's data-quality counts come from `GET /validate/summary` (`totalErrors`, `bySeverity`, `summary` per rule): the counts of `/validate` without the findings.
 
 ### `GET /validate`
 Validate chain data for potential human errors across all three data sources.

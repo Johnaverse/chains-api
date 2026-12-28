@@ -33,6 +33,14 @@ export const PORT = parseIntEnv('PORT', 3000);
 export const HOST = parseStringEnv('HOST', '0.0.0.0');
 export const MCP_PORT = parseIntEnv('MCP_PORT', 3001);
 export const MCP_HOST = parseStringEnv('MCP_HOST', '0.0.0.0');
+// The admin listener (src/http/adminApp.js). 0 = none: /reload, /export and /metrics stay on
+// PORT. Set, they are served on this port alone and PORT answers 404 for them, so the routes
+// for operators are opened by a network rule on a port, not by a path rule at the edge.
+export const ADMIN_PORT = parseIntEnv('ADMIN_PORT', 0);
+export const ADMIN_HOST = parseStringEnv('ADMIN_HOST', '0.0.0.0');
+// What POST /reload asks for in the x-admin-token header. On the admin port the route is 404
+// until this is set (SERVICE-CONTRACT §10: closed by default). Never logged.
+export const ADMIN_TOKEN = parseStringEnv('ADMIN_TOKEN', '');
 
 // Request limits
 export const BODY_LIMIT = parseIntEnv('BODY_LIMIT', 1048576); // 1 MB
@@ -410,11 +418,6 @@ export const FORUM_NEWS_CACHE_TTL_MS = parseIntEnv('FORUM_NEWS_CACHE_TTL_MS', 60
 export const FORUM_NEWS_FETCH_TIMEOUT_MS = parseIntEnv('FORUM_NEWS_FETCH_TIMEOUT_MS', 10000);
 
 // Assistant (optional LLM chat over the registry + live incidents).
-// Guards diagnostic routes that can reach a third-party feed. SERVICE-CONTRACT §10: an
-// endpoint with outbound amplification needs a token, and when the token is UNCONFIGURED the
-// route returns 404 — closed by default, because all three services are routed publicly with
-// `PathPrefix: /` and an open refresh endpoint is a free fan-out vector. Never logged.
-export const DIAGNOSTICS_TOKEN = parseStringEnv('DIAGNOSTICS_TOKEN', '');
 // Disabled unless ASSISTANT_LLM_URL points at an OpenAI-compatible server
 // (e.g. Ollama: http://localhost:11434).
 export const ASSISTANT_LLM_URL = parseStringEnv('ASSISTANT_LLM_URL', '');

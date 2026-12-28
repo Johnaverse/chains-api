@@ -27,7 +27,8 @@ const ENDPOINTS = {
   '/slip44/:coinType': 'Get specific SLIP-0044 coin type by ID',
   '/reload': 'Reload data from sources (POST)',
   '/validate': 'Validate chain data for potential human errors',
-  '/validate/incidents': 'Contradictions in the cached live incident feed and its LLM enrichment: unrecognized statuses/classes, model-vs-operator disagreement, and chains named only by the model. ?refresh=true re-fetches the feed and needs DIAGNOSTICS_TOKEN in the x-diagnostics-token header (404 when unset)',
+  '/validate/summary': 'The validation counts alone: total, by severity and per rule',
+  '/validate/incidents': 'Contradictions in the cached live incident feed and its LLM enrichment: unrecognized statuses/classes, model-vs-operator disagreement, and chains named only by the model.',
   '/keywords': 'Get extracted keywords (blockchain names, network names, client names, etc.)',
   '/rpc-monitor': 'Get RPC endpoint monitoring results',
   '/rpc-monitor/:id': 'Get RPC monitoring results for a specific chain by ID',
@@ -61,7 +62,9 @@ const ENDPOINTS = {
   '/openapi.json': 'OpenAPI 3 specification (machine-readable)'
 };
 
-export async function rootRoute(fastify) {
+export async function rootRoute(fastify, { omit = [] } = {}) {
+  // The paths this listener does not serve (the operator's, when they are on the admin port).
+  const endpoints = Object.fromEntries(Object.entries(ENDPOINTS).filter(([path]) => !omit.includes(path)));
   fastify.get('/', async () => ({
     name: 'Chains API',
     version: pkg.version,
@@ -69,7 +72,7 @@ export async function rootRoute(fastify) {
     // Free for personal, academic and non-profit/open-source use; commercial use needs a licence.
     terms: TERMS_URL,
     commercialLicensing: LICENSING_CONTACT,
-    endpoints: ENDPOINTS,
+    endpoints,
     dataSources: [
       DATA_SOURCE_THE_GRAPH,
       DATA_SOURCE_CHAINLIST,

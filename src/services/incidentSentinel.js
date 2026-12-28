@@ -1,4 +1,4 @@
-import { getLiveEvents, getLiveEventsFetchedAt, peekLiveEvents } from '../sources/liveIncidents.js';
+import { peekLiveEvents } from '../sources/liveIncidents.js';
 import { MAINTENANCE_STATUSES, INCIDENT_STATUSES } from './upgrades.js';
 import { PLANNED_WORK_CLASSES } from '../domain/plannedWork.js';
 
@@ -232,7 +232,7 @@ export function _resetIncidentSentinelForTests() {
  * Reads the cache and never fetches. Contract §10 treats an endpoint that can reach upstream
  * as an amplification vector, and a report about data we hold has no business triggering a
  * network call to produce itself — the same reasoning that keeps /metrics off the feed. The
- * route pairs this with a token, which is what earns the right to refresh.
+ * copy fills with the service's own reads of the feed (upgrades, provider stats, the MCP tools).
  *
  * @returns {object|null} the report, or null when the feed has never been loaded
  */
@@ -242,16 +242,4 @@ export function inspectCachedIncidents() {
   const report = buildIncidentSentinel(snapshot.events);
   lastSummary = report.summary;
   return { fetchedAt: snapshot.fetchedAt, ...report };
-}
-
-/**
- * Refresh the feed, then report. Token-gated at the route: this is the amplifying path.
- *
- * @returns {Promise<object>} the report, plus the feed's own `fetchedAt`
- */
-export async function runIncidentSentinel() {
-  const events = await getLiveEvents();
-  const report = buildIncidentSentinel(events);
-  lastSummary = report.summary;
-  return { fetchedAt: getLiveEventsFetchedAt(), ...report };
 }

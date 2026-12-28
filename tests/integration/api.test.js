@@ -1,6 +1,9 @@
 import { describe, it, expect, beforeAll, beforeEach, afterAll, vi } from 'vitest';
 import { createRequire } from 'node:module';
 import { buildApp } from '../../index.js';
+import Fastify from 'fastify';
+import { buildAdminApp, startAdminApp, adminPortEnabled } from '../../src/http/adminApp.js';
+import { reloadRoute } from '../../src/http/routes/operations.js';
 import { clearValidationReport } from '../../src/services/validationReport.js';
 import * as dataService from '../../dataService.js';
 import * as fsPromises from 'node:fs/promises';
@@ -1143,6 +1146,34 @@ describe('API Endpoints', () => {
       });
     });
 
+    it('GET /validate/summary gives the counts alone, the same ones /validate reports', async () => {
+      mocks.validateChainData.mockReturnValueOnce({
+        totalErrors: 4,
+        bySeverity: { error: 3, notice: 1 },
+        errorsByRule: { rule1_relation_conflicts: [{ rule: 1, chainId: 1, message: 'a' }] },
+        summary: { rule1: 1, rule12: 3 },
+        allErrors: [{ rule: 1, chainId: 1, message: 'a' }]
+      });
+      const response = await app.inject({ method: 'GET', url: '/validate/summary' });
+      expect(response.statusCode).toBe(200);
+      expect(response.json()).toEqual({ totalErrors: 4, bySeverity: { error: 3, notice: 1 }, summary: { rule1: 1, rule12: 3 } });
+      // A phone reads this on every visit: it must stay a fraction of the full report.
+      expect(response.payload.length).toBeLessThan(2000);
+    });
+
+    it('GET /validate/incidents has no refresh variant: ?refresh=true is an unknown parameter', async () => {
+      const response = await app.inject({ method: 'GET', url: '/validate/incidents?refresh=true', headers: { 'x-diagnostics-token': 's3cret' } });
+      expect(response.statusCode).toBe(400);
+      expect(response.json()).toEqual({ error: 'Unknown query parameter: "refresh"' });
+    });
+
+    it('GET /validate/summary answers 503 while no data is loaded', async () => {
+      mocks.validateChainData.mockReturnValueOnce({ error: 'Data not loaded. Please reload data sources first.' });
+      const response = await app.inject({ method: 'GET', url: '/validate/summary' });
+      expect(response.statusCode).toBe(503);
+      expect(response.json()).toHaveProperty('error');
+    });
+
     it('should match totalErrors with allErrors length', async () => {
       const response = await app.inject({
         method: 'GET',
@@ -1202,5 +1233,151 @@ describe('API Endpoints', () => {
   });
 });
 
+// The operator's routes on a port of their own (ADMIN_PORT): src/http/adminApp.js serves them,
+// and the public app is built without them.
+describe('Admin port', () => {
+  const OPERATOR = [['POST', '/reload'], ['GET', '/export'], ['GET', '/metrics']];
+  const SNAPSHOT = JSON.stringify({ schemaVersion: 1, data: { indexed: { all: [] } } });
 
+  beforeEach(() => {
+    vi.mocked(fsPromises.stat).mockResolvedValue({ mtimeMs: 1750000000000, size: 4096 });
+    vi.mocked(fsPromises.readFile).mockResolvedValue(SNAPSHOT);
+    mocks.loadData.mockReset();
+    mocks.loadData.mockResolvedValue(undefined);
+  });
 
+  describe('the public app, with an admin port', () => {
+    let split;
+    beforeAll(async () => { split = await buildApp({ logger: false, loadDataOnStartup: false, adminSplit: true }); });
+    afterAll(async () => { await split.close(); });
+
+    it('does not have the operator\'s routes, whatever the caller sends', async () => {
+      for (const [method, url] of OPERATOR) {
+        for (const headers of [{}, { 'x-admin-token': 's3cret' }]) {
+          expect((await split.inject({ method, url, headers })).statusCode).toBe(404);
+        }
+      }
+      expect(mocks.loadData).not.toHaveBeenCalled();
+    });
+
+    it('does not list them at /', async () => {
+      const { endpoints } = (await split.inject({ method: 'GET', url: '/' })).json();
+      for (const [, path] of OPERATOR) expect(endpoints).not.toHaveProperty(path);
+      expect(endpoints).toHaveProperty('/chains');
+    });
+
+    it('still serves what a visitor and the probes read', async () => {
+      for (const url of ['/health', '/ready', '/stats', '/validate/summary', '/assistant', '/openapi.json']) {
+        expect((await split.inject({ method: 'GET', url })).statusCode, url).not.toBe(404);
+      }
+    });
+  });
+
+  describe('the public app, without one', () => {
+    it('has them as before, and lists them at /', async () => {
+      // The default: no ADMIN_PORT in the test environment.
+      const app = await buildApp({ logger: false, loadDataOnStartup: false });
+      for (const [method, url] of OPERATOR) {
+        expect((await app.inject({ method, url })).statusCode, url).toBe(200);
+      }
+      const { endpoints } = (await app.inject({ method: 'GET', url: '/' })).json();
+      for (const [, path] of OPERATOR) expect(endpoints).toHaveProperty(path);
+      await app.close();
+    });
+
+    it('asks for the token on /reload once one is configured', async () => {
+      const guarded = Fastify({ logger: false });
+      await guarded.register(reloadRoute, { token: 's3cret' });
+      expect((await guarded.inject({ method: 'POST', url: '/reload' })).statusCode).toBe(401);
+      expect(mocks.loadData).not.toHaveBeenCalled();
+      expect((await guarded.inject({ method: 'POST', url: '/reload', headers: { 'x-admin-token': 's3cret' } })).statusCode).toBe(200);
+      await guarded.close();
+    });
+  });
+
+  describe('the admin app', () => {
+    it('serves /metrics and /export without a token', async () => {
+      const admin = await buildAdminApp({ logger: false, adminToken: '' });
+      const metrics = await admin.inject({ method: 'GET', url: '/metrics' });
+      expect(metrics.statusCode).toBe(200);
+      expect(metrics.headers['content-type']).toMatch(/text\/plain/);
+      expect(metrics.body).toContain('# TYPE chains_api_chains_total gauge');
+
+      const snapshot = await admin.inject({ method: 'GET', url: '/export' });
+      expect(snapshot.statusCode).toBe(200);
+      expect(snapshot.json()).toHaveProperty('schemaVersion', 1);
+      await admin.close();
+    });
+
+    it('is closed for /reload until a token is configured: 404, even with a token sent', async () => {
+      const admin = await buildAdminApp({ logger: false, adminToken: '' });
+      for (const headers of [{}, { 'x-admin-token': 'anything' }]) {
+        expect((await admin.inject({ method: 'POST', url: '/reload', headers })).statusCode).toBe(404);
+      }
+      expect(mocks.loadData).not.toHaveBeenCalled();
+      expect((await admin.inject({ method: 'GET', url: '/' })).json().endpoints['/reload']).toMatch(/off until ADMIN_TOKEN/);
+      await admin.close();
+    });
+
+    it('rejects a missing or wrong token with 401, including one of another length', async () => {
+      const admin = await buildAdminApp({ logger: false, adminToken: 's3cret' });
+      for (const headers of [{}, { 'x-admin-token': 'wrong!' }, { 'x-admin-token': 'x' }, { 'x-admin-token': 's3cret-and-more' }]) {
+        expect((await admin.inject({ method: 'POST', url: '/reload', headers })).statusCode).toBe(401);
+      }
+      expect(mocks.loadData).not.toHaveBeenCalled();
+      await admin.close();
+    });
+
+    it('does not take the token from the query string, which would be logged', async () => {
+      const admin = await buildAdminApp({ logger: false, adminToken: 's3cret' });
+      expect((await admin.inject({ method: 'POST', url: '/reload?token=s3cret' })).statusCode).toBe(401);
+      expect(mocks.loadData).not.toHaveBeenCalled();
+      await admin.close();
+    });
+
+    it('reloads with the right token in the x-admin-token header', async () => {
+      const admin = await buildAdminApp({ logger: false, adminToken: 's3cret' });
+      const res = await admin.inject({ method: 'POST', url: '/reload', headers: { 'x-admin-token': 's3cret' } });
+      expect(res.statusCode).toBe(200);
+      expect(res.json()).toHaveProperty('status', 'success');
+      expect(mocks.loadData).toHaveBeenCalledTimes(1);
+      await admin.close();
+    });
+
+    it('answers 500 without detail when the reload fails', async () => {
+      mocks.loadData.mockRejectedValueOnce(new Error('upstream said: secret-path'));
+      const admin = await buildAdminApp({ logger: false, adminToken: 's3cret' });
+      const res = await admin.inject({ method: 'POST', url: '/reload', headers: { 'x-admin-token': 's3cret' } });
+      expect(res.statusCode).toBe(500);
+      expect(res.json()).toEqual({ error: 'Failed to reload data' });
+      await admin.close();
+    });
+
+    it('has none of the visitor surface', async () => {
+      const admin = await buildAdminApp({ logger: false, adminToken: 's3cret' });
+      for (const url of ['/chains', '/health', '/ui/', '/docs', '/assistant', '/validate']) {
+        expect((await admin.inject({ method: 'GET', url })).statusCode, url).toBe(404);
+      }
+      await admin.close();
+    });
+  });
+
+  describe('startAdminApp', () => {
+    it('starts nothing without a port', async () => {
+      expect(await startAdminApp({ port: 0, logger: false })).toBeNull();
+      expect(adminPortEnabled(0)).toBe(false);
+      expect(adminPortEnabled(3002)).toBe(true);
+    });
+
+    it('listens on the port given, and a taken port stops the start', async () => {
+      const first = await startAdminApp({ port: 39417, host: '127.0.0.1', logger: false, adminToken: '' });
+      try {
+        const res = await fetch('http://127.0.0.1:39417/');
+        expect((await res.json()).name).toBe('Chains API (admin)');
+        await expect(startAdminApp({ port: 39417, host: '127.0.0.1', logger: false })).rejects.toThrow(/EADDRINUSE/);
+      } finally {
+        await first.close();
+      }
+    });
+  });
+});

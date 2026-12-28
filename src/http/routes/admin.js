@@ -1,7 +1,4 @@
-import { createHash } from 'node:crypto';
-import { readFile, stat } from 'node:fs/promises';
 import pkg from '../../../package.json' with { type: 'json' };
-import { basename, resolve } from 'node:path';
 import { getCachedData } from '../../store/cache.js';
 import {
   getAllChains,
@@ -11,19 +8,12 @@ import {
 import { getAllKeywords } from '../../domain/keywords.js';
 import { getNetworkResearchInfo } from '../../sources/networkResearch.js';
 import { getPqcResearchInfo } from '../../sources/pqcResearch.js';
-import { loadData } from '../../services/loader.js';
-import { startRpcHealthCheck, getRpcMonitoringStatus } from '../../services/rpcHealth.js';
+import { getRpcMonitoringStatus } from '../../services/rpcHealth.js';
 import { validateChainData } from '../../services/validation.js';
 import { validationReport, findingsForChain } from '../../services/validationReport.js';
-import { runIncidentSentinel, inspectCachedIncidents } from '../../services/incidentSentinel.js';
-import { tokenMatches } from '../../util/token.js';
+import { inspectCachedIncidents } from '../../services/incidentSentinel.js';
 import { getL2BeatRefreshStatus } from '../../services/l2beatRefresher.js';
 import {
-  RELOAD_RATE_LIMIT_MAX,
-  DIAGNOSTICS_TOKEN,
-  RATE_LIMIT_WINDOW_MS,
-  DATA_CACHE_ENABLED,
-  DATA_CACHE_FILE,
   L2BEAT_STALE_AFTER_MS,
   L2BEAT_DATA_MAX_AGE_MS,
   ASSISTANT_ENABLED,
@@ -168,77 +158,6 @@ export async function adminRoutes(fastify) {
     };
   });
 
-  fastify.get('/export', {
-    config: {
-      rateLimit: {
-        max: RELOAD_RATE_LIMIT_MAX,
-        timeWindow: RATE_LIMIT_WINDOW_MS
-      }
-    }
-  }, async (request, reply) => {
-    if (!DATA_CACHE_ENABLED) {
-      return sendError(reply, 503, 'Data cache export is disabled');
-    }
-
-    const filePath = resolve(DATA_CACHE_FILE);
-
-    try {
-      // ETag keyed on file identity (mtime+size) — hashing the multi-MB body
-      // per request would defeat the point. Unchanged snapshots revalidate as
-      // 304 without reading the file at all.
-      const { mtimeMs, size } = await stat(filePath);
-      const etag = `"${createHash('sha1').update(`${mtimeMs}:${size}`).digest('hex')}"`;
-      reply.header('ETag', etag);
-      reply.header('Cache-Control', 'public, max-age=60, stale-while-revalidate=600');
-      if (request.headers['if-none-match'] === etag) {
-        return reply.code(304).send();
-      }
-
-      const raw = await readFile(filePath, 'utf8');
-      JSON.parse(raw); // validate before serving; corrupt cache → 500 below
-
-      reply.header('Content-Type', 'application/json; charset=utf-8');
-      reply.header('Content-Disposition', `attachment; filename="${basename(filePath)}"`);
-      // Send the raw bytes — re-serializing the parsed object would double
-      // the CPU cost of every request for an identical body.
-      return reply.send(raw);
-    } catch (error) {
-      if (error?.code === 'ENOENT') {
-        return sendError(reply, 404, 'Export file not found');
-      }
-
-      if (error instanceof SyntaxError) {
-        return sendError(reply, 500, 'Export file is not valid JSON');
-      }
-
-      fastify.log.error(error, 'Failed to export cache file');
-      return sendError(reply, 500, 'Failed to export cache file');
-    }
-  });
-
-  fastify.post('/reload', {
-    config: {
-      rateLimit: {
-        max: RELOAD_RATE_LIMIT_MAX,
-        timeWindow: RATE_LIMIT_WINDOW_MS
-      }
-    }
-  }, async (_request, reply) => {
-    try {
-      await loadData();
-      startRpcHealthCheck();
-      const cachedData = getCachedData();
-      return {
-        status: 'success',
-        lastUpdated: cachedData.lastUpdated,
-        totalChains: cachedData.indexed ? cachedData.indexed.all.length : 0
-      };
-    } catch (error) {
-      fastify.log.error(error, 'Failed to reload data');
-      return sendError(reply, 500, 'Failed to reload data');
-    }
-  });
-
   fastify.get('/validate', {
     schema: {
       querystring: {
@@ -262,51 +181,32 @@ export async function adminRoutes(fastify) {
   // in-memory registry, while this describes the live incident feed. Merging them would make
   // a registry check fail whenever a third-party feed was down.
   //
-  // Two paths, split on SERVICE-CONTRACT §10. Reporting over the cache we already hold reaches
-  // nothing upstream, so it is open. `?refresh=true` DOES reach upstream, which makes it an
-  // amplifying endpoint, so it needs the token and is closed by default — 404 when no token is
-  // configured, per §10, because these services are routed publicly with `PathPrefix: /`.
+  // It reports over the copy of the feed this service already holds and never fetches
+  // (SERVICE-CONTRACT §10: a public route must not be able to trigger an upstream call).
   fastify.get('/validate/incidents', {
     schema: {
-      querystring: {
-        type: 'object',
-        additionalProperties: false,
-        properties: {
-          refresh: { type: 'boolean', default: false }
-        }
-      },
-      // Optional: cached reads are open; only ?refresh=true needs it. Declared so Swagger UI and
-      // generated clients can send it.
-      headers: {
-        type: 'object',
-        properties: {
-          'x-diagnostics-token': { type: 'string', description: 'DIAGNOSTICS_TOKEN; required with ?refresh=true' }
-        }
-      }
+      querystring: { type: 'object', additionalProperties: false, properties: {} }
     }
-  }, async (request, reply) => {
-    if (request.query.refresh) {
-      if (!DIAGNOSTICS_TOKEN) return sendError(reply, 404, 'Not found');
-      // Header only: a query-string token would land in every request log line and proxy log.
-      const provided = request.headers['x-diagnostics-token'];
-      if (!tokenMatches(DIAGNOSTICS_TOKEN, provided)) {
-        return sendError(reply, 401, 'Invalid or missing token');
-      }
-      try {
-        return await runIncidentSentinel();
-      } catch (error) {
-        fastify.log.error(error, 'Incident sentinel refresh failed');
-        return sendError(reply, 503, 'Live incident feed unavailable');
-      }
-    }
-
+  }, async (_request, reply) => {
     const report = inspectCachedIncidents();
     if (!report) {
-      // Nothing cached yet is not a fault, and inventing a fetch to hide it is the amplification
-      // this split exists to avoid. Say so, and name the authenticated way to populate it.
-      return sendError(reply, 503, 'No live incident feed cached yet; retry with ?refresh=true and the x-diagnostics-token header');
+      // Nothing held yet is not a fault: the copy fills with the first read of the feed.
+      return sendError(reply, 503, 'No live incident feed cached yet');
     }
     return report;
+  });
+
+  // The data-quality counts alone: the dashboard draws one number per rule, and the full
+  // /validate report is ~180 KB to deliver them.
+  fastify.get('/validate/summary', {
+    schema: {
+      querystring: { type: 'object', additionalProperties: false, properties: {} }
+    }
+  }, async (_request, reply) => {
+    const results = validationReport(validateChainData);
+    if (results.error) return sendError(reply, 503, results.error);
+    const { totalErrors, bySeverity, summary } = results;
+    return { totalErrors, bySeverity, summary };
   });
 
   fastify.get('/keywords', async () => {
