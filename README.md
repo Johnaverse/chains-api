@@ -925,7 +925,7 @@ The service answers visitors on `PORT` (REST) and `MCP_PORT` (MCP). The routes m
 | `GET /metrics` | on `PORT` | admin port only (point the Prometheus scrape here) |
 | everything else | on `PORT` | on `PORT`, unchanged |
 
-With the admin port on, `PORT` answers 404 for the three routes and `GET /` no longer lists them. The admin listener has no visitor surface (no dashboard, docs, CORS or chain data) and `GET /` on it lists its routes. It runs in the same process and reads the same data. If the port cannot be bound the service does not start. Keep the port off any public route: do not publish it from the container or route it at the edge. The MCP tools are all reads, so MCP has no admin port.
+With the admin port on, `PORT` answers 404 for the three routes and `GET /` no longer lists them. The admin listener has no visitor surface (no dashboard, docs, CORS or chain data) and `GET /` on it lists its routes. It runs in the same process and reads the same data. The service does not start with an `ADMIN_PORT` it cannot use (not a port from 1 to 65535, the REST or MCP port, or one that cannot be bound): only `0` or an unset variable means no admin port. Keep the port off any public route: do not publish it from the container or route it at the edge. The MCP tools are all reads, so MCP has no admin port.
 
 The dashboard's data-quality counts come from `GET /validate/summary` (`totalErrors`, `bySeverity`, `summary` per rule): the counts of `/validate` without the findings.
 

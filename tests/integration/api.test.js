@@ -1369,6 +1369,12 @@ describe('Admin port', () => {
       expect(adminPortEnabled(3002)).toBe(true);
     });
 
+    it('refuses a port that is not one, never taking it for "none"', async () => {
+      for (const port of [-1, 70000, Number.NaN]) {
+        await expect(startAdminApp({ port, logger: false })).rejects.toThrow(RangeError);
+      }
+    });
+
     it('listens on the port given, and a taken port stops the start', async () => {
       const first = await startAdminApp({ port: 39417, host: '127.0.0.1', logger: false, adminToken: '' });
       try {

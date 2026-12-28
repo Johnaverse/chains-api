@@ -36,7 +36,20 @@ export const MCP_HOST = parseStringEnv('MCP_HOST', '0.0.0.0');
 // The admin listener (src/http/adminApp.js). 0 = none: /reload, /export and /metrics stay on
 // PORT. Set, they are served on this port alone and PORT answers 404 for them, so the routes
 // for operators are opened by a network rule on a port, not by a path rule at the edge.
-export const ADMIN_PORT = parseIntEnv('ADMIN_PORT', 0);
+// A value that cannot be used (a typo, -1, 70000, the REST or MCP port) stops the start: read
+// as "no admin port" it would quietly leave the operator's routes on the public port.
+function parseAdminPort() {
+  const raw = (process.env.ADMIN_PORT ?? '').trim();
+  if (raw === '' || raw === '0') return 0;
+  const port = /^\d+$/.test(raw) ? Number(raw) : Number.NaN;
+  const taken = { [PORT]: 'PORT', [MCP_PORT]: 'MCP_PORT' }[port];
+  if (!(port >= 1 && port <= 65535) || taken) {
+    console.error(`Invalid value for ADMIN_PORT: "${raw}" (expected a port from 1 to 65535${taken ? `, not the one ${taken} uses` : ''}; 0 or unset for none).`);
+    process.exit(1);
+  }
+  return port;
+}
+export const ADMIN_PORT = parseAdminPort();
 export const ADMIN_HOST = parseStringEnv('ADMIN_HOST', '0.0.0.0');
 // What POST /reload asks for in the x-admin-token header. On the admin port the route is 404
 // until this is set (SERVICE-CONTRACT §10: closed by default). Never logged.

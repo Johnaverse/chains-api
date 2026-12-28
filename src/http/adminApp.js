@@ -61,9 +61,16 @@ export async function buildAdminApp(options = {}) {
   return fastify;
 }
 
-/** True when the operator's routes are on their own port. */
+/**
+ * True when the operator's routes are on their own port; false for 0, the one value that means
+ * none. Anything else that is not a port throws: taken for "none", it would leave those routes
+ * on the public port without a word (config.js stops the start on such an ADMIN_PORT too).
+ */
 export function adminPortEnabled(port = ADMIN_PORT) {
-  return Number.isInteger(port) && port > 0;
+  if (!Number.isInteger(port) || port < 0 || port > 65535) {
+    throw new RangeError(`Not an admin port: ${port} (expected 1 to 65535, or 0 for none)`);
+  }
+  return port > 0;
 }
 
 /**
