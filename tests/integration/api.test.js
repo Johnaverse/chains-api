@@ -1260,6 +1260,14 @@ describe('Admin port', () => {
       expect(mocks.loadData).not.toHaveBeenCalled();
     });
 
+    // SERVICE-CONTRACT §5: one error shape, the 404 of a path that is not served included.
+    it('answers 404 for them in the service\'s own error shape, without the query string', async () => {
+      const res = await split.inject({ method: 'POST', url: '/reload?token=s3cret' });
+      expect(res.statusCode).toBe(404);
+      expect(res.json()).toEqual({ error: 'Not found', message: 'Route POST:/reload not found' });
+      expect((await split.inject({ method: 'GET', url: '/no-such-path' })).json()).toEqual({ error: 'Not found', message: 'Route GET:/no-such-path not found' });
+    });
+
     it('does not list them at /', async () => {
       const { endpoints } = (await split.inject({ method: 'GET', url: '/' })).json();
       for (const [, path] of OPERATOR) expect(endpoints).not.toHaveProperty(path);
@@ -1399,7 +1407,9 @@ describe('Admin port', () => {
     it('has none of the visitor surface', async () => {
       const admin = await buildAdminApp({ logger: false, adminToken: 's3cret' });
       for (const url of ['/chains', '/health', '/ui/', '/docs', '/assistant', '/validate']) {
-        expect((await admin.inject({ method: 'GET', url })).statusCode, url).toBe(404);
+        const res = await admin.inject({ method: 'GET', url });
+        expect(res.statusCode, url).toBe(404);
+        expect(res.json(), url).toEqual({ error: 'Not found', message: `Route GET:${url} not found` });
       }
       await admin.close();
     });

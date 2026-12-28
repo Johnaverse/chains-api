@@ -54,9 +54,10 @@ export function validationOptions() {
 }
 
 /**
- * The error answers every listener of this service gives: a 4xx says what was wrong with the
- * request, a 5xx is logged in full and answered with a generic message, so no stack, file path
- * or database query reaches a client.
+ * The error answers every listener of this service gives, all as {error, message?}: a 4xx says
+ * what was wrong with the request, a 5xx is logged in full and answered with a generic message,
+ * so no stack, file path or database query reaches a client, and an unknown path is a 404 in
+ * the same shape.
  */
 export function registerErrorHandler(fastify) {
   fastify.setErrorHandler((error, _request, reply) => {
@@ -73,4 +74,12 @@ export function registerErrorHandler(fastify) {
     }
     return reply.code(statusCode).send({ error: error.message || 'Error' });
   });
+
+  // A path this listener does not serve, in the same envelope (SERVICE-CONTRACT §5: without
+  // this Fastify's own {statusCode, error, message} answers every 404). With an admin port
+  // that is what the public port says for the operator's routes.
+  fastify.setNotFoundHandler((request, reply) => reply.code(404).send({
+    error: 'Not found',
+    message: `Route ${request.method}:${request.url.split('?')[0]} not found`
+  }));
 }
