@@ -15,7 +15,10 @@
     <redoc spec-url="./openapi.json"
         theme='{"colors":{"primary":{"main":"#3b82f6"}},"typography":{"fontFamily":"Inter, system-ui, sans-serif"}}'></redoc>
     <!-- Redoc renders the spec published at ./openapi.json (kept fresh by CI). -->
-    <script src="https://cdn.jsdelivr.net/npm/redoc@2/bundles/redoc.standalone.js"></script>
+    <!-- Exact version with its fingerprint: the browser refuses the file if it was changed. For a newer version change both. -->
+    <script src="https://cdn.jsdelivr.net/npm/redoc@2.5.4/bundles/redoc.standalone.js"
+        integrity="sha384-w447zOpYfw/1Tv/5AK9NfHTlQIqE3RVR6KY62jCyy9zNDgO64cMwGGP1Fj0zJVf5"
+        crossorigin="anonymous"></script>
 </body>
 
 </html>
