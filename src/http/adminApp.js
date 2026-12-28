@@ -3,9 +3,9 @@ import compress from '@fastify/compress';
 import rateLimit from '@fastify/rate-limit';
 import pkg from '../../package.json' with { type: 'json' };
 import { withLogIds } from '../util/telemetry.js';
-import { registerErrorHandler } from './errorHandler.js';
+import { registerErrorHandler, validationOptions } from './errorHandler.js';
 import { metricsRoute } from './routes/metrics.js';
-import { exportRoute, reloadRoute } from './routes/operations.js';
+import { exportRoute, reloadRoute, NO_QUERY } from './routes/operations.js';
 import { ADMIN_PORT, ADMIN_HOST, ADMIN_TOKEN } from '../../config.js';
 
 /**
@@ -25,7 +25,9 @@ export async function buildAdminApp(options = {}) {
 
   const fastify = Fastify({
     logger: withLogIds(logger),
-    disableRequestLogging: true
+    disableRequestLogging: true,
+    // As on the public port: an unknown query parameter is a 400.
+    ...validationOptions()
   });
   registerErrorHandler(fastify);
 
@@ -34,7 +36,7 @@ export async function buildAdminApp(options = {}) {
   // The snapshot is several MB of JSON.
   await fastify.register(compress, { threshold: 1024 });
 
-  fastify.get('/', async () => ({
+  fastify.get('/', { schema: { querystring: NO_QUERY } }, async () => ({
     name: 'Chains API (admin)',
     version: pkg.version,
     endpoints: {

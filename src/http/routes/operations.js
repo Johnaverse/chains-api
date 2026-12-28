@@ -20,6 +20,10 @@ import { sendError } from '../util/sendError.js';
 // port does not have them; without it they stay on the public port, as before.
 export const OPERATOR_PATHS = ['/reload', '/export', '/metrics'];
 
+// No route here takes a query parameter: any is a 400 (SERVICE-CONTRACT §6), a token in the
+// query string included.
+export const NO_QUERY = { type: 'object', additionalProperties: false, properties: {} };
+
 const WHERE = 'Served on the admin port only when ADMIN_PORT is set (the public address then answers 404).';
 
 const reloadLimit = {
@@ -31,7 +35,7 @@ const reloadLimit = {
 
 export async function exportRoute(fastify) {
   fastify.get('/export', {
-    schema: { description: `The data snapshot file, whole. ${WHERE}` },
+    schema: { description: `The data snapshot file, whole. ${WHERE}`, querystring: NO_QUERY },
     config: reloadLimit
   }, async (request, reply) => {
     if (!DATA_CACHE_ENABLED) {
@@ -87,6 +91,7 @@ export async function reloadRoute(fastify, { requireToken = false, token = ADMIN
   fastify.post('/reload', {
     schema: {
       description: `Read every data source again. ${WHERE} There it needs ADMIN_TOKEN in the x-admin-token header.`,
+      querystring: NO_QUERY,
       headers: {
         type: 'object',
         properties: {

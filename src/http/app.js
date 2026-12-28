@@ -9,7 +9,6 @@ import fastifyStatic from '@fastify/static';
 import compress from '@fastify/compress';
 import swagger from '@fastify/swagger';
 import swaggerUi from '@fastify/swagger-ui';
-import ajvErrors from 'ajv-errors';
 import pkg from '../../package.json' with { type: 'json' };
 import { initializeDataOnStartup } from '../services/loader.js';
 import { startRpcHealthCheck } from '../services/rpcHealth.js';
@@ -71,7 +70,7 @@ import { adminRoutes } from './routes/admin.js';
 import { metricsRoute } from './routes/metrics.js';
 import { exportRoute, reloadRoute, OPERATOR_PATHS } from './routes/operations.js';
 import { adminPortEnabled } from './adminApp.js';
-import { registerErrorHandler } from './errorHandler.js';
+import { registerErrorHandler, validationOptions } from './errorHandler.js';
 import { refresherRoute } from './routes/refresher.js';
 import { summaryRoute } from './routes/summary.js';
 import { rootRoute } from './routes/root.js';
@@ -84,39 +83,6 @@ import { logger } from '../util/logger.js';
 function resolveCorsOrigin(value) {
   if (value === '*') return true;
   return value.split(',').map(s => s.trim());
-}
-
-/**
- * Map a JSON Schema validation failure into the project's `{ error: ... }`
- * envelope.
- *
- * Preferred path: schemas declare per-keyword messages via `errorMessage`
- * (ajv-errors). When that's present, ajv emits a synthetic error with
- * `keyword: 'errorMessage'` and the schema-author's message in `.message`.
- * For schemas that haven't been migrated yet, fall through to a generic
- * "Invalid {dataVar}" string. Routes can override on a per-route basis.
- */
-function formatSchemaValidationError(errors, dataVar) {
-  // Prefer the route-author's `errorMessage` when present.
-  const authored = errors.find(e => e.keyword === 'errorMessage' && typeof e.message === 'string');
-  if (authored) {
-    const err = new Error(authored.message);
-    err.statusCode = 400;
-    return err;
-  }
-  // additionalProperties needs the offending name interpolated; route
-  // authors can't put `${...}` in their schema string, so handle here.
-  const extra = errors.find(e => e.keyword === 'additionalProperties');
-  if (extra) {
-    const where = dataVar === 'querystring' ? 'query parameter' : 'field';
-    const err = new Error(`Unknown ${where}: "${extra.params.additionalProperty}"`);
-    err.statusCode = 400;
-    return err;
-  }
-  const first = errors[0];
-  const err = new Error(first.message || `Invalid ${dataVar}`);
-  err.statusCode = 400;
-  return err;
 }
 
 // Group every route under an OpenAPI tag derived from its first path segment,
@@ -206,16 +172,7 @@ export async function buildApp(options = {}) {
     disableRequestLogging: true,
     bodyLimit,
     maxParamLength,
-    schemaErrorFormatter: formatSchemaValidationError,
-    ajv: {
-      customOptions: {
-        removeAdditional: false,
-        useDefaults: true,
-        coerceTypes: 'array',
-        allErrors: true   // required for ajv-errors to inspect all violations
-      },
-      plugins: [ajvErrors]
-    }
+    ...validationOptions()
   });
 
   // One server span per request when tracing is on (telemetry.js); a no-op otherwise.

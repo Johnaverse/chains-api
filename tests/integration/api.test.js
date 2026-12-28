@@ -1266,6 +1266,15 @@ describe('Admin port', () => {
       expect(endpoints).toHaveProperty('/chains');
     });
 
+    // Each listener's document describes that listener: a path this port answers 404 for is
+    // not offered by its /openapi.json or /docs either.
+    it('does not describe them in its API document', async () => {
+      const { paths } = (await split.inject({ method: 'GET', url: '/openapi.json' })).json();
+      for (const [, path] of OPERATOR) expect(paths).not.toHaveProperty(path);
+      expect(paths).toHaveProperty('/chains');
+      expect(paths).toHaveProperty('/validate/summary');
+    });
+
     it('still serves what a visitor and the probes read', async () => {
       for (const url of ['/health', '/ready', '/stats', '/validate/summary', '/assistant', '/openapi.json']) {
         expect((await split.inject({ method: 'GET', url })).statusCode, url).not.toBe(404);
@@ -1282,6 +1291,25 @@ describe('Admin port', () => {
       }
       const { endpoints } = (await app.inject({ method: 'GET', url: '/' })).json();
       for (const [, path] of OPERATOR) expect(endpoints).toHaveProperty(path);
+      await app.close();
+    });
+
+    it('rejects an unknown query parameter on them with 400', async () => {
+      const app = await buildApp({ logger: false, loadDataOnStartup: false });
+      expect((await app.inject({ method: 'POST', url: '/reload?refrsh=true' })).statusCode).toBe(400);
+      expect(mocks.loadData).not.toHaveBeenCalled();
+      for (const url of ['/metrics?foo=1', '/export?x=1']) {
+        expect((await app.inject({ method: 'GET', url })).statusCode, url).toBe(400);
+      }
+      await app.close();
+    });
+
+    it('describes them in its API document, each saying where it is served', async () => {
+      const app = await buildApp({ logger: false, loadDataOnStartup: false });
+      const { paths } = (await app.inject({ method: 'GET', url: '/openapi.json' })).json();
+      for (const [method, path] of OPERATOR) {
+        expect(paths[path][method.toLowerCase()].description, path).toMatch(/admin port only when ADMIN_PORT is set/);
+      }
       await app.close();
     });
 
@@ -1330,8 +1358,23 @@ describe('Admin port', () => {
 
     it('does not take the token from the query string, which would be logged', async () => {
       const admin = await buildAdminApp({ logger: false, adminToken: 's3cret' });
-      expect((await admin.inject({ method: 'POST', url: '/reload?token=s3cret' })).statusCode).toBe(401);
+      const res = await admin.inject({ method: 'POST', url: '/reload?token=s3cret' });
+      expect(res.statusCode).toBe(400);
+      expect(res.json()).toEqual({ error: 'Unknown query parameter: "token"' });
       expect(mocks.loadData).not.toHaveBeenCalled();
+      await admin.close();
+    });
+
+    // SERVICE-CONTRACT §6, as on the public port: a typo must not pass for the plain request.
+    it('rejects an unknown query parameter with 400, even with the right token', async () => {
+      const admin = await buildAdminApp({ logger: false, adminToken: 's3cret' });
+      const reload = await admin.inject({ method: 'POST', url: '/reload?refrsh=true', headers: { 'x-admin-token': 's3cret' } });
+      expect(reload.statusCode).toBe(400);
+      expect(reload.json()).toEqual({ error: 'Unknown query parameter: "refrsh"' });
+      expect(mocks.loadData).not.toHaveBeenCalled();
+      for (const url of ['/metrics?foo=1', '/export?x=1', '/?x=1']) {
+        expect((await admin.inject({ method: 'GET', url })).statusCode, url).toBe(400);
+      }
       await admin.close();
     });
 
