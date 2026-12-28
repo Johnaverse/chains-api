@@ -2,7 +2,7 @@
 
 A Node.js API query service built with Fastify that indexes and provides access to blockchain chain data from multiple sources. Also available as an MCP (Model Context Protocol) server for AI assistants.
 
-[![Quality Gate Status](https://sonarqube.johnaverse.cc/api/project_badges/measure?project=Johnaverse_chains-api_b1d9cb46-69c9-4113-87b4-a683c3719545&metric=alert_status&token=sqb_f811cddeb6638fae0a93734928f5b566e268f558)](https://sonarqube.johnaverse.cc/dashboard?id=Johnaverse_chains-api_b1d9cb46-69c9-4113-87b4-a683c3719545)
+[![Quality Gate Status](https://sonar.johnaverse.cc/api/project_badges/measure?project=chains-api&metric=alert_status)](https://sonar.johnaverse.cc/dashboard?id=chains-api)
 
 ## Code Quality & Testing
 
@@ -13,10 +13,9 @@ This project maintains high code quality standards through:
   - Continuous integration with automated test runs on every push
   - See [Testing Documentation](docs/TESTING.md) for details
 
-- **SonarQube Analysis**: Automated code quality scanning on every commit
-  - Enforces code coverage requirements (≥80%)
-  - Monitors code duplication (≤3%)
-  - Tracks cognitive complexity and code smells
+- **SonarQube Analysis**: the main branch is scanned every night; the [results](https://sonar.johnaverse.cc/dashboard?id=chains-api) are public
+  - Bugs, security issues and leaked secrets
+  - Code duplication, cognitive complexity and code smells
 
 All changes are validated through GitHub Actions CI/CD pipeline, ensuring code quality and test coverage before deployment.
 
@@ -1186,7 +1185,7 @@ We welcome contributions to the Chains API project! Whether you're fixing bugs, 
 2. **Make your changes** with clear, descriptive commit messages
 3. **Add or update tests** to cover your changes
 4. **Ensure all tests pass** by running `npm test`
-5. **Verify code quality** - your changes will be automatically scanned by SonarQube
+5. **Verify code quality** - SonarQube scans the main branch every night
 6. **Submit a pull request** with a clear description of your changes
 
 ### Code Quality Standards
