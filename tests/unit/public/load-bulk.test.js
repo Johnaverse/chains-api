@@ -69,6 +69,18 @@ describe('the dashboard\'s bulk load', () => {
     expect(saved()).toBeNull();
   });
 
+  it('shows the cached copy when the retry after an unusable answer says 304', async () => {
+    const fetch = vi.fn()
+      .mockResolvedValueOnce({ ok: true, status: 200, headers: new Headers(), json: async () => broken })
+      .mockResolvedValueOnce({ ok: false, status: 304 });
+    const { context, state, saved } = page({ stored: good, fetch });
+    await context.loadBulk();
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(state.chains).toEqual(good.chains);
+    expect(saved()).toEqual(good);
+    expect(context.showLoadError).not.toHaveBeenCalled();
+  });
+
   it('keeps a good cached copy on 304', async () => {
     const fetch = vi.fn(async () => ({ ok: false, status: 304 }));
     const { context, state, saved } = page({ stored: good, fetch });

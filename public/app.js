@@ -503,6 +503,12 @@ function clearBulk() {
     state.l2beat = new Map();
     state.rel = new Map();
 }
+// Back to the cached copy that was on the page, or to nothing. False when nothing is shown.
+function restoreBulk(cached) {
+    clearBulk();
+    if (!cached) return false;
+    try { applyBulk(cached.payload); return true; } catch { clearBulk(); return false; }
+}
 
 async function loadBulk() {
     hideLoadError();
@@ -525,18 +531,16 @@ async function loadBulk() {
             if (res.status === 304) { writeCachedSummary(cached.payload, cached.etag); return; }
             if (!res.ok) throw new Error(String(res.status));
             const payload = await res.json();
-            applyBulk(payload);
+            // Restored at once, not at the end: the retry may answer 304 and return.
+            try { applyBulk(payload); } catch (err) { restoreBulk(cached); throw err; }
             writeCachedSummary(payload, res.headers.get('etag'));   // only what could be shown
             return;
         } catch { if (attempt === 0) await new Promise(r => setTimeout(r, 1200)); }
     }
     try { applyBulk(await api('/export')); return; } catch { /* next fallback */ }
     try { applyBulk(await (await fetch('summary.json')).json()); return; } catch { /* fall through */ }
-    // Nothing new could be shown, and an attempt that failed may have left part of itself behind:
-    // back to the cached copy that was on the page, or to nothing and the error.
-    clearBulk();
-    if (cached) { try { applyBulk(cached.payload); return; } catch { clearBulk(); } }
-    showLoadError();
+    // Nothing new could be shown, and a fallback that failed may have left part of itself behind.
+    if (!restoreBulk(cached)) showLoadError();
 }
 
 // Accepts both /summary ({chains, l2beat}) and /export ({data:{indexed:{all}}}).
