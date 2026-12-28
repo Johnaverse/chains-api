@@ -493,6 +493,16 @@ function writeCachedSummary(payload, etag) {
 function dropCachedSummary() {
     try { localStorage.removeItem(SUMMARY_LS_KEY); } catch { /* private mode */ }
 }
+// What applyBulk fills, emptied: a payload it gave up on must not stay half-applied.
+function clearBulk() {
+    state.chains = [];
+    state.lastUpdated = null;
+    state.byId = new Map();
+    state.l2beatMeta = null;
+    state.l2beatProjects = [];
+    state.l2beat = new Map();
+    state.rel = new Map();
+}
 
 async function loadBulk() {
     hideLoadError();
@@ -502,7 +512,7 @@ async function loadBulk() {
         try { applyBulk(cached.payload); } catch (err) {
             console.warn('Cached summary dropped:', err);
             cached = null;
-            state.chains = [];
+            clearBulk();
             dropCachedSummary();
         }
     }
@@ -522,7 +532,11 @@ async function loadBulk() {
     }
     try { applyBulk(await api('/export')); return; } catch { /* next fallback */ }
     try { applyBulk(await (await fetch('summary.json')).json()); return; } catch { /* fall through */ }
-    if (!state.chains.length) showLoadError();
+    // Nothing new could be shown, and an attempt that failed may have left part of itself behind:
+    // back to the cached copy that was on the page, or to nothing and the error.
+    clearBulk();
+    if (cached) { try { applyBulk(cached.payload); return; } catch { clearBulk(); } }
+    showLoadError();
 }
 
 // Accepts both /summary ({chains, l2beat}) and /export ({data:{indexed:{all}}}).

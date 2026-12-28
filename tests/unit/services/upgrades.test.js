@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildUpgradeEvents, groupEventsByIncident } from '../../../src/services/upgrades.js';
+import { buildUpgradeEvents, groupEventsByIncident, normalizeIncidentTitle } from '../../../src/services/upgrades.js';
 import { networkSlug, networkSlugs } from '../../../src/domain/networkSlug.js';
 
 // Events in the shape getLiveEvents() returns (normalized feed updates).
@@ -324,6 +324,24 @@ describe('fallout duration evidence', () => {
     expect(u.followedByIncidents[0]).toMatchObject({
       durationEvidence: 'observed', ongoing: false, resolvedAt: '2026-07-27T21:00:00.000Z'
     });
+  });
+});
+
+describe('normalizeIncidentTitle', () => {
+  it('strips the decorations providers add and drop between updates', () => {
+    const plain = normalizeIncidentTitle('Injective Mainnet Upgrade to v1.20.3');
+    expect(plain).toBe('injective mainnet upgrade to v1 20 3');
+    for (const title of ['[Urgent] Injective Mainnet Upgrade to v1.20.3', '  *URGENT* - Injective Mainnet Upgrade to v1.20.3', '**Urgent** [Standard]: Injective Mainnet Upgrade to v1.20.3']) {
+      expect(normalizeIncidentTitle(title)).toBe(plain);
+    }
+  });
+
+  it('reads a title that opens with a very long run of blanks quickly', () => {
+    // Took seconds: the decoration pattern tried every way of splitting the blanks.
+    const began = performance.now();
+    expect(normalizeIncidentTitle(`${'\n'.repeat(100_000)}Injective Mainnet Upgrade`)).toBe('injective mainnet upgrade');
+    expect(normalizeIncidentTitle(' '.repeat(100_000))).toBe('');
+    expect(performance.now() - began).toBeLessThan(1000);
   });
 });
 

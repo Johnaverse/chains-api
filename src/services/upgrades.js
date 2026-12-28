@@ -164,10 +164,15 @@ function orderBucket(u, now) {
 // window, which surfaced as two separate timeline cards.
 const TITLE_DECORATION = /^\s*(?:[[(*_]*\s*(?:urgent|standard|critical|mandatory|scheduled|maintenance|info|notice)\s*[\])*_]*\s*[-–—:]?\s*)+/i;
 
-/** The grouping-key form of a title: decorations stripped, punctuation collapsed. */
+/**
+ * The grouping-key form of a title: decorations stripped, punctuation collapsed.
+ * Leading whitespace goes first: TITLE_DECORATION tried every way of splitting it between its own
+ * two \s*, which took seconds on a title opening with tens of thousands of blanks.
+ */
 export function normalizeIncidentTitle(title) {
   return String(title ?? '')
     .toLowerCase()
+    .trimStart()
     .replace(TITLE_DECORATION, '')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();

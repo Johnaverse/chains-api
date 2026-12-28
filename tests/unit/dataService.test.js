@@ -1766,11 +1766,6 @@ describe('validateChainData', () => {
     global.fetch.mockReset();
   });
 
-  it.skip('should return error when data not loaded', () => {
-    // This test is skipped because it would require resetting module state
-    // which affects other tests. The check is still tested indirectly.
-  });
-
   it('should return proper structure with no errors for valid data', async () => {
     const mockTheGraph = {
       networks: [
@@ -1799,11 +1794,6 @@ describe('validateChainData', () => {
     expect(result).toHaveProperty('allErrors');
     expect(typeof result.totalErrors).toBe('number');
     expect(result.totalErrors).toBe(0);
-  });
-
-  it.skip('should detect Rule 1: testnetOf relation without Testnet tag', () => {
-    // This validation rule is unreachable because indexData automatically adds
-    // the Testnet tag when processing testnetOf relations from theGraph
   });
 
   it('should list every source\'s claim when theGraph says testnet and chainlist says not (rule 2)', async () => {
@@ -1846,11 +1836,6 @@ describe('validateChainData', () => {
     expect(conflict.message).toContain('chainlist isTestnet');
   });
 
-  it.skip('should detect Rule 1: l2Of relation without L2 tag', () => {
-    // This validation rule is unreachable because indexData automatically adds
-    // the L2 tag when processing l2Of relations from theGraph
-  });
-
   it('should flag slip44=1 against chainlist isTestnet=false as contested (rule 2)', async () => {
     const mockTheGraph = { networks: [] };
     const mockChainlist = [
@@ -1875,11 +1860,6 @@ describe('validateChainData', () => {
     expect(slip44Error).toMatchObject({ resolved: 'testnet', decidedBy: { source: 'chainlist', field: 'slip44' }, contested: true });
     expect(slip44Error.claims.map(c => `${c.source}.${c.field}=${c.value}`).sort())
       .toEqual(['chainlist.isTestnet=mainnet', 'chainlist.slip44=testnet']);
-  });
-
-  it.skip('should detect Rule 2: slip44=1 without Testnet tag in chains.json', () => {
-    // This validation rule is unreachable because indexData automatically adds
-    // the Testnet tag when processing slip44=1 in chains.json
   });
 
   it('should detect Rule 3: name contains "Testnet" but not tagged', async () => {

@@ -4,7 +4,7 @@ import vm from 'node:vm';
 
 // The dashboard's bulk load, run from public/app.js itself with the page around it replaced.
 const app = readFileSync(new URL('../../../public/app.js', import.meta.url), 'utf8');
-const code = app.slice(app.indexOf('const SUMMARY_LS_KEY'), app.indexOf('// Accepts both /summary'));
+const code = app.slice(app.indexOf('const SUMMARY_LS_KEY'), app.indexOf('function applyBulk'));
 const KEY = 'chains:summary:v2';
 
 function page({ stored, fetch }) {
@@ -51,6 +51,22 @@ describe('the dashboard\'s bulk load', () => {
     const { context, saved } = page({ stored: good, fetch: answer(broken) });
     await context.loadBulk();
     expect(saved()).toEqual(good);
+  });
+
+  it('puts the cached copy back when no new answer can be shown', async () => {
+    const { context, state, saved } = page({ stored: good, fetch: answer(broken) });
+    await context.loadBulk();
+    expect(state.chains).toEqual(good.chains);
+    expect(saved()).toEqual(good);
+    expect(context.showLoadError).not.toHaveBeenCalled();
+  });
+
+  it('says so, and keeps nothing of it, when no answer can be shown', async () => {
+    const { context, state, saved } = page({ fetch: answer(broken) });
+    await context.loadBulk();
+    expect(state.chains).toEqual([]);
+    expect(context.showLoadError).toHaveBeenCalled();
+    expect(saved()).toBeNull();
   });
 
   it('keeps a good cached copy on 304', async () => {
