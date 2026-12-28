@@ -27,6 +27,8 @@
 // 6-week outage window — better to emit nothing than a bogus duration.
 const MAX_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
+// Raw characters read from the banner on; its 160 characters of text come with <var> tags around them.
+const MAX_BANNER_MARKUP = 4000;
 
 const MONTHS = {
   jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
@@ -55,8 +57,10 @@ export function windowEndMs(summary, startMs) {
   if (!hasWindowBanner(summary) || !Number.isFinite(startMs)) return null;
   // Strip the <var data-var='date'>5</var> wrappers Atlassian injects so the
   // banner reads as the plain text the regexes above expect.
-  const text = stripTags(String(summary)).replace(/\s+/g, ' ');
-  const banner = text.slice(text.search(BANNER), text.search(BANNER) + 160);
+  // Only the markup just after the banner is read: a feed body has no length limit, and
+  // stripping tags from a very long malformed one would hold up the event loop.
+  const from = summary.search(BANNER);
+  const banner = stripTags(summary.slice(from, from + MAX_BANNER_MARKUP)).replace(/\s+/g, ' ').slice(0, 160);
   const start = new Date(startMs);
 
   const dated = banner.match(DATED_END);

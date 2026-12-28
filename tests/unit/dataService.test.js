@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { resolve } from 'node:path';
 import { logger } from '../../src/util/logger.js';
+import { getChainRefresherStatus, _resetChainRefresherForTests } from '../../src/services/chainRefresher.js';
 
 // Mock config before importing dataService
 vi.mock('../../config.js', () => ({
@@ -13,6 +14,7 @@ vi.mock('../../config.js', () => ({
   DATA_CACHE_ENABLED: false,
   DATA_CACHE_FILE: '.cache/test-data-cache.json',
   RPC_CHECK_TIMEOUT_MS: 8000,
+  L2BEAT_REFRESH_INTERVAL_MS: 0,
   RPC_CHECK_CONCURRENCY: 8,
   MAX_ENDPOINTS_PER_CHAIN: 5,
   PROXY_URL: '',
@@ -1693,61 +1695,22 @@ describe('startRpcHealthCheck', () => {
     await new Promise(resolve => setTimeout(resolve, 100));
   });
 
-  it('should queue check if already running', async () => {
-    const mockTheGraph = { networks: [] };
-    const mockChainlist = [
-      {
-        chainId: 1,
-        name: 'Ethereum',
-        rpc: ['https://eth.example.com']
-      }
-    ];
-    const mockChains = [];
+  it('should not start a second refresher while one is running', () => {
+    _resetChainRefresherForTests();
+    global.fetch.mockRejectedValue(new Error('no network in this test'));
+    const setIntervalSpy = vi.spyOn(globalThis, 'setInterval');
 
-    global.fetch
-      .mockResolvedValueOnce({ ok: true, json: async () => mockTheGraph })
-      .mockResolvedValueOnce({ ok: true, json: async () => mockChainlist })
-      .mockResolvedValueOnce({ ok: true, json: async () => mockChains })
-      .mockResolvedValueOnce({ ok: true, text: async () => '' });
+    try {
+      startRpcHealthCheck();
+      const timers = setIntervalSpy.mock.calls.length;
+      expect(timers).toBeGreaterThan(0);
 
-    await loadData();
-
-    // Mock slow RPC responses
-    global.fetch
-      .mockImplementationOnce(() =>
-        new Promise(resolve =>
-          setTimeout(() =>
-            resolve({
-              ok: true,
-              json: async () => ({ jsonrpc: '2.0', id: 1, result: 'Geth/v1.10.0' })
-            }),
-            100
-          )
-        )
-      )
-      .mockResolvedValueOnce({
-        ok: true,
-        json: async () => ({ jsonrpc: '2.0', id: 1, result: '0x123' })
-      })
-      .mockResolvedValueOnce({
-        ok: true,
-        json: async () => ({ jsonrpc: '2.0', id: 1, result: 'Geth/v1.10.0' })
-      })
-      .mockResolvedValueOnce({
-        ok: true,
-        json: async () => ({ jsonrpc: '2.0', id: 1, result: '0x456' })
-      });
-
-    const { startRpcHealthCheck } = await import('../../dataService.js');
-
-    // Start first check
-    startRpcHealthCheck();
-
-    // Immediately start second check (should be queued)
-    startRpcHealthCheck();
-
-    // Wait for operations to complete
-    await new Promise(resolve => setTimeout(resolve, 300));
+      startRpcHealthCheck();
+      expect(setIntervalSpy.mock.calls.length).toBe(timers);
+    } finally {
+      setIntervalSpy.mockRestore();
+      _resetChainRefresherForTests();
+    }
   });
 
   it('should handle network failures gracefully during RPC health check', async () => {
@@ -2659,8 +2622,8 @@ describe('Function coverage: indexData with L2 parent relations', () => {
   });
 });
 
-describe('Function coverage: startRpcHealthCheck .catch path', () => {
-  it('should handle runRpcHealthCheck rejection via .catch', async () => {
+describe('Function coverage: startRpcHealthCheck without a network', () => {
+  it('should finish its first tick and keep running when every fetch fails', async () => {
     const mockTheGraph = { networks: [] };
     const mockChainlist = [];
     const mockChains = [];
@@ -2673,7 +2636,7 @@ describe('Function coverage: startRpcHealthCheck .catch path', () => {
 
     await loadData();
 
-    // Make all subsequent fetch calls reject to trigger .catch
+    _resetChainRefresherForTests();
     global.fetch.mockRejectedValue(new Error('Simulated RPC failure'));
 
     const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -2681,7 +2644,12 @@ describe('Function coverage: startRpcHealthCheck .catch path', () => {
 
     startRpcHealthCheck();
 
-    await new Promise(resolve => setTimeout(resolve, 200));
+    await vi.waitFor(() => {
+      const status = getChainRefresherStatus();
+      expect(status.lastTickAt).not.toBeNull();
+      expect(status.isTickInFlight).toBe(false);
+    });
+    _resetChainRefresherForTests();
 
     consoleErrorSpy.mockRestore();
     consoleLogSpy.mockRestore();

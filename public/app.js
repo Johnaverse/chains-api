@@ -490,11 +490,22 @@ function writeCachedSummary(payload, etag) {
         }));
     } catch { /* quota / private mode — cache is best-effort */ }
 }
+function dropCachedSummary() {
+    try { localStorage.removeItem(SUMMARY_LS_KEY); } catch { /* private mode */ }
+}
 
 async function loadBulk() {
     hideLoadError();
-    const cached = readCachedSummary();
-    if (cached) applyBulk(cached.payload);
+    let cached = readCachedSummary();
+    if (cached) {
+        // A copy that cannot be shown must not stop the load: forget it, its ETag too, and fetch.
+        try { applyBulk(cached.payload); } catch (err) {
+            console.warn('Cached summary dropped:', err);
+            cached = null;
+            state.chains = [];
+            dropCachedSummary();
+        }
+    }
 
     for (let attempt = 0; attempt < 2; attempt++) {
         try {
@@ -504,8 +515,8 @@ async function loadBulk() {
             if (res.status === 304) { writeCachedSummary(cached.payload, cached.etag); return; }
             if (!res.ok) throw new Error(String(res.status));
             const payload = await res.json();
-            writeCachedSummary(payload, res.headers.get('etag'));
             applyBulk(payload);
+            writeCachedSummary(payload, res.headers.get('etag'));   // only what could be shown
             return;
         } catch { if (attempt === 0) await new Promise(r => setTimeout(r, 1200)); }
     }
