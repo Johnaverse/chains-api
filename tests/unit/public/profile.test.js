@@ -41,6 +41,20 @@ describe('relationRolesOf', () => {
   });
 });
 
+describe('openChainProfile', () => {
+  it('gives the page a focus stop, so that a keyboard can scroll it', () => {
+    const view = {};
+    const page = vm.createContext({
+      state: { byId: new Map(), l2beat: new Map(), chains: [] },
+      activeView: 'overview', profileChainId: null, openChainId: null,
+      setProfileChain: () => {}, switchView: () => {}, updateUrl: () => {},
+      byId: id => (id === 'view-chain' ? view : null)
+    });
+    vm.runInContext(`${code}; openChainProfile(1);`, page);
+    expect(view.tabIndex).toBe(0);
+  });
+});
+
 describe('nextForkOf', () => {
   it('warns about the soonest upcoming fork, a dated one before one with only a height', () => {
     const forks = [
