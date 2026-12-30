@@ -3,6 +3,10 @@
 # and proposes reviewed PRs that bump the SHA and the version comment together —
 # without it, pinned actions would silently age.
 # https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+#
+# cooldown: a new version waits three days before Dependabot proposes it, so a bad or hijacked
+# release has time to be noticed. That is also GitHub's default since July 2026; it is written
+# down here because Dependabot's PRs merge on their own. Security updates never wait.
 
 version: 2
 updates:
@@ -10,8 +14,12 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 3
 
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 3
