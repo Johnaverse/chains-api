@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { DATA_SOURCE_WEB3ICONS_NETWORKS, WEB3ICONS_FETCH_TIMEOUT_MS, WEB3ICONS_SVG_BASE_URL } from '../../config.js';
 import { proxyFetch } from '../../fetchUtil.js';
 import { logger } from '../util/logger.js';
+import { trimEndOf } from '../util/text.js';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 const FALLBACK_PATH = join(__dir, '..', '..', 'data', 'web3icons-fallback.json');
@@ -18,7 +19,7 @@ export const ICON_VARIANTS = ['branded', 'mono', 'background'];
 
 /** Where one icon file is served from, per variant: `<base>/<dir>/<variant>/<file>.svg`. */
 export function iconUrls(dir, icon, variants) {
-  const base = WEB3ICONS_SVG_BASE_URL.replace(/\/+$/, '');
+  const base = trimEndOf(WEB3ICONS_SVG_BASE_URL, '/');
   return Object.fromEntries(variants.map(v => [v, `${base}/${dir}/${v}/${icon}.svg`]));
 }
 

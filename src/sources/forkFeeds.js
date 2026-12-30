@@ -11,6 +11,7 @@ import {
 } from '../../config.js';
 import { getFeed } from './feedHttp.js';
 import { logger } from '../util/logger.js';
+import { trimEndOf } from '../util/text.js';
 import { forksOf } from '../domain/forks.js';
 
 /**
@@ -151,7 +152,7 @@ function snapshot() {
 
 async function fetchFeed(feed) {
   // `http://feed:3000/` + `/releases` must not become `//releases`.
-  const url = `${feed.base().replace(/\/+$/, '')}${feed.path}?limit=${FETCH_LIMIT}`;
+  const url = `${trimEndOf(feed.base(), '/')}${feed.path}?limit=${FETCH_LIMIT}`;
   const get = (u) => getFeed(u, feed.timeout());
   let filtered = Date.now() >= (forkParamRejectedUntil[feed.kind] ?? 0);
   let response = filtered ? await get(`${url}&fork=true`) : null;

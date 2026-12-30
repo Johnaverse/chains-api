@@ -1,5 +1,6 @@
 import { resolveIncidentChain } from '../domain/incidentChains.js';
 import { isPlannedClass } from '../domain/plannedWork.js';
+import { byCodeUnit } from '../util/text.js';
 
 /**
  * Promote agreement between independent RPC providers into a CHAIN-level event.
@@ -100,13 +101,13 @@ export function correlateChainIncidents(incidents = [], { minProviders = MIN_PRO
       kind: group.kind,
       // The count IS the evidence — it is why this is chain-level at all.
       providerCount: group.providers.size,
-      providers: [...group.providers.keys()].sort(),
+      providers: [...group.providers.keys()].sort(byCodeUnit),
       // First report, not "start": nobody published when the chain actually
       // broke, only when each provider noticed. Naming it firstReportedAt keeps
       // that distinction visible instead of implying an observed start time.
       firstReportedAt: stamps.length ? new Date(Math.min(...stamps)).toISOString() : null,
       latestReportAt: stamps.length ? new Date(Math.max(...stamps)).toISOString() : null,
-      chainEvidence: [...group.evidence].sort(),
+      chainEvidence: [...group.evidence].sort(byCodeUnit),
       reports
     });
   }

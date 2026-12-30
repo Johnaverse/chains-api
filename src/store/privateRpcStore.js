@@ -3,6 +3,7 @@ import { dirname, join, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { DATA_CACHE_ENABLED, DATA_CACHE_FILE } from '../../config.js';
 import { logger } from '../util/logger.js';
+import { byCodeUnit } from '../util/text.js';
 
 /**
  * RPC endpoints that answered HTTP 401 or 403 (authentication required / forbidden).
@@ -92,7 +93,7 @@ async function writePrivateRpcs() {
   const tmp = `${PRIVATE_RPC_FILE}.tmp-${process.pid}-${randomUUID()}`;
   try {
     await mkdir(dirname(PRIVATE_RPC_FILE), { recursive: true });
-    await writeFile(tmp, JSON.stringify({ urls: [...privateUrls].sort() }), 'utf8');
+    await writeFile(tmp, JSON.stringify({ urls: [...privateUrls].sort(byCodeUnit) }), 'utf8');
     await rename(tmp, PRIVATE_RPC_FILE);
   } catch (err) {
     try { await rm(tmp, { force: true }); } catch { /* best-effort cleanup */ }

@@ -7,6 +7,7 @@ import {
 import { getFeed } from './feedHttp.js';
 import { l2beatChainId, l2beatProjectUrl } from './l2beat.js';
 import { logger } from '../util/logger.js';
+import { trimEndOf } from '../util/text.js';
 
 /**
  * Our own copy of what L2BEAT's public API (api.ethbeat.org; L2BEAT is now named ETHBEAT) holds
@@ -102,7 +103,7 @@ const activityRow = p => [p.timestamp, number(p.txCount), number(p.uopsCount)];
 
 function seriesRows(body, toRow, valueKey) {
   const points = listOf(body);
-  const rows = points.filter(p => Number.isFinite(p?.timestamp) && Number.isFinite(p[valueKey])).map(toRow);
+  const rows = points.filter(p => Number.isFinite(p?.timestamp) && Number.isFinite(p[valueKey])).map(p => toRow(p));
   if (points.length && !rows.length) throw new Error('unknown shape (their API changed?)');
   return rows.sort((a, b) => a[0] - b[0]);
 }
@@ -401,7 +402,7 @@ export function retryAfterMs(value, now = Date.now()) {
 }
 
 async function fetchDataset(path) {
-  const res = await getFeed(`${L2BEAT_API_URL.replace(/\/+$/, '')}${path}`, L2BEAT_COLLECT_TIMEOUT_MS);
+  const res = await getFeed(`${trimEndOf(L2BEAT_API_URL, '/')}${path}`, L2BEAT_COLLECT_TIMEOUT_MS);
   if (res.status === 404) return { missing: true };
   if (res.status === 429) {
     const err = new Error('L2BEAT asked us to slow down');

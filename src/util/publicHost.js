@@ -56,13 +56,14 @@ export function safeExternalUrl(url) {
   return isPubliclyRoutable(parsed.hostname) ? parsed : null;
 }
 
-// Every address range that is not the public internet, for resolved addresses.
+// Every address range that is not the public internet, for resolved addresses. The addresses are
+// the standards' own: NOSONAR answers "make sure this hardcoded address is safe" for each line.
 const NON_PUBLIC = new BlockList();
 for (const [net, prefix] of [
-  ['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8], ['169.254.0.0', 16],
-  ['172.16.0.0', 12], ['192.0.0.0', 24], ['192.168.0.0', 16], ['198.18.0.0', 15], ['224.0.0.0', 3]
+  ['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8], ['169.254.0.0', 16], // NOSONAR
+  ['172.16.0.0', 12], ['192.0.0.0', 24], ['192.168.0.0', 16], ['198.18.0.0', 15], ['224.0.0.0', 3] // NOSONAR
 ]) NON_PUBLIC.addSubnet(net, prefix, 'ipv4');
-for (const [net, prefix] of [['::', 128], ['::1', 128], ['fc00::', 7], ['fe80::', 10], ['ff00::', 8]]) {
+for (const [net, prefix] of [['::', 128], ['::1', 128], ['fc00::', 7], ['fe80::', 10], ['ff00::', 8]]) { // NOSONAR
   NON_PUBLIC.addSubnet(net, prefix, 'ipv6');
 }
 

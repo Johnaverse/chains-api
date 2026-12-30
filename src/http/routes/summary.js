@@ -110,7 +110,7 @@ function buildSummary() {
     chains,
     l2beat
   });
-  const etag = `"${createHash('sha1').update(body).digest('hex')}"`;
+  const etag = `"${createHash('sha256').update(body).digest('hex')}"`;
 
   summaryCache = { ...current, body, etag };
   return summaryCache;

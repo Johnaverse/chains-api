@@ -144,7 +144,7 @@
     function hexToRgb(hex) {
         const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(String(hex).trim());
         if (!m) return null;
-        return [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)];
+        return [m[1], m[2], m[3]].map(part => Number.parseInt(part, 16));
     }
 
     // ── shared tooltip ───────────────────────────────────────────────────

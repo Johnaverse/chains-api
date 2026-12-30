@@ -37,5 +37,5 @@ if (isMainModule) {
     }
   };
 
-  start();
+  await start();
 }

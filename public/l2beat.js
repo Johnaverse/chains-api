@@ -174,7 +174,7 @@ function l2bHistoryPanel({ path, card, chips, host, live = () => true }) {
 function l2bUntilShown(look, live = () => true, attempt = 0) {
     return Promise.resolve(look()).then(shown => {
         const wait = shown ? null : L2B_RETRY_MS[attempt];
-        if (wait && live()) setTimeout(() => { if (live()) l2bUntilShown(look, live, attempt + 1); }, wait);
+        if (wait && live()) setTimeout(() => { if (live()) void l2bUntilShown(look, live, attempt + 1); }, wait);
         return shown;
     });
 }
@@ -194,17 +194,20 @@ function l2beatProfileCards() {
 
 function fillL2BeatProfile(cards, chainId, { live }) {
     // Resolves to false only for "not collected yet": that is worth another look, a 404 is not.
-    const read = (path, card, render) => profileFetch(path).then(d => {
-        if (!live()) return true;
-        const body = render(d);
-        if (!body) return true;
-        cardBody(card).append(...[].concat(body));
-        card.classList.remove('hidden');
-        return true;
-    }).catch(err => err?.status !== 503);
+    const read = async (path, card, render) => {
+        try {
+            const d = await profileFetch(path);
+            const body = live() ? render(d) : null;
+            if (body) {
+                cardBody(card).append(...[].concat(body));
+                card.classList.remove('hidden');
+            }
+            return true;
+        } catch (err) { return err?.status !== 503; }
+    };
     const fill = (path, card, render) => l2bUntilShown(() => read(path, card, render), live);
 
-    fill('/interop/chains', cards.transfers, d => {
+    void fill('/interop/chains', cards.transfers, d => {
         const c = d.chains.find(x => x.chainId === chainId);
         return c ? l2bTransfersOf(c) : null;
     });
@@ -212,9 +215,9 @@ function fillL2BeatProfile(cards, chainId, { live }) {
     // load, the API is left to say so (404), so one failure does not take these cards with it.
     if (state.l2beatProjects.length && !state.l2beat.has(chainId)) return;
     const base = `/scaling/${chainId}`;
-    fill(base, cards.risks, d => l2bRisks(d.l2Beat || {}));
-    fill(`${base}/tokens`, cards.tokens, d => l2bTokens(d, cards.tokens));
-    fill(`${base}/contracts`, cards.contracts, d => {
+    void fill(base, cards.risks, d => l2bRisks(d.l2Beat || {}));
+    void fill(`${base}/tokens`, cards.tokens, d => l2bTokens(d, cards.tokens));
+    void fill(`${base}/contracts`, cards.contracts, d => {
         if (!d.count) return null;
         setCardMeta(cards.contracts, `${fmtNum(d.count)} · L2BEAT`);
         return [l2bMoreTable([
@@ -228,7 +231,7 @@ function fillL2BeatProfile(cards, chainId, { live }) {
     cards.history.querySelector('.card-head').appendChild(el('div', { class: 'card-actions' }, [chips]));
     const host = cardBody(cards.history);
     const load = l2bHistoryPanel({ path: `${base}/history`, card: cards.history, chips, host, live });
-    l2bUntilShown(() => load(), live);
+    void l2bUntilShown(() => load(), live);
 }
 
 function l2bRisks(p) {

@@ -47,6 +47,7 @@ import {
   getL2BeatInteropChain, getL2BeatInteropChains, getL2BeatProjects, getL2BeatTokens
 } from './src/sources/l2beatData.js';
 import { ASSISTANT_TOOL_RESULT_MAX_CHARS, GROWTHEPIE_ENABLED } from './config.js';
+import { byCodeUnit } from './src/util/text.js';
 
 /**
  * Get the list of MCP tool definitions (schemas)
@@ -1755,7 +1756,7 @@ async function releasesForClient(needle, filters, limit) {
   const totals = pages.map((p) => p.totalMatched);
   const reposCut = ids.length > CLIENT_TOOL_MAX_REPOS || registry.truncated === true;
   return {
-    fetchedAt: pages.map((p) => p.fetchedAt).sort()[0],
+    fetchedAt: pages.map((p) => p.fetchedAt).sort(byCodeUnit)[0],
     stale: pages.some((p) => p.stale),
     items,
     // Unknown when a page had no total, or when more repositories matched than were queried.

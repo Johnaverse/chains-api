@@ -9,6 +9,7 @@ import { proxyFetch } from '../../fetchUtil.js';
 import { getChainById } from '../store/queries.js';
 import { logger } from '../util/logger.js';
 import { safeExternalUrl, resolvesPublic } from '../util/publicHost.js';
+import { trimEndOf } from '../util/text.js';
 
 /**
  * Keyless Blockscout client, used by the chain-halt check as an independent
@@ -170,7 +171,7 @@ function candidateUrls(chain) {
     if (safeExternalUrl(url) === null) continue;
     const haystack = `${url} ${typeof entry === 'string' ? '' : `${entry?.name ?? ''} ${entry?.icon ?? ''}`}`;
     if (!/blockscout/i.test(haystack)) continue;
-    const trimmed = url.replace(/\/+$/, '');
+    const trimmed = trimEndOf(url, '/');
     if (!urls.includes(trimmed)) urls.push(trimmed);
   }
   // Two attempts is plenty: a chain listing three Blockscout mirrors that are

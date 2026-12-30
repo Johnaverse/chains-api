@@ -1,4 +1,5 @@
 import { getChainById, searchChains } from '../store/queries.js';
+import { trimEndOf } from '../util/text.js';
 
 /**
  * Attribute an RPC-provider incident to the chain it is about.
@@ -27,7 +28,8 @@ export const CHAIN_EVIDENCE = ['declared', 'title'];
 
 // Leading noise on provider status-page titles: severity/urgency markers and
 // bracketed labels the feed already strips for its own extraction.
-const LEADING_NOISE = /^(?:\s*(?:\[[^\]]{0,40}\]|\*[^*]{0,40}\*|\((?:urgent|standard|critical)\))\s*|\s*(?:urgent|standard|critical|scheduled|update)\s*[-–—:]\s*)+/i;
+// Matched against a title without leading whitespace.
+const LEADING_NOISE = /^(?:(?:\[[^\]]{0,40}\]|\*[^*]{0,40}\*|\((?:urgent|standard|critical)\))\s*|(?:urgent|standard|critical|scheduled|update)\s*[-–—:]\s*)+/i;
 
 // A candidate made only of these is not a chain name. Without this guard a title
 // like "Node API Degraded" probes the registry for "node", which substring-matches
@@ -79,10 +81,10 @@ export function chainQueriesFromIncident(incident) {
     if (isUsableCandidate(label)) queries.push(label);
   }
   // Leading dash left behind once a label is removed ("[SUI] - Mainnet …").
-  const stripped = title.replace(LEADING_NOISE, '').replace(/^\s*[-–—:]\s*/, '').trim();
+  const stripped = title.trimStart().replace(LEADING_NOISE, '').replace(/^\s*[-–—:]\s*/, '').trim();
   const words = stripped.split(/\s+/).filter(Boolean);
   for (let n = Math.min(MAX_PHRASE_WORDS, words.length); n >= 1; n--) {
-    const phrase = words.slice(0, n).join(' ').replace(/[:,.;]+$/, '').trim();
+    const phrase = trimEndOf(words.slice(0, n).join(' '), ':,.;').trim();
     if (isUsableCandidate(phrase)) queries.push(phrase);
   }
   // Dedupe case-insensitively, keeping the strongest occurrence of each.

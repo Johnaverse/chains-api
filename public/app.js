@@ -232,17 +232,26 @@ const NAMED_ENTITIES = {
     mdash: '—', ndash: '–', hellip: '…', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”'
 };
 
+// What /<[^>]*>/g matches, dropped in one pass over the text; the regex starts again at every "<",
+// which is slow on a long run of them. One pass is enough: a "<" still there has no ">" after it.
+function dropTags(s) {
+    let out = '';
+    let at = 0;
+    for (;;) {
+        const open = s.indexOf('<', at);
+        const close = open < 0 ? -1 : s.indexOf('>', open);
+        if (close < 0) return out + s.slice(at);
+        out += s.slice(at, open);
+        at = close + 1;
+    }
+}
+
 function plainText(s) {
     if (typeof s !== 'string') return '';
     if (!/[<&]/.test(s)) return s;
     // Block-ish tags become a space so words either side don't run together.
     let out = s.replace(/<(?:br|\/p|\/div|\/li|\/tr|\/h[1-6])\s*\/?>/gi, ' ');
-    // Repeat until stable: one pass over `<[^>]*>` reassembles nested tags.
-    let previous;
-    do {
-        previous = out;
-        out = out.replace(/<[^>]*>/g, '');
-    } while (out !== previous);
+    out = dropTags(out);
     return out.replace(/&(#[0-9]+|#[xX][0-9a-fA-F]+|[a-zA-Z]+);/g, (match, ref) => decodeEntity(ref) ?? match)
         .replace(/\s+/g, ' ')
         .trim();
@@ -250,7 +259,7 @@ function plainText(s) {
 
 function decodeEntity(ref) {
     if (ref[0] !== '#') return NAMED_ENTITIES[ref.toLowerCase()] ?? null;
-    const code = /^#[xX]/.test(ref) ? parseInt(ref.slice(2), 16) : Number(ref.slice(1));
+    const code = /^#[xX]/.test(ref) ? Number.parseInt(ref.slice(2), 16) : Number(ref.slice(1));
     if (!Number.isInteger(code) || code <= 0 || code > 0x10ffff) return null;
     // Surrogate halves are not standalone code points.
     if (code >= 0xd800 && code <= 0xdfff) return null;
@@ -338,16 +347,18 @@ document.addEventListener('DOMContentLoaded', () => {
     applyUrlState();
 
     // The live feed must not wait on the bulk load or the tab looks stuck.
+    // `void`, here and below: nobody waits for these loaders. Each handles its own failed requests,
+    // and shows them where the data would have been.
     connectStatusFeed();
-    loadStatsLine();
-    loadBulk();
-    loadDiagnostics();
-    loadPqcOverview();
+    void loadStatsLine();
+    void loadBulk();
+    void loadDiagnostics();
+    void loadPqcOverview();
     // One snapshot, fetched at boot rather than on first visit to the tab: it is a single
     // small request, and having it already resolved means switching to Providers paints the
     // board immediately instead of after a round-trip.
-    loadProviderStats();
-    probeClientFeed();
+    void loadProviderStats();
+    void probeClientFeed();
     window.addEventListener('popstate', applyUrlState);
 });
 
@@ -567,7 +578,7 @@ function applyBulk(payload) {
     buildRelations();
     buildOpenIncidentIndex();
     graphDirty = true;
-    if (activeView === 'graph') ensureGraphView();
+    if (activeView === 'graph') void ensureGraphView();
 
     renderAppbarMeta();
     renderChainFilters();
@@ -578,7 +589,7 @@ function applyBulk(payload) {
     else chainsTableStale = true;
     if (activeView === 'overview') renderOverview();
 
-    if (!statusPagesLoaded) { statusPagesLoaded = true; loadStatusPages(); }
+    if (!statusPagesLoaded) { statusPagesLoaded = true; void loadStatusPages(); }
     applyUrlState();
 }
 
@@ -658,6 +669,7 @@ let openChainId = null;
 let openClientId = null;
 // The chain whose profile page is open, at <base>chains/<id>.
 let profileChainId = null;
+function setProfileChain(chainId) { profileChainId = chainId; }
 // Where the app lives: /chains-api/ on Pages, /ui/ on the API. A profile URL is a path under it,
 // and the copy of the page served there carries a <base> pointing back here.
 const APP_BASE = new URL('./', document.baseURI).pathname;
@@ -763,7 +775,7 @@ function switchView(view, opts = {}) {
     document.body.classList.toggle('graph-active', view === 'graph');
 
     if (view === 'networks' && chainsTableStale) { chainsTableStale = false; renderChainsTable(); }
-    if (view === 'graph') ensureGraphView();
+    if (view === 'graph') void ensureGraphView();
     else pauseGraph();   // stop the WebGL loop the moment the graph is hidden
     if (view === 'forum') ensureForumView();
     if (view === 'news') ensureNewsView();
@@ -1467,13 +1479,13 @@ function renderTabBadge() {
 function connectStatusFeed() {
     // The WS replay is capped server-side (~100 events), so full history always
     // comes from the REST backfill; the socket only streams live updates.
-    statusFeedBackfill();
+    void statusFeedBackfill();
     setFeedLive(false);
     const wsUrl = `${STATUS_NEWS_BASE.replace(/^http/, 'ws')}/ws?replay=100`;
     let ws;
     try { ws = new WebSocket(wsUrl); } catch { return; }
     incidents.ws = ws;
-    ws.onopen = () => { incidents.retries = 0; setFeedLive(true); statusFeedBackfill(); };
+    ws.onopen = () => { incidents.retries = 0; setFeedLive(true); void statusFeedBackfill(); };
     ws.onmessage = ev => {
         let m;
         try { m = JSON.parse(ev.data); } catch { return; }
@@ -2747,12 +2759,11 @@ function dayBuckets(items) {
         if (k) counts.set(k, (counts.get(k) || 0) + 1);
     }
     if (!counts.size) return { days: [], counts };
-    const keys = [...counts.keys()].sort();
-    const start = new Date(`${keys[0]}T00:00:00Z`);
-    const end = new Date(`${keys[keys.length - 1]}T00:00:00Z`);
+    const midnights = [...counts.keys()].map(k => Date.parse(`${k}T00:00:00Z`));
+    const last = Math.max(...midnights);
     const days = [];
-    for (let d = new Date(start); d <= end; d.setUTCDate(d.getUTCDate() + 1)) {
-        const k = d.toISOString().slice(0, 10);
+    for (let day = Math.min(...midnights); day <= last; day += 24 * 60 * 60 * 1000) {   // UTC: every day has 24 hours
+        const k = new Date(day).toISOString().slice(0, 10);
         days.push({ key: k, count: counts.get(k) || 0 });
     }
     return { days, counts };
@@ -3690,7 +3701,7 @@ function ensureForumView() {
     if (forum.loading) return;
     forum.loading = true;
     setForumLive(false);
-    loadForumFeed();
+    void loadForumFeed();
 }
 function setForumLive(live) { setLiveDot('forumMeta', live); }
 
@@ -4158,13 +4169,13 @@ function openChainDetail(chainId, opts = {}) {
     document.documentElement.classList.add('drawer-open');
     byId('closeDrawer')?.focus();
 
-    loadChainDetail(chainId, extraBox, researchSec);
-    loadForumNews(chainId, forumBox, forumSec);
-    loadNetworkClients(chainId, clientSec);
-    loadChainHardforks(chainId, forkSec);
-    loadChainPqc(chainId, pqcBox, pqcSec);
-    loadLiveRpc(chainId, rpcBox, headCell);
-    loadLiveClients(chainId, clientBox);
+    void loadChainDetail(chainId, extraBox, researchSec);
+    void loadForumNews(chainId, forumBox, forumSec);
+    void loadNetworkClients(chainId, clientSec);
+    void loadChainHardforks(chainId, forkSec);
+    void loadChainPqc(chainId, pqcBox, pqcSec);
+    void loadLiveRpc(chainId, rpcBox, headCell);
+    void loadLiveClients(chainId, clientBox);
 }
 
 // /summary is slim, so currency/explorers/website — and the research block, which only
@@ -4738,7 +4749,7 @@ async function rpcBlockNumber(url) {
         });
         if (!res.ok) return null;
         const d = await res.json();
-        const n = typeof d.result === 'string' ? parseInt(d.result, 16) : null;
+        const n = typeof d.result === 'string' ? Number.parseInt(d.result, 16) : null;
         return Number.isFinite(n) ? n : null;
     } catch { return null; }
 }
@@ -4766,7 +4777,7 @@ function startHeadPoller(slot, urls, cell) {
         } finally { busy = false; }
     };
     timer = slot.timer = setInterval(poll, 5000);
-    poll();
+    void poll();
 }
 function startBlockHead(urls, cell) { startHeadPoller(drawerHead, urls, cell); }
 
@@ -4807,7 +4818,7 @@ function toggleAssistant(open) {
     overlay.classList.toggle('hidden', !show);
     byId('assistantFab')?.setAttribute('aria-expanded', String(show));
     if (show) {
-        probeAssistant();
+        void probeAssistant();
         if (assistant.enabled !== false) byId('assistantInput')?.focus();
     }
 }
@@ -4842,7 +4853,7 @@ function submitAssistantInput() {
     const text = (input?.value || '').trim();
     if (!text) return;
     input.value = '';
-    sendAssistantMessage(text);
+    void sendAssistantMessage(text);
 }
 
 async function sendAssistantMessage(text) {
@@ -5003,7 +5014,7 @@ function parseChatOptions(text) {
     const seen = new Set();
     for (const line of String(text).split('\n')) {
         const m = line.match(/^\s*[-*]\s+(.{1,48}?):\s*`?(\d{2,10})`?\s*$/);
-        const id = m && String(parseInt(m[2], 10));
+        const id = m && String(Number.parseInt(m[2], 10));
         if (m && !seen.has(id)) {
             seen.add(id);
             opts.push({ label: m[1].trim(), reply: `${m[1].trim()} (${m[2]})` });
@@ -5121,7 +5132,13 @@ function renderAssistantMarkdown(text, target) {
 }
 
 const MD_TABLE_ROW = /^\s*\|.*\|\s*$/;
-const MD_TABLE_RULE = /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/;
+// "|---|:--:|": dashes in every cell, with or without the outer pipes.
+function isMdTableRule(line) {
+    let row = line.trim();
+    if (row.startsWith('|')) row = row.slice(1);
+    if (row.endsWith('|')) row = row.slice(0, -1);
+    return row.split('|').every(cell => /^:?-{2,}:?$/.test(cell.trim()));
+}
 
 // Lines → [{table, lines}]: a table is a header row, a |---| rule, then its rows. Anything
 // else — including pipes in prose with no rule under them — stays text.
@@ -5129,15 +5146,17 @@ function splitTableRuns(lines) {
     const out = [];
     const text = [];
     const flush = () => { if (text.length) out.push({ table: false, lines: text.splice(0) }); };
-    for (let i = 0; i < lines.length; i++) {
-        if (MD_TABLE_ROW.test(lines[i]) && MD_TABLE_RULE.test(lines[i + 1] ?? '')) {
+    let i = 0;
+    while (i < lines.length) {
+        if (MD_TABLE_ROW.test(lines[i]) && isMdTableRule(lines[i + 1] ?? '')) {
             let end = i + 2;
             while (end < lines.length && MD_TABLE_ROW.test(lines[end])) end++;
             flush();
             out.push({ table: true, lines: lines.slice(i, end) });
-            i = end - 1;
+            i = end;
         } else {
             text.push(lines[i]);
+            i++;
         }
     }
     flush();
@@ -5289,7 +5308,7 @@ function ensureNewsView() {
     if (news.loading) return;
     news.loading = true;
     setNewsLive(false);
-    loadNewsFeed();
+    void loadNewsFeed();
 }
 function setNewsLive(live) { setLiveDot('newsMeta', live); }
 
@@ -5764,7 +5783,7 @@ function initReleaseControls() {
             releases.shown = null;
             document.querySelectorAll('#releaseScope .chip').forEach(c =>
                 c.setAttribute('aria-pressed', String(c === chip)));
-            loadReleases();
+            void loadReleases();
             renderReleaseList();
         });
     });
@@ -5772,7 +5791,7 @@ function initReleaseControls() {
         byId(id)?.addEventListener('change', e => {
             releases[field] = /^\d{4}-\d{2}-\d{2}$/.test(e.target.value) ? e.target.value : '';
             releases.shown = null;
-            loadReleases();
+            void loadReleases();
             renderReleaseList();
         });
     }
@@ -5792,7 +5811,7 @@ function ensureReleasesView() {
     // An answer under a minute old is as fresh as the API's cache: show it instead of re-asking
     // (opening the view, and the page's double URL-state pass, both land here).
     const loadedAt = releases.loadedAt[releaseKey()] ?? 0;
-    if (Date.now() - loadedAt >= RELEASE_REFRESH_MS || releases.error[releaseKey()]) loadReleases();
+    if (Date.now() - loadedAt >= RELEASE_REFRESH_MS || releases.error[releaseKey()]) void loadReleases();
     renderReleaseList();
 }
 
@@ -5856,7 +5875,7 @@ async function loadReleases({ quiet = false } = {}) {
 function refreshReleasesIfDue() {
     if (activeView !== 'releases' || document.hidden || releases.configured === false) return;
     const loadedAt = releases.loadedAt[releaseKey()] ?? 0;
-    if (Date.now() - loadedAt >= RELEASE_REFRESH_MS - 1000) loadReleases({ quiet: true });
+    if (Date.now() - loadedAt >= RELEASE_REFRESH_MS - 1000) void loadReleases({ quiet: true });
 }
 
 function initReleaseRefresh() {
@@ -5922,7 +5941,7 @@ function releaseWarning(notes) {
     let to = m.index + m[0].length;
     while (to < text.length && !isSentenceEnd(text, to)) to++;
     if (to < text.length && /[.!?]/.test(text[to])) to++;
-    const clean = value => value.replace(/^[#*\s>⚠️-]+/u, '').replace(/\*\*/g, '').trim();
+    const clean = value => value.replace(/^(?:[#*\s>⚠-]|\uFE0F)+/u, '').replace(/\*\*/g, '').trim();
     const sentence = text.slice(from, to);
     if (sentence.trim().length <= RELEASE_WARNING_MAX) return clean(sentence);
     const triggerStart = m.index - from;
@@ -6365,7 +6384,7 @@ function openClientDetail(id, opts = {}) {
     byId('detailDrawer').classList.remove('hidden');
     document.documentElement.classList.add('drawer-open');
     byId('closeDrawer')?.focus();
-    loadClientDetail(seq, path, body, loading);
+    void loadClientDetail(seq, path, body, loading);
 }
 
 async function loadClientDetail(seq, path, body, loading) {
@@ -6662,7 +6681,7 @@ function ensureTimelineView() {
     if (timeline.loaded) { renderTimeline(); return; }
     if (timeline.loading) return;
     timeline.loading = true;
-    loadTimeline();
+    void loadTimeline();
 }
 
 async function loadTimeline() {

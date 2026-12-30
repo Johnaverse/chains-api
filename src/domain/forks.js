@@ -1,6 +1,7 @@
 import { mentionsTestNetwork, isTestNetworkWord, isKindWord } from './networkWords.js';
 import { isGenericForkWord } from './forkWords.js';
 import { canonicalForkId } from './forkNames.js';
+import { byCodeUnit } from '../util/text.js';
 
 /**
  * Forks as first-class entities, assembled from the events that mention them.
@@ -347,7 +348,7 @@ export function normalizeForkName(name) {
 export function resolveForkActivation(fork, tip = null) {
   const block = Number.isSafeInteger(fork?.activationBlock) && fork.activationBlock > 0 ? fork.activationBlock : null;
 
-  const stated = typeof fork?.activationAt === 'string' ? Date.parse(fork.activationAt) : NaN;
+  const stated = typeof fork?.activationAt === 'string' ? Date.parse(fork.activationAt) : Number.NaN;
   if (Number.isFinite(stated)) {
     // A date-only statement ("2026-09-16") names the day, not midnight UTC: `precision: 'day'`
     // keeps a consumer from counting down to 00:00:00 or calling it past at 00:01.
@@ -947,7 +948,7 @@ function collapseIdentical(groups) {
     // dates under the same fork name shares every event, but its claims differ per network.
     const claims = [...new Set(g.members.map(m => [
       eventIdentity(m.event), m.fork?.activationAt ?? '', m.fork?.activationBlock ?? '', m.fork?.state ?? ''
-    ].join('|')))].sort();
+    ].join('|')))].sort(byCodeUnit);
     const signature = `${g.kind}:${g.ident}|${claims.join('\n')}`;
     const prior = bySignature.get(signature);
     if (prior) {

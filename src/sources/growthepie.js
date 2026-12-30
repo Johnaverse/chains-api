@@ -9,6 +9,7 @@ import {
 } from '../../config.js';
 import { getFeed } from './feedHttp.js';
 import { logger } from '../util/logger.js';
+import { byCodeUnit, trimEndOf } from '../util/text.js';
 
 /**
  * growthepie (https://www.growthepie.com): Ethereum L2 fundamentals, fees, economics, blockspace
@@ -384,7 +385,7 @@ async function fetchPart(name) {
   const entry = state.parts[name] ?? (state.parts[name] = { data: null, fetchedAt: 0, source: null, error: null, lastAttemptAt: null });
   entry.lastAttemptAt = Date.now();
   try {
-    const res = await getFeed(`${GROWTHEPIE_API_URL.replace(/\/+$/, '')}/${path}`, GROWTHEPIE_FETCH_TIMEOUT_MS);
+    const res = await getFeed(`${trimEndOf(GROWTHEPIE_API_URL, '/')}/${path}`, GROWTHEPIE_FETCH_TIMEOUT_MS);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = NORMALIZE[name](await res.json());
     if (isEmpty(name, data)) throw new Error('no usable data (upstream shape changed?)');
@@ -552,7 +553,7 @@ function envelope() {
   return {
     attribution: ATTRIBUTION,
     dataSource: live === Object.keys(files).length ? 'live' : live > 0 ? 'partial' : Object.values(files).some(f => f.source) ? 'fallback' : 'unavailable',
-    fetchedAt: Object.values(files).map(f => f.fetchedAt).filter(Boolean).sort().at(-1) ?? null
+    fetchedAt: Object.values(files).map(f => f.fetchedAt).filter(Boolean).sort(byCodeUnit).at(-1) ?? null
   };
 }
 

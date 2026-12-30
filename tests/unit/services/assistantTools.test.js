@@ -79,7 +79,7 @@ describe('validateToolArgs', () => {
   it('coerces string numbers in place', () => {
     const args = { chainId: '8453' };
     expect(validateToolArgs('get_chain_by_id', args).ok).toBe(true);
-    expect(args.chainId).toBe(8453);
+    expect(args).toEqual({ chainId: 8453 });
   });
 
   it('strips invented fields instead of failing', () => {

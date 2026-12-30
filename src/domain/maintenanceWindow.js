@@ -1,3 +1,5 @@
+import { stripTags } from '../util/text.js';
+
 /**
  * Scheduled-maintenance window extraction.
  *
@@ -35,7 +37,8 @@ const MONTHS = {
 
 const BANNER = /THIS IS A SCHEDULED EVENT/i;
 // "Jul 28, 04:35 UTC" — an end stamp carrying its own date (window spans days).
-const DATED_END = /-\s*(?:&nbsp;)?\s*([A-Za-z]{3})[a-z]*\s+(\d{1,2}),?\s*(\d{1,2}):(\d{2})\s*UTC/i;
+// Read from text whose whitespace is already collapsed, so one optional blank is all there can be.
+const DATED_END = /- ?(?:&nbsp; ?)?([A-Za-z]{3})[a-z]* (\d{1,2}),? ?(\d{1,2}):(\d{2}) ?UTC/i;
 // "14:00 - 18:00 UTC" — a bare end time, same calendar day as the start.
 const BARE_END = /(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})\s*UTC/;
 
@@ -84,22 +87,4 @@ export function windowEndMs(summary, startMs) {
 
 function sane(endMs, startMs) {
   return endMs > startMs && endMs - startMs <= MAX_WINDOW_MS ? endMs : null;
-}
-
-/**
- * Tags out, each replaced by a space: what /<[^>]*>/g matches, in one pass over the text.
- * The regex searches to the end for every "<" that has no ">", which on a long malformed body
- * held up the event loop for seconds. One pass is enough: every "<" still there has no ">" after
- * it. Nothing here is ever rendered; the only output of this module is an epoch timestamp.
- */
-function stripTags(html) {
-  let out = '';
-  let at = 0;
-  for (;;) {
-    const open = html.indexOf('<', at);
-    const close = open < 0 ? -1 : html.indexOf('>', open);
-    if (close < 0) return out + html.slice(at);
-    out += `${html.slice(at, open)} `;
-    at = close + 1;
-  }
 }
