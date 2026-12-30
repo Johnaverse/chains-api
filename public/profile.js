@@ -77,6 +77,9 @@ function openChainProfile(chainId, opts = {}) {
     if (openChainId != null) closeDrawer({ fromUrl: true });
     setProfileChain(chainId);
     switchView('chain', { fromUrl: true });
+    // The page scrolls, so it takes focus: that is how a keyboard scrolls it. Set here and not in
+    // index.html, where SonarQube (Web:S6845) allows it on a tab's panel but not on a region.
+    byId('view-chain').tabIndex = 0;
     if (!opts.fromUrl) updateUrl({ push: true });
     // A deep link opens before the bulk data (names, types, relations, L2BEAT) has loaded. Build
     // once it has — applyBulk re-applies the URL — or once it has failed (renderPendingProfile).
