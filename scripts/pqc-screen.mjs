@@ -14,6 +14,7 @@
 // Pages are only searched as text, never executed.
 import { readFile, writeFile } from 'node:fs/promises';
 import { PQC_TERMS } from '../src/sources/pqcResearch.js';
+import { stripTags } from '../src/util/text.js';
 
 const args = process.argv.slice(2);
 const api = args.includes('--api') ? args[args.indexOf('--api') + 1] : 'https://chains-api.johnaverse.cc';
@@ -50,7 +51,7 @@ async function screen(origin) {
     if (!res.ok) return { reachable: false };
     const html = (await res.text()).slice(0, MAX_BYTES);
     // Not a sanitiser: the text is only searched, never rendered or executed.
-    const text = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1[^>]*>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const text = stripTags(html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1[^>]*>/gi, ' ')).replace(/\s+/g, ' ');
     const snippets = [];
     for (const m of text.matchAll(global)) {
       snippets.push(text.slice(Math.max(0, m.index - 160), m.index + 160));

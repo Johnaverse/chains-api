@@ -7,6 +7,7 @@ import {
 import { getFeed } from './feedHttp.js';
 import { slimFork } from '../domain/forks.js';
 import { logger } from '../util/logger.js';
+import { trimEndOf } from '../util/text.js';
 
 /**
  * Blockchain client release feed (chains-client-feed), proxied for the dashboard and the MCP
@@ -80,7 +81,7 @@ export function clientFeedConfigured() {
 }
 
 function feedBase() {
-  return CLIENT_FEED_URL.replace(/\/+$/, '');
+  return trimEndOf(CLIENT_FEED_URL, '/');
 }
 
 function buildUrl(path, params = {}) {

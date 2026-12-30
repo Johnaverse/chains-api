@@ -10,6 +10,7 @@ import { getChainById, getAllChains } from '../store/queries.js';
 import { canonicalForkId, forkIdsOf, forkDisplayName } from '../domain/forkNames.js';
 import { learnNetworkWords, isNetworkName } from '../domain/networkWords.js';
 import { CLIENT_REGISTRY } from '../../clientRegistry.js';
+import { trimEndOf } from '../util/text.js';
 
 /**
  * The event timeline: one entry per real-world event, with everything the feeds say about it
@@ -50,7 +51,8 @@ const URGENCY_RANK = { standard: 0, urgent: 1, mandatory: 2, critical: 2 };
 
 /** "v1.8.1", "1.8.1", "Geth-v1.17.6" → "1.8.1" / "1.17.6"; null when no version. */
 export function normalizeVersion(version) {
-  const m = /(\d+(?:\.\d+)+(?:[-+][0-9a-z.]+)?)/i.exec(String(version ?? ''));
+  // The lookbehind keeps a long run of digits from being tried from every one of them.
+  const m = /(?<!\d)(\d+(?:\.\d+)+(?:[-+][0-9a-z.]+)?)/i.exec(String(version ?? ''));
   return m ? m[1].toLowerCase() : null;
 }
 
@@ -474,7 +476,8 @@ function clientKey(name) {
       for (const k of repo ? [repo, repo.split('/').pop()] : []) if (!clientOfRepo.has(k)) clientOfRepo.set(k, id);
     }
   }
-  const lower = name.toLowerCase().replace(/^https?:\/\/(?:www\.)?(?:github|gitlab)\.com\//, '').replace(/\.git$|\/+$/g, '');
+  const path = name.toLowerCase().replace(/^https?:\/\/(?:www\.)?(?:github|gitlab)\.com\//, '');
+  const lower = path.endsWith('.git') ? path.slice(0, -'.git'.length) : trimEndOf(path, '/');
   const key = lower.split('/').pop().replace(/[^a-z0-9]+/g, '');
   return clientOfRepo.get(lower) ?? clientOfRepo.get(lower.split('/').pop()) ?? (key || null);
 }
@@ -550,7 +553,7 @@ function bestFork(entries, item, score) {
   }
   const at = item.at ?? ms(item.activationAt);
   if (at == null) return tied[0];
-  return tied.reduce((a, b) => (distance(a, at) <= distance(b, at) ? a : b));
+  return tied.reduce((a, b) => (distance(a, at) <= distance(b, at) ? a : b), tied[0]);
 }
 
 /**

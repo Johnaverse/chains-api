@@ -1,3 +1,5 @@
+import { byCodeUnit } from '../util/text.js';
+
 /**
  * Which words name a test network, read from the chain registry rather than listed in code.
  *
@@ -129,7 +131,7 @@ export function chainOfBareName(name) {
 
 /** Every learned test-network word, sorted: what /repositories serves the client feed. */
 export function testNetworkWords() {
-  return [...words].sort();
+  return [...words].sort(byCodeUnit);
 }
 
 export function _testNetworkWordsForTests() {

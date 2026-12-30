@@ -162,18 +162,22 @@ function orderBucket(u, now) {
 // title is not a stable key — live proof: QuickNode posted "[Urgent] Injective
 // Mainnet Upgrade to v1.20.3" and "Injective Mainnet Upgrade to v1.20.3" for one
 // window, which surfaced as two separate timeline cards.
-const TITLE_DECORATION = /^\s*(?:[[(*_]*\s*(?:urgent|standard|critical|mandatory|scheduled|maintenance|info|notice)\s*[\])*_]*\s*[-–—:]?\s*)+/i;
+const DECORATION = /^[[(*_]*\s*(?:urgent|standard|critical|mandatory|scheduled|maintenance|info|notice)/;
 
-/**
- * The grouping-key form of a title: decorations stripped, punctuation collapsed.
- * Leading whitespace goes first: TITLE_DECORATION tried every way of splitting it between its own
- * two \s*, which took seconds on a title opening with tens of thousands of blanks.
- */
+/** A lowercase title without the decorations it opens with, taken off one at a time. */
+function withoutDecorations(title) {
+  let rest = title.trimStart();
+  for (let found = DECORATION.exec(rest); found; found = DECORATION.exec(rest)) {
+    rest = rest.slice(found[0].length).trimStart()
+      .replace(/^[\])*_]+/, '').trimStart()
+      .replace(/^[-–—:]/, '').trimStart();
+  }
+  return rest;
+}
+
+/** The grouping-key form of a title: decorations stripped, punctuation collapsed. */
 export function normalizeIncidentTitle(title) {
-  return String(title ?? '')
-    .toLowerCase()
-    .trimStart()
-    .replace(TITLE_DECORATION, '')
+  return withoutDecorations(String(title ?? '').toLowerCase())
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 }

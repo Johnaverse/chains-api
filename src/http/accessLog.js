@@ -1,5 +1,6 @@
 import { logger } from '../util/logger.js';
 import { incCounter, observeHistogram } from '../util/metrics.js';
+import { trimEndOf } from '../util/text.js';
 
 /**
  * API usage audit: one structured line per request ("api access", in the pod logs Loki keeps)
@@ -47,7 +48,7 @@ export function directFromCluster(headers = {}, peer = null, { publicHosts = [] 
   if (!isPrivateAddress(peer)) return false;
   if (FORWARDED.some(name => headers[name] !== undefined)) return false;
   // Compared as DNS names: any letter case, no port, no trailing dot ("example.org." is the same host).
-  const dnsName = value => String(value ?? '').trim().toLowerCase().replace(/:\d+$/, '').replace(/\.+$/, '');
+  const dnsName = value => trimEndOf(String(value ?? '').trim().toLowerCase().replace(/:\d+$/, ''), '.');
   const host = dnsName(Array.isArray(headers.host) ? headers.host[0] : headers.host);
   return !publicHosts.some(name => name && host === dnsName(name));
 }

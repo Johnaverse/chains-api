@@ -215,22 +215,22 @@ export async function startMonitoring() {
   monitoringPromise = (async () => {
     isMonitoring = true;
 
-    while (true) {
-      try {
-        await testAllEndpoints();
-      } catch (error) {
-        console.error('Error during RPC monitoring:', error);
+    try {
+      while (true) {
+        try {
+          await testAllEndpoints();
+        } catch (error) {
+          console.error('Error during RPC monitoring:', error);
+        }
+        if (!loop) break;
+        console.log('RPC monitoring cycle complete. Restarting...');
       }
-      if (!loop) break;
-      console.log('RPC monitoring cycle complete. Restarting...');
+    } finally {
+      // Reset state when monitoring completes (even on error)
+      isMonitoring = false;
+      monitoringPromise = null;
     }
   })();
-
-  // Reset state when monitoring completes (even on error)
-  monitoringPromise.finally(() => {
-    isMonitoring = false;
-    monitoringPromise = null;
-  });
 
   return monitoringPromise;
 }

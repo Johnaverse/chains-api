@@ -75,7 +75,7 @@ function openChainProfile(chainId, opts = {}) {
         return;
     }
     if (openChainId != null) closeDrawer({ fromUrl: true });
-    profileChainId = chainId;
+    setProfileChain(chainId);
     switchView('chain', { fromUrl: true });
     if (!opts.fromUrl) updateUrl({ push: true });
     // A deep link opens before the bulk data (names, types, relations, L2BEAT) has loaded. Build
@@ -89,13 +89,13 @@ function openChainProfile(chainId, opts = {}) {
         }
         return;
     }
-    renderChainProfile(chainId, { keepScroll: same });
+    void renderChainProfile(chainId, { keepScroll: same });
 }
 // The bulk load failed: build profiles from the per-chain endpoints alone, this one and the next
 // ones opened, until a bulk load succeeds.
 function renderPendingProfile() {
     profile.bulkFailed = true;
-    if (activeView === 'chain' && profileChainId != null && profile.renderedChain == null) renderChainProfile(profileChainId);
+    if (activeView === 'chain' && profileChainId != null && profile.renderedChain == null) void renderChainProfile(profileChainId);
 }
 function bulkKey() { return `${state.lastUpdated ?? ''}|${state.l2beatMeta?.fetchedAt ?? ''}|${state.chains.length}`; }
 function refreshProfileBulk() {
@@ -303,7 +303,7 @@ async function renderChainProfile(chainId, { keepScroll = false } = {}) {
         }
     });
 
-    Promise.all([settled(`/rpc-monitor/${chainId}`, p => p.rpcMonitor), settled(`/endpoints/${chainId}`, p => p.endpoints)]).then(([mon, eps]) => {
+    void Promise.all([settled(`/rpc-monitor/${chainId}`, p => p.rpcMonitor), settled(`/endpoints/${chainId}`, p => p.endpoints)]).then(([mon, eps]) => {
         if (!live()) return;
         renderProfileRpc(rpcCard, chainId, mon.ok ? mon.v : null, eps.ok ? eps.v : null, kpi);
         renderProfileLiveClients(liveClientCard, mon.ok ? mon.v : null);
@@ -314,7 +314,7 @@ async function renderChainProfile(chainId, { keepScroll = false } = {}) {
         const n = (r.v.clients || []).length;
         if (n) { kpi.clients = { label: 'Node clients seen', value: fmtNum(n), sub: `${fmtNum(r.v.totalNodes || 0)} probed node${r.v.totalNodes === 1 ? '' : 's'}` }; drawKpis(); }
     });
-    loadNetworkClients(chainId, softwareCard, whole.then(p => (p ? p.networkClients : undefined)));
+    void loadNetworkClients(chainId, softwareCard, whole.then(p => (p ? p.networkClients : undefined)));
     settled(`/forks?chainId=${chainId}&limit=200`, p => p.forks).then(r => {
         if (!live()) return;
         renderProfileForks(forkCard, r.ok ? r.v : null, kpi);
@@ -332,8 +332,8 @@ async function renderChainProfile(chainId, { keepScroll = false } = {}) {
         renderProfileEvents(eventCard, ok.length ? { entries: ok.flatMap(r => r.v.entries || []) } : null);
     });
     const forumBox = cardBody(forumCard);
-    loadForumNews(chainId, forumBox, forumCard);
-    loadChainPqc(chainId, cardBody(pqcCard), pqcCard, { posts: 8 });
+    void loadForumNews(chainId, forumBox, forumCard);
+    void loadChainPqc(chainId, cardBody(pqcCard), pqcCard, { posts: 8 });
     settled(`/validate?chainId=${chainId}`, p => p.validation).then(r => {
         if (!live()) return;
         renderProfileQuality(qualityCard, chainId, r.ok ? r.v : null);
@@ -943,7 +943,7 @@ async function httpRoundTrip(url) {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const d = await res.json();
     if (typeof d?.result !== 'string') throw new Error(d?.error?.message || 'no block number');
-    return { ms, block: parseInt(d.result, 16) };
+    return { ms, block: Number.parseInt(d.result, 16) };
 }
 
 // One socket, two requests: the round trips are timed, not the connect.
@@ -968,7 +968,7 @@ function wsRoundTrips(url) {
             try { d = JSON.parse(e.data); } catch { return; }
             if (typeof d?.result !== 'string') { done(new Error(d?.error?.message || 'no block number')); return; }
             times.push(performance.now() - sentAt);
-            block = parseInt(d.result, 16);
+            block = Number.parseInt(d.result, 16);
             if (times.length < 2) send(2); else done();
         };
     });
@@ -1035,7 +1035,7 @@ function pumpProbes() {
     while (profile.probeActive < BROWSER_PROBE_CONCURRENCY && profile.probeQueue.length) {
         const row = profile.probeQueue.shift();
         profile.probeActive++;
-        browserProbe(row._probe.url)
+        void browserProbe(row._probe.url)
             .then(r => ({ ok: true, ms: r.ms, block: r.block }), err => ({ ok: false, error: err?.name === 'TimeoutError' ? 'No answer within 5 s' : (err?.message || 'failed') }))
             .then(result => {
                 if (token !== profile.probeToken) return;

@@ -1,9 +1,10 @@
-import { createHash } from 'node:crypto';
+import { createHash, randomInt } from 'node:crypto';
 import { logger } from '../util/logger.js';
 import { incCounter } from '../util/metrics.js';
 import { x402Ledger } from './x402Ledger.js';
 import { observeAuthorization } from './x402Chain.js';
 import { isPrivateAddress } from '../http/accessLog.js';
+import { byCodeUnit } from '../util/text.js';
 
 /**
  * x402 pay-per-call for MCP tools, per the x402 v2 MCP transport
@@ -72,7 +73,7 @@ const sha256 = (s) => createHash('sha256').update(s).digest('hex');
 function canonical(value) {
   if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
   if (value && typeof value === 'object') {
-    return `{${Object.keys(value).sort().filter(k => value[k] !== undefined).map(k => `${JSON.stringify(k)}:${canonical(value[k])}`).join(',')}}`;
+    return `{${Object.keys(value).sort(byCodeUnit).filter(k => value[k] !== undefined).map(k => `${JSON.stringify(k)}:${canonical(value[k])}`).join(',')}}`;
   }
   return JSON.stringify(value ?? null);
 }
@@ -313,7 +314,7 @@ export function x402Paywall({
       if (!broadcastFailed(outcome)) break;
       // An attempt starts only inside the budget, counting the pause before it; the pause may
       // run long, so the time is read again once it is over.
-      const pause = ms + Math.floor(Math.random() * ms / 2);
+      const pause = ms + randomInt(Math.floor(ms / 2) + 1);
       if (now() - started + pause >= SETTLE_RETRY_BUDGET_MS) break;
       await wait(pause);
       if (now() - started >= SETTLE_RETRY_BUDGET_MS) break;

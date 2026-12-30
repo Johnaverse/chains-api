@@ -4,6 +4,7 @@ import {
 } from '../../config.js';
 import { getFeed } from './feedHttp.js';
 import { logger } from '../util/logger.js';
+import { trimEndOf } from '../util/text.js';
 
 /**
  * Names for the forks a network's nodes report (nodeForkSchedule.js: a time and a fork id, no
@@ -78,7 +79,7 @@ export function requestForkSources(pairs, { now = Date.now() } = {}) {
 async function fetchAnswers(wanted, now) {
   const at = wanted.map((w) => `${w.chainId}:${w.time}`).join(',');
   try {
-    const response = await getFeed(`${CLIENT_FEED_URL.replace(/\/+$/, '')}/fork-source?at=${at}`, CLIENT_FEED_FETCH_TIMEOUT_MS);
+    const response = await getFeed(`${trimEndOf(CLIENT_FEED_URL, '/')}/fork-source?at=${at}`, CLIENT_FEED_FETCH_TIMEOUT_MS);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const body = await response.json();
     const answered = new Set();

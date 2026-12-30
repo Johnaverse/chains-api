@@ -1,5 +1,6 @@
 // Environment configuration with validation
 // All configurable constants are centralized here
+import { trimEndOf } from './src/util/text.js';
 
 function parseIntEnv(name, defaultValue) {
   const raw = process.env[name];
@@ -286,7 +287,7 @@ function parseX402() {
     console.error(`X402_ENABLED is set but: ${problems.join('; ')}.`);
     process.exit(1);
   }
-  return { payTo, network, priceUsd, facilitatorUrl: facilitator.href.replace(/\/+$/, ''), domains, rpcUrls };
+  return { payTo, network, priceUsd, facilitatorUrl: trimEndOf(facilitator.href, '/'), domains, rpcUrls };
 }
 export const X402 = parseX402();
 
@@ -298,7 +299,7 @@ export const LICENSING_CONTACT = parseStringEnv('LICENSING_CONTACT', 'licensing@
 // Where the dashboard runs besides /ui on this host, comma-separated: requests from it are
 // audited as client kind "dashboard" (src/http/accessLog.js).
 export const DASHBOARD_ORIGINS = parseStringEnv('DASHBOARD_ORIGINS', 'https://www.johnaverse.cc')
-  .split(',').map(o => o.trim().replace(/\/+$/, '')).filter(Boolean);
+  .split(',').map(o => trimEndOf(o.trim(), '/')).filter(Boolean);
 
 // OpenTelemetry tracing (src/util/telemetry.js): on when an OTLP endpoint is set. The exporter
 // reads the standard OTEL_EXPORTER_OTLP_* variables (endpoint, headers, timeout) itself.

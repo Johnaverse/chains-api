@@ -149,7 +149,7 @@ function parseBlockHeight(value) {
 // ("", "0x1garbage") is no evidence of which chain an endpoint serves.
 function parseChainId(value) {
   const text = typeof value === 'number' ? String(value) : typeof value === 'string' ? value.trim() : '';
-  const n = /^0x[0-9a-f]+$/i.test(text) ? Number.parseInt(text, 16) : /^\d+$/.test(text) ? Number(text) : NaN;
+  const n = /^0x[0-9a-f]+$/i.test(text) ? Number.parseInt(text, 16) : /^\d+$/.test(text) ? Number(text) : Number.NaN;
   return Number.isSafeInteger(n) && n >= 0 ? n : null;
 }
 
