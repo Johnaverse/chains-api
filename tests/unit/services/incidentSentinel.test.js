@@ -1,16 +1,14 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import {
   buildIncidentSentinel,
-  runIncidentSentinel,
   inspectCachedIncidents,
   getLastIncidentSentinelSummary,
   _resetIncidentSentinelForTests
 } from '../../../src/services/incidentSentinel.js';
-import { getLiveEvents, getLiveEventsFetchedAt, peekLiveEvents } from '../../../src/sources/liveIncidents.js';
+import { getLiveEvents, peekLiveEvents } from '../../../src/sources/liveIncidents.js';
 
 vi.mock('../../../src/sources/liveIncidents.js', () => ({
   getLiveEvents: vi.fn(),
-  getLiveEventsFetchedAt: vi.fn(),
   peekLiveEvents: vi.fn()
 }));
 
@@ -215,35 +213,6 @@ describe('incidentSentinel', () => {
     });
   });
 
-  describe('runIncidentSentinel', () => {
-    it('reports over the live feed and carries the feed\'s own fetchedAt', async () => {
-      getLiveEvents.mockResolvedValue([ev({ status: 'unknown' })]);
-      getLiveEventsFetchedAt.mockReturnValue('2026-09-17T10:00:00.000Z');
-
-      const report = await runIncidentSentinel();
-      expect(report.fetchedAt).toBe('2026-09-17T10:00:00.000Z');
-      expect(report.totalEvents).toBe(1);
-      expect(report.summary.s1_unrecognized_status).toBe(1);
-    });
-
-    it('publishes the summary for /metrics to read without fetching', async () => {
-      // /metrics must never trigger a feed fetch of its own, so the gauge can only come from
-      // whatever the last run left behind.
-      getLiveEvents.mockResolvedValue([ev({ status: 'resolved', ongoing: true })]);
-      getLiveEventsFetchedAt.mockReturnValue(null);
-
-      expect(getLastIncidentSentinelSummary()).toBeNull();
-      await runIncidentSentinel();
-      expect(getLastIncidentSentinelSummary().s4_ongoing_terminal_status).toBe(1);
-      expect(getLiveEvents).toHaveBeenCalledTimes(1);
-    });
-
-    it('lets a feed failure propagate so the route can answer 503', async () => {
-      getLiveEvents.mockRejectedValue(new Error('feed down'));
-      await expect(runIncidentSentinel()).rejects.toThrow('feed down');
-    });
-  });
-
   describe('inspectCachedIncidents — the non-amplifying path', () => {
     it('reports over the cache without reaching the feed', () => {
       // Contract §10: a report about data we already hold must not be able to trigger an
@@ -265,7 +234,7 @@ describe('incidentSentinel', () => {
       expect(getLiveEvents).not.toHaveBeenCalled();
     });
 
-    it('publishes its summary for /metrics just as the refreshing path does', () => {
+    it('publishes its summary for /metrics to read without fetching', () => {
       peekLiveEvents.mockReturnValue({
         events: [ev({ status: 'resolved', ongoing: true })],
         fetchedAt: '2026-09-27T09:00:00.000Z'

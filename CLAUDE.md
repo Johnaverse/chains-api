@@ -158,6 +158,7 @@ npx vitest run tests/unit/store/indexer-l2beat.test.js
 - **Structured logging** — `import { logger } from '../util/logger.js'`; never `console.log` in `src/`
 - **Schema-first routes** — every Fastify route declares a JSON Schema for `querystring`/`params`/`body`; typos like `?tags=` (vs `?tag=`) return 400
 - **Rate limiting** — global, search, and reload endpoints each have separate limits
+- **Operator routes** — a route that changes what the service holds, or exists for operators and not visitors, is registered through `src/http/routes/operations.js` so it moves to the admin port with `ADMIN_PORT`; add its path to `OPERATOR_PATHS`. A public route must never trigger an upstream call on request (SERVICE-CONTRACT §10)
 
 ## Environment Variables
 
@@ -167,6 +168,7 @@ Copy `.env.example` to `.env` for local configuration. Key variables:
 |----------|---------|---------|
 | `PORT` | `3000` | REST API port |
 | `MCP_PORT` | `3001` | MCP HTTP server port |
+| `ADMIN_PORT` | (none) | Admin listener (`src/http/adminApp.js`): set, `POST /reload`, `GET /export` and `GET /metrics` are served on this port alone and `PORT` answers 404 for them. `ADMIN_HOST` is its host. `ADMIN_TOKEN` is what `/reload` asks for in `x-admin-token`: required on the admin port (404 while unset), and on `PORT` too once set |
 | `CORS_ORIGIN` | `*` | Allowed CORS origins |
 | `PROXY_URL` | (empty) | HTTP/HTTPS proxy URL |
 | `DATA_CACHE_ENABLED` | `true` | Enable disk caching |
@@ -268,15 +270,17 @@ Services: `chains-api` (port 3000) and `chains-api-mcp` (port 3001). Both have h
 | GET | `/stats` | Aggregate counts: totals by tag, plus `byStatus` / `activeChains` / `deprecatedChains` and RPC health |
 | GET | `/summary` | Slim dashboard projection (chains + L2BEAT headline), ETag/304 |
 | GET | `/validate` | Run 21 cross-source validation rules |
-| GET | `/export` | Export cached data |
-| GET | `/metrics` | Prometheus exposition (counters + gauges) |
+| GET | `/validate/summary` | The validation counts alone (what the dashboard reads) |
+| GET | `/validate/incidents` | Contradictions in the copy of the live incident feed the service holds; never fetches |
+| GET | `/export` | Export cached data (admin port only when `ADMIN_PORT` is set) |
+| GET | `/metrics` | Prometheus exposition (counters + gauges; admin port only when `ADMIN_PORT` is set) |
 | GET | `/refresher` | Unified refresher cursor + queue depth |
 | GET | `/assistant` | Assistant availability probe (`{enabled, model}`) |
 | POST | `/assistant/chat` | LLM chat over the registry + live incidents (stateless; 200 inline or 202 + job id for slow runs) |
 | GET | `/assistant/chat/:jobId` | Poll an async assistant job (running/done/error) |
 | GET | `/docs` | Interactive API reference (Swagger UI) |
 | GET | `/openapi.json` | OpenAPI 3 specification (machine-readable) |
-| POST | `/reload` | Reload all data sources |
+| POST | `/reload` | Reload all data sources (admin port only, with `ADMIN_TOKEN`, when `ADMIN_PORT` is set) |
 
 ## Common Tasks
 

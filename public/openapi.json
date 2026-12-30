@@ -45,30 +45,6 @@
         }
       }
     },
-    "/export": {
-      "get": {
-        "tags": [
-          "Meta"
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
-    "/reload": {
-      "post": {
-        "tags": [
-          "Admin"
-        ],
-        "responses": {
-          "200": {
-            "description": "Default Response"
-          }
-        }
-      }
-    },
     "/validate": {
       "get": {
         "tags": [
@@ -97,25 +73,17 @@
         "tags": [
           "Validation"
         ],
-        "parameters": [
-          {
-            "schema": {
-              "type": "boolean",
-              "default": false
-            },
-            "in": "query",
-            "name": "refresh",
-            "required": false
-          },
-          {
-            "schema": {
-              "type": "string"
-            },
-            "in": "header",
-            "name": "x-diagnostics-token",
-            "required": false,
-            "description": "DIAGNOSTICS_TOKEN; required with ?refresh=true"
+        "responses": {
+          "200": {
+            "description": "Default Response"
           }
+        }
+      }
+    },
+    "/validate/summary": {
+      "get": {
+        "tags": [
+          "Validation"
         ],
         "responses": {
           "200": {
@@ -140,6 +108,43 @@
       "get": {
         "tags": [
           "Stats"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/export": {
+      "get": {
+        "tags": [
+          "Meta"
+        ],
+        "description": "The data snapshot file, whole. Served on the admin port only when ADMIN_PORT is set (the public address then answers 404).",
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/reload": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "description": "Read every data source again. Served on the admin port only when ADMIN_PORT is set (the public address then answers 404). There it needs ADMIN_TOKEN in the x-admin-token header.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "x-admin-token",
+            "required": false,
+            "description": "ADMIN_TOKEN, where the route asks for it"
+          }
         ],
         "responses": {
           "200": {
@@ -3296,6 +3301,7 @@
         "tags": [
           "Observability"
         ],
+        "description": "Prometheus exposition format. Served on the admin port only when ADMIN_PORT is set (the public address then answers 404).",
         "responses": {
           "200": {
             "description": "Default Response"

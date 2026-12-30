@@ -2,7 +2,8 @@
 
 /**
  * Combined entry point: serves the REST API (Fastify, PORT) and the MCP HTTP
- * server (Express, MCP_PORT) from a SINGLE process.
+ * server (Express, MCP_PORT) from a SINGLE process, plus the admin listener
+ * (Fastify, ADMIN_PORT) when one is configured.
  *
  * Why one process: both surfaces read from the same in-memory store
  * (src/store/), which is a module-level singleton. Running them as separate
@@ -14,6 +15,7 @@
  */
 
 import { buildApp } from './src/http/app.js';
+import { startAdminApp } from './src/http/adminApp.js';
 import { startMcpHttpServer } from './mcp-server-http.js';
 import { PORT, HOST } from './config.js';
 import { logger } from './src/util/logger.js';
@@ -29,6 +31,9 @@ const start = async () => {
   const app = await buildApp();
   await app.listen({ port: PORT, host: HOST });
   logger.info(`REST API listening at http://${HOST}:${PORT}`);
+  // The operator's routes on their own port (null without ADMIN_PORT). A port that cannot be
+  // bound stops the start: the REST app above no longer has those routes.
+  const adminApp = await startAdminApp();
 
   // MCP HTTP reuses the shared, already-loaded store — no second refresh.
   const { app: mcpApp } = await startMcpHttpServer({ loadData: false });
@@ -49,6 +54,7 @@ const start = async () => {
       }
     }
     try {
+      await adminApp?.close();
       await app.close();
     } catch (error) {
       logger.error({ err: error.message || error }, 'Error closing REST server');

@@ -104,7 +104,7 @@ export function auditFields(headers, { ip = null, dashboardOrigins = [] } = {}) 
  * Audit every REST request on its response: the line and the metrics. Fastify's own
  * per-request logging is off (app.js), so this is the one record of each request.
  */
-export function registerAccessLog(fastify, { dashboardOrigins = [] } = {}) {
+export function registerAccessLog(fastify, { dashboardOrigins = [], audit = 'api' } = {}) {
   fastify.addHook('onResponse', async (request, reply) => {
     const path = (request.url ?? '').split('?')[0];
     if (UNAUDITED.has(path)) return;
@@ -117,7 +117,7 @@ export function registerAccessLog(fastify, { dashboardOrigins = [] } = {}) {
     const params = request.params ?? {};
     const chainId = params.id ?? params.chainId ?? request.query?.chainId ?? null;
     logger.info({
-      audit: 'api',
+      audit,
       method: request.method,
       route,
       path: path.slice(0, 512),
@@ -125,7 +125,7 @@ export function registerAccessLog(fastify, { dashboardOrigins = [] } = {}) {
       ms: Math.round(ms * 10) / 10,
       ...(chainId != null ? { chainId: String(chainId) } : {}),
       ...fields
-    }, 'api access');
+    }, `${audit} access`);
     const labels = { route, method: request.method, status: statusClass(reply.statusCode), kind: fields.kind };
     incCounter('chains_api_http_requests_total', labels);
     observeHistogram('chains_api_http_request_duration_seconds', { route, method: request.method }, ms / 1000);

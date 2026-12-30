@@ -152,6 +152,11 @@ posture is closed rather than open. This matters because all three services are
 routed publicly with `PathPrefix: /` — an unauthenticated refresh endpoint is a free
 fan-out vector.
 
+A service may also take these routes, and its operator reads (`/metrics`), off the public
+port altogether: with `ADMIN_PORT` set they are served on that port alone and the public port
+answers 404 for them. The token rule above still holds there. A public `GET` never triggers an
+upstream call on request; it reports over what the service already holds.
+
 ### 11. Network slugs
 Cross-feed joins fall back to network NAMES when a chainId does not exist (Solana, Canton,
 Zcash). Names only join if every service canonicalizes them identically, so the rule is part

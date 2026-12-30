@@ -6,7 +6,7 @@
 //
 // Data sources:
 //   • chains-api /summary — slim bulk registry (ETag + localStorage SWR,
-//     falls back to /export then the checked-in snapshot)
+//     falls back to the checked-in snapshot)
 //   • chains-api /stats, /health, /validate — headline counts, source
 //     freshness, cross-source data conflicts
 //   • chains-status-news — incidents over REST backfill + WebSocket
@@ -136,7 +136,7 @@ function el(tag, props = {}, children = []) {
     return node;
 }
 // A network's icon (web3icons, linked not proxied). /summary ships the SVG URL as a string,
-// /chains/:id and /export the full record. `placeholder` keeps a column of names aligned
+// /chains/:id the full record. `placeholder` keeps a column of names aligned
 // where a network has none. An icon that fails to load is hidden, never shown broken.
 function chainIcon(c, { large = false, placeholder = false } = {}) {
     const url = typeof c?.icon === 'string' ? c.icon : c?.icon?.url;
@@ -403,16 +403,20 @@ async function loadStatsLine() {
 // Overview. They are the most trustworthy thing this API exposes and the old
 // dashboard never called either one.
 //
-// The counts come from /metrics rather than /validate: the panel renders 17
-// numbers, and /validate ships 184 KB to deliver them (92 KB of `allErrors` +
-// 92 KB of `errorsByRule` we never read). /metrics exposes the same figures as
-// gauges in 3.4 KB — a ~54x smaller parse, which matters on a phone. /validate
-// stays as the fallback if the gauges are missing.
+// The counts come from /validate/summary rather than /validate: the panel
+// renders one number per rule, and /validate ships 184 KB to deliver them
+// (92 KB of `allErrors` + 92 KB of `errorsByRule` we never read), which
+// matters on a phone. An API released before that route existed answers 404:
+// the same figures are then read from its /metrics gauges, and /validate is
+// the last resort. (An API run with an admin port has no public /metrics.)
 async function loadDiagnostics() {
-    const [health, metrics] = await Promise.allSettled([api('/health'), apiText('/metrics')]);
+    const [health, summary] = await Promise.allSettled([api('/health'), api('/validate/summary')]);
     if (health.status === 'fulfilled') state.health = health.value;
 
-    let validation = metrics.status === 'fulfilled' ? parseValidationMetrics(metrics.value) : null;
+    let validation = summary.status === 'fulfilled' && summary.value?.summary ? summary.value : null;
+    if (!validation) {
+        try { validation = parseValidationMetrics(await apiText('/metrics')); } catch { /* next fallback */ }
+    }
     if (!validation) {
         try { validation = await api('/validate'); } catch { /* panel shows nothing */ }
     }
@@ -537,19 +541,17 @@ async function loadBulk() {
             return;
         } catch { if (attempt === 0) await new Promise(r => setTimeout(r, 1200)); }
     }
-    try { applyBulk(await api('/export')); return; } catch { /* next fallback */ }
     try { applyBulk(await (await fetch('summary.json')).json()); return; } catch { /* fall through */ }
     // Nothing new could be shown, and a fallback that failed may have left part of itself behind.
     if (!restoreBulk(cached)) showLoadError();
 }
 
-// Accepts both /summary ({chains, l2beat}) and /export ({data:{indexed:{all}}}).
 let statusPagesLoaded = false;
 // True once /status-pages has answered (or failed): until then "no status page" is unknown.
 let statusPagesReady = false;
-function applyBulk(payload) {
-    const data = payload.data ?? payload;
-    state.chains = data.chains ?? data.indexed?.all ?? [];
+// The /summary shape ({chains, l2beat}), live or from the checked-in snapshot.
+function applyBulk(data) {
+    state.chains = data.chains ?? [];
     state.lastUpdated = data.lastUpdated ?? null;
     state.byId = new Map(state.chains.map(c => [c.chainId, c]));
     state.l2beatMeta = data.l2beat
