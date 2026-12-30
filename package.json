@@ -55,7 +55,7 @@
     "ajv-errors": "^3.0.0",
     "express": "^5.3.0",
     "fastify": "^5.12.10",
-    "https-proxy-agent": "^9.1.0",
+    "https-proxy-agent": "^9.1.1",
     "mariadb": "^3.5.6",
     "pino": "^10.4.0",
     "ws": "^8.23.4"
