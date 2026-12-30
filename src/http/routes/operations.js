@@ -49,7 +49,7 @@ export async function exportRoute(fastify) {
       // per request would defeat the point. Unchanged snapshots revalidate as
       // 304 without reading the file at all.
       const { mtimeMs, size } = await stat(filePath);
-      const etag = `"${createHash('sha1').update(`${mtimeMs}:${size}`).digest('hex')}"`;
+      const etag = `"${createHash('sha256').update(`${mtimeMs}:${size}`).digest('hex')}"`;
       reply.header('ETag', etag);
       reply.header('Cache-Control', 'public, max-age=60, stale-while-revalidate=600');
       if (request.headers['if-none-match'] === etag) {
