@@ -61,7 +61,7 @@
     "ws": "^8.23.4"
   },
   "devDependencies": {
-    "@fast-check/vitest": "^0.6.1",
+    "@fast-check/vitest": "^0.6.2",
     "@vitest/coverage-v8": "^5.1.0",
     "eslint": "^10.17.0",
     "fast-check": "^4.11.0",
