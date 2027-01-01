@@ -1,6 +1,25 @@
 import { describe, it, expect } from 'vitest';
 import { isPubliclyRoutable, safeExternalUrl, isPublicAddress, resolvesPublic, _resetResolvedForTests } from '../../../src/util/publicHost.js';
 
+describe('blocked hosts', () => {
+  it('refuses a blocked site and everything below it, before any DNS question', async () => {
+    const resolve = () => { throw new Error('asked DNS'); };
+    for (const url of [
+      'https://quantumbit.foo', 'https://quantumbit.foo/rpc', 'http://QuantumBit.foo:8545/', 'https://quantumbit.foo./rpc',
+      'https://rpc.quantumbit.foo/'
+    ]) {
+      expect(safeExternalUrl(url), url).toBe(null);
+      expect(await resolvesPublic(url, { resolve }), url).toBe(false);
+    }
+  });
+
+  it('leaves names that only look alike alone', () => {
+    for (const url of ['https://notquantumbit.foo/', 'https://quantumbit.foo.example.com/', 'https://quantumbit.food/']) {
+      expect(safeExternalUrl(url), url).not.toBe(null);
+    }
+  });
+});
+
 describe('isPubliclyRoutable', () => {
   it('rejects every private IPv4 range', () => {
     // These are the addresses a crafted registry entry would aim at from inside the cluster.
