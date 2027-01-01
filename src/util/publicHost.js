@@ -40,8 +40,18 @@ export function isPubliclyRoutable(hostname) {
   return true;
 }
 
+// Public sites we do not contact, with everything below them. The chains stay listed; only our own requests stop.
+const BLOCKED_HOSTS = [
+  'quantumbit.foo' // Chain 90909. Its server is in 134.122.128.0/17, on Spamhaus' DROP list of hijacked networks (2026-12-31).
+];
+
+function isBlockedHost(hostname) {
+  const host = hostname.toLowerCase().replace(/\.$/, '');
+  return BLOCKED_HOSTS.some(blocked => host === blocked || host.endsWith(`.${blocked}`));
+}
+
 /**
- * Parse a URL and accept it only if it is http(s) to a publicly routable host.
+ * Parse a URL and accept it only if it is http(s) to a publicly routable host that is not blocked.
  * @returns {URL|null}
  */
 export function safeExternalUrl(url) {
@@ -53,7 +63,7 @@ export function safeExternalUrl(url) {
     return null;
   }
   if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
-  return isPubliclyRoutable(parsed.hostname) ? parsed : null;
+  return isPubliclyRoutable(parsed.hostname) && !isBlockedHost(parsed.hostname) ? parsed : null;
 }
 
 // Every address range that is not the public internet, for resolved addresses. The addresses are
