@@ -1,6 +1,6 @@
 {
   "name": "chains-api",
-  "version": "1.7.146",
+  "version": "1.7.147",
   "description": "API query service for blockchain chain data from multiple sources",
   "main": "index.js",
   "type": "module",
